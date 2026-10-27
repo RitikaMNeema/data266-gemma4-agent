@@ -281,7 +281,8 @@ data266-gemma4-agent/
 | Architecture diagram | `docs/architecture.svg` |
 | Technical cheat-sheet | `docs/technical_details.png` |
 | Phase 2 research brief | `docs/phase2_research_brief.md` |
-| How to submit baseline | `submissions/HOW_TO_SUBMIT_BASELINE.md` |
+| Submit folders map | [`submissions/README.md`](submissions/README.md) |
+| How to zip + upload | [`submissions/HOW_TO_SUBMIT_BASELINE.md`](submissions/HOW_TO_SUBMIT_BASELINE.md) |
 | Master status | [`GROUP_STATUS.md`](GROUP_STATUS.md) |
 | Project plan | [`PROJECT_PLAN.md`](PROJECT_PLAN.md) |
 | Final report | [`reports/report.md`](reports/report.md) |
