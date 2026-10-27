@@ -8,6 +8,8 @@
 
 > **How to use:** This is the **one** file for the whole project. Check `[x]` when done. Put name + date in Changelog. Roles rotate — slots below are ownership hints, not permanent assignments.
 
+> **Required — every teammate:** Download the Kaggle competition data into `data/raw/` (skip `snapshots/`; ~880 MB selective set). See [README §2.4](README.md#24-competition-data--required-for-every-teammate).
+
 ---
 
 ## Scoreboard (course rubric)
