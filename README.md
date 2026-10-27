@@ -24,46 +24,6 @@ One architecture for the whole project. Phases only implement pieces of it — w
 
 ![Architecture — Analyzer + Coder ADK agent scored by Kaggle harness](reference_docs/architecture.svg)
 
-```mermaid
-flowchart TB
-    ISSUE["Issue + problem statement"]
-    REPO["/workspace — frozen repo"]
-    GRAPH["code_graphs/ + embeddings/"]
-
-    subgraph ZIP["submission.zip · Google ADK"]
-        direction TB
-        ANALYZER["Analyzer — READ-ONLY
-        localize · root cause · fix plan"]
-        CODER["Coder — Gemma 4 31B QAT
-        edit · verify · submit_patch"]
-        LORA["adapters/ LoRA — optional"]
-        ANALYZER -->|"plan only"| CODER
-        LORA -.-> ANALYZER
-        LORA -.-> CODER
-    end
-
-    subgraph TOOLS["Harness tools"]
-        RONLY["read_file · run_command · get_status"]
-        WRITE["edit_file · write_file · submit_patch"]
-        RET["get_code_neighbors · search_similar_code · get_code_subgraph"]
-    end
-
-    subgraph SCORE["Kaggle scoring — two phases"]
-        S1["Agent run → git patch"] --> S2["Fresh checkout · apply · pytest"] --> S3["% issues PASS"]
-    end
-
-    ISSUE --> ANALYZER
-    ISSUE --> CODER
-    REPO --> CODER
-    GRAPH --> RET
-    ANALYZER --> RONLY
-    ANALYZER --> RET
-    CODER --> WRITE
-    CODER --> RONLY
-    CODER --> RET
-    WRITE --> S1
-```
-
 ### 0.0.1 Design rules (fixed)
 
 | Rule | Detail |
@@ -95,7 +55,54 @@ Local split: **97 train / 32 val**, seed 42 → [`data/splits/local_split.json`]
 
 ---
 
-## 0.1 Read this to avoid confusion
+## 0.1 Kaggle — every teammate (submit + update status)
+
+Local folders are **not** enough for course marks. Someone must **upload to Kaggle**, wait for a score, then **update the repo** the same day.
+
+Competition: https://www.kaggle.com/competitions/gemma-4-developer-agent  
+Rules (required): https://www.kaggle.com/competitions/gemma-4-developer-agent/rules  
+**Limit:** 1 submit / day · artifact = **zip** (not CSV)
+
+### What to submit (zip a folder)
+
+| Order | Phase | Folder to zip | Deadline / when | Suggested Kaggle message |
+|---|---|---|---|---|
+| 1 | Phase 1 | `kaggle_submissions/phase1_baseline/` | **By Nov 1** | `Group4 Phase1 baseline` |
+| 2 | Phase 2 | `kaggle_submissions/phase2_prompting_v1/` | Weekly | `Group4 Phase2 prompting_v1` |
+| 3 | Phase 2 | `kaggle_submissions/phase2_retrieval_v1/` | Weekly | `Group4 Phase2 retrieval_v1` |
+| 4 | Phase 2 | `kaggle_submissions/phase2_multagent_v1/` | Weekly | `Group4 Phase2 multagent_v1` |
+
+```bash
+cd kaggle_submissions/phase1_baseline
+zip -r ../phase1_baseline.zip . -x '*.gitkeep' -x '.DS_Store' -x 'NOTES.md'
+python3 -m kaggle competitions submit -c gemma-4-developer-agent \
+  -f ../phase1_baseline.zip -m "Group4 Phase1 baseline"
+```
+
+### After the score appears — update these (same day)
+
+| # | Update what | Where |
+|---|---|---|
+| 1 | Score log table (who / date / score) | **This README** §0.1 score log below |
+| 2 | Tick Phase 1.5 / 2.7 Kaggle checkboxes + “What’s pending” | [`GROUP_STATUS.md`](GROUP_STATUS.md) |
+| 3 | `kaggle_score` column for that run | `logs/experiments/experiment_log.csv` |
+| 4 | Add a row | `logs/experiments/performance_over_time.md` |
+| 5 | Screenshot of Submissions page | `kaggle_submissions/evidence/<name>.png` |
+
+Full walkthrough: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md)
+
+### Score log (fill when Kaggle returns a number)
+
+| # | Folder submitted | Who | Date | Kaggle score | Public LB | Evidence file | Updated GROUP_STATUS? | Logged in CSV? |
+|---|---|---|---|---|---|---|---|---|
+| 1 | `phase1_baseline/` | | | | | `evidence/phase1_baseline.png` | ☐ | ☐ |
+| 2 | `phase2_prompting_v1/` | | | | | `evidence/phase2_prompting_v1.png` | ☐ | ☐ |
+| 3 | `phase2_retrieval_v1/` | | | | | `evidence/phase2_retrieval_v1.png` | ☐ | ☐ |
+| 4 | `phase2_multagent_v1/` | | | | | `evidence/phase2_multagent_v1.png` | ☐ | ☐ |
+
+---
+
+## 0.2 Read this to avoid confusion
 
 | Topic | Truth |
 |---|---|
@@ -167,50 +174,12 @@ Skip `snapshots/`. Not required for zip/upload.
 
 ---
 
-## 3.0 Zip and submit to Kaggle
+## 3.0 Zip and submit to Kaggle (detail)
 
-**Anyone on the team can do this.** Full detail: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md)
+**Canonical tables + score log:** [§0.1 Kaggle](#01-kaggle--every-teammate-submit--update-status) (right after Architecture).  
+**Step-by-step:** [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md)
 
-### 3.1 Which folder
-
-| Order | When | Folder | Suggested message |
-|---|---|---|---|
-| 1 | **By Nov 1** | `kaggle_submissions/phase1_baseline/` | `Group4 Phase1 baseline` |
-| 2 | Phase 2 week | `kaggle_submissions/phase2_prompting_v1/` | `Group4 Phase2 prompting_v1` |
-| 3 | Phase 2 week | `kaggle_submissions/phase2_retrieval_v1/` | `Group4 Phase2 retrieval_v1` |
-| 4 | Phase 2 week | `kaggle_submissions/phase2_multagent_v1/` | `Group4 Phase2 multagent_v1` |
-
-### 3.2 Exact commands (Phase 1 example)
-
-```bash
-git pull
-cd kaggle_submissions/phase1_baseline
-zip -r ../phase1_baseline.zip . -x '*.gitkeep' -x '.DS_Store' -x 'NOTES.md'
-cd ../..
-
-python3 -m kaggle competitions submit -c gemma-4-developer-agent \
-  -f kaggle_submissions/phase1_baseline.zip \
-  -m "Group4 Phase1 baseline"
-```
-
-Or upload `phase1_baseline.zip` on the competition **Submit** page.
-
-### 3.3 After Kaggle returns a score
-
-1. Screenshot → `kaggle_submissions/evidence/phase1_baseline.png` (or matching phase2 name)  
-2. Fill score in README table below + `logs/experiments/experiment_log.csv`  
-3. Tick items in [`GROUP_STATUS.md`](GROUP_STATUS.md)
-
-### 3.4 Score log
-
-| # | Folder | Who | Date | Kaggle score | Evidence | Logged in CSV? |
-|---|---|---|---|---|---|---|
-| 1 | `phase1_baseline/` | | | | `evidence/phase1_baseline.png` | ☐ |
-| 2 | `phase2_prompting_v1/` | | | | `evidence/phase2_prompting_v1.png` | ☐ |
-| 3 | `phase2_retrieval_v1/` | | | | `evidence/phase2_retrieval_v1.png` | ☐ |
-| 4 | `phase2_multagent_v1/` | | | | `evidence/phase2_multagent_v1.png` | ☐ |
-
-### 3.5 What must be inside the zip
+### What must be inside the zip
 
 ```text
 agent.yaml              # REQUIRED at archive root

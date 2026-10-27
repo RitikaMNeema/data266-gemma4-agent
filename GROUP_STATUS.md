@@ -26,6 +26,29 @@ Legend: 🟢 Done · 🟡 Partial · ⚪ Not started
 
 ---
 
+## Kaggle — submit then update this file
+
+Local work alone does **not** finish G.2 / G.4. After every Kaggle upload, update **this file** + README score log.
+
+| Step | Action | Link / path |
+|---|---|---|
+| 1 | Accept rules | https://www.kaggle.com/competitions/gemma-4-developer-agent/rules |
+| 2 | Zip a phase folder | `kaggle_submissions/phase1_baseline/` or `phase2_*/` |
+| 3 | Upload (1 / day) | Competition → Submit · or CLI in [README §0.1](README.md#01-kaggle--every-teammate-submit--update-status) |
+| 4 | Wait for score | Competition → Submissions |
+| 5 | Update **GROUP_STATUS** | Tick 1.5 / 2.7 / checkboxes below; fill “What’s pending” |
+| 6 | Update README score log | [README §0.1 score table](README.md#01-kaggle--every-teammate-submit--update-status) |
+| 7 | Log CSV + screenshot | `logs/experiments/experiment_log.csv` · `kaggle_submissions/evidence/` |
+
+| Submit | Folder | Done? | Score | Who / date | GROUP_STATUS updated? |
+|---|---|---|---|---|---|
+| Phase 1 baseline (by Nov 1) | `phase1_baseline/` | ☐ | | | ☐ |
+| Phase 2 prompting | `phase2_prompting_v1/` | ☐ | | | ☐ |
+| Phase 2 retrieval | `phase2_retrieval_v1/` | ☐ | | | ☐ |
+| Phase 2 multi-agent | `phase2_multagent_v1/` | ☐ | | | ☐ |
+
+---
+
 ## Phase status (tasks + pending)
 
 | Phase | Window | Local work | Status | What's pending |
@@ -45,7 +68,7 @@ Legend: 🟢 Done · 🟡 Partial · ⚪ Not started
 | 1.2 Environment + data | Auth, selective download (~880MB), explore 129 tasks | 🟢 Done | — |
 | 1.3 Local split | `local_split.json` 97/32 seed 42 | 🟢 Done | — |
 | 1.4 Baseline agent | `agent/baseline/` + package `kaggle_submissions/phase1_baseline/` | 🟢 Done | — |
-| 1.5 **Kaggle baseline** | Accept rules → upload `phase1_baseline/` (zip locally) → wait for score → log + screenshot | ⚪ Pending | **Do by Nov 1** — see [README Kaggle](README.md#kaggle--submit--log-scores) |
+| 1.5 **Kaggle baseline** | Accept rules → upload `phase1_baseline/` (zip locally) → wait for score → log + screenshot | ⚪ Pending | **Do by Nov 1** — [README §0.1](README.md#01-kaggle--every-teammate-submit--update-status) + table above |
 
 ### Phase 2 — tasks
 
@@ -310,10 +333,12 @@ Path: `reports/report.md`
 2. **Weekly Phase 2 submits:** zip `phase2_prompting_v1/` → `phase2_retrieval_v1/` → `phase2_multagent_v1/` (1/day); screenshots → `kaggle_submissions/evidence/`.
 3. **Phase 3 later:** pick best scoring folder; merge into one candidate.
 
-**Onboarding:** [README — Team setup](README.md#team-setup-clone--run) · [Kaggle submit + score log](README.md#kaggle--submit--log-scores)
+**Onboarding:** [README — Setup](README.md#20-first-time-setup-new-teammate) · [Kaggle §0.1](README.md#01-kaggle--every-teammate-submit--update-status)
 
 
 # Changelog
+
+- 2026-10-26 — README: keep architecture SVG; add Kaggle submit+status tables right after architecture. GROUP_STATUS: matching Kaggle update table.
 
 - 2026-10-26 — Renamed `submissions/` → `kaggle_submissions/`; updated README + GROUP_STATUS + links.
 
