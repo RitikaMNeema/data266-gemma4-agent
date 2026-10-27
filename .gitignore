@@ -218,3 +218,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Competition data (local only — do not push)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.npz
+*.safetensors
+.DS_Store
+
+!submissions/dist/
+!submissions/dist/**

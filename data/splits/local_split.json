@@ -1,0 +1,6 @@
+{
+  "status": "pending_data_download",
+  "seed": 42,
+  "val_fraction": 0.25,
+  "note": "Run kaggle download then re-run notebooks/phase1/01_competition_setup.ipynb"
+}

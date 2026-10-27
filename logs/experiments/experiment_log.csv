@@ -1,0 +1,2 @@
+date,phase,run_id,track,description,model,local_resolve_rate,kaggle_score,notes
+2026-10-26,phase1,baseline_v1,baseline,"minimal prompt+tools packaged",gemma-4-31b-it-qat-w4a16-ct,,,"zip ready; Kaggle submit pending"

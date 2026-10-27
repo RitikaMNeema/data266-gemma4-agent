@@ -1,0 +1,301 @@
+# Group 4 — Master Plan & Status
+
+**Repo:** https://github.com/RitikaMNeema/data266-gemma4-agent  
+**Course:** DATA 266 Fall 2026 · 35 marks (G.1–G.6)  
+**Competition:** [Gemma 4 Developer Agent](https://www.kaggle.com/competitions/gemma-4-developer-agent)  
+**Final Kaggle deadline:** Dec 2, 2026 · **Course baseline target:** Nov 1, 2026  
+**Last updated:** 2026-10-26  
+
+> **How to use:** This is the **one** file for the whole project. Check `[x]` when done. Put name + date in Changelog. Roles rotate — slots below are ownership hints, not permanent assignments.
+
+---
+
+## Scoreboard (course rubric)
+
+| ID | Component | Marks | Status |
+|---|---|---|---|
+| G.1 | Competition understanding + setup | 5 | 🟡 Partial |
+| G.2 | Data/env + baseline modeling | 5 | 🟡 Partial |
+| G.3 | Model/agent improvement + experiments | 5 | ⚪ Not started |
+| G.4 | Kaggle submission + performance tracking | 5 | ⚪ Not started |
+| G.5 | Final analysis + presentation | 5 | ⚪ Not started |
+| G.6 | Class ranking + improvement vs baseline | 10 | ⚪ Not started |
+| | **Total** | **35** | |
+
+Legend: 🟢 Done · 🟡 Partial · ⚪ Not started
+
+---
+
+
+## Repo structure rule (no phase folders)
+
+Phases live **only** in this status file (timeline). Do **not** create `phase1/` / `phase2/` folders for notebooks or competition artifacts.
+
+| Area | Organize by | Example |
+|---|---|---|
+| Notebooks | topic / number | `notebooks/01_competition_setup.ipynb` |
+| Competition docs | artifact | `docs/competition/competition_notes.md` |
+| Data | raw / splits | `data/raw/`, `data/splits/` |
+| Agent | version role | `agent/baseline/`, later `agent/final_candidate/` |
+| Experiments | track | `experiments/prompting/` … |
+| Submissions | zip + evidence | `submissions/dist/`, `submissions/evidence/` |
+
+## Phase timeline
+
+| Phase | Window | Goal | Status |
+|---|---|---|---|
+| 0 Proposal | submitted | One-page abstract | 🟢 Done |
+| 1 Setup + baseline | Oct 26 – Nov 1 | Env, data, baseline zip, **first Kaggle score** | 🟡 In progress |
+| 2 Parallel experiments | Nov 2 – Nov 15 | 4 tracks + weekly Kaggle submits | ⚪ Pending |
+| 3 Merge + error analysis | Nov 16 – Nov 25 | Best combo + failed approach | ⚪ Pending |
+| 4 Final package | Nov 26 – Dec 2 | Final submit + report + contribution table | ⚪ Pending |
+| 5 Present + peer review | Early Dec | Presentation + peer forms | ⚪ Pending |
+
+---
+
+# PHASE 0 — Proposal ✅
+
+- [x] Choose competition (Gemma 4 Developer Agent)
+- [x] Write one-page proposal (title, problem, approach, challenges, metrics, roles, milestones)
+- [x] Submit proposal to course
+- [x] Archive PDF → `docs/proposal/DATA266_Project_Proposal.pdf`
+- [x] Archive assignment → `docs/competition/DATA_266_Group_Project_Fall_2026.pdf`
+
+---
+
+# PHASE 1 — Setup + baseline (G.1 + G.2) · Oct 26 – Nov 1
+
+Split across **2 people**. Kaggle submit is **last** in this phase.
+
+## 1A — Person 1: Competition understanding + data (G.1)
+
+### Understanding
+- [x] Summarize task (issue → patch → tests)
+- [x] Summarize inputs/state (`/workspace`, issue text, graphs/embeddings)
+- [x] Summarize outputs/actions (harness tools + `submit_patch`)
+- [x] Summarize official metric (% issues resolved)
+- [x] Summarize submission format (`submission.zip` + root `agent.yaml`)
+- [x] Note constraints (allowed models, 12h budget, 1 submit/day, offline sandbox, tool rules)
+- [x] Write notes → `docs/competition/competition_notes.md`
+- [ ] Re-read live Kaggle **Overview / Data / Rules** page once more before first submit (rules can change)
+- [ ] Confirm allowed model list still includes `gemma-4-31b-it-qat-w4a16-ct` (or pick current allowed model)
+
+### Environment + data
+- [x] Repo folder structure created
+- [x] Notebook `notebooks/01_competition_setup.ipynb`
+- [ ] Kaggle API credentials set (`~/.kaggle/kaggle.json`)
+- [ ] Accept competition rules on Kaggle (entry deadline Nov 25)
+- [ ] Download competition data → `data/raw/`
+  ```bash
+  kaggle competitions download -c gemma-4-developer-agent -p data/raw
+  cd data/raw && unzip -n gemma-4-developer-agent.zip
+  ```
+- [ ] Confirm presence of `tasks.jsonl`, snapshots, graphs/embeddings, wheels, sample_submission
+- [ ] Explore 129 public tasks (counts per repo: FastAPI / Requests / Rich / HTTPX)
+- [ ] Create **fixed** local validation split → `data/splits/local_split.json` (seed=42)
+- [ ] Document split sizes (n_train / n_val) in experiment log notes
+- [ ] (Optional) Smoke-test one snapshot checkout locally
+
+## 1B — Person 2: Baseline agent + package (G.1 / G.2)
+
+### Baseline agent
+- [x] Minimal `agent/baseline/agent.yaml` (Gemma 4 + core tools)
+- [x] Simple system prompt → `agent/baseline/prompts/system.md`
+- [x] Sampling config → `agent/baseline/configs/sampling.yaml`
+- [x] Eval budget → `agent/baseline/eval_config.yaml`
+- [x] Notebook `notebooks/02_baseline_agent.ipynb`
+- [x] Package `submissions/dist/submission.zip` (`agent.yaml` at zip root)
+- [ ] Diff baseline vs Kaggle `sample_submission` (sanity check)
+- [ ] (Optional) Local harness dry-run on 1–3 val tasks → `evaluation/local_harness/`
+
+### Kaggle — end of Phase 1 (do NOT skip)
+- [ ] Form / join Kaggle team for this competition (course team may exceed Kaggle seat cap — decide who is on the Kaggle team)
+- [ ] Upload `submissions/dist/submission.zip` to Kaggle
+- [ ] Wait for score; record **baseline score** (this is the G.6 reference)
+- [ ] Screenshot / export submission evidence → `submissions/evidence/phase1_baseline.*`
+- [ ] Append score to `logs/experiments/experiment_log.csv`
+- [ ] Note public LB position (optional) for later G.6
+
+**Phase 1 exit criteria:** data on disk + real local split + baseline zip submitted + baseline score logged.
+
+---
+
+# PHASE 2 — Parallel experiments (G.3 + G.4) · Nov 2 – Nov 15
+
+Every member must still build **2–3 agent architectures** and get work toward the leaderboard (course rule), even if day-to-day roles rotate.
+
+## 2A — Shared experiment discipline
+- [ ] Agree on local metrics: resolve rate, patch-apply rate, localization accuracy
+- [ ] Always evaluate on the **same** `data/splits/local_split.json`
+- [ ] One shared log: `logs/experiments/experiment_log.csv` (date, run_id, track, change, local metric, Kaggle score, notes)
+- [ ] Create tracking chart/table for G.4 (score over time) → `logs/experiments/performance_over_time.md` or CSV
+- [ ] Weekly sync: what improved / what failed
+
+## 2B — Track: Prompting (plan–act–verify)
+Folder: `experiments/prompting/`
+- [ ] Hypothesis written
+- [ ] New/updated prompts
+- [ ] Local eval on val split
+- [ ] Log results (including if worse)
+- [ ] Package variant zip if worth submitting
+
+## 2C — Track: Retrieval (code graphs + embeddings)
+Folder: `experiments/retrieval/`
+- [ ] Hypothesis written
+- [ ] Use harness graph/embedding tools or skills (`get_code_neighbors`, `search_similar_code`, …)
+- [ ] Local eval on val split
+- [ ] Log results
+- [ ] Package variant zip if worth submitting
+
+## 2D — Track: Tools / agent–computer interface
+Folder: `experiments/tools/`
+- [ ] Hypothesis written
+- [ ] Skills / scripts / tool-use policy (test runner, linter, safer edits)
+- [ ] Local eval on val split
+- [ ] Log results
+- [ ] Package variant zip if worth submitting
+
+## 2E — Track: LoRA (optional but planned)
+Folder: `experiments/lora/`
+- [ ] Confirm LoRA still allowed under current rules (rank limits, adapter layout)
+- [ ] Training data plan from public tasks / trajectories
+- [ ] Train PEFT adapter → `adapters/<name>/`
+- [ ] Wire `adapter:` in agent YAML
+- [ ] Local eval on val split
+- [ ] Log results (compute cost + score)
+- [ ] Package variant zip if worth submitting
+
+## 2F — Kaggle during Phase 2
+- [ ] Submit at least **weekly** (max 1/day — plan who submits which day)
+- [ ] Submission calendar filled (dates + message + zip name) → `submissions/evidence/submission_calendar.md`
+- [ ] Evidence saved for each meaningful submit
+- [ ] Each member: record 2–3 architectures they personally built (for contribution table)
+
+### Member architecture tracker (course: 2–3 each)
+
+| Member | Arch 1 | Arch 2 | Arch 3 | Submitted? |
+|---|---|---|---|---|
+| Ameya Satish Khond | | | | |
+| Centhurvelan Ramalingam Sakthivel | | | | |
+| Naga Sai Haritha Gottumukkala | | | | |
+| Prathmesh Mankar | | | | |
+| Rajesh Paruchuri | | | | |
+| Ritika Mukesh Neema | | | | |
+| Sneha Singh | | | | |
+| Tejas Nandkishor Sawant | | | | |
+
+---
+
+# PHASE 3 — Merge + error analysis (G.3 + G.4) · Nov 16 – Nov 25
+
+- [ ] Compare Phase 2 tracks side-by-side on same val split
+- [ ] Pick best components → merged agent under `agent/` (or `agent/final_candidate/`)
+- [ ] Ablation: confirm merged > each piece alone (or document why not)
+- [ ] Error taxonomy on failures:
+  - [ ] Localization errors
+  - [ ] Bad edits / wrong patch
+  - [ ] Failing tests / incomplete fix
+  - [ ] Budget / timeout / context overflow
+- [ ] Write analysis → `logs/experiments/error_analysis.md`
+- [ ] **Document ≥1 failed / ineffective approach** (required for full G.3) → `logs/experiments/failed_approach.md`
+- [ ] Continue Kaggle submits; save evidence
+- [ ] Update performance-over-time chart
+- [ ] Kaggle **entry + team merger deadline: Nov 25** — confirm team finalized on Kaggle
+
+---
+
+# PHASE 4 — Final package (G.5 + G.6) · Nov 26 – Dec 2
+
+## 4A — Final Kaggle
+- [ ] Final tuning of merged agent
+- [ ] Package final `submission.zip`
+- [ ] Submit before **Dec 2, 2026 23:59 UTC**
+- [ ] Select final submission(s) on Kaggle (if competition allows 2 picks)
+- [ ] Record **best score by course cutoff** + evidence → `submissions/evidence/best_result.*`
+- [ ] Record improvement vs Phase 1 baseline (absolute + %) for G.6 Part B
+- [ ] Note class standing within same competition (G.6 Part A) when known
+
+## 4B — Final report
+Path: `reports/final/`
+- [ ] Problem + competition summary (reuse G.1 notes)
+- [ ] Data/environment processing
+- [ ] Model/agent design (baseline → final)
+- [ ] Training/optimization (prompts, tools, LoRA if used)
+- [ ] Experiments table (from experiment log)
+- [ ] Results (local + Kaggle) with figures
+- [ ] Challenges, trade-offs, compute/resource constraints
+- [ ] Lessons learned
+- [ ] Concrete future improvements
+- [ ] **Contribution table** (every member: responsibilities + work completed)
+- [ ] References
+- [ ] Export PDF / required course format
+
+## 4C — Reproducibility package
+- [ ] Code/notebooks/scripts needed to reproduce final approach in repo
+- [ ] Clear README section: how to rebuild zip + how experiments were logged
+- [ ] Pin configs used for best score (commit hash / tag)
+
+---
+
+# PHASE 5 — Presentation + peer review (G.5) · Early Dec
+
+- [ ] Slides → `presentation/`
+- [ ] Demo plan (agent config walkthrough and/or result plots)
+- [ ] All **8 members** speak / participate
+- [ ] Stay within time limit
+- [ ] Practice once as a group
+- [ ] Each member submits **Term Project Peer Review** form (rate other 7)
+- [ ] Archive slides PDF in `presentation/`
+
+---
+
+# Cross-cutting checklist (easy to miss)
+
+## Kaggle ops (entire semester)
+- [ ] Competition rules accepted
+- [ ] Team created / seats decided
+- [ ] Baseline submit + score (Phase 1 end)
+- [ ] Regular submits (Phase 2–4), not only at the end
+- [ ] Submission evidence folder kept current (`submissions/evidence/`)
+- [ ] Experiment log has every meaningful run
+- [ ] Performance-over-time table/chart for G.4
+- [ ] Best score + baseline delta documented for G.6
+- [ ] Monitor official page for rule/timeline/compute changes
+- [ ] Final submit before Dec 2
+
+## Course deliverables (suggested list from brief)
+- [x] One-page project proposal
+- [ ] Reproducible code / notebooks / agent configs
+- [ ] Experiment log (baseline, changes, failures, results)
+- [ ] Final report + contribution table
+- [ ] Kaggle submission history + best-result evidence
+- [ ] Final presentation (+ demo if appropriate)
+- [ ] Individual peer review forms (×8)
+
+## Repo hygiene
+- [x] `GROUP_STATUS.md` (this file)
+- [x] `PROJECT_PLAN.md`
+- [x] `README.md`
+- [ ] `.gitignore` covers large data/snapshots/adapters if needed
+- [ ] Do not commit huge `data/raw/snapshots` or large LoRA weights without team agreement
+- [ ] Tag release `baseline-v1` after first scored Kaggle submit
+- [ ] Tag release `final` for best course-cutoff submit
+
+---
+
+# Current focus (next 3 actions)
+
+1. **Person 1:** Download Kaggle data → write real `data/splits/local_split.json`
+2. **Person 2:** Keep zip ready; at **end of Phase 1** upload + log baseline score
+3. Anyone: accept competition rules + settle Kaggle team seats before Nov 25
+
+---
+
+# Changelog
+
+- 2026-10-26 — Selective data download: skip `snapshots/` (~21.5GB). Phase 1–2 use tasks.jsonl, sample_submission, graphs, embeddings, wheels, harness docs (~1GB).
+- 2026-10-26 — Flattened notebooks (no phase1/ folder); competition docs stay by artifact, not by phase.
+
+- 2026-10-26 — Phase 1 notebooks restyled to match course notebook pattern (numbered headers, Step 0, cell comments); Group 4 only (no individual names).
+- 2026-10-26 — Master plan expanded (full G.1–G.6 + all Kaggle + deliverables). Phase 1 local work done; data download + Kaggle submit still open.
+- 2026-10-26 — Phase 1 notebooks run; baseline `submission.zip` packaged; status file created.
