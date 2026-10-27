@@ -171,9 +171,7 @@ data266-gemma4-agent/
 ├── requirements.txt
 ├── agent/baseline/           # Phase 1 agent config
 ├── notebooks/
-│   ├── 01_competition_setup.ipynb
-│   ├── 02_baseline_agent.ipynb
-│   └── 03_experiments.ipynb
+│   └── group4_gemma4_agent.ipynb   # one notebook; Phase 1/2/… headers
 ├── experiments/              # prompting | retrieval | tools | lora
 ├── evaluation/
 ├── data/
@@ -209,10 +207,10 @@ python3 -m kaggle auth login
 # Accept rules: https://www.kaggle.com/competitions/gemma-4-developer-agent/rules
 ```
 
-**Notebooks**
+**Notebook (single file)**
 
-1. [`notebooks/01_competition_setup.ipynb`](notebooks/01_competition_setup.ipynb) — notes, explore tasks, local split  
-2. [`notebooks/02_baseline_agent.ipynb`](notebooks/02_baseline_agent.ipynb) — package / inspect baseline zip  
+- [`notebooks/group4_gemma4_agent.ipynb`](notebooks/group4_gemma4_agent.ipynb) — Phase 1 / Phase 2 / … sections inside one notebook
+
 
 **Submit baseline:** [`submissions/HOW_TO_SUBMIT_BASELINE.md`](submissions/HOW_TO_SUBMIT_BASELINE.md)
 

@@ -33,7 +33,7 @@ Phases live **only** in this status file (timeline). Do **not** create `phase1/`
 
 | Area | Organize by | Example |
 |---|---|---|
-| Notebooks | topic / number | `notebooks/01_competition_setup.ipynb` |
+| Notebooks | topic / number | `notebooks/group4_gemma4_agent.ipynb` |
 | Competition docs | artifact | `docs/competition/competition_notes.md` |
 | Data | raw / splits | `data/raw/`, `data/splits/` |
 | Agent | version role | `agent/baseline/`, later `agent/final_candidate/` |
@@ -95,7 +95,7 @@ Split across **2 people**. Kaggle submit is **last** in this phase.
 
 ### Environment + data
 - [x] Repo folder structure created
-- [x] Notebook `notebooks/01_competition_setup.ipynb`
+- [x] Notebook `notebooks/group4_gemma4_agent.ipynb`
 - [x] Kaggle API auth set (`kaggle auth login` / credentials cached)
 - [ ] Accept competition rules on Kaggle for **submissions** (entry shows True but CreateSubmission returned 403)
 - [x] Download competition data → `data/raw/` (selective: no snapshots; ~880MB)
@@ -112,7 +112,7 @@ Split across **2 people**. Kaggle submit is **last** in this phase.
 - [x] Simple system prompt → `agent/baseline/prompts/system.md`
 - [x] Sampling config → `agent/baseline/configs/sampling.yaml`
 - [x] Eval budget → `agent/baseline/eval_config.yaml`
-- [x] Notebook `notebooks/02_baseline_agent.ipynb`
+- [x] Notebook `notebooks/group4_gemma4_agent.ipynb`
 - [x] Package `submissions/dist/submission.zip` (`agent.yaml` at zip root)
 - [x] Diff baseline vs Kaggle `sample_submission` (sanity check) → `docs/competition/baseline_vs_sample.md`
 - [ ] (Optional) Local harness dry-run on 1–3 val tasks → `evaluation/local_harness/`
@@ -299,9 +299,11 @@ Path: `reports/report.md`
 
 # Changelog
 
+- 2026-10-26 — Merged into one notebook `notebooks/group4_gemma4_agent.ipynb` with phase headers; removed 01/02/03.
+
 - 2026-10-26 — Phase 2 local complete: retrieval + multi-agent zips, budget variants, failed_approach.md, LoRA scaffold. Kaggle still deferred.
 
-- 2026-10-26 — Started Phase 2.1: plan–act–verify prompt + `submission_prompting_v1.zip` + `notebooks/03_experiments.ipynb`.
+- 2026-10-26 — Started Phase 2.1: plan–act–verify prompt + `submission_prompting_v1.zip` + `notebooks/group4_gemma4_agent.ipynb`.
 
 - 2026-10-26 — Clarified Phase 2–5 deliverables in PROJECT_PLAN + status.
 
