@@ -118,7 +118,7 @@ data266-gemma4-agent/
 ├── docs/
 │   ├── competition/          # course brief, notes, cheat-sheet
 │   └── proposal/             # submitted proposal PDF
-└── reports/final/            # final report (+ slides later if needed)
+└── reports/report.md         # final report outline (fill in Phase 4)
 ```
 
 **Convention:** phases are markdown headers inside notebooks (`## Phase 1`, later `## Phase 2`). Do **not** create `phase1/` / `phase2/` folders.
