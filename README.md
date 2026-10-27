@@ -23,7 +23,7 @@
 | Proposal | Done |
 | Phase 1 local (notes, data, split, baseline zip) | Done |
 | Kaggle baseline submit | Deferred — zip ready; upload by Nov 1 |
-| Phase 2 experiments | **Started** — prompting v1 zip ready |
+| Phase 2 experiments | **Local complete** — 4 zips ready; Kaggle deferred |
 | Final report body | Outline only in `reports/report.md` |
 
 **Anyone submitting the baseline:** [`submissions/HOW_TO_SUBMIT_BASELINE.md`](submissions/HOW_TO_SUBMIT_BASELINE.md)  
@@ -260,6 +260,7 @@ Roles rotate. Record real ownership in `GROUP_STATUS.md` and the contribution ta
 | Technical cheat-sheet | `docs/competition/technical_details.png` |
 | Phase 2 research brief | `docs/competition/phase2_research_brief.md` |
 | How to submit baseline | `submissions/HOW_TO_SUBMIT_BASELINE.md` |
+| Phase 2 local packages | `submissions/PHASE2_LOCAL_PACKAGES.md` |
 | **Final report** | [`reports/report.md`](reports/report.md) |
 
 ---
