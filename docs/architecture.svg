@@ -15,7 +15,7 @@
 
   <!-- SUBMISSION ZIP -->
   <rect x="230" y="24" width="360" height="200" rx="12" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
-  <text x="410" y="48" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#854d0e">submission.zip  ·  Google ADK</text>
+  <text x="410" y="48" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#854d0e">submission.zip  Â·  Google ADK</text>
 
   <rect x="250" y="64" width="150" height="140" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
   <text x="325" y="90" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#9a3412">ANALYZER</text>
@@ -39,9 +39,9 @@
   <!-- TOOLS -->
   <rect x="620" y="40" width="276" height="168" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
   <text x="758" y="70" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1e293b">HARNESS TOOLS</text>
-  <text x="758" y="100" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">Read: read_file · run_command · get_status</text>
-  <text x="758" y="124" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">Write: edit_file · write_file · submit_patch</text>
-  <text x="758" y="148" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">Graph: neighbors · similar · subgraph</text>
+  <text x="758" y="100" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">Read: read_file Â· run_command Â· get_status</text>
+  <text x="758" y="124" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">Write: edit_file Â· write_file Â· submit_patch</text>
+  <text x="758" y="148" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">Graph: neighbors Â· similar Â· subgraph</text>
   <text x="758" y="178" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#64748b">Analyzer = read + graph only</text>
 
   <line x1="590" y1="124" x2="620" y2="124" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
@@ -51,20 +51,20 @@
 
   <!-- HARNESS PHASES -->
   <rect x="24" y="270" width="872" height="210" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-  <text x="460" y="300" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">KAGGLE HARNESS  two phases</text>
+  <text x="460" y="300" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">KAGGLE HARNESS â€” two phases</text>
 
   <rect x="48" y="320" width="240" height="130" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="168" y="352" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">Phase A  Agent run</text>
-  <text x="168" y="380" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1e40af">~5 min / task · ~2428 calls</text>
+  <text x="168" y="352" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">Phase A â€” Agent run</text>
+  <text x="168" y="380" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1e40af">~5 min / task Â· ~24â€“28 calls</text>
   <text x="168" y="404" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1e40af">produce git patch</text>
   <text x="168" y="428" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#64748b">under budget</text>
 
   <line x1="288" y1="385" x2="330" y2="385" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
 
   <rect x="330" y="320" width="260" height="130" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="460" y="352" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">Phase B  Verification</text>
+  <text x="460" y="352" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">Phase B â€” Verification</text>
   <text x="460" y="380" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1e40af">fresh checkout</text>
-  <text x="460" y="404" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1e40af">apply patch · pytest</text>
+  <text x="460" y="404" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1e40af">apply patch Â· pytest</text>
   <text x="460" y="428" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#64748b">never edit tests</text>
 
   <line x1="590" y1="385" x2="632" y2="385" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>

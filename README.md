@@ -16,7 +16,7 @@ We build an **autonomous software-engineering agent** on **Gemma 4** with the **
 | Deliverable | Status | Where |
 |---|---|---|
 | Proposal | Done | `docs/proposal/` |
-| Competition notes + research brief | Done | `docs/competition/` |
+| Competition notes + research brief | Done | `docs/` |
 | Local data (selective ~880MB) + 97/32 split | Done | `data/splits/local_split.json` · `data/raw/` (gitignored) |
 | Phase 1–2 agents + packaged zips | Done | `agent/` · `experiments/` · see [Kaggle](#kaggle--submit--log-scores) |
 | **Kaggle scores** | **None yet — baseline by Nov 1** | table below |
@@ -83,12 +83,9 @@ You do **not** need `data/raw/` on disk just to submit. Rebuild a zip only if th
 |---|---|---|
 | Score log (this README) | table above | Who / date / score / LB |
 | Experiment CSV | `logs/experiments/experiment_log.csv` | `kaggle_score` column for that `run_id` |
-| Calendar | `submissions/evidence/submission_calendar.md` | Same row filled |
 | Performance over time | `logs/experiments/performance_over_time.md` | Add a row |
-| Screenshot | `submissions/evidence/` | Save Submissions-page screenshot |
+| Screenshot | `submissions/evidence/` | Save Submissions-page PNG when score exists (folder starts empty) |
 | Status checkboxes | `GROUP_STATUS.md` | Mark submit + score items `[x]` |
-
-Full planned calendar (same rows): [`submissions/evidence/submission_calendar.md`](submissions/evidence/submission_calendar.md)
 
 ### Zip layout (what Kaggle expects)
 
@@ -103,6 +100,19 @@ submission.zip
 └── adapters/               # optional LoRA
 ```
 
+### `submissions/` — what to keep
+
+| Path | Keep? | What goes here |
+|---|---|---|
+| `submissions/dist/*.zip` | **Yes** | Ready-to-upload agent zips |
+| `submissions/HOW_TO_SUBMIT_BASELINE.md` | **Yes** | How to upload baseline |
+| `submissions/PHASE2_LOCAL_*.md` | **Yes** | Local Phase 2 package notes |
+| `submissions/evidence/` | **Yes (folder)** | **Only** Kaggle Submissions-page screenshots after a score exists (G.4 / G.6 proof) |
+| `evidence/*.png` (future) | Add when scored | e.g. `phase1_baseline.png`, `phase2_prompting_v1.png`, `best_result.png` |
+| Deferred / blocker notes, calendar, `.gitkeep` | **No** | Removed — do not re-add scratch notes here |
+
+Score numbers live in this README’s score table + `logs/experiments/experiment_log.csv`. Screenshots only in `evidence/`.
+
 ---
 
 ## Where to find what
@@ -114,10 +124,11 @@ submission.zip
 | Baseline agent source | `agent/baseline/` |
 | Experiment tracks | `experiments/prompting/` · `retrieval/` · `tools/` · `lora/` |
 | Packaged zips | `submissions/dist/` |
+| What to keep under `submissions/` | [table above](#submissions--what-to-keep) · [`evidence/README.md`](submissions/evidence/README.md) |
 | Scores / failed approach / comparisons | `logs/experiments/` |
-| Architecture diagram | [`docs/competition/architecture.svg`](docs/competition/architecture.svg) |
-| Competition cheat-sheet (image) | [`docs/competition/technical_details.png`](docs/competition/technical_details.png) |
-| Competition notes | [`docs/competition/competition_notes.md`](docs/competition/competition_notes.md) |
+| Architecture diagram | [`docs/architecture.svg`](docs/architecture.svg) |
+| Competition cheat-sheet (image) | [`docs/technical_details.png`](docs/technical_details.png) |
+| Competition notes | [`docs/competition_notes.md`](docs/competition_notes.md) |
 | Final report (fill in Phase 4) | [`reports/report.md`](reports/report.md) |
 | Who owns what / checkboxes | [`GROUP_STATUS.md`](GROUP_STATUS.md) |
 
@@ -151,7 +162,7 @@ Phases are markdown headers inside that single notebook (`## Phase 1`, `## Phase
 
 One ADK design for the whole project. Phases only fill pieces in — we do not redesign later.
 
-![Architecture — Analyzer + Coder ADK agent scored by Kaggle harness](docs/competition/architecture.svg)
+![Architecture — Analyzer + Coder ADK agent scored by Kaggle harness](docs/architecture.svg)
 
 ```text
  INPUT                         submission.zip (Google ADK)              HARNESS TOOLS
@@ -172,7 +183,7 @@ One ADK design for the whole project. Phases only fill pieces in — we do not r
                     └────────────────────────────────────────────────────────┘
 ```
 
-Competition text cheat-sheet (not the architecture): [`docs/competition/technical_details.png`](docs/competition/technical_details.png)
+Competition text cheat-sheet (not the architecture): [`docs/technical_details.png`](docs/technical_details.png)
 
 ### Fixed design rules
 
@@ -227,19 +238,18 @@ data266-gemma4-agent/
 ├── GROUP_STATUS.md           ← live checkboxes + changelog
 ├── PROJECT_PLAN.md
 ├── requirements.txt
-├── agent/baseline/
+├── agent/baseline/           ← Phase 1 agent source (keep)
 ├── notebooks/group4_gemma4_agent.ipynb
 ├── experiments/              ← prompting | retrieval | tools | lora
-├── evaluation/
 ├── data/raw/                 ← LOCAL ONLY (gitignored)
 ├── data/splits/local_split.json
 ├── logs/experiments/         ← CSV + analysis (update after Kaggle score)
 ├── submissions/
-│   ├── dist/                 ← zips to upload (see Kaggle section)
-│   ├── evidence/             ← screenshots + calendar
+│   ├── dist/                 ← KEEP — zips to upload to Kaggle
+│   ├── evidence/             ← ONLY score screenshots (later)
 │   └── HOW_TO_SUBMIT_BASELINE.md
-├── docs/competition/
-├── docs/proposal/
+├── docs/                     ← flat notes, PDFs, architecture.svg
+│   └── proposal/
 └── reports/report.md
 ```
 
@@ -262,14 +272,13 @@ data266-gemma4-agent/
 
 | Document | Path |
 |---|---|
-| Course brief (PDF) | `docs/competition/DATA_266_Group_Project_Fall_2026.pdf` |
+| Course brief (PDF) | `docs/DATA_266_Group_Project_Fall_2026.pdf` |
 | Proposal (PDF) | `docs/proposal/DATA266_Project_Proposal.pdf` |
-| Competition notes | `docs/competition/competition_notes.md` |
-| Architecture diagram | `docs/competition/architecture.svg` |
-| Technical cheat-sheet | `docs/competition/technical_details.png` |
-| Phase 2 research brief | `docs/competition/phase2_research_brief.md` |
+| Competition notes | `docs/competition_notes.md` |
+| Architecture diagram | `docs/architecture.svg` |
+| Technical cheat-sheet | `docs/technical_details.png` |
+| Phase 2 research brief | `docs/phase2_research_brief.md` |
 | How to submit baseline | `submissions/HOW_TO_SUBMIT_BASELINE.md` |
-| Submission calendar | `submissions/evidence/submission_calendar.md` |
 | Phase 2 local packages | `submissions/PHASE2_LOCAL_PACKAGES.md` |
 | Master status | [`GROUP_STATUS.md`](GROUP_STATUS.md) |
 | Project plan | [`PROJECT_PLAN.md`](PROJECT_PLAN.md) |
