@@ -23,7 +23,7 @@ Roles rotate. Phases = timeline. One notebook: `notebooks/group4_gemma4_agent.ip
 |---|---|
 | Competition notes | Done |
 | Data (selective, no snapshots) + 97/32 split | Done |
-| Minimal baseline agent + `submissions/dist/submission.zip` | Done |
+| Minimal baseline agent + `submissions/submission.zip` | Done |
 | **Kaggle upload of that zip + log score** | **Deferred — do by Nov 1** |
 
 Handoff: [`submissions/HOW_TO_SUBMIT_BASELINE.md`](submissions/HOW_TO_SUBMIT_BASELINE.md)
@@ -66,7 +66,7 @@ Handoff: [`submissions/HOW_TO_SUBMIT_BASELINE.md`](submissions/HOW_TO_SUBMIT_BAS
 | Keep submitting; finalize Kaggle team by **Nov 25** | Evidence + team merger done |
 
 **Exit:** one candidate agent + failed-approach write-up + team locked on Kaggle.  
-Candidate zip already staged: `submissions/dist/submission_phase2_candidate.zip`.
+Candidate zip already staged: `submissions/submission_phase2_candidate.zip`.
 
 ---
 

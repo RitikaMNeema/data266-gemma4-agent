@@ -47,7 +47,7 @@ CLI alternative (same zip path):
 
 ```bash
 python3 -m kaggle competitions submit -c gemma-4-developer-agent \
-  -f submissions/dist/<ZIP_NAME> \
+  -f submissions/<ZIP_NAME> \
   -m "<short message from table>"
 ```
 
@@ -55,7 +55,7 @@ Detailed baseline walkthrough: [`submissions/HOW_TO_SUBMIT_BASELINE.md`](submiss
 
 ### Which zip to upload
 
-All zips live in `submissions/dist/`. Upload **one per day**, in this order unless the team agrees otherwise.
+All zips live in `submissions/`. Upload **one per day**, in this order unless the team agrees otherwise.
 
 | Order | When | Zip file | What it is | Suggested message |
 |---|---|---|---|---|
@@ -104,7 +104,7 @@ submission.zip
 
 | Path | Keep? | What goes here |
 |---|---|---|
-| `submissions/dist/*.zip` | **Yes** | Ready-to-upload agent zips |
+| `submissions/*.zip` | **Yes** | Ready-to-upload agent zips |
 | `submissions/HOW_TO_SUBMIT_BASELINE.md` | **Yes** | How to upload baseline |
 | `submissions/PHASE2_LOCAL_*.md` | **Yes** | Local Phase 2 package notes |
 | `submissions/evidence/` | **Yes (folder)** | **Only** Kaggle Submissions-page screenshots after a score exists (G.4 / G.6 proof) |
@@ -123,7 +123,7 @@ Score numbers live in this README’s score table + `logs/experiments/experiment
 | One notebook (all phases) | [`notebooks/group4_gemma4_agent.ipynb`](notebooks/group4_gemma4_agent.ipynb) |
 | Baseline agent source | `agent/baseline/` |
 | Experiment tracks | `experiments/prompting/` · `retrieval/` · `tools/` · `lora/` |
-| Packaged zips | `submissions/dist/` |
+| Packaged zips | `submissions/` |
 | What to keep under `submissions/` | [table above](#submissions--what-to-keep) · [`evidence/README.md`](submissions/evidence/README.md) |
 | Scores / failed approach / comparisons | `logs/experiments/` |
 | Architecture diagram | [`docs/architecture.svg`](docs/architecture.svg) |
@@ -245,7 +245,7 @@ data266-gemma4-agent/
 ├── data/splits/local_split.json
 ├── logs/experiments/         ← CSV + analysis (update after Kaggle score)
 ├── submissions/
-│   ├── dist/                 ← KEEP — zips to upload to Kaggle
+│   ├── *.zip                 ← upload these to Kaggle
 │   ├── evidence/             ← ONLY score screenshots (later)
 │   └── HOW_TO_SUBMIT_BASELINE.md
 ├── docs/                     ← flat notes, PDFs, architecture.svg

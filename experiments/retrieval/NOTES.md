@@ -4,4 +4,4 @@
 
 **Change:** add `get_code_neighbors`, `search_similar_code`, `get_code_subgraph` to coder tools; extend system prompt.
 
-**Zip:** `submissions/dist/submission_retrieval_v1.zip`
+**Zip:** `submissions/submission_retrieval_v1.zip`

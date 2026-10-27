@@ -6,7 +6,7 @@ This competition scores an **agent zip**, not predictions.
 ## What to upload
 
 ```text
-submissions/dist/submission.zip
+submissions/submission.zip
 ```
 
 Already contains: `agent.yaml` (root), `prompts/`, `configs/`, `eval_config.yaml`.
@@ -16,7 +16,7 @@ Already contains: `agent.yaml` (root), `prompts/`, `configs/`, `eval_config.yaml
 ### Website
 1. https://www.kaggle.com/competitions/gemma-4-developer-agent  
 2. Accept Rules if prompted  
-3. Submit → upload `submissions/dist/submission.zip`  
+3. Submit → upload `submissions/submission.zip`  
 4. Wait for score → screenshot → `submissions/evidence/phase1_baseline.png`  
 5. Log score in `logs/experiments/experiment_log.csv` + README score table  
 6. Update `GROUP_STATUS.md`
@@ -25,7 +25,7 @@ Already contains: `agent.yaml` (root), `prompts/`, `configs/`, `eval_config.yaml
 ```bash
 git pull
 python3 -m kaggle competitions submit -c gemma-4-developer-agent \
-  -f submissions/dist/submission.zip \
+  -f submissions/submission.zip \
   -m "Group4 Phase1 baseline: minimal prompt+tools, no LoRA"
 ```
 
