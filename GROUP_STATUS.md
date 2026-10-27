@@ -85,15 +85,11 @@ Split across **2 people**. Kaggle submit is **last** in this phase.
 - [x] Notebook `notebooks/01_competition_setup.ipynb`
 - [ ] Kaggle API credentials set (`~/.kaggle/kaggle.json`)
 - [ ] Accept competition rules on Kaggle (entry deadline Nov 25)
-- [ ] Download competition data → `data/raw/`
-  ```bash
-  kaggle competitions download -c gemma-4-developer-agent -p data/raw
-  cd data/raw && unzip -n gemma-4-developer-agent.zip
-  ```
-- [ ] Confirm presence of `tasks.jsonl`, snapshots, graphs/embeddings, wheels, sample_submission
-- [ ] Explore 129 public tasks (counts per repo: FastAPI / Requests / Rich / HTTPX)
-- [ ] Create **fixed** local validation split → `data/splits/local_split.json` (seed=42)
-- [ ] Document split sizes (n_train / n_val) in experiment log notes
+- [x] Download competition data → `data/raw/` (selective: no snapshots; ~880MB)
+- [x] Confirm presence of `tasks.jsonl`, graphs/embeddings, wheels, sample_submission (snapshots skipped)
+- [x] Explore 129 public tasks
+- [x] Create **fixed** local validation split → `data/splits/local_split.json` (seed=42)
+- [x] Document split sizes (n_train / n_val) in experiment log notes
 - [ ] (Optional) Smoke-test one snapshot checkout locally
 
 ## 1B — Person 2: Baseline agent + package (G.1 / G.2)
@@ -292,6 +288,8 @@ Path: `reports/final/`
 ---
 
 # Changelog
+
+- 2026-10-26 — Selective download complete (0 failed): tasks.jsonl + graphs + embeddings + wheels + sample_submission (~880MB). Split written train=97 val=32.
 
 - 2026-10-26 — Selective data download: skip `snapshots/` (~21.5GB). Phase 1–2 use tasks.jsonl, sample_submission, graphs, embeddings, wheels, harness docs (~1GB).
 - 2026-10-26 — Flattened notebooks (no phase1/ folder); competition docs stay by artifact, not by phase.
