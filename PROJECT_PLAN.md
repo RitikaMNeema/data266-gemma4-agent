@@ -1,5 +1,7 @@
 # Project Plan — Group 4 Gemma 4 Agent
 
+**Architecture (follow this):** see README §3 — one full-project ADK design; phases only fill it in.
+
 **Live checkboxes:** [`GROUP_STATUS.md`](GROUP_STATUS.md)  
 **Report stub:** [`reports/report.md`](reports/report.md)  
 **Phase 2 research:** [`docs/competition/phase2_research_brief.md`](docs/competition/phase2_research_brief.md)
