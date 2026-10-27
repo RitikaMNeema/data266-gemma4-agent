@@ -45,7 +45,7 @@ zip -r ../phase2_prompting_v1.zip . -x '*.gitkeep' -x '.DS_Store' -x 'NOTES.md'
 ## Do you need `data/raw/`?
 
 - **For zip/upload only:** no — only the agent folder contents matter.  
-- **For local work (everyone):** **yes — required.** Download the Kaggle dataset: full is **~20–21 GB**; **skip `snapshots/`** and take the **selective ~880 MB** set into `data/raw/`. See [README §2.4](../README.md#24-competition-data--required-for-every-teammate).
+- **For local work (team):** **yes — required.** Full Kaggle dataset is **~20–21 GB**; team standard is the **selective ~880 MB** set → `data/raw/` (skip `snapshots/`). See [README §2.4](../README.md#24-competition-data--required-team).
 
 ## Editing configs
 - **Phase 1:** edit `kaggle_submissions/phase1_baseline/` (or `agent/baseline/` then copy over)  

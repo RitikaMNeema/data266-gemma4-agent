@@ -8,7 +8,7 @@
 
 > **How to use:** This is the **one** file for the whole project. Check `[x]` when done. Put name + date in Changelog. Roles rotate — slots below are ownership hints, not permanent assignments.
 
-> **IMPORTANT — download Kaggle dataset (every teammate):** Full set is **~20–21 GB**. **Do not download all of it.** Skip `snapshots/` and use the **selective ~880 MB** set → `data/raw/`. See [README §2.4](README.md#24-competition-data--required-for-every-teammate).
+> **IMPORTANT — team download Kaggle dataset:** Full set is **~20–21 GB** (includes `snapshots/`). Team standard: **selective ~880 MB** → `data/raw/` (skip `snapshots/`). See [README §2.4](README.md#24-competition-data--required-team).
 
 ---
 
@@ -36,10 +36,10 @@ Local work alone does **not** finish G.2 / G.4. After every Kaggle upload, updat
 |---|---|---|
 | 1 | Accept rules | https://www.kaggle.com/competitions/gemma-4-developer-agent/rules |
 | 2 | Zip a phase folder | `kaggle_submissions/phase1_baseline/` or `phase2_*/` |
-| 3 | Upload (1 / day) | Competition → Submit · or CLI in [README §0.1](README.md#01-kaggle--every-teammate-submit--update-status) |
+| 3 | Upload (1 / day) | Competition → Submit · or CLI in [README §0.1](README.md#01-kaggle--team-submit--update-status) |
 | 4 | Wait for score | Competition → Submissions |
 | 5 | Update **GROUP_STATUS** | Tick 1.5 / 2.7 / checkboxes below; fill “What’s pending” |
-| 6 | Update README score log | [README §0.1 score table](README.md#01-kaggle--every-teammate-submit--update-status) |
+| 6 | Update README score log | [README §0.1 score table](README.md#01-kaggle--team-submit--update-status) |
 | 7 | Log CSV + screenshot | `logs/experiments/experiment_log.csv` · `kaggle_submissions/evidence/` |
 
 | Submit by | Folder | Done? | Score | Who / date | GROUP_STATUS updated? |
@@ -70,7 +70,7 @@ Local work alone does **not** finish G.2 / G.4. After every Kaggle upload, updat
 | 1.2 Environment + data | Auth, selective download (~880MB), explore 129 tasks | 🟢 Done | — |
 | 1.3 Local split | `local_split.json` 97/32 seed 42 | 🟢 Done | — |
 | 1.4 Baseline agent | `agent/baseline/` + package `kaggle_submissions/phase1_baseline/` | 🟢 Done | — |
-| 1.5 **Kaggle baseline** | Accept rules → upload `phase1_baseline/` (zip locally) → wait for score → log + screenshot | ⚪ Pending | **Do by Nov 1** — [README §0.1](README.md#01-kaggle--every-teammate-submit--update-status) + table above |
+| 1.5 **Kaggle baseline** | Accept rules → upload `phase1_baseline/` (zip locally) → wait for score → log + screenshot | ⚪ Pending | **Do by Nov 1** — [README §0.1](README.md#01-kaggle--team-submit--update-status) + table above |
 
 ### Phase 2 — tasks
 
@@ -335,7 +335,7 @@ Path: `reports/report.md`
 2. **Phase 2 submits:** `phase2_prompting_v1/` **Nov 2** → `phase2_retrieval_v1/` **Nov 9** → `phase2_multagent_v1/` **Nov 15**; screenshots → `kaggle_submissions/evidence/`.
 3. **Phase 3 later:** pick best scoring folder; merge into one candidate.
 
-**Onboarding:** [README — Setup](README.md#20-first-time-setup-new-teammate) · [Kaggle §0.1](README.md#01-kaggle--every-teammate-submit--update-status)
+**Onboarding:** [README — Setup](README.md#20-first-time-setup-new-teammate) · [Kaggle §0.1](README.md#01-kaggle--team-submit--update-status)
 
 
 # Changelog

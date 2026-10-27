@@ -1,6 +1,6 @@
 # experiments/
 
-**Agent configs for Phase 2 live in `kaggle_submissions/phase2_*/`** (edit there, then zip).  
+**Agent configs for Phase 2 live in `submissions/phase2_*/`** (edit there, then zip).  
 This folder only holds **extras** that are not a full submit package:
 
 | Path | What |

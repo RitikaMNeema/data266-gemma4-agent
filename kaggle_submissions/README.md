@@ -2,7 +2,7 @@
 
 **Source of truth for what you upload.** Edit agent configs here, zip locally, upload to Kaggle. Do **not** commit `.zip` files.
 
-> **IMPORTANT:** Every teammate must download the Kaggle **dataset** for local work. Full size is **~20–21 GB** — **skip `snapshots/`** and use the selective **~880 MB** set in `data/raw/`. See [README §2.4](../README.md#24-competition-data--required-for-every-teammate).
+> **IMPORTANT — team:** Download the Kaggle **dataset** for local work. Full size is **~20–21 GB** (includes `snapshots/`). Team standard: selective **~880 MB** in `data/raw/` (skip `snapshots/`). See [README §2.4](../README.md#24-competition-data--required-team).
 
 | Folder | Phase | What it is |
 |---|---|---|
