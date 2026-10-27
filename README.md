@@ -172,7 +172,7 @@ python3 -m kaggle auth login
 | 4 Final package | Nov 26 – Dec 2 | Final submit; fill `reports/report.md` |
 | 5 Presentation | Early Dec | Slides + peer reviews |
 
-Full checkboxes: [`GROUP_STATUS.md`](GROUP_STATUS.md)
+Full checkboxes: [`GROUP_STATUS.md`](GROUP_STATUS.md) · Phase-by-phase work: [`PROJECT_PLAN.md`](PROJECT_PLAN.md)
 
 ---
 

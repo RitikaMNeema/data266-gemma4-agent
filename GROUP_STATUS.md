@@ -40,6 +40,19 @@ Phases live **only** in this status file (timeline). Do **not** create `phase1/`
 | Experiments | track | `experiments/prompting/` … |
 | Submissions | zip + evidence | `submissions/dist/`, `submissions/evidence/` |
 
+
+## What each phase must deliver (clear)
+
+| Phase | Must deliver |
+|---|---|
+| **1** | Notes + data/split + baseline zip; **Kaggle baseline score by Nov 1** |
+| **2** | Prompting → budgets → graphs → optional sub-agent; LoRA last; **≥2 strategies + weekly submits**; each member 2–3 architectures |
+| **3** | Merged best agent; **failed-approach write-up**; error analysis; Kaggle team merger by Nov 25 |
+| **4** | Final submit by Dec 2; **fill `reports/report.md`**; best vs baseline evidence |
+| **5** | Presentation + peer review forms |
+
+Details: [`PROJECT_PLAN.md`](PROJECT_PLAN.md)
+
 ## Phase timeline
 
 | Phase | Window | Goal | Status |
@@ -285,6 +298,8 @@ Path: `reports/report.md`
 
 
 # Changelog
+
+- 2026-10-26 — Clarified Phase 2–5 deliverables in PROJECT_PLAN + status.
 
 - 2026-10-26 — Added `reports/report.md` outline stub; removed `reports/final/` subfolder.
 
