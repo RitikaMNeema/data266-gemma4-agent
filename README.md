@@ -137,8 +137,8 @@ Full walkthrough: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submis
 | What we keep in git | **Folders** under `kaggle_submissions/phase*/` — **do not commit `.zip` files** |
 | Phase 1 vs Phase 2 | Folder name starts with `phase1_` or `phase2_` |
 | Where to edit agents | **`kaggle_submissions/phase*/`** (source of truth). `experiments/` = budgets + LoRA extras only |
-| Do I need `data/raw/` to submit? | **No** — only to explore tasks / build a local harness |
-| Snapshots (~21 GB) | **Skip** for Phase 1–2; selective download ~880MB is enough |
+| Do I need `data/raw/`? | **Yes for local work** (required team download — §2.4). Not needed on a machine that only zips/uploads |
+| Snapshots (~21 GB) | **Always skip**; selective download ~880MB is enough |
 | 1 submit / day | Plan who uploads which folder which day |
 | Live checklist | Always update [`GROUP_STATUS.md`](GROUP_STATUS.md) after a score |
 
@@ -184,10 +184,20 @@ jupyter notebook notebooks/group4_gemma4_agent.ipynb
 
 Phases are markdown headers inside **one** notebook (`## Phase 1`, `## Phase 2`, …) — no `phase1/` notebook folders.
 
-### 2.4 Optional — competition data (~880MB)
+### 2.4 Competition data — **required for every teammate**
 
-Prefer notebook cells, or selective download into `data/raw/` (**gitignored**).  
-Skip `snapshots/`. Not required for zip/upload.
+> **Team note:** Download the Kaggle competition data into `data/raw/` (gitignored). This is **required** for local exploration, the harness, and validation — not optional.
+
+Prefer the notebook download cells, or selective CLI download.  
+**Skip `snapshots/`** (~21 GB). Selective set is enough (~880 MB): `tasks.jsonl`, graphs, embeddings, wheels, sample_submission.
+
+```bash
+# After Kaggle auth (§2.2) — use notebook Step 0, or:
+mkdir -p data/raw
+# selective files only — see notebooks/group4_gemma4_agent.ipynb Phase 1 / Step 0
+```
+
+Zip/upload of an agent folder does **not** need `data/raw/` on the machine that only submits — but anyone doing local work **must** have the data.
 
 ### 2.5 Daily workflow (local)
 
@@ -252,7 +262,7 @@ Folder map: [`kaggle_submissions/README.md`](kaggle_submissions/README.md) · fu
 |---|---|
 | Submit returns **403** / Forbidden | Accept competition **Rules** in browser; re-login `kaggle auth login` |
 | “Where is the zip?” | There is none in git — zip a `kaggle_submissions/phase*/` folder locally (§0.1) |
-| Huge download | Skip `snapshots/`; use selective / notebook download (~880MB) |
+| Huge download | Skip `snapshots/`; use selective / notebook download (~880MB) — **required**, see §2.4 |
 | Unsure what to edit | Phase folders under `kaggle_submissions/`; extras only in `experiments/budgets` + `experiments/lora` |
 | Score not recorded for course | Screenshot + CSV + `GROUP_STATUS.md` the same day |
 
