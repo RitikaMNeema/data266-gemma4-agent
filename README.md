@@ -1,141 +1,198 @@
-# data266-gemma4-agent
+# DATA 266 Group Project — Gemma 4 Developer Agent
 
-**DATA 266 · Fall 2026 · Group 4**  
-Kaggle: [Google — The Gemma 4 Developer Agent Competition](https://www.kaggle.com/competitions/gemma-4-developer-agent)
+**Course:** DATA 266 · Generative AI · Fall 2026 · San José State University  
+**Team:** Group 4  
+**Competition:** [Google — The Gemma 4 Developer Agent](https://www.kaggle.com/competitions/gemma-4-developer-agent)  
+**Repo:** https://github.com/RitikaMNeema/data266-gemma4-agent
 
-Build an autonomous software-engineering agent on **Gemma 4** (Google ADK). Given a GitHub-style issue and a frozen Python repo, the agent must produce a patch that passes validation tests (SWE-bench style). Score = **% of issues resolved**.
-
-| | |
+| Item | Detail |
 |---|---|
 | Course weight | 35 marks (G.1–G.6) |
-| Baseline on Kaggle | by **Nov 1, 2026** |
-| Final Kaggle deadline | **Dec 2, 2026** |
-| Live checklist | **[`GROUP_STATUS.md`](GROUP_STATUS.md)** ← update this as work finishes |
+| Metric | % of software issues resolved (PASS/FAIL after tests) |
+| Baseline deadline (course) | November 1, 2026 |
+| Final Kaggle deadline | December 2, 2026 |
+| Status tracker | [`GROUP_STATUS.md`](GROUP_STATUS.md) |
 
 ---
 
-## Problem in one paragraph
+## 1. Project overview
 
-The harness places the agent in `/workspace` with an issue description (and optional graphs/embeddings). The agent uses tools (`read_file`, `edit_file`, `run_command`, …) to localize and fix the bug, then calls `submit_patch`. Hidden tests grade the patch PASS/FAIL. Public set: **129** tasks (FastAPI, Requests, Rich, HTTPX); leaderboard uses private repos.
+This project enters an active Kaggle competition where teams build an **autonomous software-engineering agent** on **Gemma 4** using the **Google Agent Development Kit (ADK)**.
+
+**Task (SWE-bench style):** given a GitHub-style issue and a frozen Python repository, the agent must navigate the codebase, edit files with harness tools, and produce a patch that passes validation tests.
+
+**Public data:** 129 tasks from FastAPI, Requests, Rich, and HTTPX.  
+**Leaderboard:** ~120 private-repo tasks. Scoring window ≈ **12 hours** total; **1 submission per day**.
+
+We establish an early **baseline**, then improve through controlled experiments on prompting, retrieval, tools, and optional LoRA — logging every change against a fixed local validation split.
 
 ---
 
-## Approach
+## 2. Objectives
 
-**Phase 1 baseline (now):** minimal ADK agent — simple prompt + core tools, no LoRA, packaged as `submission.zip`.
+1. Understand the competition task, data, rules, and submission format (G.1).  
+2. Build a reproducible ADK agent pipeline and submit a valid baseline (G.1–G.2).  
+3. Compare at least two meaningful improvement strategies; document one failed approach (G.3).  
+4. Submit regularly and track Kaggle performance over time (G.4).  
+5. Deliver a final report, contribution table, and presentation (G.5).  
+6. Maximize improvement over baseline and class standing (G.6).
 
-**Later improvements (same local val split):**
+---
 
-| Track | Idea | Folder |
-|---|---|---|
-| Prompting | Plan–act–verify (ReAct-style) scaffolds | `experiments/prompting/` |
-| Retrieval | Code graphs + 256-d embeddings for file/symbol ranking | `experiments/retrieval/` |
-| Tools | Stronger edit/test loop, skills | `experiments/tools/` |
-| LoRA | Optional adapters from good trajectories | `experiments/lora/` |
+## 3. Method (planned)
 
-Every member still builds **2–3** agent variants over the semester (course rule). Roles can rotate; the checklist in `GROUP_STATUS.md` stays the source of truth.
+| Stage | Description |
+|---|---|
+| **Baseline** | Minimal Gemma 4 agent: simple system prompt + core tools (`read_file`, `edit_file`, `write_file`, `run_command`, `get_status`, `submit_patch`). No LoRA. |
+| **Prompting** | Plan–act–verify / ReAct-style scaffolds | 
+| **Retrieval** | Use provided code graphs + 256-d embeddings for localization |
+| **Tools / skills** | Stronger edit–test–repair loop |
+| **LoRA (optional)** | Adapters trained from successful trajectories |
 
-### Agent loop (high level)
+**Baseline model:** `gemma-4-31b-it-qat-w4a16-ct`  
+**Local split:** 97 train / 32 val (seed 42) → `data/splits/local_split.json`
+
+### Agent loop
 
 ```mermaid
 flowchart LR
-  A[Issue + repo in /workspace] --> B[Gemma 4 ADK agent]
-  B --> C{Tools}
-  C --> D[read / search / edit / run_command]
-  D --> B
-  B --> E[submit_patch]
-  E --> F[Harness runs tests]
-  F --> G[PASS or FAIL]
+  A[Issue + repo] --> B[Gemma 4 ADK agent]
+  B --> C[Tools: read / edit / run]
+  C --> B
+  B --> D[submit_patch]
+  D --> E[Harness tests]
+  E --> F[PASS / FAIL]
 ```
 
-A full architecture diagram (sub-agents, LoRA, retrieval) is **not required for Phase 1**. Add one in the final report / slides when the merged design is stable. This small loop is enough for the README.
+A detailed multi-component architecture diagram will be added for the **final report** once prompting, retrieval, tools, and LoRA choices are merged.
 
 ---
 
-## What we submit to Kaggle
+## 4. Kaggle submission format
 
-Not a CSV notebook — a zip the harness compiles into an ADK agent:
+Scored artifact is **`submission.zip`** (not a prediction CSV):
 
 ```text
 submission.zip
-├── agent.yaml          # required at zip root
+├── agent.yaml              # REQUIRED at archive root
 ├── prompts/
 ├── configs/
-├── eval_config.yaml    # optional budgets
-├── skills/             # optional
-├── sub_agents/         # optional
-└── adapters/           # optional LoRA
+├── eval_config.yaml        # optional per-task budgets
+├── skills/                 # optional (each skill needs SKILL.md)
+├── sub_agents/             # optional
+└── adapters/               # optional LoRA (.safetensors)
 ```
 
-Baseline files live in `agent/baseline/`. Package with `notebooks/02_baseline_agent.ipynb` → `submissions/dist/submission.zip`.
-
-**Model (baseline):** `gemma-4-31b-it-qat-w4a16-ct`  
-**Limits:** ~12h total scoring budget · 1 submission / day · offline sandbox
+Source for the Phase 1 baseline: `agent/baseline/`  
+Packaged output: `submissions/dist/submission.zip`
 
 ---
 
-## Repo layout
+## 5. Repository structure
 
 ```text
-agent/baseline/     # what goes into submission.zip
-experiments/        # prompting | retrieval | tools | lora
-notebooks/          # shared work (Phase headers inside notebooks, not folders)
-data/raw/           # Kaggle data — LOCAL ONLY (gitignored)
-data/splits/        # fixed local validation split
-evaluation/         # local harness / metrics later
-logs/experiments/   # experiment log + failed approaches
-submissions/dist/   # packaged zip
-submissions/evidence/
-docs/competition/   # assignment brief, notes, cheat-sheet
-docs/proposal/      # submitted proposal
-reports/final/      # final report
-presentation/
-GROUP_STATUS.md     # master done/pending checklist
+data266-gemma4-agent/
+├── README.md                 # this file
+├── GROUP_STATUS.md           # master done / pending checklist
+├── PROJECT_PLAN.md           # short phase summary
+├── requirements.txt
+├── agent/
+│   └── baseline/             # agent.yaml, prompts, configs, eval_config
+├── notebooks/
+│   ├── 01_competition_setup.ipynb
+│   └── 02_baseline_agent.ipynb
+├── experiments/
+│   ├── prompting/
+│   ├── retrieval/
+│   ├── tools/
+│   └── lora/
+├── evaluation/               # local harness / metrics (later)
+├── data/
+│   ├── raw/                  # Kaggle data — LOCAL ONLY (gitignored)
+│   ├── processed/
+│   └── splits/               # fixed validation split (committed metadata)
+├── logs/experiments/         # experiment log, error analysis
+├── submissions/
+│   ├── dist/submission.zip
+│   └── evidence/             # screenshots, submission calendar
+├── docs/
+│   ├── competition/          # course brief, notes, cheat-sheet
+│   └── proposal/             # submitted proposal PDF
+├── reports/final/            # final report
+└── presentation/             # slides
 ```
 
-**Local vs GitHub:** large competition files under `data/raw/` (embeddings, graphs, later snapshots) stay on each machine. Docs PDFs in `docs/` are shared in the repo for the team.
+**Convention:** phases are markdown headers inside notebooks (`## Phase 1`, later `## Phase 2`). Do **not** create `phase1/` / `phase2/` folders.
+
+**Local-only data:** `data/raw/` holds competition files (tasks, graphs, embeddings, wheels). Large `snapshots/` (~21 GB) are optional and skipped unless local patch evaluation is needed. Do not commit `data/raw/*`.
 
 ---
 
-## Getting started (team)
+## 6. How to run (team setup)
 
-1. Clone the repo; create a venv; `pip install -r requirements.txt`
-2. Kaggle auth once: `python3 -m kaggle auth login` (and accept competition rules)
-3. Download **Phase 1–2 essentials** (skip `snapshots/` ~21 GB unless you need local patch runs):
-   - Need at least: `tasks.jsonl`, `sample_submission/`, preferably `graphs/` + `embeddings/`
-4. Run notebooks in order:
-   - [`notebooks/01_competition_setup.ipynb`](notebooks/01_competition_setup.ipynb) — notes, explore, local split  
-   - [`notebooks/02_baseline_agent.ipynb`](notebooks/02_baseline_agent.ipynb) — inspect agent, build zip, log score  
-5. **End of Phase 1:** upload `submissions/dist/submission.zip`, save evidence, log baseline score in `logs/experiments/experiment_log.csv`
+```bash
+git clone https://github.com/RitikaMNeema/data266-gemma4-agent.git
+cd data266-gemma4-agent
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
 
-Notebook convention: use markdown headers like `## Phase 1 — …` now; add `## Phase 2 — …` in the same notebook when that work starts (no `phase1/` folders).
+# Kaggle auth (once)
+python3 -m kaggle auth login
+# Accept rules: https://www.kaggle.com/competitions/gemma-4-developer-agent/rules
+```
+
+**Notebooks**
+
+1. `notebooks/01_competition_setup.ipynb` — competition notes, explore `tasks.jsonl`, local split  
+2. `notebooks/02_baseline_agent.ipynb` — inspect baseline, build `submission.zip`, log score  
+
+**End of Phase 1:** upload `submissions/dist/submission.zip` on Kaggle, save evidence under `submissions/evidence/`, record score in `logs/experiments/experiment_log.csv`.
 
 ---
 
-## Timeline (summary)
+## 7. Timeline
 
-| Phase | Window | Goal |
+| Phase | Window | Deliverable |
 |---|---|---|
-| 0 Proposal | done | Abstract submitted |
-| 1 Setup + baseline | Oct 26 – Nov 1 | Data + zip + **first Kaggle score** |
-| 2 Experiments | Nov 2 – Nov 15 | Four tracks + weekly submits |
-| 3 Merge + errors | Nov 16 – Nov 25 | Best combo + failed approach written |
-| 4 Final | Nov 26 – Dec 2 | Best submit + report + contribution table |
-| 5 Present | Early Dec | Slides + peer reviews |
+| 0 Proposal | Done | One-page abstract submitted |
+| 1 Setup + baseline | Oct 26 – Nov 1 | Env, data, baseline zip + **first Kaggle score** |
+| 2 Experiments | Nov 2 – Nov 15 | Four tracks; weekly submits |
+| 3 Merge + analysis | Nov 16 – Nov 25 | Best combo; failed approach documented |
+| 4 Final package | Nov 26 – Dec 2 | Final submit; report + contribution table |
+| 5 Presentation | Early Dec | Slides; peer reviews |
 
-Details and checkboxes: [`GROUP_STATUS.md`](GROUP_STATUS.md) · short plan: [`PROJECT_PLAN.md`](PROJECT_PLAN.md)
-
----
-
-## Team — Group 4
-
-Ameya Satish Khond · Centhurvelan Ramalingam Sakthivel · Naga Sai Haritha Gottumukkala · Prathmesh Mankar · Rajesh Paruchuri · Ritika Mukesh Neema · Sneha Singh · Tejas Nandkishor Sawant
+Full checkboxes: [`GROUP_STATUS.md`](GROUP_STATUS.md)
 
 ---
 
-## References (competition + proposal)
+## 8. Team — Group 4
 
-- Competition overview / data / rules on Kaggle  
-- Proposal PDF: `docs/proposal/DATA266_Project_Proposal.pdf`  
-- Course brief: `docs/competition/DATA_266_Group_Project_Fall_2026.pdf`  
-- Team cheat-sheet: `docs/competition/technical_details.png`
+| Member |
+|---|
+| Ameya Satish Khond |
+| Centhurvelan Ramalingam Sakthivel |
+| Naga Sai Haritha Gottumukkala |
+| Prathmesh Mankar |
+| Rajesh Paruchuri |
+| Ritika Mukesh Neema |
+| Sneha Singh |
+| Tejas Nandkishor Sawant |
+
+Roles rotate. Ownership of tracks is recorded in `GROUP_STATUS.md` and the final contribution table.
+
+---
+
+## 9. Documents
+
+| Document | Path |
+|---|---|
+| Course group-project brief | `docs/competition/DATA_266_Group_Project_Fall_2026.pdf` |
+| Submitted proposal | `docs/proposal/DATA266_Project_Proposal.pdf` |
+| Competition notes | `docs/competition/competition_notes.md` |
+| Technical cheat-sheet | `docs/competition/technical_details.png` |
+
+---
+
+## 10. License / sharing
+
+Follow Kaggle competition rules for code sharing. Course materials and this repo are for Group 4 coursework unless the instructor or competition requires otherwise.
