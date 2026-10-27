@@ -55,7 +55,7 @@ Legend: 🟢 Done · 🟡 Partial · ⚪ Not started
 | 2.2 Budgets | ~5 min / ~24–28 calls; ineffective 8m documented | 🟢 Done | — |
 | 2.3 Retrieval | Graph tools + `phase2_retrieval_v1/` | 🟢 Done | — |
 | 2.4 Multi-agent | Analyzer + coder + `phase2_multagent_v1/` | 🟢 Done | — |
-| 2.5 LoRA | Scaffold only (no weights) | 🟢 Done (scaffold) | Train later only if needed |
+| 2.5 LoRA | Scaffold only (no weights) — **optional by design** | 🟢 Scaffold done | Train only after Kaggle scores + prompt/tools plateau (notebook §2.5 explains why) |
 | 2.6 Docs / logs | Failed approach, strategy comparison, notebook Phase 2 sections | 🟢 Done | — |
 | 2.7 **Kaggle weekly submits** | Zip `phase2_*` folders → upload (1/day); fill score log | ⚪ Pending | Scores + screenshots in `kaggle_submissions/evidence/` |
 

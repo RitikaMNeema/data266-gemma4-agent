@@ -35,7 +35,7 @@
 | Retrieval (`kaggle_submissions/phase2_retrieval_v1/`) | Done | Zip + Kaggle score |
 | Multi-agent (`kaggle_submissions/phase2_multagent_v1/`) | Done | Zip + Kaggle score |
 | Budgets + failed approach doc | Done | — |
-| LoRA scaffold | Done | Optional train later |
+| LoRA scaffold | Done (optional by design) | Train only after scores + plateau — see notebook Phase 2.5 |
 | **Kaggle weekly submissions** | Pending | 1 folder/day zipped; screenshots in `kaggle_submissions/evidence/` |
 
 ---
@@ -92,8 +92,9 @@ Edit/submit: `kaggle_submissions/phase2_retrieval_v1/`
 ### 5.3 Tools / multi-agent
 Edit/submit: `kaggle_submissions/phase2_multagent_v1/`
 
-### 5.4 LoRA (if used)
-Scaffold only — `experiments/lora/` (no weights yet)
+### 5.4 LoRA (optional — deferred)
+Scaffold only — `experiments/lora/` (no weights).  
+**Why optional:** LoRA is last in our architecture; we need Kaggle scores and a stable prompt/tools loop first. Documented in notebook Phase 2.5.
 
 ### 5.5 Failed approach (required)
 See `logs/experiments/failed_approach.md` (8-minute budget)

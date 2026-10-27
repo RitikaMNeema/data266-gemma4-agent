@@ -3,8 +3,17 @@
 **Status:** Prepared for later. No adapter weights in git (`*.safetensors` gitignored).  
 **Do not** treat dummy sample LoRAs as an improvement.
 
+## Why optional (not done in Phase 2 local)
+
+1. Architecture: LoRA **last**, after prompting / retrieval / multi-agent.  
+2. No Kaggle scores yet — cannot measure uplift.  
+3. Need passing trajectories before PEFT is worthwhile.  
+4. Heavy compute; course G.3 already covered by three strategies + failed approach.  
+
+See notebook **Phase 2.5** section for the same rationale.
+
 ## When to train
-Only after prompting + retrieval + multi-agent plateau (README architecture rule).
+Only after prompting + retrieval + multi-agent plateau (README architecture rule) **and** baseline + Phase 2 scores exist.
 
 ## Planned layout (when trained)
 ```text
