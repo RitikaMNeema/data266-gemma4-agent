@@ -23,7 +23,7 @@
 
 - Task, inputs/outputs, metric, submission format, constraints  
 
-*See also `docs/competition/competition_notes.md`*
+*See also `docs/competition_notes.md`*
 
 ---
 
@@ -109,7 +109,7 @@ Source: `logs/experiments/experiment_log.csv`
 ## 10. References
 
 - Kaggle competition pages  
-- Proposal PDF; `docs/competition/phase2_research_brief.md`  
+- Proposal PDF; `docs/phase2_research_brief.md`  
 - LoRA; SWE-bench; SWE-agent; ReAct  
 
 *TODO: full citations*

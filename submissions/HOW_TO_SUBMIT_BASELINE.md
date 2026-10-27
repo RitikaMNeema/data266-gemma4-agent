@@ -18,8 +18,8 @@ Already contains: `agent.yaml` (root), `prompts/`, `configs/`, `eval_config.yaml
 2. Accept Rules if prompted  
 3. Submit → upload `submissions/dist/submission.zip`  
 4. Wait for score → screenshot → `submissions/evidence/phase1_baseline.png`  
-5. Log score in `logs/experiments/experiment_log.csv`  
-6. Update `submissions/evidence/submission_calendar.md` and `GROUP_STATUS.md`
+5. Log score in `logs/experiments/experiment_log.csv` + README score table  
+6. Update `GROUP_STATUS.md`
 
 ### CLI
 ```bash

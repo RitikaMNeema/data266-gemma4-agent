@@ -4,7 +4,7 @@
 
 **Live checkboxes:** [`GROUP_STATUS.md`](GROUP_STATUS.md)  
 **Report stub:** [`reports/report.md`](reports/report.md)  
-**Phase 2 research:** [`docs/competition/phase2_research_brief.md`](docs/competition/phase2_research_brief.md)  
+**Phase 2 research:** [`docs/phase2_research_brief.md`](docs/phase2_research_brief.md)  
 **Team setup:** [README — Team setup](README.md#team-setup-clone--run)
 
 Roles rotate. Phases = timeline. One notebook: `notebooks/group4_gemma4_agent.ipynb` with `## Phase N` headers (no `phase1/` folders).
@@ -43,7 +43,7 @@ Handoff: [`submissions/HOW_TO_SUBMIT_BASELINE.md`](submissions/HOW_TO_SUBMIT_BAS
 | 2.3 | **Retrieval** — graph tools + prompt how to use them | `experiments/retrieval/` | Done → `submission_retrieval_v1.zip` | Compared vs prompting-only |
 | 2.4 | **Tools / sub-agent** — analyzer (read-only) + coder | `experiments/tools/` | Done → `submission_multagent_v1.zip` | Second strategy for G.3 |
 | 2.5 | **LoRA last** (optional) | `experiments/lora/` | Scaffold only | Optional adapter zip |
-| 2.6 | **Course hygiene** — weekly Kaggle submits; member architectures; experiment log | `logs/experiments/`, `submissions/evidence/` | Templates ready | Calendar + log filled after submits |
+| 2.6 | **Course hygiene** — weekly Kaggle submits; member architectures; experiment log | `logs/experiments/`, README score table, `submissions/evidence/` screenshots | Templates ready | Log + screenshots after submits |
 
 ### What NOT to do in Phase 2
 

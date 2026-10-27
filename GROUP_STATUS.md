@@ -34,7 +34,7 @@ Phases live **only** in this status file (timeline). Do **not** create `phase1/`
 | Area | Organize by | Example |
 |---|---|---|
 | Notebooks | topic / number | `notebooks/group4_gemma4_agent.ipynb` |
-| Competition docs | artifact | `docs/competition/competition_notes.md` |
+| Competition docs | artifact | `docs/competition_notes.md` |
 | Data | raw / splits | `data/raw/`, `data/splits/` |
 | Agent | version role | `agent/baseline/`, later `agent/final_candidate/` |
 | Experiments | track | `experiments/prompting/` … |
@@ -72,7 +72,7 @@ Details: [`PROJECT_PLAN.md`](PROJECT_PLAN.md)
 - [x] Write one-page proposal (title, problem, approach, challenges, metrics, roles, milestones)
 - [x] Submit proposal to course
 - [x] Archive PDF → `docs/proposal/DATA266_Project_Proposal.pdf`
-- [x] Archive assignment → `docs/competition/DATA_266_Group_Project_Fall_2026.pdf`
+- [x] Archive assignment → `docs/DATA_266_Group_Project_Fall_2026.pdf`
 
 ---
 
@@ -89,7 +89,7 @@ Split across **2 people**. Kaggle submit is **last** in this phase.
 - [x] Summarize official metric (% issues resolved)
 - [x] Summarize submission format (`submission.zip` + root `agent.yaml`)
 - [x] Note constraints (allowed models, 12h budget, 1 submit/day, offline sandbox, tool rules)
-- [x] Write notes → `docs/competition/competition_notes.md`
+- [x] Write notes → `docs/competition_notes.md`
 - [ ] Re-read live Kaggle **Overview / Data / Rules** page once more before first submit (rules can change)
 - [ ] Confirm allowed model list still includes `gemma-4-31b-it-qat-w4a16-ct` (or pick current allowed model)
 
@@ -114,8 +114,8 @@ Split across **2 people**. Kaggle submit is **last** in this phase.
 - [x] Eval budget → `agent/baseline/eval_config.yaml`
 - [x] Notebook `notebooks/group4_gemma4_agent.ipynb`
 - [x] Package `submissions/dist/submission.zip` (`agent.yaml` at zip root)
-- [x] Diff baseline vs Kaggle `sample_submission` (sanity check) → `docs/competition/baseline_vs_sample.md`
-- [ ] (Optional) Local harness dry-run on 1–3 val tasks → `evaluation/local_harness/`
+- [x] Diff baseline vs Kaggle `sample_submission` (sanity check) → `docs/baseline_vs_sample.md`
+- [ ] (Optional later) Local harness dry-run on 1–3 val tasks — add `evaluation/` only if needed
 
 ### Kaggle — end of Phase 1 (do NOT skip)
 - [ ] Form / join Kaggle team for this competition (course team may exceed Kaggle seat cap — decide who is on the Kaggle team)
@@ -176,7 +176,7 @@ Folder: `experiments/lora/`
 
 ## 2F — Kaggle during Phase 2
 - [ ] Submit at least **weekly** (max 1/day — plan who submits which day)
-- [ ] Submission calendar filled (dates + message + zip name) → `submissions/evidence/submission_calendar.md`
+- [ ] After scores: save screenshots → `submissions/evidence/` (create files when needed)
 - [ ] Evidence saved for each meaningful submit
 - [ ] Each member: record 2–3 architectures they personally built (for contribution table)
 
@@ -293,13 +293,15 @@ Path: `reports/report.md`
 # Current focus (next 3 actions)
 
 1. **Kaggle baseline:** follow [README — Kaggle](README.md#kaggle--submit--log-scores) — accept rules → upload `submission.zip` by Nov 1 → fill score log.
-2. **Weekly Phase 2 submits:** same README table / `submissions/evidence/submission_calendar.md` (prompting → retrieval → multi-agent).
+2. **Weekly Phase 2 submits:** same README Kaggle table (prompting → retrieval → multi-agent); screenshots into `submissions/evidence/` when scores land.
 3. **Phase 3 later:** pick best scoring zip; refine candidate.
 
 **Onboarding:** [README — Team setup](README.md#team-setup-clone--run) · [Kaggle submit + score log](README.md#kaggle--submit--log-scores)
 
 
 # Changelog
+
+- 2026-10-26 — Flattened `docs/` (removed `docs/competition/`); removed empty `evaluation/`, `scripts/`, `docs/meetings/`, empty `agent/*` stubs. Kept `submissions/dist/` (zips).
 
 - 2026-10-26 — README rewritten (status, find-what, setup, architecture image+flow); removed member table from README; PROJECT_PLAN aligned to Phase 2 local done.
 
