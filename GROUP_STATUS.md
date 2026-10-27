@@ -279,11 +279,10 @@ Path: `reports/final/`
 
 # Current focus (next 3 actions)
 
-1. Phase 1 **local** work is done (notes, data, split, baseline zip).
-2. **Kaggle submit deferred** — keep `submissions/dist/submission.zip` local; upload later (still by **Nov 1** for Phase 1 course baseline).
-3. When ready to submit: accept rules if needed, then upload zip and log score + evidence.
+1. Phase 1 local done; Kaggle baseline submit when team decides (by Nov 1).
+2. Read `docs/competition/phase2_research_brief.md` before coding Phase 2.
+3. Start Phase 2 with **prompting** track (`experiments/prompting/`), not LoRA first.
 
----
 
 # Changelog
 
