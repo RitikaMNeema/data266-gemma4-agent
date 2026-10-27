@@ -235,14 +235,12 @@ Path: `reports/final/`
 
 # PHASE 5 — Presentation + peer review (G.5) · Early Dec
 
-- [ ] Slides → `presentation/`
-- [ ] Demo plan (agent config walkthrough and/or result plots)
+- [ ] Slides → - [ ] Demo plan (agent config walkthrough and/or result plots)
 - [ ] All **8 members** speak / participate
 - [ ] Stay within time limit
 - [ ] Practice once as a group
 - [ ] Each member submits **Term Project Peer Review** form (rate other 7)
-- [ ] Archive slides PDF in `presentation/`
-
+- [ ] Archive slides PDF in 
 ---
 
 # Cross-cutting checklist (easy to miss)
@@ -288,6 +286,8 @@ Path: `reports/final/`
 ---
 
 # Changelog
+
+- 2026-10-26 — Removed empty `presentation/` folder (slides later if needed). Phase 2 not started yet; review LoRA/RAG/SWE-agent papers first.
 
 - 2026-10-26 — Team decision: keep baseline zip local; Kaggle submit later (before Nov 1). Not a CSV/prediction submit — artifact is submission.zip.
 
