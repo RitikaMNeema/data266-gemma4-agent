@@ -189,6 +189,7 @@ Roles rotate. Ownership of tracks is recorded in `GROUP_STATUS.md` and the final
 | Submitted proposal | `docs/proposal/DATA266_Project_Proposal.pdf` |
 | Competition notes | `docs/competition/competition_notes.md` |
 | Technical cheat-sheet | `docs/competition/technical_details.png` |
+| Phase 2 research brief | `docs/competition/phase2_research_brief.md` |
 
 ---
 
