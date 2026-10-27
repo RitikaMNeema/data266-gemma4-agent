@@ -22,7 +22,7 @@ Autonomous software-engineering agent on **Gemma 4** (Google ADK). Given a GitHu
 
 One architecture for the whole project. Phases only implement pieces of it — we do not redesign later.
 
-![Architecture — Analyzer + Coder ADK agent scored by Kaggle harness](docs/architecture.svg)
+![Architecture — Analyzer + Coder ADK agent scored by Kaggle harness](reference_docs/architecture.svg)
 
 ```mermaid
 flowchart TB
@@ -77,7 +77,7 @@ flowchart TB
 | LoRA | Optional — only after prompting + tools plateau |
 | Logging | Every meaningful run → `logs/experiments/experiment_log.csv` |
 
-Competition cheat-sheet: [`docs/technical_details.png`](docs/technical_details.png)
+Competition cheat-sheet: [`reference_docs/technical_details.png`](reference_docs/technical_details.png)
 
 ### 0.0.2 Build roadmap
 
@@ -260,7 +260,7 @@ data266-gemma4-agent/
 │   ├── raw/                     ← LOCAL ONLY (gitignored)
 │   └── splits/local_split.json
 ├── logs/experiments/
-├── docs/                        ← architecture.svg, notes, PDFs
+├── reference_docs/              ← architecture.svg, notes, PDFs
 └── reports/report.md
 ```
 
@@ -291,15 +291,15 @@ data266-gemma4-agent/
 
 ---
 
-## 8.0 Documents
+## 8.0 Reference docs
 
 | Document | Path |
 |---|---|
-| Course brief | [`docs/DATA_266_Group_Project_Fall_2026.pdf`](docs/DATA_266_Group_Project_Fall_2026.pdf) |
-| Proposal | [`docs/proposal/DATA266_Project_Proposal.pdf`](docs/proposal/DATA266_Project_Proposal.pdf) |
-| Competition notes | [`docs/competition_notes.md`](docs/competition_notes.md) |
-| Architecture diagram | [`docs/architecture.svg`](docs/architecture.svg) |
-| Phase 2 research | [`docs/phase2_research_brief.md`](docs/phase2_research_brief.md) |
+| Course brief | [`reference_docs/DATA_266_Group_Project_Fall_2026.pdf`](reference_docs/DATA_266_Group_Project_Fall_2026.pdf) |
+| Proposal | [`reference_docs/proposal/DATA266_Project_Proposal.pdf`](reference_docs/proposal/DATA266_Project_Proposal.pdf) |
+| Competition notes | [`reference_docs/competition_notes.md`](reference_docs/competition_notes.md) |
+| Architecture diagram | [`reference_docs/architecture.svg`](reference_docs/architecture.svg) |
+| Phase 2 research | [`reference_docs/phase2_research_brief.md`](reference_docs/phase2_research_brief.md) |
 | Submit folders | [`submissions/README.md`](submissions/README.md) |
 | How to zip + upload | [`submissions/HOW_TO_SUBMIT_BASELINE.md`](submissions/HOW_TO_SUBMIT_BASELINE.md) |
 | Master status | [`GROUP_STATUS.md`](GROUP_STATUS.md) |

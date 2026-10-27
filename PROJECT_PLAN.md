@@ -4,7 +4,7 @@
 
 **Live checkboxes:** [`GROUP_STATUS.md`](GROUP_STATUS.md)  
 **Report stub:** [`reports/report.md`](reports/report.md)  
-**Phase 2 research:** [`docs/phase2_research_brief.md`](docs/phase2_research_brief.md)  
+**Phase 2 research:** [`reference_docs/phase2_research_brief.md`](reference_docs/phase2_research_brief.md)  
 **Team setup:** [README — Team setup](README.md#team-setup-clone--run)
 
 Roles rotate. Phases = timeline. One notebook: `notebooks/group4_gemma4_agent.ipynb` with `## Phase N` headers (no `phase1/` folders).
@@ -13,7 +13,7 @@ Roles rotate. Phases = timeline. One notebook: `notebooks/group4_gemma4_agent.ip
 
 ## Phase 0 — Proposal ✅ DONE
 
-- One-page abstract submitted; archived under `docs/proposal/`
+- One-page abstract submitted; archived under `reference_docs/proposal/`
 
 ---
 

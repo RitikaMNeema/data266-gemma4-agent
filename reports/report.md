@@ -54,7 +54,7 @@
 
 - Task, inputs/outputs, metric, submission format, constraints  
 
-*Done locally — see `docs/competition_notes.md`. Re-check live Kaggle pages before first submit.*
+*Done locally — see `reference_docs/competition_notes.md`. Re-check live Kaggle pages before first submit.*
 
 ---
 
@@ -145,7 +145,7 @@ Source: `logs/experiments/experiment_log.csv` · screenshots: `submissions/evide
 ## 10. References
 
 - Kaggle competition pages  
-- Proposal PDF; `docs/phase2_research_brief.md`  
+- Proposal PDF; `reference_docs/phase2_research_brief.md`  
 - LoRA; SWE-bench; SWE-agent; ReAct  
 
 *TODO: full citations*
