@@ -7,3 +7,4 @@ date,phase,run_id,track,description,model,local_resolve_rate,kaggle_score,notes
 2026-10-26,phase2,retrieval_v1,retrieval,"core tools + graph tools + retrieval prompt",gemma-4-31b-it-qat-w4a16-ct,,,"zip=submissions/dist/submission_retrieval_v1.zip"
 2026-10-26,phase2,multagent_v1,tools,"read-only analyzer + coder; no LoRA",gemma-4-31b-it-qat-w4a16-ct,,,"zip=submissions/dist/submission_multagent_v1.zip"
 2026-10-26,phase2,lora_scaffold,lora,"NOTES + stub only; no weights trained",gemma-4-31b-it-qat-w4a16-ct,,,"local scaffold; safetensors gitignored"
+2026-10-26,phase2,phase2_candidate,tools,"alias of multagent_v1 as Phase2 local candidate",gemma-4-31b-it-qat-w4a16-ct,,,"zip=submissions/dist/submission_phase2_candidate.zip"

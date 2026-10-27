@@ -50,19 +50,20 @@ Live checklist: [`GROUP_STATUS.md`](../GROUP_STATUS.md)
 ## 5. Methods and experiments (G.3)
 
 ### 5.1 Prompting
-*TODO — `experiments/prompting/`*
+See `experiments/prompting/` · zip `submission_prompting_v1.zip`
 
 ### 5.2 Retrieval
-*TODO — `experiments/retrieval/`*
+See `experiments/retrieval/` · zip `submission_retrieval_v1.zip`
 
-### 5.3 Tools / skills
-*TODO — `experiments/tools/`*
+### 5.3 Tools / multi-agent
+See `experiments/tools/` · zip `submission_multagent_v1.zip`
 
 ### 5.4 LoRA (if used)
-*TODO — `experiments/lora/`*
+Scaffold only — `experiments/lora/` (no weights yet)
 
 ### 5.5 Failed approach (required)
-*TODO*
+See `logs/experiments/failed_approach.md` (8-minute budget)
+
 
 ---
 
