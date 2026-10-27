@@ -55,35 +55,79 @@ We establish an early **baseline**, then improve through controlled experiments 
 
 ---
 
-## 3. Method
+## 3. Architecture (what we follow)
 
-| Stage | Description |
+We keep **one solid target design** and grow into it phase by phase. We do **not** invent a new architecture each week.
+
+### 3.1 Target system (Phases 2–4)
+
+```mermaid
+flowchart TB
+  subgraph Input
+    I[Issue + /workspace repo]
+    G[Code graphs + embeddings]
+  end
+
+  subgraph ADK["submission.zip — Google ADK"]
+    A[Analyzer sub-agent — read-only<br/>localize / root cause / fix plan]
+    C[Coder agent — Gemma 4 31B<br/>edit / verify / submit_patch]
+    P[prompts/*.md]
+    E[eval_config — ~5 min / ~24–28 calls]
+    L[Optional LoRA adapters — last]
+    A -->|agent_tool plan| C
+    P --> A
+    P --> C
+    L -.-> A
+    L -.-> C
+  end
+
+  subgraph Tools
+    T1[Core: read_file edit_file write_file run_command get_status]
+    T2[Graph: get_code_neighbors search_similar_code get_code_subgraph]
+  end
+
+  I --> A
+  G --> T2
+  C --> T1
+  C --> T2
+  C --> S[submit_patch]
+  S --> H[Harness applies patch + pytest]
+  H --> R[PASS / FAIL → leaderboard %]
+```
+
+**Design rules (from competition + research):**
+- Same base model everywhere: `gemma-4-31b-it-qat-w4a16-ct`
+- Workflow: **localize → reproduce → minimal patch → short verify → submit** (ReAct / SWE-agent style)
+- Graph tools for retrieval (not classic Wikipedia RAG)
+- Budgets protect the 12h wall-clock (~5 min/task)
+- LoRA only after prompting + tools plateau
+- Never edit tests; keep tool output short (truncation ~5k chars)
+
+### 3.2 What we have now (Phase 1 baseline) — following the plan
+
+| Piece | Status |
 |---|---|
-| **Baseline (Phase 1)** | Minimal Gemma 4 agent: simple system prompt + core tools. No LoRA. |
-| **Prompting** | Plan–act–verify / ReAct-style scaffolds |
-| **Retrieval** | Code graphs + 256-d embeddings for localization |
-| **Tools / skills** | Stronger edit–test–repair loop |
-| **LoRA (optional)** | Adapters from successful trajectories — **last**, not first |
-
-**Baseline model:** `gemma-4-31b-it-qat-w4a16-ct`  
-**Local split:** 97 train / 32 val (seed 42) → `data/splits/local_split.json`
-
-**Recommended Phase 2 order** (see [`docs/competition/phase2_research_brief.md`](docs/competition/phase2_research_brief.md)):  
-prompting → eval budgets → graph tools → optional analyzer sub-agent → LoRA.
-
-### Agent loop
+| Single coder agent + core tools | **Shipped** in `agent/baseline/` |
+| Strong plan–act–verify prompt | Phase **2.1** |
+| Tuned `eval_config` / sampling | Phase **2.2** |
+| Graph retrieval tools | Phase **2.3** |
+| Analyzer sub-agent | Phase **2.4** |
+| LoRA adapters | Phase **2.5** (last) |
 
 ```mermaid
 flowchart LR
-  A[Issue + repo] --> B[Gemma 4 ADK agent]
-  B --> C[Tools: read / edit / run]
-  C --> B
-  B --> D[submit_patch]
-  D --> E[Harness tests]
-  E --> F[PASS / FAIL]
+  I[Issue + repo] --> B[Baseline coder<br/>simple prompt + 6 tools]
+  B --> S[submit_patch]
+  S --> H[Harness tests]
+  H --> R[Score]
 ```
 
+**Baseline model:** `gemma-4-31b-it-qat-w4a16-ct`  
+**Local split:** 97 train / 32 val (seed 42) → `data/splits/local_split.json`  
+**Phase order:** [`PROJECT_PLAN.md`](PROJECT_PLAN.md) · research: [`docs/competition/phase2_research_brief.md`](docs/competition/phase2_research_brief.md)
+
 ---
+
 
 ## 4. Kaggle submission format
 
