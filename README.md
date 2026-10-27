@@ -55,79 +55,82 @@ We establish an early **baseline**, then improve through controlled experiments 
 
 ---
 
-## 3. Architecture (what we follow)
+## 3. Full project architecture (we follow this end-to-end)
 
-We keep **one solid target design** and grow into it phase by phase. We do **not** invent a new architecture each week.
-
-### 3.1 Target system (Phases 2–4)
+**One architecture for the whole project.** Phases only *implement* pieces of it — we do not redesign later.
 
 ```mermaid
 flowchart TB
-  subgraph Input
-    I[Issue + /workspace repo]
-    G[Code graphs + embeddings]
+  subgraph IN["INPUT"]
+    ISSUE[GitHub-style issue]
+    REPO["/workspace repo snapshot"]
+    GRAPH["graphs/ + embeddings/"]
   end
 
-  subgraph ADK["submission.zip — Google ADK"]
-    A[Analyzer sub-agent — read-only<br/>localize / root cause / fix plan]
-    C[Coder agent — Gemma 4 31B<br/>edit / verify / submit_patch]
-    P[prompts/*.md]
-    E[eval_config — ~5 min / ~24–28 calls]
-    L[Optional LoRA adapters — last]
-    A -->|agent_tool plan| C
-    P --> A
-    P --> C
-    L -.-> A
-    L -.-> C
+  subgraph ZIP["SUBMISSION.ZIP — Google ADK"]
+    PROMPT["prompts: system.md + analyzer.md"]
+    CFG["configs/sampling.yaml"]
+    EVAL["eval_config ≈ 5 min/task · 24–28 tool calls"]
+    ANALYZER["Analyzer sub-agent — read-only\nlocalize · root cause · fix plan"]
+    CODER["Coder agent — Gemma 4 31B\nedit · verify · submit_patch"]
+    LORA["adapters/ LoRA — optional, last"]
+    PROMPT --> ANALYZER
+    PROMPT --> CODER
+    CFG --> CODER
+    EVAL -.-> CODER
+    LORA -.-> ANALYZER
+    LORA -.-> CODER
+    ANALYZER -->|"agent_tool plan"| CODER
   end
 
-  subgraph Tools
-    T1[Core: read_file edit_file write_file run_command get_status]
-    T2[Graph: get_code_neighbors search_similar_code get_code_subgraph]
+  subgraph TOOLS["HARNESS TOOLS"]
+    CORE["Core: run_command read_file edit_file\nwrite_file get_status submit_patch"]
+    RET["Retrieval: get_code_neighbors\nsearch_similar_code get_code_subgraph"]
   end
 
-  I --> A
-  G --> T2
-  C --> T1
-  C --> T2
-  C --> S[submit_patch]
-  S --> H[Harness applies patch + pytest]
-  H --> R[PASS / FAIL → leaderboard %]
+  subgraph OUT["EVALUATION"]
+    PATCH[git patch]
+    TEST[Hidden pytest PASS/FAIL]
+    SCORE["Leaderboard = % issues resolved"]
+  end
+
+  ISSUE --> ANALYZER
+  REPO --> CODER
+  GRAPH --> RET
+  CODER --> CORE
+  CODER --> RET
+  ANALYZER --> RET
+  CODER --> PATCH --> TEST --> SCORE
 ```
 
-**Design rules (from competition + research):**
-- Same base model everywhere: `gemma-4-31b-it-qat-w4a16-ct`
-- Workflow: **localize → reproduce → minimal patch → short verify → submit** (ReAct / SWE-agent style)
-- Graph tools for retrieval (not classic Wikipedia RAG)
-- Budgets protect the 12h wall-clock (~5 min/task)
-- LoRA only after prompting + tools plateau
-- Never edit tests; keep tool output short (truncation ~5k chars)
+### Design rules (fixed for the project)
 
-### 3.2 What we have now (Phase 1 baseline) — following the plan
-
-| Piece | Status |
+| Rule | Detail |
 |---|---|
-| Single coder agent + core tools | **Shipped** in `agent/baseline/` |
-| Strong plan–act–verify prompt | Phase **2.1** |
-| Tuned `eval_config` / sampling | Phase **2.2** |
-| Graph retrieval tools | Phase **2.3** |
-| Analyzer sub-agent | Phase **2.4** |
-| LoRA adapters | Phase **2.5** (last) |
+| Model | `gemma-4-31b-it-qat-w4a16-ct` for every agent / sub-agent |
+| Workflow | localize → reproduce → minimal patch → short verify → `submit_patch` |
+| Retrieval | Graph tools + embeddings (not Wikipedia RAG) |
+| Budget | ~5 min/task to protect the 12h total; one knob per experiment |
+| Safety | Never edit tests; keep tool output short |
+| LoRA | Only after prompting + tools plateau |
+| Logging | Every run → `logs/experiments/experiment_log.csv` |
 
-```mermaid
-flowchart LR
-  I[Issue + repo] --> B[Baseline coder<br/>simple prompt + 6 tools]
-  B --> S[submit_patch]
-  S --> H[Harness tests]
-  H --> R[Score]
-```
+### Build roadmap (same architecture, filled over time)
 
-**Baseline model:** `gemma-4-31b-it-qat-w4a16-ct`  
-**Local split:** 97 train / 32 val (seed 42) → `data/splits/local_split.json`  
-**Phase order:** [`PROJECT_PLAN.md`](PROJECT_PLAN.md) · research: [`docs/competition/phase2_research_brief.md`](docs/competition/phase2_research_brief.md)
+| Phase | Implements |
+|---|---|
+| **1** | Coder + core tools + simple prompt + zip *(local done; Kaggle submit by Nov 1)* |
+| **2.1** | Full plan–act–verify prompts |
+| **2.2** | Production `eval_config` / sampling |
+| **2.3** | Graph retrieval tools |
+| **2.4** | Analyzer + coder |
+| **2.5** | Optional LoRA |
+| **3** | Merge best config; failed-approach write-up |
+| **4** | Final zip; fill `reports/report.md` |
+| **5** | Present this architecture + results |
 
----
-
+**Local split:** 97 train / 32 val · seed 42 · `data/splits/local_split.json`  
+**Plan:** [`PROJECT_PLAN.md`](PROJECT_PLAN.md) · **Research:** [`docs/competition/phase2_research_brief.md`](docs/competition/phase2_research_brief.md)
 
 ## 4. Kaggle submission format
 
