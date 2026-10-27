@@ -207,11 +207,36 @@ Phase 3 will deepen failure analysis once Kaggle numbers exist.
 4. Multi-agent (read-only analyzer + coder) is a deliberate Phase 2 track, not a Phase 1 requirement.  
 5. Course credit needs **Kaggle uploads + documented scores**, not only local folders.
 
-*Final lessons and future work will be expanded in Phase 4 after leaderboard results.*
+*Expand this list in Phase 4 once Kaggle scores and merge results exist.*
 
 ---
 
-## 11. Status through Phase 2
+## 11. Future work
+
+*Fill and refine this section when the project is complete (Phase 4–5). Starter directions based on Phase 1–2:*
+
+| Direction | Why it matters | Status |
+|---|---|---|
+| Merge best Phase 2 pieces into one agent | Combine winning prompt + retrieval + multi-agent knobs | Phase 3 |
+| Error analysis on failed tasks | Localization vs bad edit vs test fail | After scores |
+| Train LoRA adapters (if loop plateaus) | PEFT on trajectories once baseline tools are stable | Optional |
+| Tighter eval budgets / sampling | Squeeze more tasks into the 12 h window | After LB feedback |
+| Stronger verify-before-submit policy | Reduce patches that fail hidden tests | Phase 3–4 |
+| Member architecture variants (2–3 each) | Course requirement; explore alternate tool mixes | Ongoing |
+| Continue Kaggle iteration past course cutoff | Competition may stay open; course grade uses Dec 2 cutoff | Optional |
+
+**After project done — complete here:**
+
+1. What we would try next with more compute / time:  
+   _TBD_
+2. What we would not repeat:  
+   _TBD_
+3. Open questions left by the final leaderboard score:  
+   _TBD_
+
+---
+
+## 12. Status through Phase 2
 
 | Phase | Local work | Status | Pending |
 |---|---|---|---|
@@ -222,7 +247,7 @@ Phase 3 will deepen failure analysis once Kaggle numbers exist.
 
 ---
 
-## 12. Contribution table
+## 13. Contribution table
 
 | Member | Responsibilities | Work completed |
 |---|---|---|
@@ -239,7 +264,7 @@ Phase 3 will deepen failure analysis once Kaggle numbers exist.
 
 ---
 
-## 13. References
+## 14. References
 
 [1] Google / Kaggle, “The Gemma 4 Developer Agent,” competition page.  
 https://www.kaggle.com/competitions/gemma-4-developer-agent  
