@@ -317,6 +317,8 @@ Path: `reports/report.md`
 
 # Changelog
 
+- 2026-10-26 — Trimmed submissions/: kept 4 zips + HOW_TO + evidence; removed candidate zip and PHASE2_LOCAL_*.md duplicates.
+
 - 2026-10-26 — Status tables: Status + What's pending; Phase 1/2 task+subtask rows; Kaggle called out as only open subtask for P1/P2. Synced README + report.
 
 - 2026-10-26 — Flattened `docs/` (removed `docs/competition/`); removed empty `evaluation/`, `scripts/`, `docs/meetings/`, empty `agent/*` stubs. Kept `submissions/` (zips).

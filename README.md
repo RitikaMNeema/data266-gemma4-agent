@@ -79,7 +79,6 @@ All zips live in `submissions/`. Upload **one per day**, in this order unless th
 | 2 | Phase 2 week | `submission_prompting_v1.zip` | Plan–act–verify prompting | `Group4 Phase2 prompting_v1` |
 | 3 | Phase 2 week | `submission_retrieval_v1.zip` | + graph retrieval tools | `Group4 Phase2 retrieval_v1` |
 | 4 | Phase 2 week | `submission_multagent_v1.zip` | Analyzer + coder | `Group4 Phase2 multagent_v1` |
-| 5 | Optional / later | `submission_phase2_candidate.zip` | Local Phase 2 candidate | `Group4 Phase2 candidate` |
 
 You do **not** need `data/raw/` on disk just to submit. Rebuild a zip only if the matching `agent/` or `experiments/` source changed.
 
@@ -91,7 +90,6 @@ You do **not** need `data/raw/` on disk just to submit. Rebuild a zip only if th
 | 2 | `submission_prompting_v1.zip` | | | | | `submissions/evidence/phase2_prompting_v1.png` | ☐ |
 | 3 | `submission_retrieval_v1.zip` | | | | | `submissions/evidence/phase2_retrieval_v1.png` | ☐ |
 | 4 | `submission_multagent_v1.zip` | | | | | `submissions/evidence/phase2_multagent_v1.png` | ☐ |
-| 5 | `submission_phase2_candidate.zip` | | | | | `submissions/evidence/phase2_candidate.png` | ☐ |
 
 ### After you get a score — update these
 
@@ -120,10 +118,9 @@ submission.zip
 
 | Path | Keep? | What goes here |
 |---|---|---|
-| `submissions/*.zip` | **Yes** | Ready-to-upload agent zips |
+| `submissions/*.zip` (4 files) | **Yes** | baseline + prompting + retrieval + multi-agent |
 | `submissions/HOW_TO_SUBMIT_BASELINE.md` | **Yes** | How to upload baseline |
-| `submissions/PHASE2_LOCAL_*.md` | **Yes** | Local Phase 2 package notes |
-| `submissions/evidence/` | **Yes (folder)** | **Only** Kaggle Submissions-page screenshots after a score exists (G.4 / G.6 proof) |
+| `submissions/evidence/` | **Yes (folder)** | **Only** Kaggle Submissions-page screenshots after a score exists |
 | `evidence/*.png` (future) | Add when scored | e.g. `phase1_baseline.png`, `phase2_prompting_v1.png`, `best_result.png` |
 | Deferred / blocker notes, calendar, `.gitkeep` | **No** | Removed — do not re-add scratch notes here |
 
@@ -295,7 +292,6 @@ data266-gemma4-agent/
 | Technical cheat-sheet | `docs/technical_details.png` |
 | Phase 2 research brief | `docs/phase2_research_brief.md` |
 | How to submit baseline | `submissions/HOW_TO_SUBMIT_BASELINE.md` |
-| Phase 2 local packages | `submissions/PHASE2_LOCAL_PACKAGES.md` |
 | Master status | [`GROUP_STATUS.md`](GROUP_STATUS.md) |
 | Project plan | [`PROJECT_PLAN.md`](PROJECT_PLAN.md) |
 | Final report | [`reports/report.md`](reports/report.md) |

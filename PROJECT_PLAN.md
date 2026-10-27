@@ -52,7 +52,7 @@ Handoff: [`submissions/HOW_TO_SUBMIT_BASELINE.md`](submissions/HOW_TO_SUBMIT_BAS
 - Require full 21 GB snapshots unless building a local pass/fail harness  
 
 **Exit:** ≥2 strategies compared with numbers; weekly submit evidence; log complete for this window.  
-**Local exit met** — see [`submissions/PHASE2_LOCAL_DONE.md`](submissions/PHASE2_LOCAL_DONE.md). Kaggle scores still open.
+**Local exit met** — see [`GROUP_STATUS.md`](GROUP_STATUS.md) Phase 2 table. Kaggle scores still open.
 
 ---
 
@@ -66,7 +66,7 @@ Handoff: [`submissions/HOW_TO_SUBMIT_BASELINE.md`](submissions/HOW_TO_SUBMIT_BAS
 | Keep submitting; finalize Kaggle team by **Nov 25** | Evidence + team merger done |
 
 **Exit:** one candidate agent + failed-approach write-up + team locked on Kaggle.  
-Candidate zip already staged: `submissions/submission_phase2_candidate.zip`.
+After Kaggle scores: promote the best of prompting / retrieval / multi-agent into a merge candidate.
 
 ---
 
