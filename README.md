@@ -71,36 +71,43 @@ flowchart TB
     PROMPT["prompts: system.md + analyzer.md"]
     CFG["configs/sampling.yaml"]
     EVAL["eval_config ≈ 5 min/task · 24–28 tool calls"]
-    ANALYZER["Analyzer sub-agent — read-only\nlocalize · root cause · fix plan"]
-    CODER["Coder agent — Gemma 4 31B\nedit · verify · submit_patch"]
+    ANALYZER["Analyzer sub-agent — READ-ONLY\nlocalize · root cause · fix plan\nONLY: read / run_command / graph tools\nNO edit · write · submit_patch"]
+    CODER["Coder agent — Gemma 4 31B\nedit · verify · submit_patch\ncore + graph tools"]
     LORA["adapters/ LoRA — optional, last"]
+    SKILL["skills/ — optional repeatable workflows"]
     PROMPT --> ANALYZER
     PROMPT --> CODER
+    CFG --> ANALYZER
     CFG --> CODER
     EVAL -.-> CODER
     LORA -.-> ANALYZER
     LORA -.-> CODER
-    ANALYZER -->|"agent_tool plan"| CODER
+    SKILL -.-> CODER
+    ANALYZER -->|"agent_tool: plan only"| CODER
   end
 
   subgraph TOOLS["HARNESS TOOLS"]
-    CORE["Core: run_command read_file edit_file\nwrite_file get_status submit_patch"]
-    RET["Retrieval: get_code_neighbors\nsearch_similar_code get_code_subgraph"]
+    CORE_RO["Read path: read_file · run_command · get_status"]
+    CORE_W["Write path: edit_file · write_file · submit_patch"]
+    RET["Retrieval: get_code_neighbors\nsearch_similar_code · get_code_subgraph"]
   end
 
-  subgraph OUT["EVALUATION"]
-    PATCH[git patch]
-    TEST[Hidden pytest PASS/FAIL]
-    SCORE["Leaderboard = % issues resolved"]
+  subgraph HARNESS["KAGGLE HARNESS — two phases"]
+    AGENT_PHASE["Phase A — Agent run\nproduce git patch under budget"]
+    VERIFY["Phase B — Verification\nfresh checkout · apply patch · pytest"]
+    SCORE["Leaderboard = % issues PASS"]
   end
 
   ISSUE --> ANALYZER
   REPO --> CODER
   GRAPH --> RET
-  CODER --> CORE
-  CODER --> RET
+  ANALYZER --> CORE_RO
   ANALYZER --> RET
-  CODER --> PATCH --> TEST --> SCORE
+  CODER --> CORE_RO
+  CODER --> CORE_W
+  CODER --> RET
+  CODER --> AGENT_PHASE
+  AGENT_PHASE --> VERIFY --> SCORE
 ```
 
 ### Design rules (fixed for the project)
@@ -108,11 +115,13 @@ flowchart TB
 | Rule | Detail |
 |---|---|
 | Model | `gemma-4-31b-it-qat-w4a16-ct` for every agent / sub-agent |
-| Workflow | localize → reproduce → minimal patch → short verify → `submit_patch` |
+| Analyzer | **Read-only** — no `edit_file` / `write_file` / `submit_patch` |
+| Coder | Owns edits + `submit_patch` |
+| Workflow | localize → reproduce → minimal patch → short verify → submit |
 | Retrieval | Graph tools + embeddings (not Wikipedia RAG) |
 | Budget | ~5 min/task to protect the 12h total; one knob per experiment |
-| Safety | Never edit tests; keep tool output short |
-| LoRA | Only after prompting + tools plateau |
+| Scoring | Two-phase harness: agent patch, then **fresh** pytest (never edit tests) |
+| LoRA / skills | Optional; LoRA only after prompting + tools plateau |
 | Logging | Every run → `logs/experiments/experiment_log.csv` |
 
 ### Build roadmap (same architecture, filled over time)
@@ -123,8 +132,8 @@ flowchart TB
 | **2.1** | Full plan–act–verify prompts |
 | **2.2** | Production `eval_config` / sampling |
 | **2.3** | Graph retrieval tools |
-| **2.4** | Analyzer + coder |
-| **2.5** | Optional LoRA |
+| **2.4** | Analyzer + coder (read-only vs write split) |
+| **2.5** | Optional LoRA / skills |
 | **3** | Merge best config; failed-approach write-up |
 | **4** | Final zip; fill `reports/report.md` |
 | **5** | Present this architecture + results |
