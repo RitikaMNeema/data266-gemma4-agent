@@ -43,7 +43,7 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 | 2.3 | **Retrieval** — graph tools + prompt how to use them | `kaggle_submissions/phase2_retrieval_v1/` | Done | Compared vs prompting-only |
 | 2.4 | **Tools / sub-agent** — analyzer (read-only) + coder | `kaggle_submissions/phase2_multagent_v1/` | Done | Second strategy for G.3 |
 | 2.5 | **LoRA last** (optional) | `experiments/lora/` | Scaffold only | Optional adapters later |
-| 2.6 | **Course hygiene** — weekly Kaggle submits; member architectures; experiment log | `logs/experiments/`, README score table, `kaggle_submissions/evidence/` screenshots | Templates ready | Log + screenshots after submits |
+| 2.6 | **Course hygiene** — Kaggle submits Nov 2 / 9 / 15; member architectures; experiment log | `logs/experiments/`, README score table, `kaggle_submissions/evidence/` screenshots | Templates ready | Log + screenshots after submits |
 
 ### What NOT to do in Phase 2
 
@@ -51,7 +51,7 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 - Change five things in one submit  
 - Require full 21 GB snapshots unless building a local pass/fail harness  
 
-**Exit:** ≥2 strategies compared with numbers; weekly submit evidence; log complete for this window.  
+**Exit:** ≥2 strategies compared with numbers; submits on Nov 2 / 9 / 15; log complete for this window.  
 **Local exit met** — see [`GROUP_STATUS.md`](GROUP_STATUS.md) Phase 2 table. Kaggle scores still open.
 
 ---
