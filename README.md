@@ -251,7 +251,7 @@ Folder map: [`kaggle_submissions/README.md`](kaggle_submissions/README.md) · fu
 | Problem | Fix |
 |---|---|
 | Submit returns **403** / Forbidden | Accept competition **Rules** in browser; re-login `kaggle auth login` |
-| “Where is the zip?” | There is none in git — zip a `kaggle_submissions/phase*/` folder locally (§3.2) |
+| “Where is the zip?” | There is none in git — zip a `kaggle_submissions/phase*/` folder locally (§0.1) |
 | Huge download | Skip `snapshots/`; use selective / notebook download (~880MB) |
 | Unsure what to edit | Phase folders under `kaggle_submissions/`; extras only in `experiments/budgets` + `experiments/lora` |
 | Score not recorded for course | Screenshot + CSV + `GROUP_STATUS.md` the same day |

@@ -6,7 +6,7 @@ Prepared local architectures anyone can claim/submit when Kaggle opens. Zip the 
 2. `prompting_v1` — `kaggle_submissions/phase2_prompting_v1/`
 3. `retrieval_v1` — `kaggle_submissions/phase2_retrieval_v1/`
 4. `multagent_v1` — `kaggle_submissions/phase2_multagent_v1/`
-5. Budget ablation variants (swap `eval_config.yaml` from `experiments/prompting/budgets/` into a phase2 folder)
+5. Budget ablation variants (swap `eval_config.yaml` from `experiments/budgets/` into a phase2 folder)
 6. LoRA — not ready (scaffold only)
 
 | Member | Arch 1 | Arch 2 | Arch 3 | Submitted? |
