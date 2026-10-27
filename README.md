@@ -24,6 +24,33 @@ One architecture for the whole project. Phases only implement pieces of it — w
 
 ![Architecture — Analyzer + Coder ADK agent scored by Kaggle harness](reference_docs/architecture.svg)
 
+### Repository structure
+
+```text
+data266-gemma4-agent/
+├── README.md
+├── GROUP_STATUS.md              ← live checkboxes (update after every Kaggle score)
+├── PROJECT_PLAN.md
+├── requirements.txt
+├── agent/baseline/              ← Phase 1 source
+├── experiments/                 ← budgets/ + lora/ only (no duplicate agents)
+├── notebooks/group4_gemma4_agent.ipynb
+├── kaggle_submissions/
+│   ├── phase1_baseline/         ← Phase 1 — zip & upload
+│   ├── phase2_prompting_v1/
+│   ├── phase2_retrieval_v1/
+│   ├── phase2_multagent_v1/
+│   ├── evidence/                ← screenshots after scores
+│   ├── README.md
+│   └── HOW_TO_SUBMIT_BASELINE.md
+├── data/
+│   ├── raw/                     ← LOCAL ONLY (gitignored)
+│   └── splits/local_split.json
+├── logs/experiments/
+├── reference_docs/              ← architecture.svg, notes, PDFs
+└── reports/report.md
+```
+
 ### 0.0.1 Design rules (fixed)
 
 | Rule | Detail |
@@ -202,40 +229,11 @@ adapters/               # optional LoRA
 | 3 Merge + analysis | — | 🔜 Nov 16–25 | After scores exist |
 | 4–5 Report + present | Outline only | 🔜 Later | Fill `reports/report.md` |
 
-Folder map: [`kaggle_submissions/README.md`](kaggle_submissions/README.md)
+Folder map: [`kaggle_submissions/README.md`](kaggle_submissions/README.md) · full tree under [Architecture → Repository structure](#repository-structure)
 
 ---
 
-## 5.0 Repository map
-
-```text
-data266-gemma4-agent/
-├── README.md
-├── GROUP_STATUS.md              ← live checkboxes
-├── PROJECT_PLAN.md
-├── requirements.txt
-├── agent/baseline/              ← Phase 1 source
-├── experiments/                 ← budgets/ + lora/ only (no duplicate agents)
-├── notebooks/group4_gemma4_agent.ipynb
-├── kaggle_submissions/
-│   ├── phase1_baseline/         ← Phase 1 — zip & upload
-│   ├── phase2_prompting_v1/
-│   ├── phase2_retrieval_v1/
-│   ├── phase2_multagent_v1/
-│   ├── evidence/                ← screenshots after scores
-│   ├── README.md
-│   └── HOW_TO_SUBMIT_BASELINE.md
-├── data/
-│   ├── raw/                     ← LOCAL ONLY (gitignored)
-│   └── splits/local_split.json
-├── logs/experiments/
-├── reference_docs/              ← architecture.svg, notes, PDFs
-└── reports/report.md
-```
-
----
-
-## 6.0 Timeline
+## 5.0 Timeline
 
 | Phase | Window | Deliverable |
 |---|---|---|
@@ -248,7 +246,7 @@ data266-gemma4-agent/
 
 ---
 
-## 7.0 Troubleshooting
+## 6.0 Troubleshooting
 
 | Problem | Fix |
 |---|---|
@@ -260,7 +258,7 @@ data266-gemma4-agent/
 
 ---
 
-## 8.0 Reference docs
+## 7.0 Reference docs
 
 | Document | Path |
 |---|---|
