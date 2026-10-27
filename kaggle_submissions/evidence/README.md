@@ -1,4 +1,4 @@
-# `submissions/evidence/`
+# `kaggle_submissions/evidence/`
 
 **Keep only Kaggle score screenshots** (G.4 / G.6 proof). Empty until a real score exists.
 

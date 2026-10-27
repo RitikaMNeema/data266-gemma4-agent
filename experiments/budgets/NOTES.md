@@ -1,6 +1,6 @@
 # Budget / sampling ablations
 
-Copy a chosen yaml into a `submissions/phase2_*/` folder as `eval_config.yaml`, then zip that folder for Kaggle. Change **one** knob per run.
+Copy a chosen yaml into a `kaggle_submissions/phase2_*/` folder as `eval_config.yaml`, then zip that folder for Kaggle. Change **one** knob per run.
 
 | Variant | max_time_minutes | max_tool_calls | Why |
 |---|---|---|---|

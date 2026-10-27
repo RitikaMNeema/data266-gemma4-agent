@@ -1,4 +1,4 @@
-# submissions/
+# kaggle_submissions/
 
 **Source of truth for what you upload.** Edit agent configs here, zip locally, upload to Kaggle. Do **not** commit `.zip` files.
 
@@ -12,7 +12,7 @@
 | `HOW_TO_SUBMIT_BASELINE.md` | — | Zip + upload steps |
 
 ```bash
-cd submissions/phase1_baseline
+cd kaggle_submissions/phase1_baseline
 zip -r ../phase1_baseline.zip . -x '*.gitkeep' -x '.DS_Store' -x 'NOTES.md'
 ```
 

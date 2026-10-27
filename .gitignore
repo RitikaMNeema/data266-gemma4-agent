@@ -229,5 +229,5 @@ data/processed/*
 .DS_Store
 
 
-# Local Kaggle zips (build from submissions/phase*/ folders; do not commit)
-submissions/*.zip
+# Local Kaggle zips (build from kaggle_submissions/phase*/ folders; do not commit)
+kaggle_submissions/*.zip
