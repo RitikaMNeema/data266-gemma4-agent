@@ -292,12 +292,16 @@ Path: `reports/report.md`
 
 # Current focus (next 3 actions)
 
-1. **Phase 2 local = DONE** from our side (see `submissions/PHASE2_LOCAL_DONE.md`).
-2. When Kaggle opens: follow `submissions/evidence/submission_calendar.md` (baseline first, then weekly zips).
-3. Phase 3 later: merge best scoring zip into one candidate.
+1. **Kaggle baseline:** follow [README — Kaggle](README.md#kaggle--submit--log-scores) — accept rules → upload `submission.zip` by Nov 1 → fill score log.
+2. **Weekly Phase 2 submits:** same README table / `submissions/evidence/submission_calendar.md` (prompting → retrieval → multi-agent).
+3. **Phase 3 later:** pick best scoring zip; refine candidate.
+
+**Onboarding:** [README — Team setup](README.md#team-setup-clone--run) · [Kaggle submit + score log](README.md#kaggle--submit--log-scores)
 
 
 # Changelog
+
+- 2026-10-26 — README rewritten (status, find-what, setup, architecture image+flow); removed member table from README; PROJECT_PLAN aligned to Phase 2 local done.
 
 - 2026-10-26 — Phase 2 fully finished locally (comparison tables, calendar, member arch table, phase2_candidate zip). Only Kaggle submits remain.
 

@@ -3,9 +3,9 @@
 **Course:** DATA 266 · Generative AI · Fall 2026 · SJSU  
 **Team:** Group 4  
 **Competition:** [Gemma 4 Developer Agent](https://www.kaggle.com/competitions/gemma-4-developer-agent)  
-**Status:** Outline stub — fill during Phase 4 (after experiments).
+**Status:** Outline stub — fill during Phase 4 (after Kaggle scores + merge).
 
-Live checklist: [`GROUP_STATUS.md`](../GROUP_STATUS.md)
+**Pointers:** project overview + architecture → [`README.md`](../README.md) · live checklist → [`GROUP_STATUS.md`](../GROUP_STATUS.md) · phase plan → [`PROJECT_PLAN.md`](../PROJECT_PLAN.md)
 
 ---
 
