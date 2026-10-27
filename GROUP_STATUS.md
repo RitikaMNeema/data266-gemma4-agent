@@ -8,7 +8,7 @@
 
 > **How to use:** This is the **one** file for the whole project. Check `[x]` when done. Put name + date in Changelog. Roles rotate — slots below are ownership hints, not permanent assignments.
 
-> **Required — every teammate:** Download the Kaggle competition data into `data/raw/` (skip `snapshots/`; ~880 MB selective set). See [README §2.4](README.md#24-competition-data--required-for-every-teammate).
+> **IMPORTANT — download Kaggle dataset (every teammate):** Full set is **~20–21 GB**. **Do not download all of it.** Skip `snapshots/` and use the **selective ~880 MB** set → `data/raw/`. See [README §2.4](README.md#24-competition-data--required-for-every-teammate).
 
 ---
 

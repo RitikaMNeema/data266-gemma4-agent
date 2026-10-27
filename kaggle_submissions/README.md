@@ -2,6 +2,8 @@
 
 **Source of truth for what you upload.** Edit agent configs here, zip locally, upload to Kaggle. Do **not** commit `.zip` files.
 
+> **IMPORTANT:** Every teammate must download the Kaggle **dataset** for local work. Full size is **~20–21 GB** — **skip `snapshots/`** and use the selective **~880 MB** set in `data/raw/`. See [README §2.4](../README.md#24-competition-data--required-for-every-teammate).
+
 | Folder | Phase | What it is |
 |---|---|---|
 | `phase1_baseline/` | **Phase 1** | Minimal baseline (also mirrored from `agent/baseline/`) |

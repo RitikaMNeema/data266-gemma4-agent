@@ -16,6 +16,11 @@ Autonomous software-engineering agent on **Gemma 4** (Google ADK). Given a GitHu
 
 **Status:** [`GROUP_STATUS.md`](GROUP_STATUS.md) · **Report:** [`reports/report.md`](reports/report.md) · **Plan:** [`PROJECT_PLAN.md`](PROJECT_PLAN.md)
 
+> **IMPORTANT — every teammate must download the Kaggle dataset**  
+> Full competition data is about **~20–21 GB**. **Do not download everything.**  
+> Skip `snapshots/` and take the **selective set (~880 MB)** into `data/raw/` (gitignored).  
+> Details: [§2.4](#24-competition-data--required-for-every-teammate) · notebook Step 0.
+
 ---
 
 ## 0.0 Architecture
@@ -184,20 +189,25 @@ jupyter notebook notebooks/group4_gemma4_agent.ipynb
 
 Phases are markdown headers inside **one** notebook (`## Phase 1`, `## Phase 2`, …) — no `phase1/` notebook folders.
 
-### 2.4 Competition data — **required for every teammate**
+### 2.4 Competition data — **REQUIRED for every teammate**
 
-> **Team note:** Download the Kaggle competition data into `data/raw/` (gitignored). This is **required** for local exploration, the harness, and validation — not optional.
+| | Size | What to do |
+|---|---|---|
+| **Full Kaggle dataset** | **~20–21 GB** | Includes `snapshots/` — **do not download the full set** |
+| **Selective download (team standard)** | **~880 MB** | **Required** — put into `data/raw/` (gitignored) |
 
-Prefer the notebook download cells, or selective CLI download.  
-**Skip `snapshots/`** (~21 GB). Selective set is enough (~880 MB): `tasks.jsonl`, graphs, embeddings, wheels, sample_submission.
+**What to download (selective):** `tasks.jsonl`, graphs, embeddings, wheels, sample_submission.  
+**What to skip:** `snapshots/` (~20 GB alone).
+
+Use notebook **Phase 1 / Step 0** after Kaggle auth (§2.2):
 
 ```bash
-# After Kaggle auth (§2.2) — use notebook Step 0, or:
 mkdir -p data/raw
-# selective files only — see notebooks/group4_gemma4_agent.ipynb Phase 1 / Step 0
+jupyter notebook notebooks/group4_gemma4_agent.ipynb   # run Step 0 download cells
 ```
 
-Zip/upload of an agent folder does **not** need `data/raw/` on the machine that only submits — but anyone doing local work **must** have the data.
+Without this data you cannot explore tasks or run local validation.  
+Zip/upload alone does not need `data/raw/` on that machine — **local work does.**
 
 ### 2.5 Daily workflow (local)
 
