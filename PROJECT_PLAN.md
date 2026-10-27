@@ -34,7 +34,7 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 
 ## Phase 2 — Experiments (G.3 + G.4) · Nov 2 – Nov 15 · LOCAL DONE
 
-**Goal:** Beat the Phase 1 baseline with controlled changes. Compare ≥2 strategies. Submit weekly.
+**Goal:** Beat the Phase 1 baseline with controlled changes. Compare ≥2 strategies. Submit **Nov 2 / 9 / 15**.
 
 | # | Work | Folder / files | Local status | Exit criteria |
 |---|---|---|---|---|

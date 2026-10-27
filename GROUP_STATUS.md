@@ -40,12 +40,12 @@ Local work alone does **not** finish G.2 / G.4. After every Kaggle upload, updat
 | 6 | Update README score log | [README §0.1 score table](README.md#01-kaggle--every-teammate-submit--update-status) |
 | 7 | Log CSV + screenshot | `logs/experiments/experiment_log.csv` · `kaggle_submissions/evidence/` |
 
-| Submit | Folder | Done? | Score | Who / date | GROUP_STATUS updated? |
+| Submit by | Folder | Done? | Score | Who / date | GROUP_STATUS updated? |
 |---|---|---|---|---|---|
-| Phase 1 baseline (by Nov 1) | `phase1_baseline/` | ☐ | | | ☐ |
-| Phase 2 prompting | `phase2_prompting_v1/` | ☐ | | | ☐ |
-| Phase 2 retrieval | `phase2_retrieval_v1/` | ☐ | | | ☐ |
-| Phase 2 multi-agent | `phase2_multagent_v1/` | ☐ | | | ☐ |
+| **Nov 1** | `phase1_baseline/` | ☐ | | | ☐ |
+| **Nov 2** | `phase2_prompting_v1/` | ☐ | | | ☐ |
+| **Nov 9** | `phase2_retrieval_v1/` | ☐ | | | ☐ |
+| **Nov 15** | `phase2_multagent_v1/` | ☐ | | | ☐ |
 
 ---
 
@@ -55,7 +55,7 @@ Local work alone does **not** finish G.2 / G.4. After every Kaggle upload, updat
 |---|---|---|---|---|
 | **0** Proposal | submitted | Abstract + PDFs archived | 🟢 Done | — |
 | **1** Setup + baseline | Oct 26 – Nov 1 | Notes, data, split, baseline agent + zip | 🟡 Local done | **Kaggle baseline submission + score** |
-| **2** Experiments | Nov 2 – Nov 15 | Prompting, budgets, retrieval, multi-agent, LoRA scaffold, failed approach, zips | 🟡 Local done | **Weekly Kaggle submissions + scores** |
+| **2** Experiments | Nov 2 – Nov 15 | Prompting, budgets, retrieval, multi-agent, LoRA scaffold, failed approach, zips | 🟡 Local done | **Kaggle submits Nov 2 / 9 / 15 + scores** |
 | **3** Merge + analysis | Nov 16 – Nov 25 | Candidate zip staged | ⚪ Not started | Pick best scorer; error analysis; team merger |
 | **4** Final package | Nov 26 – Dec 2 | Report outline only | ⚪ Not started | Final submit; fill report |
 | **5** Present + peer review | Early Dec | — | ⚪ Not started | Slides + peer forms |
@@ -80,7 +80,7 @@ Local work alone does **not** finish G.2 / G.4. After every Kaggle upload, updat
 | 2.4 Multi-agent | Analyzer + coder + `phase2_multagent_v1/` | 🟢 Done | — |
 | 2.5 LoRA | Scaffold only (no weights) — **optional by design** | 🟢 Scaffold done | Train only after Kaggle scores + prompt/tools plateau (notebook §2.5 explains why) |
 | 2.6 Docs / logs | Failed approach, strategy comparison, notebook Phase 2 sections | 🟢 Done | — |
-| 2.7 **Kaggle weekly submits** | Zip `phase2_*` folders → upload (1/day); fill score log | ⚪ Pending | Scores + screenshots in `kaggle_submissions/evidence/` |
+| 2.7 **Kaggle Phase 2 submits** | Zip `phase2_*` → upload **Nov 2 / 9 / 15** (1/day); fill score log | ⚪ Pending | Scores + screenshots in `kaggle_submissions/evidence/` |
 
 Details / checkboxes below · Plan: [`PROJECT_PLAN.md`](PROJECT_PLAN.md)
 
@@ -169,7 +169,7 @@ Split across **2 people**. Kaggle submit is **last** in this phase.
 
 # PHASE 2 — Parallel experiments (G.3 + G.4) · Nov 2 – Nov 15 · LOCAL DONE ✅
 
-**Overall:** local experiments + zips complete. **Only pending:** weekly Kaggle submits (task 2.7) + scores.
+**Overall:** local experiments + zips complete. **Only pending:** Kaggle submits Nov 2 / 9 / 15 (task 2.7) + scores.
 
 Every member must still build **2–3 agent architectures** and get work toward the leaderboard (course rule), even if day-to-day roles rotate.
 
@@ -212,7 +212,7 @@ Folder: `experiments/lora/` (not a submit package yet)
 - [ ] Package into a kaggle_submissions/phase* folder + zip if used
 
 ## 2F — Kaggle during Phase 2
-- [ ] Submit at least **weekly** (max 1/day — plan who submits which day)
+- [ ] Submit on schedule: **Nov 2** prompting · **Nov 9** retrieval · **Nov 15** multi-agent (1/day)
 - [ ] After scores: save screenshots → `kaggle_submissions/evidence/` (create files when needed)
 - [ ] Evidence saved for each meaningful submit
 - [ ] Each member: record 2–3 architectures they personally built (for contribution table)
@@ -330,7 +330,7 @@ Path: `reports/report.md`
 # Current focus (next 3 actions)
 
 1. **Kaggle baseline:** zip `kaggle_submissions/phase1_baseline/` → upload by Nov 1 → fill score log ([HOW_TO](kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md)).
-2. **Weekly Phase 2 submits:** zip `phase2_prompting_v1/` → `phase2_retrieval_v1/` → `phase2_multagent_v1/` (1/day); screenshots → `kaggle_submissions/evidence/`.
+2. **Phase 2 submits:** `phase2_prompting_v1/` **Nov 2** → `phase2_retrieval_v1/` **Nov 9** → `phase2_multagent_v1/` **Nov 15**; screenshots → `kaggle_submissions/evidence/`.
 3. **Phase 3 later:** pick best scoring folder; merge into one candidate.
 
 **Onboarding:** [README — Setup](README.md#20-first-time-setup-new-teammate) · [Kaggle §0.1](README.md#01-kaggle--every-teammate-submit--update-status)

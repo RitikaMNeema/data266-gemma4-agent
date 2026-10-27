@@ -92,12 +92,12 @@ Rules (required): https://www.kaggle.com/competitions/gemma-4-developer-agent/ru
 
 ### What to submit (zip a folder)
 
-| Order | Phase | Folder to zip | Deadline / when | Suggested Kaggle message |
-|---|---|---|---|---|
-| 1 | Phase 1 | `kaggle_submissions/phase1_baseline/` | **By Nov 1** | `Group4 Phase1 baseline` |
-| 2 | Phase 2 | `kaggle_submissions/phase2_prompting_v1/` | Weekly | `Group4 Phase2 prompting_v1` |
-| 3 | Phase 2 | `kaggle_submissions/phase2_retrieval_v1/` | Weekly | `Group4 Phase2 retrieval_v1` |
-| 4 | Phase 2 | `kaggle_submissions/phase2_multagent_v1/` | Weekly | `Group4 Phase2 multagent_v1` |
+| Order | Phase | Folder to zip | Submit by |
+|---|---|---|---|
+| 1 | Phase 1 | `kaggle_submissions/phase1_baseline/` | **Nov 1** |
+| 2 | Phase 2 | `kaggle_submissions/phase2_prompting_v1/` | **Nov 2** |
+| 3 | Phase 2 | `kaggle_submissions/phase2_retrieval_v1/` | **Nov 9** |
+| 4 | Phase 2 | `kaggle_submissions/phase2_multagent_v1/` | **Nov 15** |
 
 ```bash
 cd kaggle_submissions/phase1_baseline
@@ -225,7 +225,7 @@ adapters/               # optional LoRA
 |---|---|---|---|
 | 0 Proposal | Abstract + PDFs | ✅ Done | — |
 | 1 Setup + baseline | Notes, data, split, `phase1_baseline/` | ✅ Local done | **Kaggle baseline by Nov 1** |
-| 2 Experiments | Four tracks + failed approach | ✅ Local done | **Weekly Kaggle submits** |
+| 2 Experiments | Four tracks + failed approach | ✅ Local done | **Kaggle: Nov 2 / 9 / 15** |
 | 3 Merge + analysis | — | 🔜 Nov 16–25 | After scores exist |
 | 4–5 Report + present | Outline only | 🔜 Later | Fill `reports/report.md` |
 
@@ -239,7 +239,7 @@ Folder map: [`kaggle_submissions/README.md`](kaggle_submissions/README.md) · fu
 |---|---|---|
 | 0 — Proposal | Done | Abstract submitted |
 | 1 — Setup + baseline | Oct 26 – Nov 1 | `phase1_baseline/` + first Kaggle score |
-| 2 — Experiments | Nov 2 – Nov 15 | Four tracks; weekly submits |
+| 2 — Experiments | Nov 2 – Nov 15 | Four tracks; submits Nov 2 / 9 / 15 |
 | 3 — Merge + analysis | Nov 16 – Nov 25 | Best combo; failed approach |
 | 4 — Final package | Nov 26 – Dec 2 | Final submit; fill report |
 | 5 — Presentation | Early Dec | Slides + peer reviews |
