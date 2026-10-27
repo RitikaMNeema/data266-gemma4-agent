@@ -292,12 +292,14 @@ Path: `reports/report.md`
 
 # Current focus (next 3 actions)
 
-1. Phase 2.1 prompting zip ready: `submissions/dist/submission_prompting_v1.zip` (submit when team wants).
-2. Next coding: Phase **2.3 graph tools** or **2.2 budget ablations** after one scored compare.
-3. Phase 1 baseline Kaggle submit still due by Nov 1 if not done.
+1. Phase 2 **local prep is complete** (prompting, budgets, retrieval, multi-agent, LoRA scaffold).
+2. Kaggle submits remain **off-limits** until the team opens them (still need Phase 1 baseline score by Nov 1 when allowed).
+3. Next timeline work: Phase 3 merge notes / or wait for submit window — see `submissions/PHASE2_LOCAL_PACKAGES.md`.
 
 
 # Changelog
+
+- 2026-10-26 — Phase 2 local complete: retrieval + multi-agent zips, budget variants, failed_approach.md, LoRA scaffold. Kaggle still deferred.
 
 - 2026-10-26 — Started Phase 2.1: plan–act–verify prompt + `submission_prompting_v1.zip` + `notebooks/03_experiments.ipynb`.
 
