@@ -38,10 +38,10 @@ Handoff: [`submissions/HOW_TO_SUBMIT_BASELINE.md`](submissions/HOW_TO_SUBMIT_BAS
 
 | # | Work | Folder / files | Local status | Exit criteria |
 |---|---|---|---|---|
-| 2.1 | **Prompting** — localize → reproduce → minimal patch → short verify → `submit_patch` | `experiments/prompting/` → `submissions/phase2_prompting_v1/` | Done | Zip folder; optional Kaggle submit |
-| 2.2 | **Budgets** — ~5 min/task, ~24–28 tool calls; one knob per run | `eval_config.yaml`, `configs/sampling.yaml` | Done | No full-run timeout; score logged |
-| 2.3 | **Retrieval** — graph tools + prompt how to use them | `experiments/retrieval/` → `submissions/phase2_retrieval_v1/` | Done | Compared vs prompting-only |
-| 2.4 | **Tools / sub-agent** — analyzer (read-only) + coder | `experiments/tools/` → `submissions/phase2_multagent_v1/` | Done | Second strategy for G.3 |
+| 2.1 | **Prompting** — localize → reproduce → minimal patch → short verify → `submit_patch` | `submissions/phase2_prompting_v1/` | Done | Zip folder; optional Kaggle submit |
+| 2.2 | **Budgets** — ~5 min/task, ~24–28 tool calls; one knob per run | `experiments/budgets/` → copy into a phase2 folder | Done | No full-run timeout; score logged |
+| 2.3 | **Retrieval** — graph tools + prompt how to use them | `submissions/phase2_retrieval_v1/` | Done | Compared vs prompting-only |
+| 2.4 | **Tools / sub-agent** — analyzer (read-only) + coder | `submissions/phase2_multagent_v1/` | Done | Second strategy for G.3 |
 | 2.5 | **LoRA last** (optional) | `experiments/lora/` | Scaffold only | Optional adapters later |
 | 2.6 | **Course hygiene** — weekly Kaggle submits; member architectures; experiment log | `logs/experiments/`, README score table, `submissions/evidence/` screenshots | Templates ready | Log + screenshots after submits |
 

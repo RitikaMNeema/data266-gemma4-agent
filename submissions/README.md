@@ -1,10 +1,10 @@
 # submissions/
 
-Ready-to-zip agent folders. **Do not commit `.zip` files** — build locally, upload to Kaggle, discard.
+**Source of truth for what you upload.** Edit agent configs here, zip locally, upload to Kaggle. Do **not** commit `.zip` files.
 
 | Folder | Phase | What it is |
 |---|---|---|
-| `phase1_baseline/` | **Phase 1** | Minimal baseline agent |
+| `phase1_baseline/` | **Phase 1** | Minimal baseline (also mirrored from `agent/baseline/`) |
 | `phase2_prompting_v1/` | **Phase 2** | Plan–act–verify prompting |
 | `phase2_retrieval_v1/` | **Phase 2** | + graph retrieval tools |
 | `phase2_multagent_v1/` | **Phase 2** | Analyzer (read-only) + coder |
@@ -13,7 +13,8 @@ Ready-to-zip agent folders. **Do not commit `.zip` files** — build locally, up
 
 ```bash
 cd submissions/phase1_baseline
-zip -r ../phase1_baseline.zip . -x '*.gitkeep' -x '.DS_Store'
+zip -r ../phase1_baseline.zip . -x '*.gitkeep' -x '.DS_Store' -x 'NOTES.md'
 ```
 
-Dev sources: `agent/baseline/` and `experiments/*` — sync into these folders before packaging (notebook has sync cells).
+Extras (budgets / LoRA scaffold only): [`../experiments/`](../experiments/README.md)  
+Tracking / scores: [`../logs/experiments/`](../logs/experiments/)

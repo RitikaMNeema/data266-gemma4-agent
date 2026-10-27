@@ -84,13 +84,13 @@
 Local experiment packages are ready as **folders**. **Kaggle scores still open.**
 
 ### 5.1 Prompting
-Dev: `experiments/prompting/` · submit: `submissions/phase2_prompting_v1/`
+Edit/submit: `submissions/phase2_prompting_v1/`
 
 ### 5.2 Retrieval
-Dev: `experiments/retrieval/` · submit: `submissions/phase2_retrieval_v1/`
+Edit/submit: `submissions/phase2_retrieval_v1/`
 
 ### 5.3 Tools / multi-agent
-Dev: `experiments/tools/` · submit: `submissions/phase2_multagent_v1/`
+Edit/submit: `submissions/phase2_multagent_v1/`
 
 ### 5.4 LoRA (if used)
 Scaffold only — `experiments/lora/` (no weights yet)

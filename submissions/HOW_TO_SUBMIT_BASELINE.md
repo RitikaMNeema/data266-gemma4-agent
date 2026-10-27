@@ -19,7 +19,7 @@ Each folder already has `agent.yaml` at its root (required by Kaggle).
 ```bash
 git pull
 cd submissions/phase1_baseline
-zip -r ../phase1_baseline.zip . -x '*.gitkeep' -x '.DS_Store'
+zip -r ../phase1_baseline.zip . -x '*.gitkeep' -x '.DS_Store' -x 'NOTES.md'
 cd ../..
 
 # Website: Submit Predictions → upload submissions/phase1_baseline.zip
@@ -33,7 +33,7 @@ Phase 2 same pattern — change the folder name:
 
 ```bash
 cd submissions/phase2_prompting_v1
-zip -r ../phase2_prompting_v1.zip . -x '*.gitkeep' -x '.DS_Store'
+zip -r ../phase2_prompting_v1.zip . -x '*.gitkeep' -x '.DS_Store' -x 'NOTES.md'
 ```
 
 **1 submit per day.** After the score appears:
@@ -46,5 +46,7 @@ zip -r ../phase2_prompting_v1.zip . -x '*.gitkeep' -x '.DS_Store'
 **No** — only the folder contents matter.
 
 ## Editing configs
-- Develop in `agent/baseline/` or `experiments/…`  
-- Copy changes into the matching `submissions/phase…/` folder before you zip (or edit the submissions folder directly if small).
+- **Phase 1:** edit `submissions/phase1_baseline/` (or `agent/baseline/` then copy over)  
+- **Phase 2:** edit the matching `submissions/phase2_*/` folder directly  
+- Budget variants: copy from `experiments/budgets/` into that folder’s `eval_config.yaml`  
+- LoRA scaffold only: `experiments/lora/` (not ready to submit)

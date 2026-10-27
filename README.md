@@ -102,7 +102,7 @@ Local split: **97 train / 32 val**, seed 42 → [`data/splits/local_split.json`]
 | What Kaggle scores | A **zip** of agent configs — **not** predictions / CSV |
 | What we keep in git | **Folders** under `submissions/phase*/` — **do not commit `.zip` files** |
 | Phase 1 vs Phase 2 | Folder name starts with `phase1_` or `phase2_` |
-| Dev vs submit | Edit in `agent/baseline/` or `experiments/…`, then sync into `submissions/phase…/` before zipping |
+| Where to edit agents | **`submissions/phase*/`** (source of truth). `experiments/` = budgets + LoRA extras only |
 | Do I need `data/raw/` to submit? | **No** — only to explore tasks / build a local harness |
 | Snapshots (~21 GB) | **Skip** for Phase 1–2; selective download ~880MB is enough |
 | 1 submit / day | Plan who uploads which folder which day |
@@ -160,8 +160,8 @@ Skip `snapshots/`. Not required for zip/upload.
 | Step | What to do |
 |---|---|
 | 1 | `git pull` · activate `.venv` |
-| 2 | Edit agent under `agent/baseline/` or `experiments/<track>/` |
-| 3 | Sync into matching `submissions/phase…/` (notebook sync cells, or copy files) |
+| 2 | Edit agent under `submissions/phase1_baseline/` or `submissions/phase2_*/` |
+| 3 | Optional: try a budget yaml from `experiments/budgets/` |
 | 4 | Log the change in `logs/experiments/experiment_log.csv` |
 | 5 | When ready: **zip folder → Kaggle submit** (next section) |
 
@@ -246,7 +246,7 @@ data266-gemma4-agent/
 ├── PROJECT_PLAN.md
 ├── requirements.txt
 ├── agent/baseline/              ← Phase 1 source
-├── experiments/                 ← prompting | retrieval | tools | lora
+├── experiments/                 ← budgets/ + lora/ only (no duplicate agents)
 ├── notebooks/group4_gemma4_agent.ipynb
 ├── submissions/
 │   ├── phase1_baseline/         ← Phase 1 — zip & upload
@@ -286,7 +286,7 @@ data266-gemma4-agent/
 | Submit returns **403** / Forbidden | Accept competition **Rules** in browser; re-login `kaggle auth login` |
 | “Where is the zip?” | There is none in git — zip a `submissions/phase*/` folder locally (§3.2) |
 | Huge download | Skip `snapshots/`; use selective / notebook download (~880MB) |
-| Unsure what to edit | Phase 1 → `agent/baseline/`; Phase 2 tracks → `experiments/<name>/` then sync to `submissions/` |
+| Unsure what to edit | Phase folders under `submissions/`; extras only in `experiments/budgets` + `experiments/lora` |
 | Score not recorded for course | Screenshot + CSV + `GROUP_STATUS.md` the same day |
 
 ---
