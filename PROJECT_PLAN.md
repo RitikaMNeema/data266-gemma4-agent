@@ -23,7 +23,7 @@ Roles rotate. Phases = timeline. One notebook: `notebooks/group4_gemma4_agent.ip
 |---|---|
 | Competition notes | Done |
 | Data (selective, no snapshots) + 97/32 split | Done |
-| Minimal baseline agent + `submissions/submission.zip` | Done |
+| Minimal baseline agent + `submissions/phase1_baseline/` | Done |
 | **Kaggle upload of that zip + log score** | **Deferred — do by Nov 1** |
 
 Handoff: [`submissions/HOW_TO_SUBMIT_BASELINE.md`](submissions/HOW_TO_SUBMIT_BASELINE.md)
@@ -38,10 +38,10 @@ Handoff: [`submissions/HOW_TO_SUBMIT_BASELINE.md`](submissions/HOW_TO_SUBMIT_BAS
 
 | # | Work | Folder / files | Local status | Exit criteria |
 |---|---|---|---|---|
-| 2.1 | **Prompting** — localize → reproduce → minimal patch → short verify → `submit_patch` | `experiments/prompting/` | Done → `submission_prompting_v1.zip` | Log row; optional Kaggle submit |
+| 2.1 | **Prompting** — localize → reproduce → minimal patch → short verify → `submit_patch` | `experiments/prompting/` | Done → `phase2_prompting_v1/` | Log row; optional Kaggle submit |
 | 2.2 | **Budgets** — ~5 min/task, ~24–28 tool calls; one knob per run | `eval_config.yaml`, `configs/sampling.yaml` | Done | No full-run timeout; score logged |
-| 2.3 | **Retrieval** — graph tools + prompt how to use them | `experiments/retrieval/` | Done → `submission_retrieval_v1.zip` | Compared vs prompting-only |
-| 2.4 | **Tools / sub-agent** — analyzer (read-only) + coder | `experiments/tools/` | Done → `submission_multagent_v1.zip` | Second strategy for G.3 |
+| 2.3 | **Retrieval** — graph tools + prompt how to use them | `experiments/retrieval/` | Done → `phase2_retrieval_v1/` | Compared vs prompting-only |
+| 2.4 | **Tools / sub-agent** — analyzer (read-only) + coder | `experiments/tools/` | Done → `phase2_multagent_v1/` | Second strategy for G.3 |
 | 2.5 | **LoRA last** (optional) | `experiments/lora/` | Scaffold only | Optional adapter zip |
 | 2.6 | **Course hygiene** — weekly Kaggle submits; member architectures; experiment log | `logs/experiments/`, README score table, `submissions/evidence/` screenshots | Templates ready | Log + screenshots after submits |
 

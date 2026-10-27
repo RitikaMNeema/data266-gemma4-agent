@@ -4,4 +4,4 @@ Implements the README architecture: **read-only analyzer** → plan → **coder*
 
 No LoRA adapters referenced (unlike official sample dummy LoRAs).
 
-**Zip:** `submissions/submission_multagent_v1.zip`
+**Zip:** `submissions/phase2_multagent_v1/`
