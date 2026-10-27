@@ -5,12 +5,12 @@ This competition scores an **agent zip**, not a CSV.
 
 ## Which folder to use
 
-| Phase | Folder (ready to zip) | Upload order | Suggested message |
-|---|---|---|---|
-| **Phase 1** | `kaggle_submissions/phase1_baseline/` | 1st — by Nov 1 | `Group4 Phase1 baseline` |
-| **Phase 2** | `kaggle_submissions/phase2_prompting_v1/` | 2nd | `Group4 Phase2 prompting_v1` |
-| **Phase 2** | `kaggle_submissions/phase2_retrieval_v1/` | 3rd | `Group4 Phase2 retrieval_v1` |
-| **Phase 2** | `kaggle_submissions/phase2_multagent_v1/` | 4th | `Group4 Phase2 multagent_v1` |
+| Phase | Folder (ready to zip) | Submit by |
+|---|---|---|
+| **Phase 1** | `kaggle_submissions/phase1_baseline/` | **Nov 1** |
+| **Phase 2** | `kaggle_submissions/phase2_prompting_v1/` | **Nov 2** |
+| **Phase 2** | `kaggle_submissions/phase2_retrieval_v1/` | **Nov 9** |
+| **Phase 2** | `kaggle_submissions/phase2_multagent_v1/` | **Nov 15** |
 
 Each folder already has `agent.yaml` at its root (required by Kaggle).
 
