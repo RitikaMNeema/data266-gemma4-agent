@@ -70,7 +70,7 @@ Phases live **only** in this status file (timeline). Do **not** create `phase1/`
 | Area | Organize by | Example |
 |---|---|---|
 | Notebooks | topic / number | `notebooks/group4_gemma4_agent.ipynb` |
-| Docs | flat under `docs/` | `docs/competition_notes.md` |
+| Reference docs | notes / PDFs / diagram | `reference_docs/` |
 | Data | raw / splits | `data/raw/`, `data/splits/` |
 | Agent | version role | `agent/baseline/` |
 | Experiments | track | `experiments/prompting/` … |
@@ -83,8 +83,8 @@ Phases live **only** in this status file (timeline). Do **not** create `phase1/`
 - [x] Choose competition (Gemma 4 Developer Agent)
 - [x] Write one-page proposal (title, problem, approach, challenges, metrics, roles, milestones)
 - [x] Submit proposal to course
-- [x] Archive PDF → `docs/proposal/DATA266_Project_Proposal.pdf`
-- [x] Archive assignment → `docs/DATA_266_Group_Project_Fall_2026.pdf`
+- [x] Archive PDF → `reference_docs/proposal/DATA266_Project_Proposal.pdf`
+- [x] Archive assignment → `reference_docs/DATA_266_Group_Project_Fall_2026.pdf`
 
 ---
 
@@ -103,7 +103,7 @@ Split across **2 people**. Kaggle submit is **last** in this phase.
 - [x] Summarize official metric (% issues resolved)
 - [x] Summarize submission format (zip with root `agent.yaml`)
 - [x] Note constraints (allowed models, 12h budget, 1 submit/day, offline sandbox, tool rules)
-- [x] Write notes → `docs/competition_notes.md`
+- [x] Write notes → `reference_docs/competition_notes.md`
 - [ ] Re-read live Kaggle **Overview / Data / Rules** page once more before first submit (rules can change)
 - [ ] Confirm allowed model list still includes `gemma-4-31b-it-qat-w4a16-ct` (or pick current allowed model)
 
@@ -128,7 +128,7 @@ Split across **2 people**. Kaggle submit is **last** in this phase.
 - [x] Eval budget → `agent/baseline/eval_config.yaml`
 - [x] Notebook `notebooks/group4_gemma4_agent.ipynb`
 - [x] Package `submissions/phase1_baseline/` (`agent.yaml` at zip root)
-- [x] Diff baseline vs Kaggle `sample_submission` (sanity check) → `docs/baseline_vs_sample.md`
+- [x] Diff baseline vs Kaggle `sample_submission` (sanity check) → `reference_docs/baseline_vs_sample.md`
 - [ ] (Optional later) Local harness dry-run on 1–3 val tasks — add `evaluation/` only if needed
 
 ### Kaggle — end of Phase 1 (do NOT skip)
@@ -325,7 +325,9 @@ Path: `reports/report.md`
 
 - 2026-10-26 — Status tables: Status + What's pending; Phase 1/2 task+subtask rows; Kaggle called out as only open subtask for P1/P2. Synced README + report.
 
-- 2026-10-26 — Flattened `docs/` (removed `docs/competition/`); removed empty `evaluation/`, `scripts/`, `docs/meetings/`, empty `agent/*` stubs. Kept `submissions/` (zips).
+- 2026-10-26 — Renamed `docs/` → `reference_docs/`. Earlier: flattened competition subfolder; removed empty optional folders.
+
+- 2026-10-26 — Flattened docs (removed competition/ subfolder); removed empty evaluation/scripts/meetings and agent stubs.
 
 - 2026-10-26 — README rewritten (status, find-what, setup, architecture image+flow); removed member table from README; PROJECT_PLAN aligned to Phase 2 local done.
 
