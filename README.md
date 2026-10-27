@@ -115,6 +115,7 @@ submission.zip
 | Experiment tracks | `experiments/prompting/` · `retrieval/` · `tools/` · `lora/` |
 | Packaged zips | `submissions/dist/` |
 | Scores / failed approach / comparisons | `logs/experiments/` |
+| Architecture diagram | [`docs/competition/architecture.svg`](docs/competition/architecture.svg) |
 | Competition cheat-sheet (image) | [`docs/competition/technical_details.png`](docs/competition/technical_details.png) |
 | Competition notes | [`docs/competition/competition_notes.md`](docs/competition/competition_notes.md) |
 | Final report (fill in Phase 4) | [`reports/report.md`](reports/report.md) |
@@ -150,29 +151,28 @@ Phases are markdown headers inside that single notebook (`## Phase 1`, `## Phase
 
 One ADK design for the whole project. Phases only fill pieces in — we do not redesign later.
 
-**Visual cheat-sheet:**
+![Architecture — Analyzer + Coder ADK agent scored by Kaggle harness](docs/competition/architecture.svg)
 
-![Gemma 4 Developer Agent — technical details](docs/competition/technical_details.png)
-
-**System flow**
-
-```mermaid
-flowchart LR
-  ISSUE[Issue + /workspace] --> ZIP
-
-  subgraph ZIP["submission.zip — ADK agent"]
-    direction TB
-    A["Analyzer — read-only\nlocalize · root cause · plan"]
-    C["Coder — Gemma 4 31B\nedit · verify · submit_patch"]
-    A -->|"plan only"| C
-  end
-
-  ZIP --> TOOLS
-  TOOLS["Harness tools\nread / edit / graph / submit"]
-  TOOLS --> RUN["Agent run → git patch"]
-  RUN --> VERIFY["Fresh checkout · apply · pytest"]
-  VERIFY --> SCORE["% issues PASS"]
+```text
+ INPUT                         submission.zip (Google ADK)              HARNESS TOOLS
+ ┌──────────────────┐         ┌─────────────────────────────────┐     ┌────────────────────────────┐
+ │ Issue            │         │  ANALYZER (read-only)           │     │ read / run / status        │
+ │ /workspace repo  │ ──────► │    localize · root cause · plan │────►│ edit / write / submit_patch│
+ │ graphs+embed     │         │            │ plan only          │     │ graph: neighbors/similar/  │
+ └──────────────────┘         │            ▼                    │     │        subgraph            │
+                              │  CODER (Gemma 4 31B)            │     └────────────────────────────┘
+                              │    edit · verify · submit_patch │
+                              └─────────────────┬───────────────┘
+                                                │
+                    ┌───────────────────────────▼───────────────────────────┐
+                    │              KAGGLE HARNESS (two phases)               │
+                    │  Phase A: agent run → git patch (~5 min / ~24–28 calls)│
+                    │  Phase B: fresh checkout → apply patch → pytest        │
+                    │  SCORE = % issues PASS                                 │
+                    └────────────────────────────────────────────────────────┘
 ```
+
+Competition text cheat-sheet (not the architecture): [`docs/competition/technical_details.png`](docs/competition/technical_details.png)
 
 ### Fixed design rules
 
@@ -265,6 +265,7 @@ data266-gemma4-agent/
 | Course brief (PDF) | `docs/competition/DATA_266_Group_Project_Fall_2026.pdf` |
 | Proposal (PDF) | `docs/proposal/DATA266_Project_Proposal.pdf` |
 | Competition notes | `docs/competition/competition_notes.md` |
+| Architecture diagram | `docs/competition/architecture.svg` |
 | Technical cheat-sheet | `docs/competition/technical_details.png` |
 | Phase 2 research brief | `docs/competition/phase2_research_brief.md` |
 | How to submit baseline | `submissions/HOW_TO_SUBMIT_BASELINE.md` |
