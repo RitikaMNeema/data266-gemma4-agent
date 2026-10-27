@@ -1,19 +1,26 @@
 # Gemma 4 Developer Agent
 
-> **DATA 266 · Generative AI · Fall 2026 · San José State University**  
-> Kaggle: [Google — The Gemma 4 Developer Agent](https://www.kaggle.com/competitions/gemma-4-developer-agent)
+**DATA 266 · Generative AI · Fall 2026 · San José State University**  
+Kaggle: [Google — The Gemma 4 Developer Agent](https://www.kaggle.com/competitions/gemma-4-developer-agent) · Repo: [data266-gemma4-agent](https://github.com/RitikaMNeema/data266-gemma4-agent)
 
-Autonomous software-engineering agent on **Gemma 4** (Google ADK): given a GitHub-style issue and a frozen Python repo, localize the bug, edit with harness tools, and submit a patch that passes tests.
+Autonomous software-engineering agent on **Gemma 4** (Google ADK). Given a GitHub-style issue and a frozen Python repo, the agent localizes the bug, edits with harness tools, and submits a patch that must pass hidden tests (SWE-bench-style % resolve).
 
-| Metric | Model | Budget | Course |
-|---|---|---|---|
-| % issues resolved (PASS/FAIL) | `gemma-4-31b-it-qat-w4a16-ct` | ~12 h · 1 submit/day | 35 marks (G.1–G.6) |
+| | |
+|---|---|
+| **Metric** | % of issues resolved (PASS / FAIL after hidden pytest) |
+| **Model** | `gemma-4-31b-it-qat-w4a16-ct` (required) |
+| **Submit artifact** | Zip of an agent folder (`agent.yaml` at zip root) — **not** a CSV |
+| **Budget** | ~12 hours total · **1 Kaggle submit / day** |
+| **Public data** | 129 tasks (FastAPI, Requests, Rich, HTTPX) |
+| **Course** | 35 marks (G.1–G.6) · baseline by **Nov 1** · final by **Dec 2** |
+
+**Status:** [`GROUP_STATUS.md`](GROUP_STATUS.md) · **Report:** [`reports/report.md`](reports/report.md) · **Plan:** [`PROJECT_PLAN.md`](PROJECT_PLAN.md)
 
 ---
 
-## Architecture
+## 0.0 Architecture
 
-One architecture for the whole project. Phases only fill pieces in — no redesign later.
+One architecture for the whole project. Phases only implement pieces of it — we do not redesign later.
 
 ![Architecture — Analyzer + Coder ADK agent scored by Kaggle harness](docs/architecture.svg)
 
@@ -26,8 +33,7 @@ flowchart TB
     subgraph ZIP["submission.zip · Google ADK"]
         direction TB
         ANALYZER["Analyzer — READ-ONLY
-        localize · root cause · fix plan
-        read / run / graph tools only"]
+        localize · root cause · fix plan"]
         CODER["Coder — Gemma 4 31B QAT
         edit · verify · submit_patch"]
         LORA["adapters/ LoRA — optional"]
@@ -36,13 +42,13 @@ flowchart TB
         LORA -.-> CODER
     end
 
-    subgraph HARNESS["Harness tools"]
+    subgraph TOOLS["Harness tools"]
         RONLY["read_file · run_command · get_status"]
         WRITE["edit_file · write_file · submit_patch"]
         RET["get_code_neighbors · search_similar_code · get_code_subgraph"]
     end
 
-    subgraph LIFECYCLE["Scoring — two phases"]
+    subgraph SCORE["Kaggle scoring — two phases"]
         S1["Agent run → git patch"] --> S2["Fresh checkout · apply · pytest"] --> S3["% issues PASS"]
     end
 
@@ -58,131 +64,234 @@ flowchart TB
     WRITE --> S1
 ```
 
-### Design rules
+### 0.0.1 Design rules (fixed)
 
 | Rule | Detail |
 |---|---|
-| Model | `gemma-4-31b-it-qat-w4a16-ct` on every agent / sub-agent |
-| Analyzer | Read-only — no `edit_file` / `write_file` / `submit_patch` |
+| Model | Same Gemma 4 QAT model on every agent / sub-agent |
+| Analyzer | **Read-only** — no `edit_file` / `write_file` / `submit_patch` |
 | Coder | Owns edits + `submit_patch` |
 | Workflow | localize → reproduce → minimal patch → short verify → submit |
 | Retrieval | Graph tools + embeddings (not Wikipedia RAG) |
-| Budget | ~5 min/task · ~24–28 tool calls |
-| LoRA | Only after prompting + retrieval plateau |
-| Logging | Every run → `logs/experiments/experiment_log.csv` |
+| Budget | ~5 min/task · ~24–28 tool calls (protect the 12 h window) |
+| LoRA | Optional — only after prompting + tools plateau |
+| Logging | Every meaningful run → `logs/experiments/experiment_log.csv` |
 
-Cheat-sheet image: [`docs/technical_details.png`](docs/technical_details.png)
+Competition cheat-sheet: [`docs/technical_details.png`](docs/technical_details.png)
+
+### 0.0.2 Build roadmap
+
+| Phase | Implements |
+|---|---|
+| **1** | Coder + core tools + simple prompt → `submissions/phase1_baseline/` |
+| **2.1** | Plan–act–verify prompts → `phase2_prompting_v1/` |
+| **2.2** | Budget variants (~5 min band; avoid 8 min) |
+| **2.3** | Graph retrieval → `phase2_retrieval_v1/` |
+| **2.4** | Analyzer + coder → `phase2_multagent_v1/` |
+| **2.5** | LoRA scaffold (train later if needed) |
+| **3–5** | Merge best · report · present |
+
+Local split: **97 train / 32 val**, seed 42 → [`data/splits/local_split.json`](data/splits/local_split.json)
 
 ---
 
-## Setup
+## 0.1 Read this to avoid confusion
+
+| Topic | Truth |
+|---|---|
+| What Kaggle scores | A **zip** of agent configs — **not** predictions / CSV |
+| What we keep in git | **Folders** under `submissions/phase*/` — **do not commit `.zip` files** |
+| Phase 1 vs Phase 2 | Folder name starts with `phase1_` or `phase2_` |
+| Dev vs submit | Edit in `agent/baseline/` or `experiments/…`, then sync into `submissions/phase…/` before zipping |
+| Do I need `data/raw/` to submit? | **No** — only to explore tasks / build a local harness |
+| Snapshots (~21 GB) | **Skip** for Phase 1–2; selective download ~880MB is enough |
+| 1 submit / day | Plan who uploads which folder which day |
+| Live checklist | Always update [`GROUP_STATUS.md`](GROUP_STATUS.md) after a score |
+
+---
+
+## 1.0 Prerequisites
+
+1. Python **3.10+** and `pip`
+2. Git
+3. Kaggle account with API access (`kaggle` CLI after `pip install`)
+4. Optional: Jupyter for [`notebooks/group4_gemma4_agent.ipynb`](notebooks/group4_gemma4_agent.ipynb)
+
+---
+
+## 2.0 First-time setup (new teammate)
+
+Run from repo root. Copy/paste in order.
+
+### 2.1 Clone + venv + deps
 
 ```bash
 git clone https://github.com/RitikaMNeema/data266-gemma4-agent.git
 cd data266-gemma4-agent
-python3 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+```
+
+### 2.2 Kaggle auth + rules
+
+```bash
 python3 -m kaggle auth login
 ```
 
-Accept rules: https://www.kaggle.com/competitions/gemma-4-developer-agent/rules
+Then accept rules in the browser (required or submit returns **403**):  
+https://www.kaggle.com/competitions/gemma-4-developer-agent/rules
+
+### 2.3 Open the notebook
 
 ```bash
 jupyter notebook notebooks/group4_gemma4_agent.ipynb
 ```
 
-**Optional data (~880MB):** download into `data/raw/` (gitignored). Skip `snapshots/` (~21GB). Not required just to zip/upload.
+Phases are markdown headers inside **one** notebook (`## Phase 1`, `## Phase 2`, …) — no `phase1/` notebook folders.
 
-**Submit (zip a phase folder locally — do not commit zips):**
+### 2.4 Optional — competition data (~880MB)
+
+Prefer notebook cells, or selective download into `data/raw/` (**gitignored**).  
+Skip `snapshots/`. Not required for zip/upload.
+
+### 2.5 Daily workflow (local)
+
+| Step | What to do |
+|---|---|
+| 1 | `git pull` · activate `.venv` |
+| 2 | Edit agent under `agent/baseline/` or `experiments/<track>/` |
+| 3 | Sync into matching `submissions/phase…/` (notebook sync cells, or copy files) |
+| 4 | Log the change in `logs/experiments/experiment_log.csv` |
+| 5 | When ready: **zip folder → Kaggle submit** (next section) |
+
+---
+
+## 3.0 Zip and submit to Kaggle
+
+**Anyone on the team can do this.** Full detail: [`submissions/HOW_TO_SUBMIT_BASELINE.md`](submissions/HOW_TO_SUBMIT_BASELINE.md)
+
+### 3.1 Which folder
+
+| Order | When | Folder | Suggested message |
+|---|---|---|---|
+| 1 | **By Nov 1** | `submissions/phase1_baseline/` | `Group4 Phase1 baseline` |
+| 2 | Phase 2 week | `submissions/phase2_prompting_v1/` | `Group4 Phase2 prompting_v1` |
+| 3 | Phase 2 week | `submissions/phase2_retrieval_v1/` | `Group4 Phase2 retrieval_v1` |
+| 4 | Phase 2 week | `submissions/phase2_multagent_v1/` | `Group4 Phase2 multagent_v1` |
+
+### 3.2 Exact commands (Phase 1 example)
 
 ```bash
+git pull
 cd submissions/phase1_baseline
 zip -r ../phase1_baseline.zip . -x '*.gitkeep' -x '.DS_Store'
+cd ../..
+
 python3 -m kaggle competitions submit -c gemma-4-developer-agent \
-  -f ../phase1_baseline.zip -m "Group4 Phase1 baseline"
+  -f submissions/phase1_baseline.zip \
+  -m "Group4 Phase1 baseline"
 ```
 
-Full steps: [`submissions/HOW_TO_SUBMIT_BASELINE.md`](submissions/HOW_TO_SUBMIT_BASELINE.md) · folder map: [`submissions/README.md`](submissions/README.md)
+Or upload `phase1_baseline.zip` on the competition **Submit** page.
 
----
+### 3.3 After Kaggle returns a score
 
-## Current status
+1. Screenshot → `submissions/evidence/phase1_baseline.png` (or matching phase2 name)  
+2. Fill score in README table below + `logs/experiments/experiment_log.csv`  
+3. Tick items in [`GROUP_STATUS.md`](GROUP_STATUS.md)
 
-| Phase | Status | What's pending |
-|---|---|---|
-| Proposal | ✅ Done | — |
-| Phase 1 — setup, data, split, baseline folder | ✅ Local done | **Kaggle baseline by Nov 1** |
-| Phase 2 — experiments (4 tracks) | ✅ Local done | **Weekly Kaggle submits** |
-| Phase 3 — merge + analysis | 🔜 Nov 16–25 | After scores |
-| Final report + presentation | 🔜 Nov 26–Early Dec | — |
+### 3.4 Score log
 
-Live checkboxes: [`GROUP_STATUS.md`](GROUP_STATUS.md) · Report: [`reports/report.md`](reports/report.md)
+| # | Folder | Who | Date | Kaggle score | Evidence | Logged in CSV? |
+|---|---|---|---|---|---|---|
+| 1 | `phase1_baseline/` | | | | `evidence/phase1_baseline.png` | ☐ |
+| 2 | `phase2_prompting_v1/` | | | | `evidence/phase2_prompting_v1.png` | ☐ |
+| 3 | `phase2_retrieval_v1/` | | | | `evidence/phase2_retrieval_v1.png` | ☐ |
+| 4 | `phase2_multagent_v1/` | | | | `evidence/phase2_multagent_v1.png` | ☐ |
 
-### Which folder to zip
-
-| Order | Phase | Folder |
-|---|---|---|
-| 1 | Phase 1 (by Nov 1) | `submissions/phase1_baseline/` |
-| 2 | Phase 2 | `submissions/phase2_prompting_v1/` |
-| 3 | Phase 2 | `submissions/phase2_retrieval_v1/` |
-| 4 | Phase 2 | `submissions/phase2_multagent_v1/` |
-
----
-
-## Submission format
-
-Kaggle scores a **zip** (not a CSV). We keep **folders** in git; zip locally before upload.
+### 3.5 What must be inside the zip
 
 ```text
 agent.yaml              # REQUIRED at archive root
 prompts/
 configs/
 eval_config.yaml
-sub_agents/             # optional
+sub_agents/             # optional (multi-agent)
 adapters/               # optional LoRA
 ```
 
 ---
 
-## Repository structure
+## 4.0 Current status
+
+| Phase | Local work | Status | What's pending |
+|---|---|---|---|
+| 0 Proposal | Abstract + PDFs | ✅ Done | — |
+| 1 Setup + baseline | Notes, data, split, `phase1_baseline/` | ✅ Local done | **Kaggle baseline by Nov 1** |
+| 2 Experiments | Four tracks + failed approach | ✅ Local done | **Weekly Kaggle submits** |
+| 3 Merge + analysis | — | 🔜 Nov 16–25 | After scores exist |
+| 4–5 Report + present | Outline only | 🔜 Later | Fill `reports/report.md` |
+
+Folder map: [`submissions/README.md`](submissions/README.md)
+
+---
+
+## 5.0 Repository map
 
 ```text
 data266-gemma4-agent/
-├── agent/baseline/              # Phase 1 source
-├── experiments/                 # prompting | retrieval | tools | lora
+├── README.md
+├── GROUP_STATUS.md              ← live checkboxes
+├── PROJECT_PLAN.md
+├── requirements.txt
+├── agent/baseline/              ← Phase 1 source
+├── experiments/                 ← prompting | retrieval | tools | lora
 ├── notebooks/group4_gemma4_agent.ipynb
 ├── submissions/
-│   ├── phase1_baseline/         # Phase 1 — zip & upload
+│   ├── phase1_baseline/         ← Phase 1 — zip & upload
 │   ├── phase2_prompting_v1/
 │   ├── phase2_retrieval_v1/
 │   ├── phase2_multagent_v1/
-│   ├── evidence/                # score screenshots (later)
+│   ├── evidence/                ← screenshots after scores
+│   ├── README.md
 │   └── HOW_TO_SUBMIT_BASELINE.md
-├── data/splits/local_split.json # 97/32 · seed 42
-├── data/raw/                    # LOCAL ONLY (gitignored)
+├── data/
+│   ├── raw/                     ← LOCAL ONLY (gitignored)
+│   └── splits/local_split.json
 ├── logs/experiments/
-├── docs/                        # architecture.svg, notes, PDFs
-├── reports/report.md
-├── GROUP_STATUS.md
-└── PROJECT_PLAN.md
+├── docs/                        ← architecture.svg, notes, PDFs
+└── reports/report.md
 ```
 
 ---
 
-## Timeline
+## 6.0 Timeline
 
 | Phase | Window | Deliverable |
 |---|---|---|
 | 0 — Proposal | Done | Abstract submitted |
-| 1 — Setup + baseline | Oct 26 – Nov 1 | Baseline folder + first Kaggle score |
+| 1 — Setup + baseline | Oct 26 – Nov 1 | `phase1_baseline/` + first Kaggle score |
 | 2 — Experiments | Nov 2 – Nov 15 | Four tracks; weekly submits |
 | 3 — Merge + analysis | Nov 16 – Nov 25 | Best combo; failed approach |
-| 4 — Final package | Nov 26 – Dec 2 | Final submit; fill `reports/report.md` |
+| 4 — Final package | Nov 26 – Dec 2 | Final submit; fill report |
 | 5 — Presentation | Early Dec | Slides + peer reviews |
 
 ---
 
-## Documents
+## 7.0 Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| Submit returns **403** / Forbidden | Accept competition **Rules** in browser; re-login `kaggle auth login` |
+| “Where is the zip?” | There is none in git — zip a `submissions/phase*/` folder locally (§3.2) |
+| Huge download | Skip `snapshots/`; use selective / notebook download (~880MB) |
+| Unsure what to edit | Phase 1 → `agent/baseline/`; Phase 2 tracks → `experiments/<name>/` then sync to `submissions/` |
+| Score not recorded for course | Screenshot + CSV + `GROUP_STATUS.md` the same day |
+
+---
+
+## 8.0 Documents
 
 | Document | Path |
 |---|---|
