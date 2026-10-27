@@ -118,8 +118,7 @@ data266-gemma4-agent/
 ├── docs/
 │   ├── competition/          # course brief, notes, cheat-sheet
 │   └── proposal/             # submitted proposal PDF
-├── reports/final/            # final report
-└── presentation/             # slides
+└── reports/final/            # final report (+ slides later if needed)
 ```
 
 **Convention:** phases are markdown headers inside notebooks (`## Phase 1`, later `## Phase 2`). Do **not** create `phase1/` / `phase2/` folders.
@@ -159,7 +158,7 @@ python3 -m kaggle auth login
 | 2 Experiments | Nov 2 – Nov 15 | Four tracks; weekly submits |
 | 3 Merge + analysis | Nov 16 – Nov 25 | Best combo; failed approach documented |
 | 4 Final package | Nov 26 – Dec 2 | Final submit; report + contribution table |
-| 5 Presentation | Early Dec | Slides; peer reviews |
+| 5 Presentation | Early Dec | Slides (no fixed folder yet); peer reviews |
 
 Full checkboxes: [`GROUP_STATUS.md`](GROUP_STATUS.md)
 
