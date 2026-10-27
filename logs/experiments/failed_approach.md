@@ -3,7 +3,7 @@
 ## Approach
 Use a generous per-task budget: `max_time_minutes: 8`, high tool-call limits, and (in some public reports) thinking enabled without a tight eval cap.
 
-Prepared locally as `experiments/prompting/budgets/eval_8m_32.yaml`.
+Prepared locally as `experiments/budgets/eval_8m_32.yaml`.
 
 ## Why it is ineffective
 Competition / forum evidence: ~12h across ~120 hidden tasks ⇒ ~5–6 min/task. Configs with **~8 minutes/task** often **exhaust the wall-clock** and return **no score** or worse effective coverage than a 4–5 minute cap.

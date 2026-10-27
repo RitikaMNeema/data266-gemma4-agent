@@ -73,7 +73,8 @@ Phases live **only** in this status file (timeline). Do **not** create `phase1/`
 | Reference docs | notes / PDFs / diagram | `reference_docs/` |
 | Data | raw / splits | `data/raw/`, `data/splits/` |
 | Agent | version role | `agent/baseline/` |
-| Experiments | track | `experiments/prompting/` … |
+| Phase 2 agents | submit folders | `submissions/phase2_*/` |
+| Extras | budgets / LoRA | `experiments/budgets/`, `experiments/lora/` |
 | Submissions | zips + evidence | `submissions/phase*/`, `submissions/evidence/` |
 
 ---
@@ -157,38 +158,35 @@ Every member must still build **2–3 agent architectures** and get work toward 
 - [ ] Weekly sync: what improved / what failed
 
 ## 2B — Track: Prompting (plan–act–verify)
-Folder: `experiments/prompting/`
-- [ ] Hypothesis written
-- [ ] New/updated prompts
-- [ ] Local eval on val split
-- [ ] Log results (including if worse)
-- [ ] Package variant zip if worth submitting
+Folder: `submissions/phase2_prompting_v1/` (edit here; zip to submit)
+- [x] Hypothesis / NOTES written
+- [x] Updated prompts + agent.yaml
+- [ ] Local eval on val split (optional harness)
+- [x] Log row in experiment_log.csv
+- [ ] Kaggle submit when open
 
 ## 2C — Track: Retrieval (code graphs + embeddings)
-Folder: `experiments/retrieval/`
-- [ ] Hypothesis written
-- [ ] Use harness graph/embedding tools or skills (`get_code_neighbors`, `search_similar_code`, …)
-- [ ] Local eval on val split
-- [ ] Log results
-- [ ] Package variant zip if worth submitting
+Folder: `submissions/phase2_retrieval_v1/`
+- [x] Hypothesis / NOTES written
+- [x] Graph tools wired in agent.yaml + prompt
+- [ ] Local eval on val split (optional harness)
+- [x] Log row in experiment_log.csv
+- [ ] Kaggle submit when open
 
-## 2D — Track: Tools / agent–computer interface
-Folder: `experiments/tools/`
-- [ ] Hypothesis written
-- [ ] Skills / scripts / tool-use policy (test runner, linter, safer edits)
-- [ ] Local eval on val split
-- [ ] Log results
-- [ ] Package variant zip if worth submitting
+## 2D — Track: Tools / multi-agent
+Folder: `submissions/phase2_multagent_v1/`
+- [x] Hypothesis / NOTES written
+- [x] Read-only analyzer + coder
+- [ ] Local eval on val split (optional harness)
+- [x] Log row in experiment_log.csv
+- [ ] Kaggle submit when open
 
-## 2E — Track: LoRA (optional but planned)
-Folder: `experiments/lora/`
-- [ ] Confirm LoRA still allowed under current rules (rank limits, adapter layout)
-- [ ] Training data plan from public tasks / trajectories
-- [ ] Train PEFT adapter → `adapters/<name>/`
-- [ ] Wire `adapter:` in agent YAML
-- [ ] Local eval on val split
-- [ ] Log results (compute cost + score)
-- [ ] Package variant zip if worth submitting
+## 2E — Track: LoRA (optional — scaffold only)
+Folder: `experiments/lora/` (not a submit package yet)
+- [x] Scaffold NOTES + stub
+- [ ] Confirm LoRA still allowed under current rules
+- [ ] Train PEFT adapter when prompting/tools plateau
+- [ ] Package into a submissions folder + zip if used
 
 ## 2F — Kaggle during Phase 2
 - [ ] Submit at least **weekly** (max 1/day — plan who submits which day)
@@ -316,6 +314,8 @@ Path: `reports/report.md`
 
 
 # Changelog
+
+- 2026-10-26 — Deduped `experiments/`: removed prompting/retrieval/tools copies; agents live only in `submissions/phase2_*`. Kept `experiments/budgets` + `lora`.
 
 - 2026-10-26 — Synced all .md docs to phase-folder submit model (`submissions/README.md`, NOTES, report, plan, logs).
 
