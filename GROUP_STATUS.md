@@ -83,8 +83,8 @@ Split across **2 people**. Kaggle submit is **last** in this phase.
 ### Environment + data
 - [x] Repo folder structure created
 - [x] Notebook `notebooks/01_competition_setup.ipynb`
-- [ ] Kaggle API credentials set (`~/.kaggle/kaggle.json`)
-- [ ] Accept competition rules on Kaggle (entry deadline Nov 25)
+- [x] Kaggle API auth set (`kaggle auth login` / credentials cached)
+- [ ] Accept competition rules on Kaggle for **submissions** (entry shows True but CreateSubmission returned 403)
 - [x] Download competition data → `data/raw/` (selective: no snapshots; ~880MB)
 - [x] Confirm presence of `tasks.jsonl`, graphs/embeddings, wheels, sample_submission (snapshots skipped)
 - [x] Explore 129 public tasks
@@ -101,12 +101,12 @@ Split across **2 people**. Kaggle submit is **last** in this phase.
 - [x] Eval budget → `agent/baseline/eval_config.yaml`
 - [x] Notebook `notebooks/02_baseline_agent.ipynb`
 - [x] Package `submissions/dist/submission.zip` (`agent.yaml` at zip root)
-- [ ] Diff baseline vs Kaggle `sample_submission` (sanity check)
+- [x] Diff baseline vs Kaggle `sample_submission` (sanity check) → `docs/competition/baseline_vs_sample.md`
 - [ ] (Optional) Local harness dry-run on 1–3 val tasks → `evaluation/local_harness/`
 
 ### Kaggle — end of Phase 1 (do NOT skip)
 - [ ] Form / join Kaggle team for this competition (course team may exceed Kaggle seat cap — decide who is on the Kaggle team)
-- [ ] Upload `submissions/dist/submission.zip` to Kaggle
+- [ ] Upload `submissions/dist/submission.zip` to Kaggle — **deferred (local zip ready)**
 - [ ] Wait for score; record **baseline score** (this is the G.6 reference)
 - [ ] Screenshot / export submission evidence → `submissions/evidence/phase1_baseline.*`
 - [ ] Append score to `logs/experiments/experiment_log.csv`
@@ -281,13 +281,17 @@ Path: `reports/final/`
 
 # Current focus (next 3 actions)
 
-1. **Person 1:** Download Kaggle data → write real `data/splits/local_split.json`
-2. **Person 2:** Keep zip ready; at **end of Phase 1** upload + log baseline score
-3. Anyone: accept competition rules + settle Kaggle team seats before Nov 25
+1. Phase 1 **local** work is done (notes, data, split, baseline zip).
+2. **Kaggle submit deferred** — keep `submissions/dist/submission.zip` local; upload later (still by **Nov 1** for Phase 1 course baseline).
+3. When ready to submit: accept rules if needed, then upload zip and log score + evidence.
 
 ---
 
 # Changelog
+
+- 2026-10-26 — Team decision: keep baseline zip local; Kaggle submit later (before Nov 1). Not a CSV/prediction submit — artifact is submission.zip.
+
+- 2026-10-26 — Phase 1: aligned agent.yaml tools to sample; re-packaged zip; Kaggle submit 403 until rules accepted for CreateSubmission.
 
 - 2026-10-26 — Selective download complete (0 failed): tasks.jsonl + graphs + embeddings + wheels + sample_submission (~880MB). Split written train=97 val=32.
 
