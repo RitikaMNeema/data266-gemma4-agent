@@ -292,12 +292,14 @@ Path: `reports/report.md`
 
 # Current focus (next 3 actions)
 
-1. Phase 1 local done; Kaggle baseline submit when team decides (by Nov 1).
-2. Read `docs/competition/phase2_research_brief.md` before coding Phase 2.
-3. Start Phase 2 with **prompting** track (`experiments/prompting/`), not LoRA first.
+1. Phase 2.1 prompting zip ready: `submissions/dist/submission_prompting_v1.zip` (submit when team wants).
+2. Next coding: Phase **2.3 graph tools** or **2.2 budget ablations** after one scored compare.
+3. Phase 1 baseline Kaggle submit still due by Nov 1 if not done.
 
 
 # Changelog
+
+- 2026-10-26 — Started Phase 2.1: plan–act–verify prompt + `submission_prompting_v1.zip` + `notebooks/03_experiments.ipynb`.
 
 - 2026-10-26 — Clarified Phase 2–5 deliverables in PROJECT_PLAN + status.
 

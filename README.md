@@ -23,7 +23,7 @@
 | Proposal | Done |
 | Phase 1 local (notes, data, split, baseline zip) | Done |
 | Kaggle baseline submit | Deferred — zip ready; upload by Nov 1 |
-| Phase 2 experiments | Not started — read research brief first |
+| Phase 2 experiments | **Started** — prompting v1 zip ready |
 | Final report body | Outline only in `reports/report.md` |
 
 **Anyone submitting the baseline:** [`submissions/HOW_TO_SUBMIT_BASELINE.md`](submissions/HOW_TO_SUBMIT_BASELINE.md)  
@@ -172,7 +172,8 @@ data266-gemma4-agent/
 ├── agent/baseline/           # Phase 1 agent config
 ├── notebooks/
 │   ├── 01_competition_setup.ipynb
-│   └── 02_baseline_agent.ipynb
+│   ├── 02_baseline_agent.ipynb
+│   └── 03_experiments.ipynb
 ├── experiments/              # prompting | retrieval | tools | lora
 ├── evaluation/
 ├── data/

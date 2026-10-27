@@ -2,3 +2,4 @@ date,phase,run_id,track,description,model,local_resolve_rate,kaggle_score,notes
 2026-10-26,phase1,baseline_v1,baseline,"minimal prompt+tools packaged",gemma-4-31b-it-qat-w4a16-ct,,,"zip ready; Kaggle submit pending"
 2026-10-26,phase1,baseline_v1_aligned,baseline,"tool syntax aligned to sample; zip ready 1.66kB",gemma-4-31b-it-qat-w4a16-ct,,,"Kaggle submit blocked: accept rules / CreateSubmission Forbidden"
 2026-10-26,phase1,baseline_v1_local,baseline,"local baseline complete; submit deferred",gemma-4-31b-it-qat-w4a16-ct,,,"team: keep zip local; submit before Nov 1"
+2026-10-26,phase2,prompting_v1,prompting,"plan-act-verify prompt; 28 calls/5min; no graphs/LoRA",gemma-4-31b-it-qat-w4a16-ct,,,"zip=submissions/dist/submission_prompting_v1.zip"
