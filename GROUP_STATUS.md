@@ -57,7 +57,7 @@ Legend: 🟢 Done · 🟡 Partial · ⚪ Not started
 | 2.4 Multi-agent | Analyzer + coder + `phase2_multagent_v1/` | 🟢 Done | — |
 | 2.5 LoRA | Scaffold only (no weights) | 🟢 Done (scaffold) | Train later only if needed |
 | 2.6 Docs / logs | Failed approach, strategy comparison, notebook Phase 2 sections | 🟢 Done | — |
-| 2.7 **Kaggle weekly submits** | Upload prompting → retrieval → multi-agent (1/day); fill score log | ⚪ Pending | Scores + screenshots in `submissions/evidence/` |
+| 2.7 **Kaggle weekly submits** | Zip `phase2_*` folders → upload (1/day); fill score log | ⚪ Pending | Scores + screenshots in `submissions/evidence/` |
 
 Details / checkboxes below · Plan: [`PROJECT_PLAN.md`](PROJECT_PLAN.md)
 
@@ -139,7 +139,7 @@ Split across **2 people**. Kaggle submit is **last** in this phase.
 - [ ] Append score to `logs/experiments/experiment_log.csv`
 - [ ] Note public LB position (optional) for later G.6
 
-**Phase 1 exit criteria:** data on disk + real local split + baseline zip submitted + baseline score logged.
+**Phase 1 exit criteria:** data on disk + real local split + `phase1_baseline/` zipped & submitted + baseline score logged.
 
 ---
 
@@ -308,14 +308,16 @@ Path: `reports/report.md`
 
 # Current focus (next 3 actions)
 
-1. **Kaggle baseline:** follow [README — Kaggle](README.md#kaggle--submit--log-scores) — accept rules → upload `phase1_baseline/` (zip locally) by Nov 1 → fill score log.
-2. **Weekly Phase 2 submits:** same README Kaggle table (prompting → retrieval → multi-agent); screenshots into `submissions/evidence/` when scores land.
-3. **Phase 3 later:** pick best scoring zip; refine candidate.
+1. **Kaggle baseline:** zip `submissions/phase1_baseline/` → upload by Nov 1 → fill score log ([HOW_TO](submissions/HOW_TO_SUBMIT_BASELINE.md)).
+2. **Weekly Phase 2 submits:** zip `phase2_prompting_v1/` → `phase2_retrieval_v1/` → `phase2_multagent_v1/` (1/day); screenshots → `submissions/evidence/`.
+3. **Phase 3 later:** pick best scoring folder; merge into one candidate.
 
 **Onboarding:** [README — Team setup](README.md#team-setup-clone--run) · [Kaggle submit + score log](README.md#kaggle--submit--log-scores)
 
 
 # Changelog
+
+- 2026-10-26 — Synced all .md docs to phase-folder submit model (`submissions/README.md`, NOTES, report, plan, logs).
 
 - 2026-10-26 — Submissions are phase folders (`phase1_baseline/`, `phase2_*`); zip locally for Kaggle; no committed zips.
 

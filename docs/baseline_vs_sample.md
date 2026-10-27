@@ -1,6 +1,6 @@
 # Baseline vs official sample_submission (Phase 1)
 
-Compared `agent/baseline/` to `data/raw/sample_submission/`.
+Compared `agent/baseline/` (synced to `submissions/phase1_baseline/`) to `data/raw/sample_submission/`.
 
 | Item | Sample | Our baseline |
 |---|---|---|
@@ -11,4 +11,5 @@ Compared `agent/baseline/` to `data/raw/sample_submission/`.
 | LoRA adapters | dummy main_lora / tool_lora | no |
 | eval budgets | 60s / 10 calls / 1 min | 90s / 30 calls / 5 min |
 
-Phase 1 goal is a **valid minimal** submit we can improve on, not copy the full sample.
+Phase 1 goal is a **valid minimal** agent we can improve on, not copy the full sample.  
+**Submit:** zip `submissions/phase1_baseline/` locally — see `submissions/HOW_TO_SUBMIT_BASELINE.md`.

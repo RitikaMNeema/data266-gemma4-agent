@@ -4,4 +4,4 @@
 
 **Change:** add `get_code_neighbors`, `search_similar_code`, `get_code_subgraph` to coder tools; extend system prompt.
 
-**Zip:** `submissions/phase2_retrieval_v1/`
+**Submit folder:** `submissions/phase2_retrieval_v1/` (sync from this experiment; zip locally for Kaggle).

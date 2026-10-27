@@ -1,6 +1,6 @@
 # Phase 2.2 — Budget / sampling ablations (local prep)
 
-Kaggle submit is off-limits for now. These configs are prepared for later one-knob experiments.
+These configs are prepared for one-knob experiments. Copy a chosen yaml into the matching `submissions/phase2_*` folder as `eval_config.yaml`, then zip that folder for Kaggle.
 
 | Variant | max_time_minutes | max_tool_calls | Why |
 |---|---|---|---|
