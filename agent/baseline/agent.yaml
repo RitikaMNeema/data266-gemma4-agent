@@ -1,0 +1,14 @@
+# Phase 1 minimal baseline — Group 4
+# Model must be one of the allowed Gemma 4 QAT variants.
+name: baseline_developer_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+description: Minimal single-pass SWE agent for Phase 1 baseline.
+instruction: !include prompts/system.md
+tools:
+  - name: run_command
+  - name: read_file
+  - name: edit_file
+  - name: write_file
+  - name: get_status
+  - name: submit_patch
+generate_content_config: !include configs/sampling.yaml
