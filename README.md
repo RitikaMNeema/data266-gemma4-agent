@@ -16,10 +16,10 @@ Autonomous software-engineering agent on **Gemma 4** (Google ADK). Given a GitHu
 
 **Status:** [`GROUP_STATUS.md`](GROUP_STATUS.md) · **Report:** [`reports/report.md`](reports/report.md) · **Plan:** [`PROJECT_PLAN.md`](PROJECT_PLAN.md)
 
-> **IMPORTANT — every teammate must download the Kaggle dataset**  
-> Full competition data is about **~20–21 GB**. **Do not download everything.**  
-> Skip `snapshots/` and take the **selective set (~880 MB)** into `data/raw/` (gitignored).  
-> Details: [§2.4](#24-competition-data--required-for-every-teammate) · notebook Step 0.
+> **IMPORTANT — team must download the Kaggle dataset**  
+> Full competition data is about **~20–21 GB** (includes `snapshots/`).  
+> Team standard: **selective set (~880 MB)** → `data/raw/` (gitignored); skip `snapshots/`.  
+> Details: [§2.4](#24-competition-data--required-team) · notebook Step 0.
 
 ---
 
@@ -87,9 +87,9 @@ Local split: **97 train / 32 val**, seed 42 → [`data/splits/local_split.json`]
 
 ---
 
-## 0.1 Kaggle — every teammate (submit + update status)
+## 0.1 Kaggle — team (submit + update status)
 
-Local folders are **not** enough for course marks. Someone must **upload to Kaggle**, wait for a score, then **update the repo** the same day.
+Local folders are **not** enough for course marks. The **team** must **upload to Kaggle**, wait for a score, then **update the repo** the same day.
 
 Competition: https://www.kaggle.com/competitions/gemma-4-developer-agent  
 Rules (required): https://www.kaggle.com/competitions/gemma-4-developer-agent/rules  
@@ -189,15 +189,15 @@ jupyter notebook notebooks/group4_gemma4_agent.ipynb
 
 Phases are markdown headers inside **one** notebook (`## Phase 1`, `## Phase 2`, …) — no `phase1/` notebook folders.
 
-### 2.4 Competition data — **REQUIRED for every teammate**
+### 2.4 Competition data — **required (team)**
 
-| | Size | What to do |
+| | Size | Notes |
 |---|---|---|
-| **Full Kaggle dataset** | **~20–21 GB** | Includes `snapshots/` — **do not download the full set** |
-| **Selective download (team standard)** | **~880 MB** | **Required** — put into `data/raw/` (gitignored) |
+| **Full Kaggle dataset** | **~20–21 GB** | Includes `snapshots/` |
+| **Selective download (team standard)** | **~880 MB** | **Required** for local work → `data/raw/` (gitignored) |
 
-**What to download (selective):** `tasks.jsonl`, graphs, embeddings, wheels, sample_submission.  
-**What to skip:** `snapshots/` (~20 GB alone).
+**Selective set:** `tasks.jsonl`, graphs, embeddings, wheels, sample_submission.  
+**Skip:** `snapshots/` (~20 GB).
 
 Use notebook **Phase 1 / Step 0** after Kaggle auth (§2.2):
 
@@ -206,7 +206,7 @@ mkdir -p data/raw
 jupyter notebook notebooks/group4_gemma4_agent.ipynb   # run Step 0 download cells
 ```
 
-Without this data you cannot explore tasks or run local validation.  
+Without this data the team cannot explore tasks or run local validation.  
 Zip/upload alone does not need `data/raw/` on that machine — **local work does.**
 
 ### 2.5 Daily workflow (local)
@@ -223,7 +223,7 @@ Zip/upload alone does not need `data/raw/` on that machine — **local work does
 
 ## 3.0 Zip and submit to Kaggle (detail)
 
-**Canonical tables + score log:** [§0.1 Kaggle](#01-kaggle--every-teammate-submit--update-status) (right after Architecture).  
+**Canonical tables + score log:** [§0.1 Kaggle](#01-kaggle--team-submit--update-status) (right after Architecture).  
 **Step-by-step:** [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md)
 
 ### What must be inside the zip
