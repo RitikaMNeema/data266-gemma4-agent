@@ -24,16 +24,16 @@
 |---|---|---|
 | Competition understanding (G.1 notes) | Done | — |
 | Data / env + local split | Done | — |
-| Baseline agent (`agent/baseline/`) + `submissions/submission.zip` | Done | — |
+| Baseline agent (`agent/baseline/`) + `submissions/phase1_baseline/` | Done | — |
 | **Kaggle baseline submission** | Pending | Upload by Nov 1; record score below |
 
 ### Phase 2 subtasks
 
 | Subtask | Status | What's pending |
 |---|---|---|
-| Prompting (`submission_prompting_v1.zip`) | Done | Kaggle score |
-| Retrieval (`submission_retrieval_v1.zip`) | Done | Kaggle score |
-| Multi-agent (`submission_multagent_v1.zip`) | Done | Kaggle score |
+| Prompting (`phase2_prompting_v1/`) | Done | Kaggle score |
+| Retrieval (`phase2_retrieval_v1/`) | Done | Kaggle score |
+| Multi-agent (`phase2_multagent_v1/`) | Done | Kaggle score |
 | Budgets + failed approach doc | Done | — |
 | LoRA scaffold | Done | Optional train later |
 | **Kaggle weekly submissions** | Pending | 1 zip/day; screenshots in `submissions/evidence/` |
@@ -70,7 +70,7 @@
 ## 4. Baseline agent (G.2)
 
 - Minimal design; path `agent/baseline/`  
-- Packaged zip: `submissions/submission.zip`  
+- Packaged zip: `submissions/phase1_baseline/`  
 - **Baseline Kaggle score:** pending submit  
 
 | Run | Date | Score | Notes |
@@ -84,13 +84,13 @@
 Local experiment packages are ready. **Kaggle scores still open.**
 
 ### 5.1 Prompting
-See `experiments/prompting/` · zip `submissions/submission_prompting_v1.zip`
+See `experiments/prompting/` · zip `submissions/phase2_prompting_v1/`
 
 ### 5.2 Retrieval
-See `experiments/retrieval/` · zip `submissions/submission_retrieval_v1.zip`
+See `experiments/retrieval/` · zip `submissions/phase2_retrieval_v1/`
 
 ### 5.3 Tools / multi-agent
-See `experiments/tools/` · zip `submissions/submission_multagent_v1.zip`
+See `experiments/tools/` · zip `submissions/phase2_multagent_v1/`
 
 ### 5.4 LoRA (if used)
 Scaffold only — `experiments/lora/` (no weights yet)

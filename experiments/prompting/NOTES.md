@@ -6,4 +6,4 @@
 
 **Compare on:** same `data/splits/local_split.json` when local harness exists; else Kaggle score vs baseline.
 
-**Package:** `submissions/submission_prompting_v1.zip`
+**Package:** `submissions/phase2_prompting_v1/`

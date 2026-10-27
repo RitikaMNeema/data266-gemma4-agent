@@ -228,5 +228,6 @@ data/processed/*
 *.safetensors
 .DS_Store
 
-!submissions/dist/
-!submissions/dist/**
+
+# Local Kaggle zips (build from submissions/phase*/ folders; do not commit)
+submissions/*.zip

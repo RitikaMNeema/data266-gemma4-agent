@@ -1,33 +1,50 @@
-# How to submit the Phase 1 baseline to Kaggle
+# How to submit to Kaggle (any teammate)
 
-**Anyone on the team can do this.** You do **not** train a model or upload a CSV.  
-This competition scores an **agent zip**, not predictions.
+This competition scores an **agent zip**, not a CSV.  
+**Do not commit zips.** Zip a folder locally, upload, then delete the local zip if you want.
 
-## What to upload
+## Which folder to use
 
-```text
-submissions/submission.zip
-```
+| Phase | Folder (ready to zip) | Upload order | Suggested message |
+|---|---|---|---|
+| **Phase 1** | `submissions/phase1_baseline/` | 1st — by Nov 1 | `Group4 Phase1 baseline` |
+| **Phase 2** | `submissions/phase2_prompting_v1/` | 2nd | `Group4 Phase2 prompting_v1` |
+| **Phase 2** | `submissions/phase2_retrieval_v1/` | 3rd | `Group4 Phase2 retrieval_v1` |
+| **Phase 2** | `submissions/phase2_multagent_v1/` | 4th | `Group4 Phase2 multagent_v1` |
 
-Already contains: `agent.yaml` (root), `prompts/`, `configs/`, `eval_config.yaml`.
+Each folder already has `agent.yaml` at its root (required by Kaggle).
 
-## Steps
+## Zip + upload (example: Phase 1)
 
-### Website
-1. https://www.kaggle.com/competitions/gemma-4-developer-agent  
-2. Accept Rules if prompted  
-3. Submit → upload `submissions/submission.zip`  
-4. Wait for score → screenshot → `submissions/evidence/phase1_baseline.png`  
-5. Log score in `logs/experiments/experiment_log.csv` + README score table  
-6. Update `GROUP_STATUS.md`
-
-### CLI
 ```bash
 git pull
+cd submissions/phase1_baseline
+zip -r ../phase1_baseline.zip . -x '*.gitkeep' -x '.DS_Store'
+cd ../..
+
+# Website: Submit Predictions → upload submissions/phase1_baseline.zip
+# OR CLI:
 python3 -m kaggle competitions submit -c gemma-4-developer-agent \
-  -f submissions/submission.zip \
-  -m "Group4 Phase1 baseline: minimal prompt+tools, no LoRA"
+  -f submissions/phase1_baseline.zip \
+  -m "Group4 Phase1 baseline"
 ```
 
-## Do you need data/raw for this submit?
-**No.** Rebuild zip only if `agent/baseline/` changed.
+Phase 2 same pattern — change the folder name:
+
+```bash
+cd submissions/phase2_prompting_v1
+zip -r ../phase2_prompting_v1.zip . -x '*.gitkeep' -x '.DS_Store'
+```
+
+**1 submit per day.** After the score appears:
+
+1. Screenshot → `submissions/evidence/phase1_baseline.png` (or matching phase2 name)  
+2. Log score in README table + `logs/experiments/experiment_log.csv`  
+3. Update `GROUP_STATUS.md`
+
+## Do you need `data/raw/`?
+**No** — only the folder contents matter.
+
+## Editing configs
+- Develop in `agent/baseline/` or `experiments/…`  
+- Copy changes into the matching `submissions/phase…/` folder before you zip (or edit the submissions folder directly if small).

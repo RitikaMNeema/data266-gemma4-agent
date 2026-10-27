@@ -16,8 +16,8 @@ We build an **autonomous software-engineering agent** on **Gemma 4** with the **
 | Phase | Local work | Status | What's pending |
 |---|---|---|---|
 | **0** Proposal | Abstract + PDFs | 🟢 Done | — |
-| **1** Setup + baseline | Notes, data, split, `agent/baseline/`, `submissions/submission.zip` | 🟢 Local done | **Kaggle baseline submit + score (by Nov 1)** |
-| **2** Experiments | Prompting / retrieval / multi-agent / budgets / LoRA scaffold / failed approach + zips | 🟢 Local done | **Weekly Kaggle submits + scores** |
+| **1** Setup + baseline | Notes, data, split, `agent/baseline/`, `submissions/phase1_baseline/` | 🟢 Local done | **Kaggle baseline submit + score (by Nov 1)** |
+| **2** Experiments | Prompting / retrieval / multi-agent folders + budgets / LoRA scaffold / failed approach | 🟢 Local done | **Weekly Kaggle submits + scores** |
 | **3–5** Merge, report, present | Not started | ⚪ Pending | After Kaggle scores exist |
 
 ### Phase 1 subtasks
@@ -26,19 +26,19 @@ We build an **autonomous software-engineering agent** on **Gemma 4** with the **
 |---|---|---|
 | Competition notes + research | Done | — |
 | Data + 97/32 split | Done | — |
-| Baseline agent + zip | Done | — |
-| **Kaggle baseline upload** | Pending | Accept rules → upload `submissions/submission.zip` → log score |
+| Baseline agent + `submissions/phase1_baseline/` | Done | — |
+| **Kaggle baseline upload** | Pending | Zip that folder → upload → log score |
 
 ### Phase 2 subtasks
 
 | Subtask | Status | What's pending |
 |---|---|---|
-| 2.1 Prompting zip | Done | — |
+| 2.1 `submissions/phase2_prompting_v1/` | Done | — |
 | 2.2 Budgets + failed 8m write-up | Done | — |
-| 2.3 Retrieval zip | Done | — |
-| 2.4 Multi-agent zip | Done | — |
+| 2.3 `submissions/phase2_retrieval_v1/` | Done | — |
+| 2.4 `submissions/phase2_multagent_v1/` | Done | — |
 | 2.5 LoRA scaffold | Done | Weights only if needed later |
-| **2.7 Kaggle weekly uploads** | Pending | prompting → retrieval → multi-agent (1/day) + screenshots |
+| **2.7 Kaggle weekly uploads** | Pending | Zip each phase2 folder (1/day) + screenshots |
 
 Full checkboxes: [`GROUP_STATUS.md`](GROUP_STATUS.md) · Plan: [`PROJECT_PLAN.md`](PROJECT_PLAN.md)
 
@@ -46,50 +46,37 @@ Full checkboxes: [`GROUP_STATUS.md`](GROUP_STATUS.md) · Plan: [`PROJECT_PLAN.md
 
 ## Kaggle — submit + log scores
 
-This competition scores an **agent zip** (not a CSV). Anyone on the team can submit. **1 upload per day.** After Kaggle returns a score, update the repo so everyone sees it.
+Kaggle wants a **zip**, but we **do not commit zips**. Anyone can zip a phase folder and upload. **1 submit per day.**
 
-### Where to go
+Full steps: [`submissions/HOW_TO_SUBMIT_BASELINE.md`](submissions/HOW_TO_SUBMIT_BASELINE.md)
 
-| Step | Action | Link / path |
-|---|---|---|
-| 1 | Open competition | https://www.kaggle.com/competitions/gemma-4-developer-agent |
-| 2 | Accept Rules (required or submit returns 403) | https://www.kaggle.com/competitions/gemma-4-developer-agent/rules |
-| 3 | Join / confirm Kaggle team | Competition → Team |
-| 4 | Submit → upload a zip from the table below | Competition → Submit Predictions (upload zip) |
-| 5 | Wait for score on Submissions page | Competition → Submissions |
-| 6 | Update repo (same day) | fill **Score log** + files in “After you get a score” |
+### Which folder → zip → upload
 
-CLI alternative (same zip path):
+| Order | Phase | Folder | Suggested zip name | Message |
+|---|---|---|---|---|
+| 1 | **Phase 1** (by Nov 1) | `submissions/phase1_baseline/` | `phase1_baseline.zip` | `Group4 Phase1 baseline` |
+| 2 | Phase 2 | `submissions/phase2_prompting_v1/` | `phase2_prompting_v1.zip` | `Group4 Phase2 prompting_v1` |
+| 3 | Phase 2 | `submissions/phase2_retrieval_v1/` | `phase2_retrieval_v1.zip` | `Group4 Phase2 retrieval_v1` |
+| 4 | Phase 2 | `submissions/phase2_multagent_v1/` | `phase2_multagent_v1.zip` | `Group4 Phase2 multagent_v1` |
 
 ```bash
+cd submissions/phase1_baseline
+zip -r ../phase1_baseline.zip . -x '*.gitkeep' -x '.DS_Store'
 python3 -m kaggle competitions submit -c gemma-4-developer-agent \
-  -f submissions/<ZIP_NAME> \
-  -m "<short message from table>"
+  -f ../phase1_baseline.zip -m "Group4 Phase1 baseline"
 ```
 
-Detailed baseline walkthrough: [`submissions/HOW_TO_SUBMIT_BASELINE.md`](submissions/HOW_TO_SUBMIT_BASELINE.md)
-
-### Which zip to upload
-
-All zips live in `submissions/`. Upload **one per day**, in this order unless the team agrees otherwise.
-
-| Order | When | Zip file | What it is | Suggested message |
-|---|---|---|---|---|
-| 1 | **By Nov 1** (baseline) | `submission.zip` | Phase 1 minimal agent | `Group4 Phase1 baseline` |
-| 2 | Phase 2 week | `submission_prompting_v1.zip` | Plan–act–verify prompting | `Group4 Phase2 prompting_v1` |
-| 3 | Phase 2 week | `submission_retrieval_v1.zip` | + graph retrieval tools | `Group4 Phase2 retrieval_v1` |
-| 4 | Phase 2 week | `submission_multagent_v1.zip` | Analyzer + coder | `Group4 Phase2 multagent_v1` |
-
-You do **not** need `data/raw/` on disk just to submit. Rebuild a zip only if the matching `agent/` or `experiments/` source changed.
+Accept rules first: https://www.kaggle.com/competitions/gemma-4-developer-agent/rules  
+No `data/raw/` needed to submit.
 
 ### Score log — fill when Kaggle returns a number
 
-| # | Zip | Who submitted | Date | Kaggle score | Public LB (optional) | Evidence file | Logged in CSV? |
+| # | Folder zipped | Who | Date | Kaggle score | Public LB | Evidence file | Logged in CSV? |
 |---|---|---|---|---|---|---|---|
-| 1 | `submission.zip` | | | | | `submissions/evidence/phase1_baseline.png` | ☐ |
-| 2 | `submission_prompting_v1.zip` | | | | | `submissions/evidence/phase2_prompting_v1.png` | ☐ |
-| 3 | `submission_retrieval_v1.zip` | | | | | `submissions/evidence/phase2_retrieval_v1.png` | ☐ |
-| 4 | `submission_multagent_v1.zip` | | | | | `submissions/evidence/phase2_multagent_v1.png` | ☐ |
+| 1 | `phase1_baseline/` | | | | | `submissions/evidence/phase1_baseline.png` | ☐ |
+| 2 | `phase2_prompting_v1/` | | | | | `submissions/evidence/phase2_prompting_v1.png` | ☐ |
+| 3 | `phase2_retrieval_v1/` | | | | | `submissions/evidence/phase2_retrieval_v1.png` | ☐ |
+| 4 | `phase2_multagent_v1/` | | | | | `submissions/evidence/phase2_multagent_v1.png` | ☐ |
 
 ### After you get a score — update these
 
@@ -98,33 +85,33 @@ You do **not** need `data/raw/` on disk just to submit. Rebuild a zip only if th
 | Score log (this README) | table above | Who / date / score / LB |
 | Experiment CSV | `logs/experiments/experiment_log.csv` | `kaggle_score` column for that `run_id` |
 | Performance over time | `logs/experiments/performance_over_time.md` | Add a row |
-| Screenshot | `submissions/evidence/` | Save Submissions-page PNG when score exists (folder starts empty) |
+| Screenshot | `submissions/evidence/` | Submissions-page PNG |
 | Status checkboxes | `GROUP_STATUS.md` | Mark submit + score items `[x]` |
 
-### Zip layout (what Kaggle expects)
+### What Kaggle expects inside the zip
 
 ```text
-submission.zip
-├── agent.yaml              # REQUIRED at archive root
-├── prompts/
-├── configs/
-├── eval_config.yaml
-├── skills/                 # optional
-├── sub_agents/             # optional
-└── adapters/               # optional LoRA
+agent.yaml              # REQUIRED at archive root
+prompts/
+configs/
+eval_config.yaml
+sub_agents/             # optional (multi-agent)
+adapters/               # optional LoRA
 ```
 
 ### `submissions/` — what to keep
 
 | Path | Keep? | What goes here |
 |---|---|---|
-| `submissions/*.zip` (4 files) | **Yes** | baseline + prompting + retrieval + multi-agent |
-| `submissions/HOW_TO_SUBMIT_BASELINE.md` | **Yes** | How to upload baseline |
-| `submissions/evidence/` | **Yes (folder)** | **Only** Kaggle Submissions-page screenshots after a score exists |
-| `evidence/*.png` (future) | Add when scored | e.g. `phase1_baseline.png`, `phase2_prompting_v1.png`, `best_result.png` |
-| Deferred / blocker notes, calendar, `.gitkeep` | **No** | Removed — do not re-add scratch notes here |
+| `phase1_baseline/` | **Yes** | Phase 1 — zip this for baseline |
+| `phase2_prompting_v1/` | **Yes** | Phase 2 prompting |
+| `phase2_retrieval_v1/` | **Yes** | Phase 2 retrieval |
+| `phase2_multagent_v1/` | **Yes** | Phase 2 analyzer + coder |
+| `HOW_TO_SUBMIT_BASELINE.md` | **Yes** | Zip + upload steps |
+| `evidence/` | **Yes** | Score screenshots only (later) |
+| `*.zip` | **No** | Build locally; do not commit |
 
-Score numbers live in this README’s score table + `logs/experiments/experiment_log.csv`. Screenshots only in `evidence/`.
+Score numbers: README table + `logs/experiments/experiment_log.csv`.
 
 ---
 
@@ -136,7 +123,7 @@ Score numbers live in this README’s score table + `logs/experiments/experiment
 | One notebook (all phases) | [`notebooks/group4_gemma4_agent.ipynb`](notebooks/group4_gemma4_agent.ipynb) |
 | Baseline agent source | `agent/baseline/` |
 | Experiment tracks | `experiments/prompting/` · `retrieval/` · `tools/` · `lora/` |
-| Packaged zips | `submissions/` |
+| Ready-to-zip agents | `submissions/phase1_baseline/` · `phase2_*` |
 | What to keep under `submissions/` | [table above](#submissions--what-to-keep) · [`evidence/README.md`](submissions/evidence/README.md) |
 | Scores / failed approach / comparisons | `logs/experiments/` |
 | Architecture diagram | [`docs/architecture.svg`](docs/architecture.svg) |
@@ -258,8 +245,11 @@ data266-gemma4-agent/
 ├── data/splits/local_split.json
 ├── logs/experiments/         ← CSV + analysis (update after Kaggle score)
 ├── submissions/
-│   ├── *.zip                 ← upload these to Kaggle
-│   ├── evidence/             ← ONLY score screenshots (later)
+│   ├── phase1_baseline/      ← Phase 1 — zip & upload
+│   ├── phase2_prompting_v1/  ← Phase 2
+│   ├── phase2_retrieval_v1/
+│   ├── phase2_multagent_v1/
+│   ├── evidence/             ← score screenshots (later)
 │   └── HOW_TO_SUBMIT_BASELINE.md
 ├── docs/                     ← flat notes, PDFs, architecture.svg
 │   └── proposal/

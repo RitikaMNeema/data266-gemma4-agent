@@ -1,11 +1,13 @@
 # `submissions/evidence/`
 
-**Keep only Kaggle score screenshots** (G.4 / G.6 proof). Folder stays empty until a real score exists.
+**Keep only Kaggle score screenshots** (G.4 / G.6 proof). Empty until a real score exists.
 
 | Keep | Do not keep |
 |---|---|
-| `phase1_baseline.png` (after Nov 1 submit) | Deferred / blocker notes |
-| `phase2_*.png` (after weekly submits) | Submission calendars |
-| `best_result.png` (final / best score) | `.gitkeep` or empty placeholders |
+| `phase1_baseline.png` | Deferred / blocker notes |
+| `phase2_prompting_v1.png` | Calendars / `.gitkeep` |
+| `phase2_retrieval_v1.png` | Committed `.zip` files |
+| `phase2_multagent_v1.png` | |
+| `best_result.png` | |
 
-Also update the [README score log](../../README.md#score-log--fill-when-kaggle-returns-a-number) and `logs/experiments/experiment_log.csv` when you add a screenshot.
+Submit by zipping a phase folder — see [`../HOW_TO_SUBMIT_BASELINE.md`](../HOW_TO_SUBMIT_BASELINE.md).

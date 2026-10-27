@@ -17,7 +17,8 @@ Autonomous agent navigates a Python repo, reasons about a GitHub-style issue, an
 Percentage of issues resolved (PASS/FAIL after patch apply + hidden tests).
 
 ## Submission format
-`submission.zip` with `agent.yaml` at archive root (prompts, configs, optional skills/adapters).
+Zip a folder that has `agent.yaml` at archive root (prompts, configs, optional skills/adapters).  
+Team folders: `submissions/phase1_baseline/`, `submissions/phase2_*` — zip locally before Kaggle upload.
 
 ## Constraints
 - Allowed models only (Gemma 4 QAT variants); one model per submission
@@ -30,4 +31,4 @@ Percentage of issues resolved (PASS/FAIL after patch apply + hidden tests).
 Minimal agent (simple prompt + core tools, no LoRA) packaged by Phase 1; Kaggle upload deferred to end of Phase 1 window (by Nov 1).
 
 ## Team cheat-sheet
-See `technical_details.png` in this folder (task, score, model, submission.zip layout, what wins).
+See `technical_details.png` in this folder (task, score, model, zip layout, what wins).
