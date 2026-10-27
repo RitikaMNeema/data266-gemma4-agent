@@ -38,7 +38,7 @@ Phases live **only** in this status file (timeline). Do **not** create `phase1/`
 | Data | raw / splits | `data/raw/`, `data/splits/` |
 | Agent | version role | `agent/baseline/`, later `agent/final_candidate/` |
 | Experiments | track | `experiments/prompting/` … |
-| Submissions | zip + evidence | `submissions/dist/`, `submissions/evidence/` |
+| Submissions | zip + evidence | `submissions/`, `submissions/evidence/` |
 
 
 ## What each phase must deliver (clear)
@@ -113,13 +113,13 @@ Split across **2 people**. Kaggle submit is **last** in this phase.
 - [x] Sampling config → `agent/baseline/configs/sampling.yaml`
 - [x] Eval budget → `agent/baseline/eval_config.yaml`
 - [x] Notebook `notebooks/group4_gemma4_agent.ipynb`
-- [x] Package `submissions/dist/submission.zip` (`agent.yaml` at zip root)
+- [x] Package `submissions/submission.zip` (`agent.yaml` at zip root)
 - [x] Diff baseline vs Kaggle `sample_submission` (sanity check) → `docs/baseline_vs_sample.md`
 - [ ] (Optional later) Local harness dry-run on 1–3 val tasks — add `evaluation/` only if needed
 
 ### Kaggle — end of Phase 1 (do NOT skip)
 - [ ] Form / join Kaggle team for this competition (course team may exceed Kaggle seat cap — decide who is on the Kaggle team)
-- [ ] Upload `submissions/dist/submission.zip` to Kaggle — **deferred (local zip ready)**
+- [ ] Upload `submissions/submission.zip` to Kaggle — **deferred (local zip ready)**
 - [ ] Wait for score; record **baseline score** (this is the G.6 reference)
 - [ ] Screenshot / export submission evidence → `submissions/evidence/phase1_baseline.*`
 - [ ] Append score to `logs/experiments/experiment_log.csv`
@@ -301,7 +301,7 @@ Path: `reports/report.md`
 
 # Changelog
 
-- 2026-10-26 — Flattened `docs/` (removed `docs/competition/`); removed empty `evaluation/`, `scripts/`, `docs/meetings/`, empty `agent/*` stubs. Kept `submissions/dist/` (zips).
+- 2026-10-26 — Flattened `docs/` (removed `docs/competition/`); removed empty `evaluation/`, `scripts/`, `docs/meetings/`, empty `agent/*` stubs. Kept `submissions/` (zips).
 
 - 2026-10-26 — README rewritten (status, find-what, setup, architecture image+flow); removed member table from README; PROJECT_PLAN aligned to Phase 2 local done.
 
