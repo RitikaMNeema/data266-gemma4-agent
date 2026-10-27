@@ -212,7 +212,7 @@ Folder: `experiments/lora/`
 - [ ] Note class standing within same competition (G.6 Part A) when known
 
 ## 4B — Final report
-Path: `reports/final/`
+Path: `reports/report.md`
 - [ ] Problem + competition summary (reuse G.1 notes)
 - [ ] Data/environment processing
 - [ ] Model/agent design (baseline → final)
@@ -261,7 +261,7 @@ Path: `reports/final/`
 - [x] One-page project proposal
 - [ ] Reproducible code / notebooks / agent configs
 - [ ] Experiment log (baseline, changes, failures, results)
-- [ ] Final report + contribution table
+- [ ] Final report (`reports/report.md`) + contribution table
 - [ ] Kaggle submission history + best-result evidence
 - [ ] Final presentation (+ demo if appropriate)
 - [ ] Individual peer review forms (×8)
@@ -285,6 +285,8 @@ Path: `reports/final/`
 
 
 # Changelog
+
+- 2026-10-26 — Added `reports/report.md` outline stub; removed `reports/final/` subfolder.
 
 - 2026-10-26 — Removed empty `presentation/` folder (slides later if needed). Phase 2 not started yet; review LoRA/RAG/SWE-agent papers first.
 
