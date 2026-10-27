@@ -16,8 +16,8 @@
 |---|---|---|---|
 | G.1 | Competition understanding + setup | 5 | 🟡 Partial |
 | G.2 | Data/env + baseline modeling | 5 | 🟡 Partial |
-| G.3 | Model/agent improvement + experiments | 5 | ⚪ Not started |
-| G.4 | Kaggle submission + performance tracking | 5 | ⚪ Not started |
+| G.3 | Model/agent improvement + experiments | 5 | 🟡 Local done; scores pending Kaggle |
+| G.4 | Kaggle submission + performance tracking | 5 | 🟡 Templates ready; submits deferred |
 | G.5 | Final analysis + presentation | 5 | ⚪ Not started |
 | G.6 | Class ranking + improvement vs baseline | 10 | ⚪ Not started |
 | | **Total** | **35** | |
@@ -59,7 +59,7 @@ Details: [`PROJECT_PLAN.md`](PROJECT_PLAN.md)
 |---|---|---|---|
 | 0 Proposal | submitted | One-page abstract | 🟢 Done |
 | 1 Setup + baseline | Oct 26 – Nov 1 | Env, data, baseline zip, **first Kaggle score** | 🟡 In progress |
-| 2 Parallel experiments | Nov 2 – Nov 15 | 4 tracks + weekly Kaggle submits | ⚪ Pending |
+| 2 Parallel experiments | Nov 2 – Nov 15 | 4 tracks + weekly Kaggle submits | 🟡 Local complete; Kaggle deferred |
 | 3 Merge + error analysis | Nov 16 – Nov 25 | Best combo + failed approach | ⚪ Pending |
 | 4 Final package | Nov 26 – Dec 2 | Final submit + report + contribution table | ⚪ Pending |
 | 5 Present + peer review | Early Dec | Presentation + peer forms | ⚪ Pending |
@@ -206,7 +206,7 @@ Folder: `experiments/lora/`
   - [ ] Failing tests / incomplete fix
   - [ ] Budget / timeout / context overflow
 - [ ] Write analysis → `logs/experiments/error_analysis.md`
-- [ ] **Document ≥1 failed / ineffective approach** (required for full G.3) → `logs/experiments/failed_approach.md`
+- [x] **Document ≥1 failed / ineffective approach** (required for full G.3) → `logs/experiments/failed_approach.md`
 - [ ] Continue Kaggle submits; save evidence
 - [ ] Update performance-over-time chart
 - [ ] Kaggle **entry + team merger deadline: Nov 25** — confirm team finalized on Kaggle
@@ -292,12 +292,14 @@ Path: `reports/report.md`
 
 # Current focus (next 3 actions)
 
-1. Phase 2 **local prep is complete** (prompting, budgets, retrieval, multi-agent, LoRA scaffold).
-2. Kaggle submits remain **off-limits** until the team opens them (still need Phase 1 baseline score by Nov 1 when allowed).
-3. Next timeline work: Phase 3 merge notes / or wait for submit window — see `submissions/PHASE2_LOCAL_PACKAGES.md`.
+1. **Phase 2 local = DONE** from our side (see `submissions/PHASE2_LOCAL_DONE.md`).
+2. When Kaggle opens: follow `submissions/evidence/submission_calendar.md` (baseline first, then weekly zips).
+3. Phase 3 later: merge best scoring zip into one candidate.
 
 
 # Changelog
+
+- 2026-10-26 — Phase 2 fully finished locally (comparison tables, calendar, member arch table, phase2_candidate zip). Only Kaggle submits remain.
 
 - 2026-10-26 — Merged into one notebook `notebooks/group4_gemma4_agent.ipynb` with phase headers; removed 01/02/03.
 
