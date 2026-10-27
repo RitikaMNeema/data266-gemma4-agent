@@ -146,7 +146,7 @@ python3 -m kaggle auth login
 1. `notebooks/01_competition_setup.ipynb` — competition notes, explore `tasks.jsonl`, local split  
 2. `notebooks/02_baseline_agent.ipynb` — inspect baseline, build `submission.zip`, log score  
 
-**End of Phase 1:** upload `submissions/dist/submission.zip` on Kaggle, save evidence under `submissions/evidence/`, record score in `logs/experiments/experiment_log.csv`.
+**Submit baseline (later):** any teammate → [`submissions/HOW_TO_SUBMIT_BASELINE.md`](submissions/HOW_TO_SUBMIT_BASELINE.md) — upload existing `submissions/dist/submission.zip` (no CSV; data/raw not required).
 
 ---
 
