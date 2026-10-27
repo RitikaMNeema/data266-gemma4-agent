@@ -23,10 +23,10 @@ Roles rotate. Phases = timeline. One notebook: `notebooks/group4_gemma4_agent.ip
 |---|---|
 | Competition notes | Done |
 | Data (selective, no snapshots) + 97/32 split | Done |
-| Minimal baseline agent + `submissions/phase1_baseline/` | Done |
+| Minimal baseline agent + `kaggle_submissions/phase1_baseline/` | Done |
 | **Zip folder → Kaggle upload + log score** | **Deferred — do by Nov 1** |
 
-Handoff: [`submissions/HOW_TO_SUBMIT_BASELINE.md`](submissions/HOW_TO_SUBMIT_BASELINE.md) · folder map: [`submissions/README.md`](submissions/README.md)
+Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md) · folder map: [`kaggle_submissions/README.md`](kaggle_submissions/README.md)
 
 **Exit:** first official baseline score on Kaggle (G.6 reference).
 
@@ -38,12 +38,12 @@ Handoff: [`submissions/HOW_TO_SUBMIT_BASELINE.md`](submissions/HOW_TO_SUBMIT_BAS
 
 | # | Work | Folder / files | Local status | Exit criteria |
 |---|---|---|---|---|
-| 2.1 | **Prompting** — localize → reproduce → minimal patch → short verify → `submit_patch` | `submissions/phase2_prompting_v1/` | Done | Zip folder; optional Kaggle submit |
+| 2.1 | **Prompting** — localize → reproduce → minimal patch → short verify → `submit_patch` | `kaggle_submissions/phase2_prompting_v1/` | Done | Zip folder; optional Kaggle submit |
 | 2.2 | **Budgets** — ~5 min/task, ~24–28 tool calls; one knob per run | `experiments/budgets/` → copy into a phase2 folder | Done | No full-run timeout; score logged |
-| 2.3 | **Retrieval** — graph tools + prompt how to use them | `submissions/phase2_retrieval_v1/` | Done | Compared vs prompting-only |
-| 2.4 | **Tools / sub-agent** — analyzer (read-only) + coder | `submissions/phase2_multagent_v1/` | Done | Second strategy for G.3 |
+| 2.3 | **Retrieval** — graph tools + prompt how to use them | `kaggle_submissions/phase2_retrieval_v1/` | Done | Compared vs prompting-only |
+| 2.4 | **Tools / sub-agent** — analyzer (read-only) + coder | `kaggle_submissions/phase2_multagent_v1/` | Done | Second strategy for G.3 |
 | 2.5 | **LoRA last** (optional) | `experiments/lora/` | Scaffold only | Optional adapters later |
-| 2.6 | **Course hygiene** — weekly Kaggle submits; member architectures; experiment log | `logs/experiments/`, README score table, `submissions/evidence/` screenshots | Templates ready | Log + screenshots after submits |
+| 2.6 | **Course hygiene** — weekly Kaggle submits; member architectures; experiment log | `logs/experiments/`, README score table, `kaggle_submissions/evidence/` screenshots | Templates ready | Log + screenshots after submits |
 
 ### What NOT to do in Phase 2
 
@@ -75,9 +75,9 @@ After Kaggle scores: promote the best of prompting / retrieval / multi-agent int
 | Must do | Exit criteria |
 |---|---|
 | Final tune + submit before Dec 2 | Best folder zipped + uploaded; ≤2 final picks if allowed |
-| Record best score vs Phase 1 baseline | Evidence in `submissions/evidence/` |
+| Record best score vs Phase 1 baseline | Evidence in `kaggle_submissions/evidence/` |
 | **Fill** [`reports/report.md`](reports/report.md) | Methods, results, contribution table, lessons |
-| Reproducibility (how to zip phase folders) | Documented in `submissions/HOW_TO_SUBMIT_BASELINE.md` / README |
+| Reproducibility (how to zip phase folders) | Documented in `kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md` / README |
 
 **Exit:** final Kaggle result + completed report markdown (export PDF if course requires).
 

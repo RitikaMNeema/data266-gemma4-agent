@@ -16,4 +16,4 @@ Competition / forum evidence: ~12h across ~120 hidden tasks ⇒ ~5–6 min/task.
 ## Status
 Documented from research + public competitor notes **before** burning a Kaggle daily submit on it. If the team later confirms via one controlled submit, append the score here.
 
-Do **not** copy `eval_8m_32.yaml` into `submissions/phase2_*` as the default `eval_config.yaml` for a primary upload.
+Do **not** copy `eval_8m_32.yaml` into `kaggle_submissions/phase2_*` as the default `eval_config.yaml` for a primary upload.

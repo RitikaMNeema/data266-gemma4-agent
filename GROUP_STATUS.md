@@ -44,7 +44,7 @@ Legend: 🟢 Done · 🟡 Partial · ⚪ Not started
 | 1.1 Competition understanding | Notes, constraints, metric, zip format | 🟢 Done | Optional: re-read live Kaggle pages |
 | 1.2 Environment + data | Auth, selective download (~880MB), explore 129 tasks | 🟢 Done | — |
 | 1.3 Local split | `local_split.json` 97/32 seed 42 | 🟢 Done | — |
-| 1.4 Baseline agent | `agent/baseline/` + package `submissions/phase1_baseline/` | 🟢 Done | — |
+| 1.4 Baseline agent | `agent/baseline/` + package `kaggle_submissions/phase1_baseline/` | 🟢 Done | — |
 | 1.5 **Kaggle baseline** | Accept rules → upload `phase1_baseline/` (zip locally) → wait for score → log + screenshot | ⚪ Pending | **Do by Nov 1** — see [README Kaggle](README.md#kaggle--submit--log-scores) |
 
 ### Phase 2 — tasks
@@ -57,7 +57,7 @@ Legend: 🟢 Done · 🟡 Partial · ⚪ Not started
 | 2.4 Multi-agent | Analyzer + coder + `phase2_multagent_v1/` | 🟢 Done | — |
 | 2.5 LoRA | Scaffold only (no weights) | 🟢 Done (scaffold) | Train later only if needed |
 | 2.6 Docs / logs | Failed approach, strategy comparison, notebook Phase 2 sections | 🟢 Done | — |
-| 2.7 **Kaggle weekly submits** | Zip `phase2_*` folders → upload (1/day); fill score log | ⚪ Pending | Scores + screenshots in `submissions/evidence/` |
+| 2.7 **Kaggle weekly submits** | Zip `phase2_*` folders → upload (1/day); fill score log | ⚪ Pending | Scores + screenshots in `kaggle_submissions/evidence/` |
 
 Details / checkboxes below · Plan: [`PROJECT_PLAN.md`](PROJECT_PLAN.md)
 
@@ -73,9 +73,9 @@ Phases live **only** in this status file (timeline). Do **not** create `phase1/`
 | Reference docs | notes / PDFs / diagram | `reference_docs/` |
 | Data | raw / splits | `data/raw/`, `data/splits/` |
 | Agent | version role | `agent/baseline/` |
-| Phase 2 agents | submit folders | `submissions/phase2_*/` |
+| Phase 2 agents | submit folders | `kaggle_submissions/phase2_*/` |
 | Extras | budgets / LoRA | `experiments/budgets/`, `experiments/lora/` |
-| Submissions | zips + evidence | `submissions/phase*/`, `submissions/evidence/` |
+| Kaggle submissions | phase folders + evidence | `kaggle_submissions/phase*/`, `kaggle_submissions/evidence/` |
 
 ---
 
@@ -128,15 +128,15 @@ Split across **2 people**. Kaggle submit is **last** in this phase.
 - [x] Sampling config → `agent/baseline/configs/sampling.yaml`
 - [x] Eval budget → `agent/baseline/eval_config.yaml`
 - [x] Notebook `notebooks/group4_gemma4_agent.ipynb`
-- [x] Package `submissions/phase1_baseline/` (`agent.yaml` at zip root)
+- [x] Package `kaggle_submissions/phase1_baseline/` (`agent.yaml` at zip root)
 - [x] Diff baseline vs Kaggle `sample_submission` (sanity check) → `reference_docs/baseline_vs_sample.md`
 - [ ] (Optional later) Local harness dry-run on 1–3 val tasks — add `evaluation/` only if needed
 
 ### Kaggle — end of Phase 1 (do NOT skip)
 - [ ] Form / join Kaggle team for this competition (course team may exceed Kaggle seat cap — decide who is on the Kaggle team)
-- [ ] Zip `submissions/phase1_baseline/` → upload to Kaggle — **pending**
+- [ ] Zip `kaggle_submissions/phase1_baseline/` → upload to Kaggle — **pending**
 - [ ] Wait for score; record **baseline score** (this is the G.6 reference)
-- [ ] Screenshot / export submission evidence → `submissions/evidence/phase1_baseline.*`
+- [ ] Screenshot / export submission evidence → `kaggle_submissions/evidence/phase1_baseline.*`
 - [ ] Append score to `logs/experiments/experiment_log.csv`
 - [ ] Note public LB position (optional) for later G.6
 
@@ -158,7 +158,7 @@ Every member must still build **2–3 agent architectures** and get work toward 
 - [ ] Weekly sync: what improved / what failed
 
 ## 2B — Track: Prompting (plan–act–verify)
-Folder: `submissions/phase2_prompting_v1/` (edit here; zip to submit)
+Folder: `kaggle_submissions/phase2_prompting_v1/` (edit here; zip to submit)
 - [x] Hypothesis / NOTES written
 - [x] Updated prompts + agent.yaml
 - [ ] Local eval on val split (optional harness)
@@ -166,7 +166,7 @@ Folder: `submissions/phase2_prompting_v1/` (edit here; zip to submit)
 - [ ] Kaggle submit when open
 
 ## 2C — Track: Retrieval (code graphs + embeddings)
-Folder: `submissions/phase2_retrieval_v1/`
+Folder: `kaggle_submissions/phase2_retrieval_v1/`
 - [x] Hypothesis / NOTES written
 - [x] Graph tools wired in agent.yaml + prompt
 - [ ] Local eval on val split (optional harness)
@@ -174,7 +174,7 @@ Folder: `submissions/phase2_retrieval_v1/`
 - [ ] Kaggle submit when open
 
 ## 2D — Track: Tools / multi-agent
-Folder: `submissions/phase2_multagent_v1/`
+Folder: `kaggle_submissions/phase2_multagent_v1/`
 - [x] Hypothesis / NOTES written
 - [x] Read-only analyzer + coder
 - [ ] Local eval on val split (optional harness)
@@ -186,11 +186,11 @@ Folder: `experiments/lora/` (not a submit package yet)
 - [x] Scaffold NOTES + stub
 - [ ] Confirm LoRA still allowed under current rules
 - [ ] Train PEFT adapter when prompting/tools plateau
-- [ ] Package into a submissions folder + zip if used
+- [ ] Package into a kaggle_submissions/phase* folder + zip if used
 
 ## 2F — Kaggle during Phase 2
 - [ ] Submit at least **weekly** (max 1/day — plan who submits which day)
-- [ ] After scores: save screenshots → `submissions/evidence/` (create files when needed)
+- [ ] After scores: save screenshots → `kaggle_submissions/evidence/` (create files when needed)
 - [ ] Evidence saved for each meaningful submit
 - [ ] Each member: record 2–3 architectures they personally built (for contribution table)
 
@@ -234,7 +234,7 @@ Folder: `experiments/lora/` (not a submit package yet)
 - [ ] Package final best agent folder → zip → upload
 - [ ] Submit before **Dec 2, 2026 23:59 UTC**
 - [ ] Select final submission(s) on Kaggle (if competition allows 2 picks)
-- [ ] Record **best score by course cutoff** + evidence → `submissions/evidence/best_result.*`
+- [ ] Record **best score by course cutoff** + evidence → `kaggle_submissions/evidence/best_result.*`
 - [ ] Record improvement vs Phase 1 baseline (absolute + %) for G.6 Part B
 - [ ] Note class standing within same competition (G.6 Part A) when known
 
@@ -277,7 +277,7 @@ Path: `reports/report.md`
 - [ ] Team created / seats decided
 - [ ] Baseline submit + score (Phase 1 end)
 - [ ] Regular submits (Phase 2–4), not only at the end
-- [ ] Submission evidence folder kept current (`submissions/evidence/`)
+- [ ] Submission evidence folder kept current (`kaggle_submissions/evidence/`)
 - [ ] Experiment log has every meaningful run
 - [ ] Performance-over-time table/chart for G.4
 - [ ] Best score + baseline delta documented for G.6
@@ -306,8 +306,8 @@ Path: `reports/report.md`
 
 # Current focus (next 3 actions)
 
-1. **Kaggle baseline:** zip `submissions/phase1_baseline/` → upload by Nov 1 → fill score log ([HOW_TO](submissions/HOW_TO_SUBMIT_BASELINE.md)).
-2. **Weekly Phase 2 submits:** zip `phase2_prompting_v1/` → `phase2_retrieval_v1/` → `phase2_multagent_v1/` (1/day); screenshots → `submissions/evidence/`.
+1. **Kaggle baseline:** zip `kaggle_submissions/phase1_baseline/` → upload by Nov 1 → fill score log ([HOW_TO](kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md)).
+2. **Weekly Phase 2 submits:** zip `phase2_prompting_v1/` → `phase2_retrieval_v1/` → `phase2_multagent_v1/` (1/day); screenshots → `kaggle_submissions/evidence/`.
 3. **Phase 3 later:** pick best scoring folder; merge into one candidate.
 
 **Onboarding:** [README — Team setup](README.md#team-setup-clone--run) · [Kaggle submit + score log](README.md#kaggle--submit--log-scores)
@@ -315,13 +315,15 @@ Path: `reports/report.md`
 
 # Changelog
 
-- 2026-10-26 — Deduped `experiments/`: removed prompting/retrieval/tools copies; agents live only in `submissions/phase2_*`. Kept `experiments/budgets` + `lora`.
+- 2026-10-26 — Renamed `submissions/` → `kaggle_submissions/`; updated README + GROUP_STATUS + links.
 
-- 2026-10-26 — Synced all .md docs to phase-folder submit model (`submissions/README.md`, NOTES, report, plan, logs).
+- 2026-10-26 — Deduped `experiments/`: removed prompting/retrieval/tools copies; agents live only in `kaggle_submissions/phase2_*`. Kept `experiments/budgets` + `lora`.
+
+- 2026-10-26 — Synced all .md docs to phase-folder submit model (`kaggle_submissions/README.md`, NOTES, report, plan, logs).
 
 - 2026-10-26 — Submissions are phase folders (`phase1_baseline/`, `phase2_*`); zip locally for Kaggle; no committed zips.
 
-- 2026-10-26 — Trimmed submissions/: kept 4 zips + HOW_TO + evidence; removed candidate zip and PHASE2_LOCAL_*.md duplicates.
+- 2026-10-26 — Trimmed kaggle_submissions/: kept 4 zips + HOW_TO + evidence; removed candidate zip and PHASE2_LOCAL_*.md duplicates.
 
 - 2026-10-26 — Status tables: Status + What's pending; Phase 1/2 task+subtask rows; Kaggle called out as only open subtask for P1/P2. Synced README + report.
 

@@ -4,7 +4,7 @@
 **Team:** Group 4  
 **Competition:** [Gemma 4 Developer Agent](https://www.kaggle.com/competitions/gemma-4-developer-agent)  
 
-**Pointers:** overview + architecture → [`README.md`](../README.md) · live checklist → [`GROUP_STATUS.md`](../GROUP_STATUS.md) · plan → [`PROJECT_PLAN.md`](../PROJECT_PLAN.md) · submit folders → [`../submissions/README.md`](../submissions/README.md)
+**Pointers:** overview + architecture → [`README.md`](../README.md) · live checklist → [`GROUP_STATUS.md`](../GROUP_STATUS.md) · plan → [`PROJECT_PLAN.md`](../PROJECT_PLAN.md) · submit folders → [`../kaggle_submissions/README.md`](../kaggle_submissions/README.md)
 
 ---
 
@@ -12,7 +12,7 @@
 
 | Phase | Local work | Status | What's pending |
 |---|---|---|---|
-| **1** Setup + baseline | Notes, data, split, `submissions/phase1_baseline/` | 🟢 Local done | **Zip folder → Kaggle baseline submit + score** |
+| **1** Setup + baseline | Notes, data, split, `kaggle_submissions/phase1_baseline/` | 🟢 Local done | **Zip folder → Kaggle baseline submit + score** |
 | **2** Experiments | Prompting / retrieval / multi-agent folders + budgets / LoRA scaffold / failed approach | 🟢 Local done | **Weekly Kaggle submits + scores** |
 | **3** Merge + analysis | Not started | ⚪ Later | Pick best scorer after LB numbers |
 | **4** Final report body | This outline | ⚪ Later | Methods/results after scores; contribution table |
@@ -24,19 +24,19 @@
 |---|---|---|
 | Competition understanding (G.1 notes) | Done | — |
 | Data / env + local split | Done | — |
-| Baseline agent (`agent/baseline/` → `submissions/phase1_baseline/`) | Done | — |
+| Baseline agent (`agent/baseline/` → `kaggle_submissions/phase1_baseline/`) | Done | — |
 | **Kaggle baseline submission** | Pending | Zip `phase1_baseline/` by Nov 1; record score below |
 
 ### Phase 2 subtasks
 
 | Subtask | Status | What's pending |
 |---|---|---|
-| Prompting (`submissions/phase2_prompting_v1/`) | Done | Zip + Kaggle score |
-| Retrieval (`submissions/phase2_retrieval_v1/`) | Done | Zip + Kaggle score |
-| Multi-agent (`submissions/phase2_multagent_v1/`) | Done | Zip + Kaggle score |
+| Prompting (`kaggle_submissions/phase2_prompting_v1/`) | Done | Zip + Kaggle score |
+| Retrieval (`kaggle_submissions/phase2_retrieval_v1/`) | Done | Zip + Kaggle score |
+| Multi-agent (`kaggle_submissions/phase2_multagent_v1/`) | Done | Zip + Kaggle score |
 | Budgets + failed approach doc | Done | — |
 | LoRA scaffold | Done | Optional train later |
-| **Kaggle weekly submissions** | Pending | 1 folder/day zipped; screenshots in `submissions/evidence/` |
+| **Kaggle weekly submissions** | Pending | 1 folder/day zipped; screenshots in `kaggle_submissions/evidence/` |
 
 ---
 
@@ -70,7 +70,7 @@
 ## 4. Baseline agent (G.2)
 
 - Dev source: `agent/baseline/`  
-- Submit folder: `submissions/phase1_baseline/` (zip locally for Kaggle)  
+- Submit folder: `kaggle_submissions/phase1_baseline/` (zip locally for Kaggle)  
 - **Baseline Kaggle score:** pending submit  
 
 | Run | Date | Score | Notes |
@@ -84,13 +84,13 @@
 Local experiment packages are ready as **folders**. **Kaggle scores still open.**
 
 ### 5.1 Prompting
-Edit/submit: `submissions/phase2_prompting_v1/`
+Edit/submit: `kaggle_submissions/phase2_prompting_v1/`
 
 ### 5.2 Retrieval
-Edit/submit: `submissions/phase2_retrieval_v1/`
+Edit/submit: `kaggle_submissions/phase2_retrieval_v1/`
 
 ### 5.3 Tools / multi-agent
-Edit/submit: `submissions/phase2_multagent_v1/`
+Edit/submit: `kaggle_submissions/phase2_multagent_v1/`
 
 ### 5.4 LoRA (if used)
 Scaffold only — `experiments/lora/` (no weights yet)
@@ -111,7 +111,7 @@ See `logs/experiments/failed_approach.md` (8-minute budget)
 | | phase2_retrieval_v1 | *pending* | |
 | | phase2_multagent_v1 | *pending* | |
 
-Source: `logs/experiments/experiment_log.csv` · screenshots: `submissions/evidence/`
+Source: `logs/experiments/experiment_log.csv` · screenshots: `kaggle_submissions/evidence/`
 
 ---
 

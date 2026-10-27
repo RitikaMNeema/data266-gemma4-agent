@@ -83,7 +83,7 @@ Competition cheat-sheet: [`reference_docs/technical_details.png`](reference_docs
 
 | Phase | Implements |
 |---|---|
-| **1** | Coder + core tools + simple prompt → `submissions/phase1_baseline/` |
+| **1** | Coder + core tools + simple prompt → `kaggle_submissions/phase1_baseline/` |
 | **2.1** | Plan–act–verify prompts → `phase2_prompting_v1/` |
 | **2.2** | Budget variants (~5 min band; avoid 8 min) |
 | **2.3** | Graph retrieval → `phase2_retrieval_v1/` |
@@ -100,9 +100,9 @@ Local split: **97 train / 32 val**, seed 42 → [`data/splits/local_split.json`]
 | Topic | Truth |
 |---|---|
 | What Kaggle scores | A **zip** of agent configs — **not** predictions / CSV |
-| What we keep in git | **Folders** under `submissions/phase*/` — **do not commit `.zip` files** |
+| What we keep in git | **Folders** under `kaggle_submissions/phase*/` — **do not commit `.zip` files** |
 | Phase 1 vs Phase 2 | Folder name starts with `phase1_` or `phase2_` |
-| Where to edit agents | **`submissions/phase*/`** (source of truth). `experiments/` = budgets + LoRA extras only |
+| Where to edit agents | **`kaggle_submissions/phase*/`** (source of truth). `experiments/` = budgets + LoRA extras only |
 | Do I need `data/raw/` to submit? | **No** — only to explore tasks / build a local harness |
 | Snapshots (~21 GB) | **Skip** for Phase 1–2; selective download ~880MB is enough |
 | 1 submit / day | Plan who uploads which folder which day |
@@ -160,7 +160,7 @@ Skip `snapshots/`. Not required for zip/upload.
 | Step | What to do |
 |---|---|
 | 1 | `git pull` · activate `.venv` |
-| 2 | Edit agent under `submissions/phase1_baseline/` or `submissions/phase2_*/` |
+| 2 | Edit agent under `kaggle_submissions/phase1_baseline/` or `kaggle_submissions/phase2_*/` |
 | 3 | Optional: try a budget yaml from `experiments/budgets/` |
 | 4 | Log the change in `logs/experiments/experiment_log.csv` |
 | 5 | When ready: **zip folder → Kaggle submit** (next section) |
@@ -169,27 +169,27 @@ Skip `snapshots/`. Not required for zip/upload.
 
 ## 3.0 Zip and submit to Kaggle
 
-**Anyone on the team can do this.** Full detail: [`submissions/HOW_TO_SUBMIT_BASELINE.md`](submissions/HOW_TO_SUBMIT_BASELINE.md)
+**Anyone on the team can do this.** Full detail: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md)
 
 ### 3.1 Which folder
 
 | Order | When | Folder | Suggested message |
 |---|---|---|---|
-| 1 | **By Nov 1** | `submissions/phase1_baseline/` | `Group4 Phase1 baseline` |
-| 2 | Phase 2 week | `submissions/phase2_prompting_v1/` | `Group4 Phase2 prompting_v1` |
-| 3 | Phase 2 week | `submissions/phase2_retrieval_v1/` | `Group4 Phase2 retrieval_v1` |
-| 4 | Phase 2 week | `submissions/phase2_multagent_v1/` | `Group4 Phase2 multagent_v1` |
+| 1 | **By Nov 1** | `kaggle_submissions/phase1_baseline/` | `Group4 Phase1 baseline` |
+| 2 | Phase 2 week | `kaggle_submissions/phase2_prompting_v1/` | `Group4 Phase2 prompting_v1` |
+| 3 | Phase 2 week | `kaggle_submissions/phase2_retrieval_v1/` | `Group4 Phase2 retrieval_v1` |
+| 4 | Phase 2 week | `kaggle_submissions/phase2_multagent_v1/` | `Group4 Phase2 multagent_v1` |
 
 ### 3.2 Exact commands (Phase 1 example)
 
 ```bash
 git pull
-cd submissions/phase1_baseline
-zip -r ../phase1_baseline.zip . -x '*.gitkeep' -x '.DS_Store'
+cd kaggle_submissions/phase1_baseline
+zip -r ../phase1_baseline.zip . -x '*.gitkeep' -x '.DS_Store' -x 'NOTES.md'
 cd ../..
 
 python3 -m kaggle competitions submit -c gemma-4-developer-agent \
-  -f submissions/phase1_baseline.zip \
+  -f kaggle_submissions/phase1_baseline.zip \
   -m "Group4 Phase1 baseline"
 ```
 
@@ -197,7 +197,7 @@ Or upload `phase1_baseline.zip` on the competition **Submit** page.
 
 ### 3.3 After Kaggle returns a score
 
-1. Screenshot → `submissions/evidence/phase1_baseline.png` (or matching phase2 name)  
+1. Screenshot → `kaggle_submissions/evidence/phase1_baseline.png` (or matching phase2 name)  
 2. Fill score in README table below + `logs/experiments/experiment_log.csv`  
 3. Tick items in [`GROUP_STATUS.md`](GROUP_STATUS.md)
 
@@ -233,7 +233,7 @@ adapters/               # optional LoRA
 | 3 Merge + analysis | — | 🔜 Nov 16–25 | After scores exist |
 | 4–5 Report + present | Outline only | 🔜 Later | Fill `reports/report.md` |
 
-Folder map: [`submissions/README.md`](submissions/README.md)
+Folder map: [`kaggle_submissions/README.md`](kaggle_submissions/README.md)
 
 ---
 
@@ -248,7 +248,7 @@ data266-gemma4-agent/
 ├── agent/baseline/              ← Phase 1 source
 ├── experiments/                 ← budgets/ + lora/ only (no duplicate agents)
 ├── notebooks/group4_gemma4_agent.ipynb
-├── submissions/
+├── kaggle_submissions/
 │   ├── phase1_baseline/         ← Phase 1 — zip & upload
 │   ├── phase2_prompting_v1/
 │   ├── phase2_retrieval_v1/
@@ -284,9 +284,9 @@ data266-gemma4-agent/
 | Problem | Fix |
 |---|---|
 | Submit returns **403** / Forbidden | Accept competition **Rules** in browser; re-login `kaggle auth login` |
-| “Where is the zip?” | There is none in git — zip a `submissions/phase*/` folder locally (§3.2) |
+| “Where is the zip?” | There is none in git — zip a `kaggle_submissions/phase*/` folder locally (§3.2) |
 | Huge download | Skip `snapshots/`; use selective / notebook download (~880MB) |
-| Unsure what to edit | Phase folders under `submissions/`; extras only in `experiments/budgets` + `experiments/lora` |
+| Unsure what to edit | Phase folders under `kaggle_submissions/`; extras only in `experiments/budgets` + `experiments/lora` |
 | Score not recorded for course | Screenshot + CSV + `GROUP_STATUS.md` the same day |
 
 ---
@@ -300,8 +300,8 @@ data266-gemma4-agent/
 | Competition notes | [`reference_docs/competition_notes.md`](reference_docs/competition_notes.md) |
 | Architecture diagram | [`reference_docs/architecture.svg`](reference_docs/architecture.svg) |
 | Phase 2 research | [`reference_docs/phase2_research_brief.md`](reference_docs/phase2_research_brief.md) |
-| Submit folders | [`submissions/README.md`](submissions/README.md) |
-| How to zip + upload | [`submissions/HOW_TO_SUBMIT_BASELINE.md`](submissions/HOW_TO_SUBMIT_BASELINE.md) |
+| Submit folders | [`kaggle_submissions/README.md`](kaggle_submissions/README.md) |
+| How to zip + upload | [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md) |
 | Master status | [`GROUP_STATUS.md`](GROUP_STATUS.md) |
 | Final report | [`reports/report.md`](reports/report.md) |
 

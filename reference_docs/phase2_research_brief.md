@@ -45,5 +45,5 @@ Every member still needs 2–3 architectures. Rotate who owns each experiment; l
 - Classic doc RAG / diffusion / prompt-injection papers (Lab set) for this competition
 
 ## Where packages live now
-Ready-to-zip folders: `submissions/phase1_baseline/`, `submissions/phase2_prompting_v1/`, `phase2_retrieval_v1/`, `phase2_multagent_v1/`.  
-Zip locally for Kaggle — see `submissions/HOW_TO_SUBMIT_BASELINE.md` (do not commit `.zip` files).
+Ready-to-zip folders: `kaggle_submissions/phase1_baseline/`, `kaggle_submissions/phase2_prompting_v1/`, `phase2_retrieval_v1/`, `phase2_multagent_v1/`.  
+Zip locally for Kaggle — see `kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md` (do not commit `.zip` files).

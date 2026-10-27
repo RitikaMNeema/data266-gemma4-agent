@@ -18,7 +18,7 @@ Percentage of issues resolved (PASS/FAIL after patch apply + hidden tests).
 
 ## Submission format
 Zip a folder that has `agent.yaml` at archive root (prompts, configs, optional skills/adapters).  
-Team folders: `submissions/phase1_baseline/`, `submissions/phase2_*` — zip locally before Kaggle upload.
+Team folders: `kaggle_submissions/phase1_baseline/`, `kaggle_submissions/phase2_*` — zip locally before Kaggle upload.
 
 ## Constraints
 - Allowed models only (Gemma 4 QAT variants); one model per submission
