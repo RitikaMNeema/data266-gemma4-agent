@@ -11,20 +11,36 @@ We build an **autonomous software-engineering agent** on **Gemma 4** with the **
 
 ---
 
-## Status — what is done
+## Status — Phase 1 & 2 local done; Kaggle pending
 
-| Deliverable | Status | Where |
+| Phase | Local work | Status | What's pending |
+|---|---|---|---|
+| **0** Proposal | Abstract + PDFs | 🟢 Done | — |
+| **1** Setup + baseline | Notes, data, split, `agent/baseline/`, `submissions/submission.zip` | 🟢 Local done | **Kaggle baseline submit + score (by Nov 1)** |
+| **2** Experiments | Prompting / retrieval / multi-agent / budgets / LoRA scaffold / failed approach + zips | 🟢 Local done | **Weekly Kaggle submits + scores** |
+| **3–5** Merge, report, present | Not started | ⚪ Pending | After Kaggle scores exist |
+
+### Phase 1 subtasks
+
+| Subtask | Status | What's pending |
 |---|---|---|
-| Proposal | Done | `docs/proposal/` |
-| Competition notes + research brief | Done | `docs/` |
-| Local data (selective ~880MB) + 97/32 split | Done | `data/splits/local_split.json` · `data/raw/` (gitignored) |
-| Phase 1–2 agents + packaged zips | Done | `agent/` · `experiments/` · see [Kaggle](#kaggle--submit--log-scores) |
-| **Kaggle scores** | **None yet — baseline by Nov 1** | table below |
-| Experiment logs + failed approach | Done | `logs/experiments/` |
-| Final report body | Outline only | [`reports/report.md`](reports/report.md) |
-| Phases 3–5 | Not started | [`GROUP_STATUS.md`](GROUP_STATUS.md) |
+| Competition notes + research | Done | — |
+| Data + 97/32 split | Done | — |
+| Baseline agent + zip | Done | — |
+| **Kaggle baseline upload** | Pending | Accept rules → upload `submissions/submission.zip` → log score |
 
-Live checkboxes: [`GROUP_STATUS.md`](GROUP_STATUS.md) · Phase plan: [`PROJECT_PLAN.md`](PROJECT_PLAN.md)
+### Phase 2 subtasks
+
+| Subtask | Status | What's pending |
+|---|---|---|
+| 2.1 Prompting zip | Done | — |
+| 2.2 Budgets + failed 8m write-up | Done | — |
+| 2.3 Retrieval zip | Done | — |
+| 2.4 Multi-agent zip | Done | — |
+| 2.5 LoRA scaffold | Done | Weights only if needed later |
+| **2.7 Kaggle weekly uploads** | Pending | prompting → retrieval → multi-agent (1/day) + screenshots |
+
+Full checkboxes: [`GROUP_STATUS.md`](GROUP_STATUS.md) · Plan: [`PROJECT_PLAN.md`](PROJECT_PLAN.md)
 
 ---
 
@@ -257,14 +273,14 @@ data266-gemma4-agent/
 
 ## Timeline
 
-| Phase | Window | Deliverable | Status |
-|---|---|---|---|
-| 0 Proposal | — | Abstract | Done |
-| 1 Setup + baseline | Oct 26 – Nov 1 | Baseline zip + **first Kaggle score** | Local done; score pending |
-| 2 Experiments | Nov 2 – Nov 15 | ≥2 strategies; weekly submits | Local done; Kaggle deferred |
-| 3 Merge + analysis | Nov 16 – Nov 25 | Best combo; failed approach | Pending |
-| 4 Final package | Nov 26 – Dec 2 | Final submit; fill `reports/report.md` | Pending |
-| 5 Presentation | Early Dec | Slides + peer reviews | Pending |
+| Phase | Window | Deliverable | Status | What's pending |
+|---|---|---|---|---|
+| 0 Proposal | — | Abstract | Done | — |
+| 1 Setup + baseline | Oct 26 – Nov 1 | Baseline zip + first Kaggle score | Local done | **Kaggle baseline submit** |
+| 2 Experiments | Nov 2 – Nov 15 | ≥2 strategies; weekly submits | Local done | **Weekly Kaggle submits** |
+| 3 Merge + analysis | Nov 16 – Nov 25 | Best combo; failed approach | Pending | After scores |
+| 4 Final package | Nov 26 – Dec 2 | Final submit; fill `reports/report.md` | Pending | After merge |
+| 5 Presentation | Early Dec | Slides + peer reviews | Pending | — |
 
 ---
 

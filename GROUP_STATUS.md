@@ -12,20 +12,56 @@
 
 ## Scoreboard (course rubric)
 
-| ID | Component | Marks | Status |
-|---|---|---|---|
-| G.1 | Competition understanding + setup | 5 | 🟡 Partial |
-| G.2 | Data/env + baseline modeling | 5 | 🟡 Partial |
-| G.3 | Model/agent improvement + experiments | 5 | 🟡 Local done; scores pending Kaggle |
-| G.4 | Kaggle submission + performance tracking | 5 | 🟡 Templates ready; submits deferred |
-| G.5 | Final analysis + presentation | 5 | ⚪ Not started |
-| G.6 | Class ranking + improvement vs baseline | 10 | ⚪ Not started |
-| | **Total** | **35** | |
+| ID | Component | Marks | Status | What's pending |
+|---|---|---|---|---|
+| G.1 | Competition understanding + setup | 5 | 🟡 Almost done | Re-check live Kaggle Overview/Rules before first submit |
+| G.2 | Data/env + baseline modeling | 5 | 🟡 Local done | **Kaggle baseline submit + score** (by Nov 1) |
+| G.3 | Model/agent improvement + experiments | 5 | 🟡 Local done | Kaggle scores for ≥2 strategies; member architecture claims |
+| G.4 | Kaggle submission + performance tracking | 5 | 🟡 Not started on LB | All weekly submits + score log + screenshots |
+| G.5 | Final analysis + presentation | 5 | ⚪ Not started | Fill `reports/report.md` + slides (Phase 4–5) |
+| G.6 | Class ranking + improvement vs baseline | 10 | ⚪ Not started | Needs baseline + best Kaggle scores |
+| | **Total** | **35** | | |
 
 Legend: 🟢 Done · 🟡 Partial · ⚪ Not started
 
 ---
 
+## Phase status (tasks + pending)
+
+| Phase | Window | Local work | Status | What's pending |
+|---|---|---|---|---|
+| **0** Proposal | submitted | Abstract + PDFs archived | 🟢 Done | — |
+| **1** Setup + baseline | Oct 26 – Nov 1 | Notes, data, split, baseline agent + zip | 🟡 Local done | **Kaggle baseline submission + score** |
+| **2** Experiments | Nov 2 – Nov 15 | Prompting, budgets, retrieval, multi-agent, LoRA scaffold, failed approach, zips | 🟡 Local done | **Weekly Kaggle submissions + scores** |
+| **3** Merge + analysis | Nov 16 – Nov 25 | Candidate zip staged | ⚪ Not started | Pick best scorer; error analysis; team merger |
+| **4** Final package | Nov 26 – Dec 2 | Report outline only | ⚪ Not started | Final submit; fill report |
+| **5** Present + peer review | Early Dec | — | ⚪ Not started | Slides + peer forms |
+
+### Phase 1 — tasks
+
+| Task | Subtasks | Status | What's pending |
+|---|---|---|---|
+| 1.1 Competition understanding | Notes, constraints, metric, zip format | 🟢 Done | Optional: re-read live Kaggle pages |
+| 1.2 Environment + data | Auth, selective download (~880MB), explore 129 tasks | 🟢 Done | — |
+| 1.3 Local split | `local_split.json` 97/32 seed 42 | 🟢 Done | — |
+| 1.4 Baseline agent | `agent/baseline/` + package `submissions/submission.zip` | 🟢 Done | — |
+| 1.5 **Kaggle baseline** | Accept rules → upload `submission.zip` → wait for score → log + screenshot | ⚪ Pending | **Do by Nov 1** — see [README Kaggle](README.md#kaggle--submit--log-scores) |
+
+### Phase 2 — tasks
+
+| Task | Subtasks | Status | What's pending |
+|---|---|---|---|
+| 2.1 Prompting | Plan–act–verify prompt + `submission_prompting_v1.zip` | 🟢 Done | — |
+| 2.2 Budgets | ~5 min / ~24–28 calls; ineffective 8m documented | 🟢 Done | — |
+| 2.3 Retrieval | Graph tools + `submission_retrieval_v1.zip` | 🟢 Done | — |
+| 2.4 Multi-agent | Analyzer + coder + `submission_multagent_v1.zip` | 🟢 Done | — |
+| 2.5 LoRA | Scaffold only (no weights) | 🟢 Done (scaffold) | Train later only if needed |
+| 2.6 Docs / logs | Failed approach, strategy comparison, notebook Phase 2 sections | 🟢 Done | — |
+| 2.7 **Kaggle weekly submits** | Upload prompting → retrieval → multi-agent (1/day); fill score log | ⚪ Pending | Scores + screenshots in `submissions/evidence/` |
+
+Details / checkboxes below · Plan: [`PROJECT_PLAN.md`](PROJECT_PLAN.md)
+
+---
 
 ## Repo structure rule (no phase folders)
 
@@ -34,35 +70,11 @@ Phases live **only** in this status file (timeline). Do **not** create `phase1/`
 | Area | Organize by | Example |
 |---|---|---|
 | Notebooks | topic / number | `notebooks/group4_gemma4_agent.ipynb` |
-| Competition docs | artifact | `docs/competition_notes.md` |
+| Docs | flat under `docs/` | `docs/competition_notes.md` |
 | Data | raw / splits | `data/raw/`, `data/splits/` |
-| Agent | version role | `agent/baseline/`, later `agent/final_candidate/` |
+| Agent | version role | `agent/baseline/` |
 | Experiments | track | `experiments/prompting/` … |
-| Submissions | zip + evidence | `submissions/`, `submissions/evidence/` |
-
-
-## What each phase must deliver (clear)
-
-| Phase | Must deliver |
-|---|---|
-| **1** | Notes + data/split + baseline zip; **Kaggle baseline score by Nov 1** |
-| **2** | Prompting → budgets → graphs → optional sub-agent; LoRA last; **≥2 strategies + weekly submits**; each member 2–3 architectures |
-| **3** | Merged best agent; **failed-approach write-up**; error analysis; Kaggle team merger by Nov 25 |
-| **4** | Final submit by Dec 2; **fill `reports/report.md`**; best vs baseline evidence |
-| **5** | Presentation + peer review forms |
-
-Details: [`PROJECT_PLAN.md`](PROJECT_PLAN.md)
-
-## Phase timeline
-
-| Phase | Window | Goal | Status |
-|---|---|---|---|
-| 0 Proposal | submitted | One-page abstract | 🟢 Done |
-| 1 Setup + baseline | Oct 26 – Nov 1 | Env, data, baseline zip, **first Kaggle score** | 🟡 In progress |
-| 2 Parallel experiments | Nov 2 – Nov 15 | 4 tracks + weekly Kaggle submits | 🟡 Local complete; Kaggle deferred |
-| 3 Merge + error analysis | Nov 16 – Nov 25 | Best combo + failed approach | ⚪ Pending |
-| 4 Final package | Nov 26 – Dec 2 | Final submit + report + contribution table | ⚪ Pending |
-| 5 Present + peer review | Early Dec | Presentation + peer forms | ⚪ Pending |
+| Submissions | zips + evidence | `submissions/*.zip`, `submissions/evidence/` |
 
 ---
 
@@ -76,7 +88,9 @@ Details: [`PROJECT_PLAN.md`](PROJECT_PLAN.md)
 
 ---
 
-# PHASE 1 — Setup + baseline (G.1 + G.2) · Oct 26 – Nov 1
+# PHASE 1 — Setup + baseline (G.1 + G.2) · Oct 26 – Nov 1 · LOCAL DONE ✅
+
+**Overall:** local work complete. **Only pending:** Kaggle baseline submit (task 1.5) by Nov 1.
 
 Split across **2 people**. Kaggle submit is **last** in this phase.
 
@@ -129,7 +143,9 @@ Split across **2 people**. Kaggle submit is **last** in this phase.
 
 ---
 
-# PHASE 2 — Parallel experiments (G.3 + G.4) · Nov 2 – Nov 15
+# PHASE 2 — Parallel experiments (G.3 + G.4) · Nov 2 – Nov 15 · LOCAL DONE ✅
+
+**Overall:** local experiments + zips complete. **Only pending:** weekly Kaggle submits (task 2.7) + scores.
 
 Every member must still build **2–3 agent architectures** and get work toward the leaderboard (course rule), even if day-to-day roles rotate.
 
@@ -300,6 +316,8 @@ Path: `reports/report.md`
 
 
 # Changelog
+
+- 2026-10-26 — Status tables: Status + What's pending; Phase 1/2 task+subtask rows; Kaggle called out as only open subtask for P1/P2. Synced README + report.
 
 - 2026-10-26 — Flattened `docs/` (removed `docs/competition/`); removed empty `evaluation/`, `scripts/`, `docs/meetings/`, empty `agent/*` stubs. Kept `submissions/` (zips).
 
