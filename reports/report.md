@@ -257,7 +257,7 @@ Phase 3 will deepen failure analysis once Kaggle numbers exist.
 | Prathmesh Mankar | | |
 | Rajesh Paruchuri | | |
 | Ritika Mukesh Neema | | |
-| Sneha Singh | Pod D: LoRA fine-tuning + report writing; multi-agent architecture design | Designed multi-agent Analyzer+Coder architecture (`phase2_multagent_v1/`); LoRA scaffold in `experiments/lora/`; report outline + Future Work section; local split, notebook Phase 2 sections |
+| Sneha Singh | | |
 | Tejas Nandkishor Sawant | | |
 
 *(Fill as members claim architectures / submits — see `logs/experiments/member_architectures.md`.)*
