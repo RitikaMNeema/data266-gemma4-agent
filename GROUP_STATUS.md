@@ -229,7 +229,7 @@ Folder: `experiments/lora/` (not a submit package yet)
 | Prathmesh Mankar | | | | |
 | Rajesh Paruchuri | | | | |
 | Ritika Mukesh Neema | | | | |
-| Sneha Singh | Multi-agent: Analyzer + Coder (`phase2_multagent_v1/`) | LoRA adapter variant (`experiments/lora/` — train Phase 3) | TBD after scores | Arch 1: Nov 15 slot |
+| Sneha Singh | | | | |
 | Tejas Nandkishor Sawant | | | | |
 
 ---
