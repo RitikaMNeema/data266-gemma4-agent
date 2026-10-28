@@ -229,7 +229,7 @@ Folder: `experiments/lora/` (not a submit package yet)
 | Prathmesh Mankar | | | | |
 | Rajesh Paruchuri | | | | |
 | Ritika Mukesh Neema | | | | |
-| Sneha Singh | | | | |
+| Sneha Singh | Multi-agent: Analyzer+Coder (`phase2_multagent_v1/`) | Retrieval: graph tools (`phase2_retrieval_v1/`) | | phase2_multagent_v1: Nov 15 · phase2_retrieval_v1: Nov 9 |
 | Tejas Nandkishor Sawant | | | | |
 
 ---
