@@ -44,8 +44,8 @@ Local work alone does **not** finish G.2 / G.4. After every Kaggle upload, updat
 
 | Submit by | Folder | Done? | Score | Who / date | GROUP_STATUS updated? |
 |---|---|---|---|---|---|
-| **Nov 1** | `phase1_baseline/` | ☐ | | | ☐ |
-| **Nov 2** | `phase2_prompting_v1/` | ☐ | | | ☐ |
+| **Nov 1** | `phase1_baseline/` | ☑ | 0.12 | Ritika / Oct 27 | ☑ |
+| **Nov 2** | `phase2_prompting_v1/` | ☑ (pending score) | | Ritika / Oct 28 | ☑ |
 | **Nov 9** | `phase2_retrieval_v1/` | ☐ | | | ☐ |
 | **Nov 15** | `phase2_multagent_v1/` | ☐ | | | ☐ |
 

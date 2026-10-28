@@ -127,8 +127,8 @@ Full walkthrough: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submis
 
 | # | Folder submitted | Who | Date | Kaggle score | Public LB | Evidence file | Updated GROUP_STATUS? | Logged in CSV? |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `phase1_baseline/` | | | | | `evidence/phase1_baseline.png` | ☐ | ☐ |
-| 2 | `phase2_prompting_v1/` | | | | | `evidence/phase2_prompting_v1.png` | ☐ | ☐ |
+| 1 | `phase1_baseline/` | Ritika | Oct 27 | 0.12 | | `evidence/phase1_baseline.png` | ☐ | ☐ |
+| 2 | `phase2_prompting_v1/` | Ritika | Oct 28 | _pending_ | | `evidence/phase2_prompting_v1.png` | ☐ | ☐ |
 | 3 | `phase2_retrieval_v1/` | | | | | `evidence/phase2_retrieval_v1.png` | ☐ | ☐ |
 | 4 | `phase2_multagent_v1/` | | | | | `evidence/phase2_multagent_v1.png` | ☐ | ☐ |
 
