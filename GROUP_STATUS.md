@@ -12,6 +12,19 @@
 
 ---
 
+## Team pods
+
+| Pod | Members | Shared task |
+|---|---|---|
+| A | Sneha Singh, Centhurvelan Ramalingam Sakthivel | Environment/harness and baseline agent; coordination |
+| B | Ameya Satish Khond, Naga Sai Haritha Gottumukkala | Prompting and reasoning scaffolds; Kaggle submissions and tracking |
+| C | Rajesh Paruchuri, Ritika Mukesh Neema | Repository retrieval and tool design; experiment log |
+| D | Tejas Nandkishor Sawant, Prathmesh Mankar | LoRA fine-tuning; final report and presentation |
+
+Changed from the proposal on 2026-10-28: Sneha moved D → A (she built the environment, data split and baseline); Tejas moved A → D.
+
+---
+
 ## Scoreboard (course rubric)
 
 | ID | Component | Marks | Status | What's pending |
@@ -229,7 +242,7 @@ Folder: `experiments/lora/` (not a submit package yet)
 | Prathmesh Mankar | | | | |
 | Rajesh Paruchuri | | | | |
 | Ritika Mukesh Neema | | | | |
-| Sneha Singh | | | | |
+| Sneha Singh | `phase2_multagent_v1` (analyzer + coder) | | | Oct 30 (planned) |
 | Tejas Nandkishor Sawant | | | | |
 
 ---
@@ -339,6 +352,8 @@ Path: `reports/report.md`
 
 
 # Changelog
+
+- 2026-10-28 — Pods updated: Sneha D → A, Tejas A → D. Sneha's arch 1 = multi-agent v1. Added localization accuracy experiment (`experiments/retrieval/`).
 
 - 2026-10-26 — README: keep architecture SVG; add Kaggle submit+status tables right after architecture. GROUP_STATUS: matching Kaggle update table.
 

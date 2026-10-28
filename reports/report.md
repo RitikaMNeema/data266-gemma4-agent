@@ -251,14 +251,16 @@ Phase 3 will deepen failure analysis once Kaggle numbers exist.
 
 | Member | Responsibilities | Work completed |
 |---|---|---|
-| Ameya Satish Khond | | |
-| Centhurvelan Ramalingam Sakthivel | | |
-| Naga Sai Haritha Gottumukkala | | |
-| Prathmesh Mankar | | |
-| Rajesh Paruchuri | | |
-| Ritika Mukesh Neema | | |
-| Sneha Singh | | |
-| Tejas Nandkishor Sawant | | |
+| Ameya Satish Khond | Pod B — prompting and reasoning scaffolds; Kaggle submissions and tracking |  |
+| Centhurvelan Ramalingam Sakthivel | Pod A — environment/harness and baseline agent; coordination |  |
+| Naga Sai Haritha Gottumukkala | Pod B — prompting and reasoning scaffolds; Kaggle submissions and tracking |  |
+| Prathmesh Mankar | Pod D — LoRA fine-tuning; final report and presentation |  |
+| Rajesh Paruchuri | Pod C — repository retrieval and tool design; experiment log |  |
+| Ritika Mukesh Neema | Pod C — repository retrieval and tool design; experiment log | Created Kaggle team (Data266-group4); fixed submission access; submitted baseline (0.12) and prompting v1; `submit.sh`; offline localization-accuracy experiment (`experiments/retrieval/`) |
+| Sneha Singh | Pod A — environment/harness and baseline agent; coordination | Repo structure and docs; selective data download and 97/32 split; baseline, prompting v1, retrieval v1 and multi-agent v1 agent configs; budget variants; LoRA scaffold; failed-approach write-up; Phase 2 research brief; report draft through Phase 2 |
+| Tejas Nandkishor Sawant | Pod D — LoRA fine-tuning; final report and presentation |  |
+
+*Pods changed from the proposal on 2026-10-28: Sneha moved from Pod D to Pod A after building the environment, data split and baseline; Tejas moved from Pod A to Pod D.*
 
 *(Fill as members claim architectures / submits — see `logs/experiments/member_architectures.md`.)*
 
