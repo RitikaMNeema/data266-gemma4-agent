@@ -257,7 +257,7 @@ Phase 3 will deepen failure analysis once Kaggle numbers exist.
 | Prathmesh Mankar | | |
 | Rajesh Paruchuri | | |
 | Ritika Mukesh Neema | | |
-| Sneha Singh | | |
+| Sneha Singh | Multi-agent architecture design + retrieval agent + report writing | Built multi-agent Analyzer+Coder (`phase2_multagent_v1/`) and retrieval agent with graph tools (`phase2_retrieval_v1/`); authored report outline + Future Work section; notebook Phase 2 sections |
 | Tejas Nandkishor Sawant | | |
 
 *(Fill as members claim architectures / submits — see `logs/experiments/member_architectures.md`.)*
