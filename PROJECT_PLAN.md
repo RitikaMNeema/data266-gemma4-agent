@@ -24,7 +24,7 @@ Roles rotate. Phases = timeline. One notebook: `notebooks/group4_gemma4_agent.ip
 | Competition notes | Done |
 | Data (selective, no snapshots) + 97/32 split | Done |
 | Minimal baseline agent + `kaggle_submissions/phase1_baseline/` | Done |
-| **Zip folder → Kaggle upload + log score** | **Deferred — do by Nov 1** |
+| **Zip folder → Kaggle upload + log score** | **Done — 0.12 (Oct 27)** |
 
 Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md) · folder map: [`kaggle_submissions/README.md`](kaggle_submissions/README.md)
 
@@ -38,7 +38,7 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 
 | # | Work | Folder / files | Local status | Exit criteria |
 |---|---|---|---|---|
-| 2.1 | **Prompting** — localize → reproduce → minimal patch → short verify → `submit_patch` | `kaggle_submissions/phase2_prompting_v1/` | Done | Zip folder; optional Kaggle submit |
+| 2.1 | **Prompting** — plan–act–verify | `kaggle_submissions/phase2_prompting_v1/` | Scored **0.06** | Do not resubmit. Next zip is `phase2_fast_v1/` |
 | 2.2 | **Budgets** — ~5 min/task, ~24–28 tool calls; one knob per run | `experiments/budgets/` → copy into a phase2 folder | Done | No full-run timeout; score logged |
 | 2.3 | **Retrieval** — graph tools + prompt how to use them | `kaggle_submissions/phase2_retrieval_v1/` | Done | Compared vs prompting-only |
 | 2.4 | **Tools / sub-agent** — analyzer (read-only) + coder | `kaggle_submissions/phase2_multagent_v1/` | Done | Second strategy for G.3 |

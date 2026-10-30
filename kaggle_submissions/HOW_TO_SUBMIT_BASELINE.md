@@ -7,10 +7,11 @@ This competition scores an **agent zip**, not a CSV.
 
 | Phase | Folder (ready to zip) | Submit by |
 |---|---|---|
-| **Phase 1** | `kaggle_submissions/phase1_baseline/` | **Nov 1** |
-| **Phase 2** | `kaggle_submissions/phase2_prompting_v1/` | **Nov 2** |
-| **Phase 2** | `kaggle_submissions/phase2_retrieval_v1/` | **Nov 9** |
-| **Phase 2** | `kaggle_submissions/phase2_multagent_v1/` | **Nov 15** |
+| **Phase 1** | `kaggle_submissions/phase1_baseline/` | Done — 0.12 |
+| **Phase 2** | `kaggle_submissions/phase2_prompting_v1/` | Done — 0.06. Do not resubmit. |
+| **Next** | `kaggle_submissions/phase2_fast_v1/` | Upload this zip |
+| **Hold** | `kaggle_submissions/phase2_retrieval_v1/` | After fast_v1 beats 0.12 |
+| **Hold** | `kaggle_submissions/phase2_multagent_v1/` | After fast_v1 beats 0.12 |
 
 Each folder already has `agent.yaml` at its root (required by Kaggle).
 
@@ -32,8 +33,12 @@ python3 -m kaggle competitions submit -c gemma-4-developer-agent \
 Phase 2 same pattern — change the folder name:
 
 ```bash
-cd kaggle_submissions/phase2_prompting_v1
-zip -r ../phase2_prompting_v1.zip . -x '*.gitkeep' -x '.DS_Store' -x 'NOTES.md'
+cd kaggle_submissions/phase2_fast_v1
+zip -r ../phase2_fast_v1.zip . -x '*.gitkeep' -x '.DS_Store' -x 'NOTES.md'
+cd ../..
+python3 -m kaggle competitions submit -c gemma-4-developer-agent \
+  -f kaggle_submissions/phase2_fast_v1.zip \
+  -m "Group4 Phase2 fast_v1 one targeted test"
 ```
 
 **1 submit per day.** After the score appears:

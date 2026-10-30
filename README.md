@@ -41,10 +41,11 @@ data266-gemma4-agent/
 ├── experiments/                 ← budgets/ + lora/ only (no duplicate agents)
 ├── notebooks/group4_gemma4_agent.ipynb
 ├── kaggle_submissions/
-│   ├── phase1_baseline/         ← Phase 1 — zip & upload
-│   ├── phase2_prompting_v1/
-│   ├── phase2_retrieval_v1/
-│   ├── phase2_multagent_v1/
+│   ├── phase1_baseline/         ← Phase 1 — scored 0.12
+│   ├── phase2_prompting_v1/     ← scored 0.06 — do not resubmit
+│   ├── phase2_fast_v1/          ← NEXT zip to upload
+│   ├── phase2_retrieval_v1/     ← hold
+│   ├── phase2_multagent_v1/     ← hold
 │   ├── evidence/                ← screenshots after scores
 │   ├── README.md
 │   └── HOW_TO_SUBMIT_BASELINE.md
@@ -99,10 +100,11 @@ Rules (required): https://www.kaggle.com/competitions/gemma-4-developer-agent/ru
 
 | Order | Phase | Folder to zip | Submit by |
 |---|---|---|---|
-| 1 | Phase 1 | `kaggle_submissions/phase1_baseline/` | **Nov 1** |
-| 2 | Phase 2 | `kaggle_submissions/phase2_prompting_v1/` | **Nov 2** |
-| 3 | Phase 2 | `kaggle_submissions/phase2_retrieval_v1/` | **Nov 9** |
-| 4 | Phase 2 | `kaggle_submissions/phase2_multagent_v1/` | **Nov 15** |
+| 1 | Phase 1 | `kaggle_submissions/phase1_baseline/` | Done — **0.12** |
+| 2 | Phase 2 | `kaggle_submissions/phase2_prompting_v1/` | Done — **0.06** (do not resubmit) |
+| 3 | Phase 2 | `kaggle_submissions/phase2_fast_v1/` | **Next upload** |
+| 4 | Phase 2 | `kaggle_submissions/phase2_retrieval_v1/` | Hold until fast_v1 > 0.12 |
+| 5 | Phase 2 | `kaggle_submissions/phase2_multagent_v1/` | Hold until fast_v1 > 0.12 |
 
 ```bash
 cd kaggle_submissions/phase1_baseline
@@ -127,10 +129,11 @@ Full walkthrough: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submis
 
 | # | Folder submitted | Who | Date | Kaggle score | Public LB | Evidence file | Updated GROUP_STATUS? | Logged in CSV? |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `phase1_baseline/` | Ritika | Oct 27 | 0.12 | | `evidence/phase1_baseline.png` | ☐ | ☐ |
-| 2 | `phase2_prompting_v1/` | Ritika | Oct 28 | _pending_ | | `evidence/phase2_prompting_v1.png` | ☐ | ☐ |
-| 3 | `phase2_retrieval_v1/` | | | | | `evidence/phase2_retrieval_v1.png` | ☐ | ☐ |
-| 4 | `phase2_multagent_v1/` | | | | | `evidence/phase2_multagent_v1.png` | ☐ | ☐ |
+| 1 | `phase1_baseline/` | Ritika | Oct 27 | 0.12 | best on LB | `evidence/phase1_baseline.png` | ☑ | ☑ |
+| 2 | `phase2_prompting_v1/` | Ritika | Oct 28 | 0.06 | did not replace 0.12 | `evidence/phase2_prompting_v1.png` | ☑ | ☑ |
+| 3 | `phase2_fast_v1/` | | | | | `evidence/phase2_fast_v1.png` | ☐ | ☐ |
+| 4 | `phase2_retrieval_v1/` | | | | | `evidence/phase2_retrieval_v1.png` | ☐ | ☐ |
+| 5 | `phase2_multagent_v1/` | | | | | `evidence/phase2_multagent_v1.png` | ☐ | ☐ |
 
 ---
 
@@ -244,8 +247,8 @@ adapters/               # optional LoRA
 | Phase | Local work | Status | What's pending |
 |---|---|---|---|
 | 0 Proposal | Abstract + PDFs | ✅ Done | — |
-| 1 Setup + baseline | Notes, data, split, `phase1_baseline/` | ✅ Local done | **Kaggle baseline by Nov 1** |
-| 2 Experiments | Four tracks + failed approach | ✅ Local done | **Kaggle: Nov 2 / 9 / 15** |
+| 1 Setup + baseline | Notes, data, split, `phase1_baseline/` | ✅ Scored 0.12 | Screenshot still missing |
+| 2 Experiments | Prompting scored 0.06; fast agent ready | 🟡 Next zip is `phase2_fast_v1/` | Upload that zip; hold retrieval and multi-agent |
 | 3 Merge + analysis | — | 🔜 Nov 16–25 | After scores exist |
 | 4–5 Report + present | Outline only | 🔜 Later | Fill `reports/report.md` |
 
