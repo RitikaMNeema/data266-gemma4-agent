@@ -1,10 +1,9 @@
 name: code_analyzer_agent
-description: Read-only localization and root-cause analysis using graphs and file reads.
+description: Read-only localization. Returns LOCATION, ROOT CAUSE, and FIX PLAN.
 model: gemma-4-31b-it-qat-w4a16-ct
 instruction: !include ../prompts/analyzer.md
 tools:
   - read_file
-  - run_command
   - search_similar_code
   - get_code_neighbors
   - get_code_subgraph

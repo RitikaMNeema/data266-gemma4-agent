@@ -195,6 +195,7 @@ Folder: `kaggle_submissions/phase2_prompting_v1/` (edit here; zip to submit)
 Folder: `kaggle_submissions/phase2_retrieval_v1/`
 - [x] Hypothesis / NOTES written
 - [x] Graph tools wired in agent.yaml + prompt
+- [x] Oct 29: prompt replaced with the fast loop plus one `search_similar_code` (old plan–act–verify text removed)
 - [ ] Local eval on val split (optional harness)
 - [x] Log row in experiment_log.csv
 - [ ] Hold the Kaggle submit until `phase2_fast_v1` scores above 0.12
@@ -203,6 +204,7 @@ Folder: `kaggle_submissions/phase2_retrieval_v1/`
 Folder: `kaggle_submissions/phase2_multagent_v1/`
 - [x] Hypothesis / NOTES written
 - [x] Read-only analyzer + coder
+- [x] Oct 29: coder and analyzer rewritten onto the fast loop; analyzer shell removed
 - [ ] Local eval on val split (optional harness)
 - [x] Log row in experiment_log.csv
 - [ ] Hold the Kaggle submit until `phase2_fast_v1` scores above 0.12
@@ -341,6 +343,8 @@ Path: `reports/report.md`
 
 
 # Changelog
+
+- 2026-10-29 — Rewrote retrieval and multi-agent onto the fast loop. They stay unsubmitted until `phase2_fast_v1` beats 0.12. Prompting v1 left unchanged because it already scored 0.06.
 
 - 2026-10-29 — Logged prompting_v1 at 0.06. Added `phase2_fast_v1/` as the next upload (short loop, one targeted test, thinking budget 512). Held retrieval and multi-agent.
 

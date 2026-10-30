@@ -128,8 +128,8 @@ Local packages are complete; **Kaggle scores fill in after uploads**.
 |---|---|---|---|
 | Prompting v1 | `kaggle_submissions/phase2_prompting_v1/` | Plan–act–verify prompt; ~5 min / ~28 calls | Scored **0.06**. Do not resubmit. |
 | Fast v1 | `kaggle_submissions/phase2_fast_v1/` | Short loop, one targeted test, thinking budget 512 | Next upload. Aims to finish inside the 5 min cap. |
-| Retrieval v1 | `kaggle_submissions/phase2_retrieval_v1/` | + graph tools + retrieval instructions | Better file/symbol finding. Hold until fast_v1 > 0.12. |
-| Multi-agent v1 | `kaggle_submissions/phase2_multagent_v1/` | Read-only analyzer + coder | Separate diagnose vs edit context |
+| Retrieval v1 | `kaggle_submissions/phase2_retrieval_v1/` | Fast loop + one symbol search. Rewritten Oct 29. | Hold until fast_v1 > 0.12. |
+| Multi-agent v1 | `kaggle_submissions/phase2_multagent_v1/` | Analyzer once, no shell; coder on the fast loop. Rewritten Oct 29. | Hold until fast_v1 > 0.12. |
 | Budget variants | `experiments/budgets/` | 4m/5m/8m configs | Protect wall-clock; tune one knob |
 | LoRA (deferred) | `experiments/lora/` | Scaffold only | Train later if loop plateaus |
 
