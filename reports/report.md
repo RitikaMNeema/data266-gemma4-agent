@@ -141,7 +141,7 @@ The submitted prompt told the model to plan before every call, reproduce the bug
 
 ### 7.2b Fast agent (next upload)
 
-`phase2_fast_v1` keeps six tools. The loop is one search, one small read, one `edit_file`, one named pytest, then `submit_patch`. Thinking budget is 512. Session cap stays 5 minutes and 28 tool calls.
+`phase2_fast_v1` keeps six tools and the baseline budget (5 minutes, 30 calls, 40 turns). The loop is one search, a small read, one `edit_file`, one named pytest capped at 45 seconds, and `submit_patch`. A second edit is allowed only when that test still shows the issue. Thinking budget is 512. The prompt does not contain example file paths.
 
 ### 7.3 Retrieval (rewritten, not yet submitted)
 

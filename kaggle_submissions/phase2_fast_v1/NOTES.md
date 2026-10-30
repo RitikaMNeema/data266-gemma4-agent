@@ -1,13 +1,18 @@
 # Phase 2 — fast single agent (next Kaggle upload)
 
-Built after `phase2_prompting_v1` scored **0.06** (ref 57749125) against the Phase 1 baseline **0.12** (ref 57713680).
+Strict pass on Oct 29, after the first draft failed review.
 
-What changed versus the 0.12 baseline, in one direction: finish fast and run one existing test.
+Built from the 0.12 baseline (`phase1_baseline`, ref 57713680). `phase2_prompting_v1` scored 0.06 and is not this folder.
 
-- Short workflow: issue → one search → one read → one edit → one targeted pytest → `submit_patch`
-- Reading `tests/` is allowed. Editing tests is not.
-- Same failing call stops after two tries.
-- `thinking_budget: 512`, `max_output_tokens: 4096`, 5 min / 28 calls / 40 turns
-- No graph tools, no analyzer, no LoRA
+What this zip keeps from the baseline: six tools, 5 minutes, 30 tool calls, 40 turns, no graph tools, no analyzer, no LoRA.
 
-Zip this folder. Do not resubmit `phase2_prompting_v1`. Hold retrieval and multi-agent until this score is above 0.12.
+What the strict check changed:
+
+- No fake paths in the prompt. The model must take the symbol and the test name from the issue.
+- `old_string` must be copied exactly and must be unique.
+- One retry edit is allowed only when the single test still shows the issue failing.
+- FastAPI example fixes may land under `docs_src/`.
+- The one pytest command is capped at 45 seconds.
+- Thinking budget 512 and `max_output_tokens` 4096, so a repeat loop cannot fill the 32k context the way 2048 / 8192 did.
+
+Zip this folder. Do not resubmit `phase2_prompting_v1`.
