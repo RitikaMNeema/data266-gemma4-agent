@@ -8,7 +8,7 @@
 1. Architecture: LoRA **last**, after prompting / retrieval / multi-agent.  
 2. No Kaggle scores yet — cannot measure uplift.  
 3. Need passing trajectories before PEFT is worthwhile.  
-4. Heavy compute; course G.3 already covered by three strategies + failed approach.  
+4. Heavy compute. Course G.3 is covered by the four Phase 2 agents plus the failed prompting submit (0.06).  
 
 See notebook **Phase 2.5** section for the same rationale.
 

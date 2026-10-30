@@ -12,4 +12,4 @@ Compared `agent/baseline/` (synced to `kaggle_submissions/phase1_baseline/`) to 
 | eval budgets | 60s / 10 calls / 1 min | 90s / 30 calls / 5 min |
 
 Phase 1 goal is a **valid minimal** agent we can improve on, not copy the full sample.  
-**Submit:** zip `kaggle_submissions/phase1_baseline/` locally — see `kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`.
+**Submit:** this baseline was uploaded Oct 27 and scored **0.12**. The next zip is `kaggle_submissions/phase2_fast_v1/` — see `kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`.
