@@ -2,9 +2,10 @@
 
 | Date | Folder submitted | Kaggle score | Notes |
 |---|---|---|---|
-| Oct 27 | `phase1_baseline/` | 0.12 | Phase 1 baseline (ref 57713680) |
-| Oct 28 | `phase2_prompting_v1/` | _pending_ | Phase 2 prompting (ref 57749125) |
-| Nov 9 | `phase2_retrieval_v1/` | | Phase 2 retrieval |
-| Nov 15 | `phase2_multagent_v1/` | | Phase 2 multi-agent |
+| Oct 27 | `phase1_baseline/` | 0.12 | Phase 1 baseline (ref 57713680). Leaderboard best. |
+| Oct 28 | `phase2_prompting_v1/` | 0.06 | Plan–act–verify (ref 57749125). Below baseline. Do not resubmit. |
+| next | `phase2_fast_v1/` | | Fast single agent. This is the zip to upload. |
+| later | `phase2_retrieval_v1/` | | Hold until fast_v1 scores above 0.12 |
+| later | `phase2_multagent_v1/` | | Hold until fast_v1 scores above 0.12 |
 
 Zip each folder locally before upload — see `kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`.

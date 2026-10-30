@@ -6,7 +6,8 @@
 |---|---|
 | `phase1_baseline.png` | Deferred / blocker notes |
 | `phase2_prompting_v1.png` | Calendars / `.gitkeep` |
-| `phase2_retrieval_v1.png` | Committed `.zip` files |
+| `phase2_fast_v1.png` | Committed `.zip` files |
+| `phase2_retrieval_v1.png` | |
 | `phase2_multagent_v1.png` | |
 | `best_result.png` | |
 

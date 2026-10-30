@@ -6,10 +6,11 @@
 
 | Folder | Phase | What it is |
 |---|---|---|
-| `phase1_baseline/` | **Phase 1** | Minimal baseline (also mirrored from `agent/baseline/`) |
-| `phase2_prompting_v1/` | **Phase 2** | Plan–act–verify prompting |
-| `phase2_retrieval_v1/` | **Phase 2** | + graph retrieval tools |
-| `phase2_multagent_v1/` | **Phase 2** | Analyzer (read-only) + coder |
+| `phase1_baseline/` | **Phase 1** | Minimal baseline. Scored **0.12**. |
+| `phase2_prompting_v1/` | **Phase 2** | Plan–act–verify. Scored **0.06**. Do not resubmit. |
+| `phase2_fast_v1/` | **Phase 2** | **Next upload.** Short loop, one targeted test. |
+| `phase2_retrieval_v1/` | **Phase 2** | Graph tools. Hold until fast_v1 > 0.12. |
+| `phase2_multagent_v1/` | **Phase 2** | Analyzer + coder. Hold until fast_v1 > 0.12. |
 | `evidence/` | After scores | Kaggle screenshots only |
 | `HOW_TO_SUBMIT_BASELINE.md` | — | Zip + upload steps |
 

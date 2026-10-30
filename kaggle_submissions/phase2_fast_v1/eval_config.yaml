@@ -1,0 +1,7 @@
+# 5 min session so the 12h job can finish. 28 calls matches the public single-agent band.
+# timeout_seconds is the per-command limit, not the session limit.
+evaluation:
+  timeout_seconds: 120
+  max_tool_calls: 28
+  max_time_minutes: 5.0
+  max_turns: 40
