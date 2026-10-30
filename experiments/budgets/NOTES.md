@@ -1,6 +1,6 @@
 # Budget / sampling ablations
 
-Copy a chosen yaml into a `kaggle_submissions/phase2_*/` folder as `eval_config.yaml`, then zip that folder for Kaggle. Change **one** knob per run. Next upload is `phase2_fast_v1/`, which already uses the 5 min / 28 call budget.
+Copy a chosen yaml into a `kaggle_submissions/phase2_*/` folder as `eval_config.yaml`, then zip that folder for Kaggle. Change **one** knob per run. Next upload is `phase2_fast_v1/`, which uses the 5 min / 30 call budget from the 0.12 baseline.
 
 | Variant | max_time_minutes | max_tool_calls | Why |
 |---|---|---|---|
