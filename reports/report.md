@@ -12,7 +12,7 @@ A Controlled Study of Prompting, Navigation, and Multi-Agent Strategies
 
 ## Abstract
 
-We enter the Gemma 4 Developer Agent competition on Kaggle, where an autonomous agent must navigate a frozen Python repository, reason about a GitHub-style issue, and produce a patch that passes hidden validation tests. Using the required Gemma 4 quantized instruction model and Google’s Agent Development Kit (ADK), we build a reproducible agent pipeline and improve it through controlled experiments. Phase 1 establishes a minimal single-agent baseline (simple prompt + core harness tools) and a fixed local validation split (97 train / 32 val). Phase 2 compares three strategies—plan–act–verify prompting, graph-based code retrieval, and a read-only analyzer plus coder multi-agent design—while documenting budget tuning and one failed approach (an 8-minute-per-task eval budget). LoRA adapters are scaffolded but deferred until the agent loop and Kaggle scores stabilize. The Phase 1 baseline scored 0.12. A longer plan–act–verify prompt then scored 0.06, so the next upload is a fast single agent (`phase2_fast_v1`) rather than retrieval or multi-agent. This report covers work through Phase 2; Phase 3–5 will merge the best components, complete error analysis, and fill final results.
+We enter the Gemma 4 Developer Agent competition on Kaggle, where an autonomous agent must navigate a frozen Python repository, reason about a GitHub-style issue, and produce a patch that passes hidden validation tests. Using the required Gemma 4 quantized instruction model and Google’s Agent Development Kit (ADK), we build a reproducible agent pipeline and improve it through controlled experiments. Phase 1 establishes a minimal single-agent baseline (simple prompt + core harness tools) and a fixed local validation split (97 train / 32 val). Phase 2 has four agent folders: a plan–act–verify prompt that scored 0.06, a fast single agent for the next upload, graph retrieval, and a read-only analyzer plus coder. Budget tuning and one failed approach (an 8-minute-per-task eval budget, plus the 0.06 prompting submit) are documented. LoRA adapters are scaffolded but deferred until the agent loop and Kaggle scores stabilize. The Phase 1 baseline scored 0.12. A longer plan–act–verify prompt then scored 0.06, so the next upload is a fast single agent (`phase2_fast_v1`) rather than retrieval or multi-agent. This report covers work through Phase 2; Phase 3–5 will merge the best components, complete error analysis, and fill final results.
 
 **Index terms:** software engineering agents, large language models, code retrieval, multi-agent systems, Kaggle, Gemma 4
 
@@ -120,7 +120,7 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 ## 7. Phase 2 — Methods and experiments (G.3)
 
 Research before coding: [`reference_docs/phase2_research_brief.md`](../reference_docs/phase2_research_brief.md).  
-Local packages are complete; **Kaggle scores fill in after uploads**.
+Phase 2 has four agent folders. Prompting is scored. The other three are rewritten and waiting, one Kaggle upload per day.
 
 ### 7.1 Strategy overview
 
@@ -133,19 +133,23 @@ Local packages are complete; **Kaggle scores fill in after uploads**.
 | Budget variants | `experiments/budgets/` | 4m/5m/8m configs | Protect wall-clock; tune one knob |
 | LoRA (deferred) | `experiments/lora/` | Scaffold only | Train later if loop plateaus |
 
-Team submit targets (1/day): prompting **Nov 2**, retrieval **Nov 9**, multi-agent **Nov 15**.
+Upload order, one per day: `phase2_fast_v1` next, then retrieval only if that score is above 0.12, then multi-agent only if retrieval beats fast_v1. Do not resubmit prompting.
 
-### 7.2 Prompting
+### 7.2 Prompting (scored)
 
-System prompt encodes a short loop: localize the bug, reproduce with a focused command, apply a minimal patch, run a short verify, then `submit_patch`. Eval budget kept near ~5 minutes and ~24–28 tool calls.
+The submitted prompt told the model to plan before every call, reproduce the bug, and avoid `tests/`. It scored **0.06**. That folder is the negative result.
 
-### 7.3 Retrieval
+### 7.2b Fast agent (next upload)
 
-Adds competition graph tools (`get_code_neighbors`, `search_similar_code`, `get_code_subgraph`, …) and prompt text that prefers graph/embedding search before blind file walks. This is **code-graph retrieval**, not classic document RAG.
+`phase2_fast_v1` keeps six tools. The loop is one search, one small read, one `edit_file`, one named pytest, then `submit_patch`. Thinking budget is 512. Session cap stays 5 minutes and 28 tool calls.
 
-### 7.4 Multi-agent (analyzer + coder)
+### 7.3 Retrieval (rewritten, not yet submitted)
 
-Two-agent ADK layout: analyzer proposes localization and a fix plan without write tools; coder performs edits and submits. Intended to reduce context pollution versus a single flat agent.
+Same fast loop, plus one `search_similar_code` call on the symbol name. `get_code_neighbors` is only for a wrong first hit. This is code-graph lookup, not document RAG.
+
+### 7.4 Multi-agent (rewritten, not yet submitted)
+
+The analyzer is read-only and has no shell. The coder calls it once, then edits, runs one test, and submits. Graph tools sit on the analyzer only.
 
 ### 7.5 LoRA (optional — deferred)
 
@@ -193,9 +197,9 @@ Tracking: [`logs/experiments/experiment_log.csv`](../logs/experiments/experiment
 |---|---|
 | ~12 h wall-clock across many tasks | Cap ~5 min/task; avoid 8-minute eval |
 | Truncated tool stdout | Prefer short pytest / `tail`; small `read_file` windows |
-| Localization under limited context | Graph tools + plan–act–verify; analyzer/coder split |
+| Localization under limited context | Fast loop first; graph search and analyzer only after that score rises |
 | Large data footprint (~20–21 GB full) | Selective ~880 MB download; skip `snapshots/` |
-| 1 submit / day | Team schedule for baseline + three Phase 2 folders |
+| 1 submit / day | Four Phase 2 folders. Next is `phase2_fast_v1`, then retrieval, then multi-agent |
 | LoRA compute vs course timeline | Scaffold only; train only if needed after scores |
 
 Phase 3 will deepen failure analysis once Kaggle numbers exist.

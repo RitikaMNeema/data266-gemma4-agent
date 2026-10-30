@@ -77,10 +77,11 @@ Local work alone does **not** finish G.2 / G.4. After every Kaggle upload, updat
 
 | Task | Subtasks | Status | What's pending |
 |---|---|---|---|
-| 2.1 Prompting | Plan–act–verify prompt + `phase2_prompting_v1/` | 🟢 Done | — |
+| 2.1 Prompting | Plan–act–verify prompt + `phase2_prompting_v1/` | 🟢 Scored 0.06 | Do not resubmit |
+| 2.1b Fast agent | `phase2_fast_v1/` short loop, one test, thinking 512 | 🟢 Ready | **Next Kaggle zip** |
 | 2.2 Budgets | ~5 min / ~24–28 calls; ineffective 8m documented | 🟢 Done | — |
-| 2.3 Retrieval | Graph tools + `phase2_retrieval_v1/` | 🟢 Done | — |
-| 2.4 Multi-agent | Analyzer + coder + `phase2_multagent_v1/` | 🟢 Done | — |
+| 2.3 Retrieval | Fast loop + one graph search in `phase2_retrieval_v1/` | 🟢 Rewritten Oct 29 | Upload only if fast_v1 > 0.12 |
+| 2.4 Multi-agent | Analyzer once, no shell, in `phase2_multagent_v1/` | 🟢 Rewritten Oct 29 | Upload only if retrieval beats fast_v1 |
 | 2.5 LoRA | Scaffold only (no weights) — **optional by design** | 🟢 Scaffold done | Train only after Kaggle scores + prompt/tools plateau (notebook §2.5 explains why) |
 | 2.6 Docs / logs | Failed approach, strategy comparison, notebook Phase 2 sections | 🟢 Done | — |
 | 2.7 **Kaggle Phase 2 submits** | Prompting scored 0.06. Next zip is `phase2_fast_v1/` | 🟡 In progress | Upload fast_v1; hold retrieval and multi-agent |
@@ -117,7 +118,7 @@ Phases live **only** in this status file (timeline). Do **not** create `phase1/`
 
 # PHASE 1 — Setup + baseline (G.1 + G.2) · Oct 26 – Nov 1 · LOCAL DONE ✅
 
-**Overall:** local work complete. **Only pending:** Kaggle baseline submit (task 1.5) by Nov 1.
+**Overall:** baseline submitted Oct 27 and scored **0.12**. Screenshot still missing.
 
 Split across **2 people**. Kaggle submit is **last** in this phase.
 
@@ -184,7 +185,7 @@ Every member must still build **2–3 agent architectures** and get work toward 
 - [ ] Weekly sync: what improved / what failed
 
 ## 2B — Track: Prompting (plan–act–verify)
-Folder: `kaggle_submissions/phase2_prompting_v1/` (edit here; zip to submit)
+Folder: `kaggle_submissions/phase2_prompting_v1/` (scored; do not zip again)
 - [x] Hypothesis / NOTES written
 - [x] Updated prompts + agent.yaml
 - [ ] Local eval on val split (optional harness)
@@ -233,7 +234,7 @@ Folder: `experiments/lora/` (not a submit package yet)
 | Prathmesh Mankar | | | | |
 | Rajesh Paruchuri | | | | |
 | Ritika Mukesh Neema | | | | |
-| Sneha Singh | Multi-agent: Analyzer+Coder (`phase2_multagent_v1/`) | Retrieval: graph tools (`phase2_retrieval_v1/`) | | phase2_multagent_v1: Nov 15 · phase2_retrieval_v1: Nov 9 |
+| Sneha Singh | Multi-agent: Analyzer+Coder (`phase2_multagent_v1/`, rewritten Oct 29) | Retrieval: graph tools (`phase2_retrieval_v1/`, rewritten Oct 29) | | Hold both until `phase2_fast_v1` scores above 0.12 |
 | Tejas Nandkishor Sawant | | | | |
 
 ---
@@ -343,6 +344,8 @@ Path: `reports/report.md`
 
 
 # Changelog
+
+- 2026-10-29 — Docs aligned to four Phase 2 agents: prompting scored 0.06, fast_v1 is the next zip, retrieval and multi-agent follow only if the score rises.
 
 - 2026-10-29 — Rewrote retrieval and multi-agent onto the fast loop. They stay unsubmitted until `phase2_fast_v1` beats 0.12. Prompting v1 left unchanged because it already scored 0.06.
 

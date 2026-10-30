@@ -11,7 +11,7 @@ This competition scores an **agent zip**, not a CSV.
 | **Phase 2** | `kaggle_submissions/phase2_prompting_v1/` | Done — 0.06. Do not resubmit. |
 | **Next** | `kaggle_submissions/phase2_fast_v1/` | Upload this zip |
 | **Hold** | `kaggle_submissions/phase2_retrieval_v1/` | After fast_v1 beats 0.12 |
-| **Hold** | `kaggle_submissions/phase2_multagent_v1/` | After fast_v1 beats 0.12 |
+| **Hold** | `kaggle_submissions/phase2_multagent_v1/` | After retrieval, only if that score beats fast_v1 |
 
 Each folder already has `agent.yaml` at its root (required by Kaggle).
 

@@ -77,10 +77,11 @@ Competition cheat-sheet: [`reference_docs/technical_details.png`](reference_docs
 | Phase | Implements |
 |---|---|
 | **1** | Coder + core tools + simple prompt → `kaggle_submissions/phase1_baseline/` |
-| **2.1** | Plan–act–verify prompts → `phase2_prompting_v1/` |
+| **2.1** | Plan–act–verify prompts → `phase2_prompting_v1/` (scored 0.06, do not resubmit) |
+| **2.1b** | Fast single agent → `phase2_fast_v1/` (**next upload**) |
 | **2.2** | Budget variants (~5 min band; avoid 8 min) |
-| **2.3** | Graph retrieval → `phase2_retrieval_v1/` |
-| **2.4** | Analyzer + coder → `phase2_multagent_v1/` |
+| **2.3** | Graph retrieval on the fast loop → `phase2_retrieval_v1/` (after fast_v1 > 0.12) |
+| **2.4** | Analyzer once + coder on the fast loop → `phase2_multagent_v1/` (after retrieval) |
 | **2.5** | LoRA scaffold (train later if needed) |
 | **3–5** | Merge best · report · present |
 
@@ -262,7 +263,7 @@ Folder map: [`kaggle_submissions/README.md`](kaggle_submissions/README.md) · fu
 |---|---|---|
 | 0 — Proposal | Done | Abstract submitted |
 | 1 — Setup + baseline | Oct 26 – Nov 1 | `phase1_baseline/` + first Kaggle score |
-| 2 — Experiments | Nov 2 – Nov 15 | Four tracks; submits Nov 2 / 9 / 15 |
+| 2 — Experiments | Nov 2 – Nov 15 | Four agent folders. Next zip: `phase2_fast_v1/`. Then retrieval, then multi-agent, only if the score rises. |
 | 3 — Merge + analysis | Nov 16 – Nov 25 | Best combo; failed approach |
 | 4 — Final package | Nov 26 – Dec 2 | Final submit; fill report |
 | 5 — Presentation | Early Dec | Slides + peer reviews |
