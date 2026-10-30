@@ -9,4 +9,6 @@ date,phase,run_id,track,description,model,local_resolve_rate,kaggle_score,notes
 2026-10-26,phase2,budget_variants,prompting,"prepared 5m/24, 4m/28, and ineffective 8m/32 eval configs",gemma-4-31b-it-qat-w4a16-ct,,,"local only; see experiments/budgets/"
 2026-10-26,phase2,retrieval_v1,retrieval,"core tools + graph tools + retrieval prompt",gemma-4-31b-it-qat-w4a16-ct,,,"folder=kaggle_submissions/phase2_retrieval_v1/"
 2026-10-26,phase2,multagent_v1,tools,"read-only analyzer + coder; no LoRA",gemma-4-31b-it-qat-w4a16-ct,,,"folder=kaggle_submissions/phase2_multagent_v1/"
+2026-10-29,phase2,retrieval_v1_fastbase,retrieval,"rewrote prompt onto fast loop; one search_similar_code; thinking 512; not submitted",gemma-4-31b-it-qat-w4a16-ct,,,"hold until fast_v1 > 0.12"
+2026-10-29,phase2,multagent_v1_fastbase,tools,"rewrote coder+analyzer onto fast loop; analyzer has no shell; not submitted",gemma-4-31b-it-qat-w4a16-ct,,,"hold until fast_v1 > 0.12"
 2026-10-26,phase2,lora_scaffold,lora,"NOTES + stub only; no weights trained",gemma-4-31b-it-qat-w4a16-ct,,,"local scaffold; safetensors gitignored"

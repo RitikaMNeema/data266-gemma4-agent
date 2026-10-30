@@ -1,4 +1,4 @@
-# Phase 2.4 — analyzer (read-only) + coder — matches full-project architecture
+# Analyzer once, then the coder edits. Graph tools live on the analyzer only.
 name: multagent_v1_developer_agent
 model: gemma-4-31b-it-qat-w4a16-ct
 instruction: !include prompts/system.md
@@ -9,9 +9,6 @@ tools:
   - write_file
   - get_status
   - submit_patch
-  - get_code_neighbors
-  - search_similar_code
-  - get_code_subgraph
   - agent_tool:
       config_path: sub_agents/code_analyzer.yaml
       skip_summarization: true
