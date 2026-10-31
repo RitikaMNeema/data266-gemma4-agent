@@ -8,16 +8,19 @@
 |---|---|---|
 | `phase1_baseline/` | **Phase 1** | Minimal baseline. Scored **0.12**. |
 | `phase2_prompting_v1/` | **Phase 2** | Plan–act–verify. Scored **0.06**. Do not resubmit. |
-| `phase2_fast_v1/` | **Phase 2** | **Next upload.** Short loop, one targeted test. |
-| `phase2_retrieval_v1/` | **Phase 2** | Graph tools. Hold until fast_v1 > 0.12. |
-| `phase2_multagent_v1/` | **Phase 2** | Analyzer + coder. Hold until fast_v1 > 0.12. |
+| `phase2_fast_v1/` | **Phase 2** | Fast single agent. Scored **0.12** (tied). Do not resubmit. |
+| `phase2_fast_v2/` | **Phase 2** | **Next upload.** Same agent; tool calls 30→15. |
+| `phase2_retrieval_v1/` | **Phase 2** | Graph tools. Hold until score > 0.12. |
+| `phase2_multagent_v1/` | **Phase 2** | Analyzer + coder. Hold. |
 | `evidence/` | After scores | Kaggle screenshots only |
 | `HOW_TO_SUBMIT_BASELINE.md` | — | Zip + upload steps |
 
 ```bash
-cd kaggle_submissions/phase1_baseline
-zip -r ../phase1_baseline.zip . -x '*.gitkeep' -x '.DS_Store' -x 'NOTES.md'
+cd kaggle_submissions/phase2_fast_v2
+zip -r ../submission.zip . -x '*.gitkeep' -x '.DS_Store' -x 'NOTES.md'
 ```
+
+Kaggle requires the upload filename **`submission.zip`**.
 
 Extras (budgets / LoRA scaffold only): [`../experiments/`](../experiments/README.md)  
 Tracking / scores: [`../logs/experiments/`](../logs/experiments/)

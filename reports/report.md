@@ -12,7 +12,7 @@ A Controlled Study of Prompting, Navigation, and Multi-Agent Strategies
 
 ## Abstract
 
-We enter the Gemma 4 Developer Agent competition on Kaggle, where an autonomous agent must navigate a frozen Python repository, reason about a GitHub-style issue, and produce a patch that passes hidden validation tests. Using the required Gemma 4 quantized instruction model and Google’s Agent Development Kit (ADK), we build a reproducible agent pipeline and improve it through controlled experiments. Phase 1 establishes a minimal single-agent baseline (simple prompt + core harness tools) and a fixed local validation split (97 train / 32 val). Phase 2 has four agent folders: a plan–act–verify prompt that scored 0.06, a fast single agent for the next upload, graph retrieval, and a read-only analyzer plus coder. Budget tuning and one failed approach (an 8-minute-per-task eval budget, plus the 0.06 prompting submit) are documented. LoRA adapters are scaffolded but deferred until the agent loop and Kaggle scores stabilize. The Phase 1 baseline scored 0.12. A longer plan–act–verify prompt then scored 0.06, so the next upload is a fast single agent (`phase2_fast_v1`) rather than retrieval or multi-agent. This report covers work through Phase 2; Phase 3–5 will merge the best components, complete error analysis, and fill final results.
+We enter the Gemma 4 Developer Agent competition on Kaggle, where an autonomous agent must navigate a frozen Python repository, reason about a GitHub-style issue, and produce a patch that passes hidden validation tests. Using the required Gemma 4 quantized instruction model and Google’s Agent Development Kit (ADK), we build a reproducible agent pipeline and improve it through controlled experiments. Phase 1 establishes a minimal single-agent baseline (simple prompt + core harness tools) and a fixed local validation split (97 train / 32 val). Phase 2 has five agent folders. Prompting scored 0.06. Fast_v1 scored 0.12 (tied baseline). Fast_v2 (15-call cap) is the next upload. Retrieval and multi-agent stay on hold until a score rises above 0.12. Budget tuning and failed approaches (8-minute budget; the 0.06 prompting submit) are documented. LoRA is deferred. This report covers work through Phase 2; Phase 3–5 will merge the best components, complete error analysis, and fill final results.
 
 **Index terms:** software engineering agents, large language models, code retrieval, multi-agent systems, Kaggle, Gemma 4
 
@@ -127,21 +127,26 @@ Phase 2 has four agent folders. Prompting is scored. The other three are rewritt
 | Strategy | Submit folder | What changed vs baseline | Expected benefit |
 |---|---|---|---|
 | Prompting v1 | `kaggle_submissions/phase2_prompting_v1/` | Plan–act–verify prompt; ~5 min / ~28 calls | Scored **0.06**. Do not resubmit. |
-| Fast v1 | `kaggle_submissions/phase2_fast_v1/` | Short loop, one targeted test, thinking budget 512 | Next upload. Aims to finish inside the 5 min cap. |
-| Retrieval v1 | `kaggle_submissions/phase2_retrieval_v1/` | Fast loop + one symbol search. Rewritten Oct 29. | Hold until fast_v1 > 0.12. |
-| Multi-agent v1 | `kaggle_submissions/phase2_multagent_v1/` | Analyzer once, no shell; coder on the fast loop. Rewritten Oct 29. | Hold until fast_v1 > 0.12. |
+| Fast v1 | `kaggle_submissions/phase2_fast_v1/` | Short loop, one targeted test, thinking budget 512 | Scored **0.12** (tied baseline). |
+| Fast v2 | `kaggle_submissions/phase2_fast_v2/` | Same as fast_v1; tool calls 30→**15**; submit by call 12 | **Today’s upload.** |
+| Retrieval v1 | `kaggle_submissions/phase2_retrieval_v1/` | Fast loop + one symbol search. Rewritten Oct 29. | Hold until score > 0.12. |
+| Multi-agent v1 | `kaggle_submissions/phase2_multagent_v1/` | Analyzer once, no shell; coder on the fast loop. Rewritten Oct 29. | Hold. |
 | Budget variants | `experiments/budgets/` | 4m/5m/8m configs | Protect wall-clock; tune one knob |
 | LoRA (deferred) | `experiments/lora/` | Scaffold only | Train later if loop plateaus |
 
-Upload order, one per day: `phase2_fast_v1` next, then retrieval only if that score is above 0.12, then multi-agent only if retrieval beats fast_v1. Do not resubmit prompting.
+Upload order: `phase2_fast_v2` today. Retrieval/multi-agent only if a score rises above 0.12. Do not resubmit prompting or fast_v1.
 
 ### 7.2 Prompting (scored)
 
 The submitted prompt told the model to plan before every call, reproduce the bug, and avoid `tests/`. It scored **0.06**. That folder is the negative result.
 
-### 7.2b Fast agent (next upload)
+### 7.2b Fast agent v1 (scored)
 
-`phase2_fast_v1` keeps six tools and the baseline budget (5 minutes, 30 calls, 40 turns). The loop is one search, a small read, one `edit_file`, one named pytest capped at 45 seconds, and `submit_patch`. A second edit is allowed only when that test still shows the issue. Thinking budget is 512. The prompt does not contain example file paths.
+`phase2_fast_v1` used six tools and the baseline budget (5 minutes, 30 calls, 40 turns). Thinking budget 512. Scored **0.12** — tied the baseline, no gain.
+
+### 7.2c Fast agent v2 (today’s upload)
+
+Same agent as fast_v1. One knob: `max_tool_calls` 30→**15**, and the prompt requires `submit_patch` by call 12 so looping tasks exit earlier.
 
 ### 7.3 Retrieval (rewritten, not yet submitted)
 
@@ -170,20 +175,22 @@ Full write-up: [`logs/experiments/failed_approach.md`](../logs/experiments/faile
 
 ## 8. Results (G.4) — through Phase 2
 
-Leaderboard best is the Phase 1 score. Kaggle keeps the best public score, so the 0.06 submit did not replace 0.12.
+Leaderboard best remains **0.12**. Kaggle keeps the best public score.
 
 | Date | Folder submitted | Kaggle score | Public LB | Evidence |
 |---|---|---|---|---|
 | Oct 27 | `phase1_baseline/` | **0.12** | best | `evidence/phase1_baseline.png` |
 | Oct 28 | `phase2_prompting_v1/` | **0.06** | did not replace 0.12 | `evidence/phase2_prompting_v1.png` |
-| next | `phase2_fast_v1/` | | | `evidence/phase2_fast_v1.png` |
+| Oct 29–30 | `phase2_fast_v1/` | **0.12** | tied (ref 57789284) | `evidence/phase2_fast_v1.png` |
+| Oct 30 | `phase2_fast_v2/` | | uploading | `evidence/phase2_fast_v2.png` |
 | hold | `phase2_retrieval_v1/` | | | `evidence/phase2_retrieval_v1.png` |
 | hold | `phase2_multagent_v1/` | | | `evidence/phase2_multagent_v1.png` |
 
 | Strategy | vs baseline |
 |---|---|
 | Prompting v1 | **−0.06** (0.06 vs 0.12) |
-| Fast v1 | *upload next* |
+| Fast v1 | **0** (0.12 vs 0.12) |
+| Fast v2 | *uploading* |
 | Retrieval v1 | *held* |
 | Multi-agent v1 | *held* |
 
@@ -199,7 +206,7 @@ Tracking: [`logs/experiments/experiment_log.csv`](../logs/experiments/experiment
 | Truncated tool stdout | Prefer short pytest / `tail`; small `read_file` windows |
 | Localization under limited context | Fast loop first; graph search and analyzer only after that score rises |
 | Large data footprint (~20–21 GB full) | Selective ~880 MB download; skip `snapshots/` |
-| 1 submit / day | Four Phase 2 folders. Next is `phase2_fast_v1`, then retrieval, then multi-agent |
+| 1 submit / day | Five Phase 2 folders. Today: `phase2_fast_v2` (15-call cap) |
 | LoRA compute vs course timeline | Scaffold only; train only if needed after scores |
 
 Phase 3 will deepen failure analysis once Kaggle numbers exist.
@@ -249,7 +256,7 @@ Phase 3 will deepen failure analysis once Kaggle numbers exist.
 |---|---|---|---|
 | 0 Proposal | Abstract + PDF archived | Done | — |
 | 1 Setup + baseline | Notes, data, split, `phase1_baseline/` | Scored **0.12** | Screenshot |
-| 2 Experiments | Prompting scored **0.06**; fast agent packaged | Next upload is `phase2_fast_v1/` | Hold retrieval and multi-agent |
+| 2 Experiments | Prompting **0.06**; fast_v1 **0.12**; fast_v2 uploading | Wait for fast_v2 score | Hold retrieval and multi-agent |
 | 3–5 | Merge, report polish, present | Not started | After scores |
 
 ---
