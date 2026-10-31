@@ -1,12 +1,13 @@
 # `kaggle_submissions/evidence/`
 
-**Keep only Kaggle score screenshots** (G.4 / G.6 proof). Empty until a real score exists.
+**Keep only Kaggle score screenshots** (G.4 / G.6 proof).
 
 | Keep | Do not keep |
 |---|---|
 | `phase1_baseline.png` | Deferred / blocker notes |
 | `phase2_prompting_v1.png` | Calendars / `.gitkeep` |
 | `phase2_fast_v1.png` | Committed `.zip` files |
+| `phase2_fast_v2.png` | |
 | `phase2_retrieval_v1.png` | |
 | `phase2_multagent_v1.png` | |
 | `best_result.png` | |

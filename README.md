@@ -43,8 +43,9 @@ data266-gemma4-agent/
 ├── kaggle_submissions/
 │   ├── phase1_baseline/         ← Phase 1 — scored 0.12
 │   ├── phase2_prompting_v1/     ← scored 0.06 — do not resubmit
-│   ├── phase2_fast_v1/          ← NEXT zip to upload
-│   ├── phase2_retrieval_v1/     ← hold
+│   ├── phase2_fast_v1/          ← scored 0.12 (tied baseline)
+│   ├── phase2_fast_v2/          ← NEXT zip (15 tool-call cap)
+│   ├── phase2_retrieval_v1/     ← hold until score > 0.12
 │   ├── phase2_multagent_v1/     ← hold
 │   ├── evidence/                ← screenshots after scores
 │   ├── README.md
@@ -78,10 +79,11 @@ Competition cheat-sheet: [`reference_docs/technical_details.png`](reference_docs
 |---|---|
 | **1** | Coder + core tools + simple prompt → `kaggle_submissions/phase1_baseline/` |
 | **2.1** | Plan–act–verify prompts → `phase2_prompting_v1/` (scored 0.06, do not resubmit) |
-| **2.1b** | Fast single agent → `phase2_fast_v1/` (**next upload**) |
+| **2.1b** | Fast single agent → `phase2_fast_v1/` (scored **0.12**, tied baseline) |
+| **2.1c** | Fast v2 → `phase2_fast_v2/` (**next upload**: tool calls 30→15) |
 | **2.2** | Budget variants (~5 min band; avoid 8 min) |
-| **2.3** | Graph retrieval on the fast loop → `phase2_retrieval_v1/` (after fast_v1 > 0.12) |
-| **2.4** | Analyzer once + coder on the fast loop → `phase2_multagent_v1/` (after retrieval) |
+| **2.3** | Graph retrieval on the fast loop → `phase2_retrieval_v1/` (hold until score > 0.12) |
+| **2.4** | Analyzer once + coder on the fast loop → `phase2_multagent_v1/` (hold) |
 | **2.5** | LoRA scaffold (train later if needed) |
 | **3–5** | Merge best · report · present |
 
@@ -103,9 +105,10 @@ Rules (required): https://www.kaggle.com/competitions/gemma-4-developer-agent/ru
 |---|---|---|---|
 | 1 | Phase 1 | `kaggle_submissions/phase1_baseline/` | Done — **0.12** |
 | 2 | Phase 2 | `kaggle_submissions/phase2_prompting_v1/` | Done — **0.06** (do not resubmit) |
-| 3 | Phase 2 | `kaggle_submissions/phase2_fast_v1/` | **Next upload** |
-| 4 | Phase 2 | `kaggle_submissions/phase2_retrieval_v1/` | Hold until fast_v1 > 0.12 |
-| 5 | Phase 2 | `kaggle_submissions/phase2_multagent_v1/` | Hold until fast_v1 > 0.12 |
+| 3 | Phase 2 | `kaggle_submissions/phase2_fast_v1/` | Done — **0.12** (tied; do not resubmit) |
+| 4 | Phase 2 | `kaggle_submissions/phase2_fast_v2/` | **Next upload** — 15 tool-call cap |
+| 5 | Phase 2 | `kaggle_submissions/phase2_retrieval_v1/` | Hold until score > 0.12 |
+| 6 | Phase 2 | `kaggle_submissions/phase2_multagent_v1/` | Hold |
 
 ```bash
 cd kaggle_submissions/phase1_baseline
@@ -132,9 +135,10 @@ Full walkthrough: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submis
 |---|---|---|---|---|---|---|---|---|
 | 1 | `phase1_baseline/` | Ritika | Oct 27 | 0.12 | best on LB | `evidence/phase1_baseline.png` | ☑ | ☑ |
 | 2 | `phase2_prompting_v1/` | Ritika | Oct 28 | 0.06 | did not replace 0.12 | `evidence/phase2_prompting_v1.png` | ☑ | ☑ |
-| 3 | `phase2_fast_v1/` | | | | | `evidence/phase2_fast_v1.png` | ☐ | ☐ |
-| 4 | `phase2_retrieval_v1/` | | | | | `evidence/phase2_retrieval_v1.png` | ☐ | ☐ |
-| 5 | `phase2_multagent_v1/` | | | | | `evidence/phase2_multagent_v1.png` | ☐ | ☐ |
+| 3 | `phase2_fast_v1/` | Sneha | Oct 29–30 | 0.12 | tied baseline (ref 57789284) | `evidence/phase2_fast_v1.png` | ☑ | ☑ |
+| 4 | `phase2_fast_v2/` | | Oct 30 | | 15-call cap; uploading | `evidence/phase2_fast_v2.png` | ☐ | ☐ |
+| 5 | `phase2_retrieval_v1/` | | | | | `evidence/phase2_retrieval_v1.png` | ☐ | ☐ |
+| 6 | `phase2_multagent_v1/` | | | | | `evidence/phase2_multagent_v1.png` | ☐ | ☐ |
 
 ---
 
@@ -249,7 +253,7 @@ adapters/               # optional LoRA
 |---|---|---|---|
 | 0 Proposal | Abstract + PDFs | ✅ Done | — |
 | 1 Setup + baseline | Notes, data, split, `phase1_baseline/` | ✅ Scored 0.12 | Screenshot still missing |
-| 2 Experiments | Prompting scored 0.06; fast agent ready | 🟡 Next zip is `phase2_fast_v1/` | Upload that zip; hold retrieval and multi-agent |
+| 2 Experiments | Prompting 0.06; fast_v1 0.12; fast_v2 next | 🟡 Upload `phase2_fast_v2/` | Hold retrieval and multi-agent until score > 0.12 |
 | 3 Merge + analysis | — | 🔜 Nov 16–25 | After scores exist |
 | 4–5 Report + present | Outline only | 🔜 Later | Fill `reports/report.md` |
 
@@ -263,7 +267,7 @@ Folder map: [`kaggle_submissions/README.md`](kaggle_submissions/README.md) · fu
 |---|---|---|
 | 0 — Proposal | Done | Abstract submitted |
 | 1 — Setup + baseline | Oct 26 – Nov 1 | `phase1_baseline/` + first Kaggle score |
-| 2 — Experiments | Nov 2 – Nov 15 | Four agent folders. Next zip: `phase2_fast_v1/`. Then retrieval, then multi-agent, only if the score rises. |
+| 2 — Experiments | Nov 2 – Nov 15 | Five agent folders. Next zip: `phase2_fast_v2/` (15-call cap). Retrieval/multi-agent only if score rises above 0.12. |
 | 3 — Merge + analysis | Nov 16 – Nov 25 | Best combo; failed approach |
 | 4 — Final package | Nov 26 – Dec 2 | Final submit; fill report |
 | 5 — Presentation | Early Dec | Slides + peer reviews |
