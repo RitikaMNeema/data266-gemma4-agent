@@ -47,7 +47,7 @@ Local work alone does **not** finish G.2 / G.4. After every Kaggle upload, updat
 | **Nov 1** | `phase1_baseline/` | ☑ | 0.12 | Ritika / Oct 27 | ☑ |
 | **Oct 28** | `phase2_prompting_v1/` | ☑ do not resubmit | 0.06 | Ritika / Oct 28 | ☑ |
 | **Oct 29–30** | `phase2_fast_v1/` | ☑ do not resubmit | 0.12 | Sneha / Oct 29–30 | ☑ |
-| **Oct 30** | `phase2_fast_v2/` | ☐ uploading | | 15-call cap | ☐ |
+| **Oct 30** | `phase2_fast_v2/` | ☑ submitted — **do not re-upload** | pending | Sneha / Oct 30 · ref 57823607 | ☑ |
 | **hold** | `phase2_retrieval_v1/` | ☐ after score > 0.12 | | | ☐ |
 | **hold** | `phase2_multagent_v1/` | ☐ after score > 0.12 | | | ☐ |
 
@@ -59,7 +59,7 @@ Local work alone does **not** finish G.2 / G.4. After every Kaggle upload, updat
 |---|---|---|---|---|
 | **0** Proposal | submitted | Abstract + PDFs archived | 🟢 Done | — |
 | **1** Setup + baseline | Oct 26 – Nov 1 | Notes, data, split, baseline agent + zip | 🟢 Scored 0.12 | Screenshot in `kaggle_submissions/evidence/` |
-| **2** Experiments | Nov 2 – Nov 15 | Prompting 0.06; fast_v1 0.12; fast_v2 ready | 🟡 Next upload | Zip `phase2_fast_v2/` |
+| **2** Experiments | Nov 2 – Nov 15 | Prompting 0.06; fast_v1 0.12; fast_v2 submitted | 🟡 Wait for score | Do not re-upload pending/scored zips |
 | **3** Merge + analysis | Nov 16 – Nov 25 | Candidate zip staged | ⚪ Not started | Pick best scorer; error analysis; team merger |
 | **4** Final package | Nov 26 – Dec 2 | Report outline only | ⚪ Not started | Final submit; fill report |
 | **5** Present + peer review | Early Dec | — | ⚪ Not started | Slides + peer forms |
@@ -80,13 +80,13 @@ Local work alone does **not** finish G.2 / G.4. After every Kaggle upload, updat
 |---|---|---|---|
 | 2.1 Prompting | Plan–act–verify prompt + `phase2_prompting_v1/` | 🟢 Scored 0.06 | Do not resubmit |
 | 2.1b Fast agent | `phase2_fast_v1/` short loop, thinking 512 | 🟢 Scored **0.12** | Tied baseline; do not resubmit |
-| 2.1c Fast v2 | `phase2_fast_v2/` tool calls 30→15 | 🟢 Ready | **Today’s Kaggle zip** |
+| 2.1c Fast v2 | `phase2_fast_v2/` tool calls 30→15 | 🟡 Submitted | Pending score (ref 57823607). **Do not re-upload.** |
 | 2.2 Budgets | ~5 min / ~24–28 calls; ineffective 8m documented | 🟢 Done | — |
 | 2.3 Retrieval | Fast loop + one graph search in `phase2_retrieval_v1/` | 🟢 Rewritten Oct 29 | Hold until score > 0.12 |
 | 2.4 Multi-agent | Analyzer once, no shell, in `phase2_multagent_v1/` | 🟢 Rewritten Oct 29 | Hold |
 | 2.5 LoRA | Scaffold only (no weights) — **optional by design** | 🟢 Scaffold done | Train only after score rises |
 | 2.6 Docs / logs | Failed approach, strategy comparison, notebook Phase 2 sections | 🟢 Done | — |
-| 2.7 **Kaggle Phase 2 submits** | Prompting 0.06; fast_v1 0.12; next is fast_v2 | 🟡 In progress | Upload fast_v2; hold retrieval and multi-agent |
+| 2.7 **Kaggle Phase 2 submits** | Prompting 0.06; fast_v1 0.12; fast_v2 pending | 🟡 In progress | Wait for score; hold retrieval and multi-agent |
 
 Details / checkboxes below · Plan: [`PROJECT_PLAN.md`](PROJECT_PLAN.md)
 
@@ -175,7 +175,7 @@ Split across **2 people**. Kaggle submit is **last** in this phase.
 
 # PHASE 2 — Parallel experiments (G.3 + G.4) · Nov 2 – Nov 15 · LOCAL DONE ✅
 
-**Overall:** prompting **0.06**; fast_v1 **0.12** (tied). **Next:** upload `phase2_fast_v2/` (15-call cap).
+**Overall:** prompting **0.06**; fast_v1 **0.12**; fast_v2 **submitted** (pending, ref 57823607). **Do not re-upload** any of these folders today.
 
 Every member must still build **2–3 agent architectures** and get work toward the leaderboard (course rule), even if day-to-day roles rotate.
 
@@ -222,7 +222,8 @@ Folder: `experiments/lora/` (not a submit package yet)
 ## 2F — Kaggle during Phase 2
 - [x] Prompting submitted Oct 28 — **0.06** (below baseline)
 - [x] Fast_v1 submitted — **0.12** (tied baseline)
-- [ ] Next: upload `phase2_fast_v2/` only. Hold retrieval and multi-agent until score is above 0.12
+- [x] Fast_v2 submitted Oct 30 — pending (ref 57823607). **Team: do not re-upload.**
+- [ ] After score: log number + screenshot. Hold retrieval and multi-agent until score > 0.12
 - [ ] After scores: save screenshots → `kaggle_submissions/evidence/` (create files when needed)
 - [ ] Evidence saved for each meaningful submit
 - [ ] Each member: record 2–3 architectures they personally built (for contribution table)
@@ -339,7 +340,7 @@ Path: `reports/report.md`
 
 # Current focus (next 3 actions)
 
-1. **Upload** `submission.zip` built from `phase2_fast_v2/` (15-call cap). Do not resubmit prompting (0.06) or fast_v1 (0.12).
+1. **Wait** for fast_v2 score (ref 57823607). Do not re-upload prompting, fast_v1, or fast_v2.
 2. **After the score:** log it in README, this file, and `logs/experiments/experiment_log.csv`. Screenshot → `kaggle_submissions/evidence/`.
 3. **Hold** retrieval and multi-agent until a score is above 0.12.
 
@@ -347,6 +348,8 @@ Path: `reports/report.md`
 
 
 # Changelog
+
+- 2026-10-30 — fast_v2 submitted (ref 57823607, pending). Team must not re-upload scored or pending zips.
 
 - 2026-10-30 — fast_v1 scored 0.12 (tied). Added `phase2_fast_v2/` (15-call cap) as today’s upload. Docs updated for five Phase 2 agents.
 
