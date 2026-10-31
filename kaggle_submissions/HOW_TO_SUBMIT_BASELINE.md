@@ -10,7 +10,7 @@ This competition scores an **agent zip**, not a CSV.
 | **Phase 1** | `kaggle_submissions/phase1_baseline/` | Done — **0.12** |
 | **Phase 2** | `kaggle_submissions/phase2_prompting_v1/` | Done — **0.06**. Do not resubmit. |
 | **Phase 2** | `kaggle_submissions/phase2_fast_v1/` | Done — **0.12** (tied). Do not resubmit. |
-| **Next** | `kaggle_submissions/phase2_fast_v2/` | **Upload this** — 15 tool-call cap |
+| **Submitted** | `kaggle_submissions/phase2_fast_v2/` | Pending (ref 57823607). **Do not re-upload.** |
 | **Hold** | `kaggle_submissions/phase2_retrieval_v1/` | After score > 0.12 |
 | **Hold** | `kaggle_submissions/phase2_multagent_v1/` | After score > 0.12 |
 

@@ -40,7 +40,7 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 |---|---|---|---|---|
 | 2.1 | **Prompting** — plan–act–verify | `kaggle_submissions/phase2_prompting_v1/` | Scored **0.06** | Do not resubmit |
 | 2.1b | **Fast agent** — one search, one edit, one test, thinking 512 | `kaggle_submissions/phase2_fast_v1/` | Scored **0.12** | Tied baseline; do not resubmit |
-| 2.1c | **Fast v2** — same agent, tool calls 30→15 | `kaggle_submissions/phase2_fast_v2/` | Ready | **Today’s Kaggle zip** |
+| 2.1c | **Fast v2** — same agent, tool calls 30→15 | `kaggle_submissions/phase2_fast_v2/` | Submitted (pending) | ref 57823607. Do not re-upload. |
 | 2.2 | **Budgets** — ~5 min/task, ~24–28 tool calls; one knob per run | `experiments/budgets/` | Done | No full-run timeout; score logged |
 | 2.3 | **Retrieval** — fast loop + one `search_similar_code` | `kaggle_submissions/phase2_retrieval_v1/` | Rewritten Oct 29 | Hold until score > 0.12 |
 | 2.4 | **Multi-agent** — analyzer once (no shell) + coder on the fast loop | `kaggle_submissions/phase2_multagent_v1/` | Rewritten Oct 29 | Hold |
