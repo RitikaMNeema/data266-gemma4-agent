@@ -1,5 +1,4 @@
-# phase2_fast_v4 — dry-run cleared gate (3/5 PASS, 5/5 clean) as local v10.
-# No write_file. Prompt harness-aligned + near-miss repair patterns.
+# phase2_fast_v4 — dry-run 3/5 PASS, 5/5 clean (Nov 1). Next LB zip.
 name: fast_v4_developer_agent
 model: gemma-4-31b-it-qat-w4a16-ct
 instruction: !include prompts/system.md
