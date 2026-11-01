@@ -6,7 +6,8 @@
 | Oct 28 | `phase2_prompting_v1/` | 0.06 | Plan–act–verify (ref 57749125). Below baseline. Do not resubmit. |
 | Oct 29–30 | `phase2_fast_v1/` | 0.12 | Tied baseline (ref 57789284). No gain. |
 | Oct 30 | `phase2_fast_v2/` | 0.08 | 15-call cap (ref 57823607). Worse. Do not resubmit. |
-| Oct 31 | `phase2_fast_v3/` | pending | Submitted ref 57859685. Session 5 → 6 min. Do not re-upload. |
+| Oct 31 | `phase2_fast_v3/` | (check Submissions) | Submitted ref 57859685. Session 5 → 6 min. Do not re-upload. |
+| Nov 1 | `phase2_fast_v4/` | | Packaged; dry-run 3/5 PASS. Next LB zip. |
 | later | `phase2_retrieval_v1/` | | Hold until score > 0.12 |
 | later | `phase2_multagent_v1/` | | Hold until score > 0.12 |
 
