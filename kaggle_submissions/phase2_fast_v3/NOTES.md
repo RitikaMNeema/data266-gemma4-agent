@@ -1,4 +1,6 @@
-# Phase 2 — fast_v3 (today's upload)
+# Phase 2 — fast_v3
+
+**Submitted Oct 31 (ref 57859685).** Status pending. Do not zip or upload this folder again.
 
 Same prompt, six tools, 30 calls, temperature 0.2, and thinking 512 as `phase2_fast_v1` (scored 0.12).
 

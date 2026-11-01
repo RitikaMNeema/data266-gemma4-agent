@@ -6,4 +6,4 @@ Rewritten on Oct 29. The coder no longer uses the plan–act–verify prompt tha
 - Coder calls the analyzer once, then does one edit, one targeted test, and `submit_patch`.
 - Same 5 min / 28 calls / thinking 512 budget as `phase2_fast_v1`.
 
-**Not the next Kaggle upload.** fast_v1 scored 0.12. fast_v2 scored 0.08. Upload this folder only if a score rises above 0.12.
+**Not the next Kaggle upload.** fast_v3 is pending (ref 57859685). Upload this folder only if a score rises above 0.12.

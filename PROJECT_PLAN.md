@@ -53,7 +53,7 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 - Change five things in one submit  
 - Require full 21 GB snapshots unless building a local pass/fail harness  
 
-**Exit:** prompting scored 0.06. fast_v1 tied 0.12. fast_v2 scored 0.08. Leaderboard best stays 0.12. Retrieval and multi-agent wait until a score rises above 0.12.
+**Exit:** prompting scored 0.06. fast_v1 tied 0.12. fast_v2 scored 0.08. fast_v3 (6 min) is pending, ref 57859685. Leaderboard best stays 0.12. Retrieval and multi-agent wait until a score rises above 0.12.
 
 ---
 
