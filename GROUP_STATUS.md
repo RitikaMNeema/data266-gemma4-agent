@@ -48,8 +48,7 @@ Local work alone does **not** finish G.2 / G.4. After every Kaggle upload, updat
 | **Oct 28** | `phase2_prompting_v1/` | ☑ do not resubmit | 0.06 | Ritika / Oct 28 | ☑ |
 | **Oct 29–30** | `phase2_fast_v1/` | ☑ do not resubmit | 0.12 | Sneha / Oct 29–30 | ☑ |
 | **Oct 30** | `phase2_fast_v2/` | ☑ do not resubmit | 0.08 | Sneha / Oct 30 | ☑ |
-| **Oct 31** | `phase2_fast_v3/` | ☑ removed, not submitted | | temperature 0 dropped | ☑ |
-| **Oct 31** | `phase2_fast_v4/` | ☐ uploading | | 6 min session | ☐ |
+| **Oct 31** | `phase2_fast_v3/` | ☐ uploading | | 6 min session | ☐ |
 | **hold** | `phase2_retrieval_v1/` | ☐ after score > 0.12 | | | ☐ |
 | **hold** | `phase2_multagent_v1/` | ☐ after score > 0.12 | | | ☐ |
 
@@ -342,8 +341,8 @@ Path: `reports/report.md`
 
 # Current focus (next 3 actions)
 
-1. **Upload** `phase2_fast_v4` (`submission.zip`). Same agent as the 0.12 score, session time 6 minutes.
-2. **Do not re-upload** prompting (0.06), fast_v1 (0.12), or fast_v2 (0.08). Do not recreate fast_v3.
+1. **Upload** `phase2_fast_v3` (`submission.zip`). Same agent as the 0.12 score, session time 6 minutes.
+2. **Do not re-upload** prompting (0.06), fast_v1 (0.12), or fast_v2 (0.08).
 3. **Hold** retrieval and multi-agent until a score is above 0.12.
 
 **Onboarding:** [README — Setup](README.md#20-first-time-setup-new-teammate) · [Kaggle §0.1](README.md#01-kaggle--team-submit--update-status)
@@ -351,7 +350,7 @@ Path: `reports/report.md`
 
 # Changelog
 
-- 2026-10-31 — Added `phase2_fast_v4/` for upload. One knob: session time 5 → 6 minutes. fast_v3 stays removed.
+- 2026-10-31 — Renamed today's upload to `phase2_fast_v3/`. One knob: session time 5 → 6 minutes. The unused temperature-0 draft was not submitted.
 
 - 2026-10-31 — Logged fast_v2 at 0.08 across the docs. Removed `phase2_fast_v3/` before upload. Temperature 0 was not submitted.
 
