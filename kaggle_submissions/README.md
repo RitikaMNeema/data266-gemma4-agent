@@ -11,8 +11,9 @@
 | `phase2_fast_v1/` | **Phase 2** | Fast single agent. Scored **0.12** (tied). Do not resubmit. |
 | `phase2_fast_v2/` | **Phase 2** | 15-call cap. Scored **0.08**. Do not resubmit. |
 | `phase2_fast_v3/` | **Phase 2** | Submitted Oct 31. 6 min session. Ref 57859685. Do not re-upload. |
-| `phase2_fast_v4/` | **Phase 2** | **Next zip.** No write_file; dry-run 3/5 PASS (Nov 1). |
-| `phase2_retrieval_v1/` | **Phase 2** | Graph tools. Hold until score > 0.12. |
+| `phase2_fast_v4/` | **Phase 2** | **Today’s LB zip.** No write_file; dry-run 3/5 PASS (Nov 1). |
+| `phase2_retrieval_v2/` | **Phase 2** | fast_v4 + graph tools. Dry-run after v4 score. |
+| `phase2_retrieval_v1/` | **Phase 2** | Older draft (has write_file). Prefer v2. |
 | `phase2_multagent_v1/` | **Phase 2** | Analyzer + coder. Hold. |
 | `evidence/` | After scores | Kaggle screenshots only |
 | `HOW_TO_SUBMIT_BASELINE.md` | — | Zip + upload steps |

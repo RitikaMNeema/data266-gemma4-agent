@@ -46,8 +46,9 @@ data266-gemma4-agent/
 │   ├── phase2_fast_v1/          ← scored 0.12 (tied baseline)
 │   ├── phase2_fast_v2/          ← scored 0.08 — do not resubmit
 │   ├── phase2_fast_v3/          ← submitted Oct 31 (ref 57859685)
-│   ├── phase2_fast_v4/          ← next submit — dry-run 3/5 PASS (Nov 1)
-│   ├── phase2_retrieval_v1/     ← hold until score > 0.12
+│   ├── phase2_fast_v4/          ← Nov 1 LB zip — dry-run 3/5 PASS
+│   ├── phase2_retrieval_v2/     ← next strategy dry-run (after v4 score)
+│   ├── phase2_retrieval_v1/     ← older draft; prefer v2
 │   ├── phase2_multagent_v1/     ← hold
 │   ├── evidence/                ← screenshots after scores
 │   ├── README.md

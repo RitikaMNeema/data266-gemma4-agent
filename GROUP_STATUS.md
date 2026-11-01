@@ -49,8 +49,9 @@ Local work alone does **not** finish G.2 / G.4. After every Kaggle upload, updat
 | **Oct 29–30** | `phase2_fast_v1/` | ☑ do not resubmit | 0.12 | Sneha / Oct 29–30 | ☑ |
 | **Oct 30** | `phase2_fast_v2/` | ☑ do not resubmit | 0.08 | Sneha / Oct 30 | ☑ |
 | **Oct 31** | `phase2_fast_v3/` | ☑ submitted | | ref 57859685, 6 min — check Submissions for final score | ☑ |
-| **next** | `phase2_fast_v4/` | ☐ ready to zip/submit | | Dry-run 3/5 PASS, 5/5 clean (Nov 1) | ☐ |
-| **hold** | `phase2_retrieval_v1/` | ☐ after score > 0.12 | | | ☐ |
+| **Nov 1** | `phase2_fast_v4/` | ☑ zip ready — submit today | | Dry-run 3/5 PASS, 5/5 clean | ☐ score TBD |
+| **next dry-run** | `phase2_retrieval_v2/` | ☐ after v4 LB score | | fast_v4 + graph tools; notebook ready | ☐ |
+| **hold** | `phase2_retrieval_v1/` | ☐ superseded by v2 | | old draft kept | ☐ |
 | **hold** | `phase2_multagent_v1/` | ☐ after score > 0.12 | | | ☐ |
 
 ---
@@ -355,6 +356,7 @@ Path: `reports/report.md`
 
 # Changelog
 
+- 2026-11-01 — LB zip ready: `phase2_fast_v4` (dry-run 3/5 PASS). Next strategy packaged: `phase2_retrieval_v2` + dry-run notebook `group4_kaggle_5task_dryrun_retrieval.ipynb` (run after v4 score). Env fix unchanged.
 - 2026-11-01 — Packaged `phase2_fast_v4` (no write_file; harness prompt). Fixed dry-run Phase-2 env (inject dirty_equals + Starlette 0.x into subprocess venv). Local 5-task dry-run: gold controls OK, **3/5 PASS**, 5/5 clean. Canonical notebook: `notebooks/group4_kaggle_5task_dryrun.ipynb`. Next: LB submit v4. Hold retrieval/multi until score > 0.12.
 - 2026-10-31 — Submitted `phase2_fast_v3` (ref 57859685, pending). Session time 6 minutes. Do not re-upload.
 
