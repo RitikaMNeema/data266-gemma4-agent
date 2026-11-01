@@ -45,6 +45,7 @@ data266-gemma4-agent/
 │   ├── phase2_prompting_v1/     ← scored 0.06 — do not resubmit
 │   ├── phase2_fast_v1/          ← scored 0.12 (tied baseline)
 │   ├── phase2_fast_v2/          ← scored 0.08 — do not resubmit
+│   ├── phase2_fast_v4/          ← NEXT zip (6 min session)
 │   ├── phase2_retrieval_v1/     ← hold until score > 0.12
 │   ├── phase2_multagent_v1/     ← hold
 │   ├── evidence/                ← screenshots after scores
@@ -107,8 +108,9 @@ Rules (required): https://www.kaggle.com/competitions/gemma-4-developer-agent/ru
 | 2 | Phase 2 | `kaggle_submissions/phase2_prompting_v1/` | Done — **0.06** (do not resubmit) |
 | 3 | Phase 2 | `kaggle_submissions/phase2_fast_v1/` | Done — **0.12** (tied; do not resubmit) |
 | 4 | Phase 2 | `kaggle_submissions/phase2_fast_v2/` | Done — **0.08** (do not resubmit) |
-| 5 | Phase 2 | `kaggle_submissions/phase2_retrieval_v1/` | Hold until score > 0.12 |
-| 6 | Phase 2 | `kaggle_submissions/phase2_multagent_v1/` | Hold |
+| 5 | Phase 2 | `kaggle_submissions/phase2_fast_v4/` | **Next upload** — 6 min session |
+| 6 | Phase 2 | `kaggle_submissions/phase2_retrieval_v1/` | Hold until score > 0.12 |
+| 7 | Phase 2 | `kaggle_submissions/phase2_multagent_v1/` | Hold |
 
 ```bash
 cd kaggle_submissions/phase1_baseline
@@ -137,8 +139,9 @@ Full walkthrough: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submis
 | 2 | `phase2_prompting_v1/` | Ritika | Oct 28 | 0.06 | did not replace 0.12 | `evidence/phase2_prompting_v1.png` | ☑ | ☑ |
 | 3 | `phase2_fast_v1/` | Sneha | Oct 29–30 | 0.12 | tied baseline (ref 57789284) | `evidence/phase2_fast_v1.png` | ☑ | ☑ |
 | 4 | `phase2_fast_v2/` | Sneha | Oct 30 | 0.08 | 15-call cap too tight (ref 57823607) | `evidence/phase2_fast_v2.png` | ☑ | ☑ |
-| 5 | `phase2_retrieval_v1/` | | | | | `evidence/phase2_retrieval_v1.png` | ☐ | ☐ |
-| 6 | `phase2_multagent_v1/` | | | | | `evidence/phase2_multagent_v1.png` | ☐ | ☐ |
+| 5 | `phase2_fast_v4/` | | Oct 31 | | 6 min session; uploading | `evidence/phase2_fast_v4.png` | ☐ | ☐ |
+| 6 | `phase2_retrieval_v1/` | | | | | `evidence/phase2_retrieval_v1.png` | ☐ | ☐ |
+| 7 | `phase2_multagent_v1/` | | | | | `evidence/phase2_multagent_v1.png` | ☐ | ☐ |
 
 ---
 

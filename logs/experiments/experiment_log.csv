@@ -10,6 +10,7 @@ date,phase,run_id,track,description,model,local_resolve_rate,kaggle_score,notes
 2026-10-30,phase2,fast_v2,prompting,"one knob: max_tool_calls 30->15; submit by call 12",gemma-4-31b-it-qat-w4a16-ct,,,"folder=kaggle_submissions/phase2_fast_v2/; next upload"
 2026-10-30,phase2,fast_v2_kaggle,prompting,"phase2_fast_v2 submitted (ref 57823607); 15-call cap",gemma-4-31b-it-qat-w4a16-ct,,0.08,"below baseline; 15-call cap too tight; do not resubmit"
 2026-10-31,phase2,fast_v3,prompting,"fast_v1 config plus temperature 0.2->0",gemma-4-31b-it-qat-w4a16-ct,,,"removed before upload; not submitted"
+2026-10-31,phase2,fast_v4,prompting,"fast_v1 config plus max_time_minutes 5->6",gemma-4-31b-it-qat-w4a16-ct,,,"folder=kaggle_submissions/phase2_fast_v4/; next upload"
 2026-10-26,phase2,prompting_v1,prompting,"plan-act-verify prompt; 28 calls/5min; no graphs/LoRA",gemma-4-31b-it-qat-w4a16-ct,,,"folder=kaggle_submissions/phase2_prompting_v1/"
 2026-10-26,phase2,budget_variants,prompting,"prepared 5m/24, 4m/28, and ineffective 8m/32 eval configs",gemma-4-31b-it-qat-w4a16-ct,,,"local only; see experiments/budgets/"
 2026-10-26,phase2,retrieval_v1,retrieval,"core tools + graph tools + retrieval prompt",gemma-4-31b-it-qat-w4a16-ct,,,"folder=kaggle_submissions/phase2_retrieval_v1/"

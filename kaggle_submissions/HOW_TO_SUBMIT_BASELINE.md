@@ -12,20 +12,26 @@ This competition scores an **agent zip**, not a CSV.
 | **Phase 2** | `kaggle_submissions/phase2_fast_v1/` | Done — **0.12** (tied). Do not resubmit. |
 | **Done** | `kaggle_submissions/phase2_fast_v2/` | **0.08**. Do not resubmit. |
 | **Removed** | `phase2_fast_v3` | Temperature 0 copy of fast_v1. Never submitted. Do not recreate for upload. |
+| **Next** | `kaggle_submissions/phase2_fast_v4/` | **Upload this** — fast_v1 with session time 6 minutes |
 | **Hold** | `kaggle_submissions/phase2_retrieval_v1/` | After score > 0.12 |
 | **Hold** | `kaggle_submissions/phase2_multagent_v1/` | After score > 0.12 |
 
 Each folder already has `agent.yaml` at its root (required by Kaggle).
 
-## Zip + upload
+## Zip + upload (today: fast_v4)
 
-Nothing is queued. `phase2_fast_v3` (temperature 0) was removed on Oct 31 before upload. Do not submit `~/Downloads/submission.zip` if it is still that file.
+```bash
+cd kaggle_submissions/phase2_fast_v4
+zip -r ../submission.zip . -x '*.gitkeep' -x '.DS_Store' -x 'NOTES.md'
+```
 
-Do not resubmit the 15-call zip (`phase2_fast_v2`, scored 0.08).
+Upload file name must be **`submission.zip`**. Message: `Group4 Phase2 fast_v4 6 min`.
+
+**What this zip is:** the 0.12 fast_v1 agent with one change — session time 5 minutes → 6. Prompt, 30 calls, and temperature 0.2 stay the same. Do not upload the 15-call zip (0.08).
 
 **1 submit per day.** After the score appears:
 
-1. Screenshot → `kaggle_submissions/evidence/phase2_fast_v2.png`
+1. Screenshot → `kaggle_submissions/evidence/phase2_fast_v4.png`
 2. Log score in README table + `logs/experiments/experiment_log.csv`
 3. Update `GROUP_STATUS.md`
 

@@ -7,6 +7,7 @@
 | Oct 29–30 | `phase2_fast_v1/` | 0.12 | Tied baseline (ref 57789284). No gain. |
 | Oct 30 | `phase2_fast_v2/` | 0.08 | 15-call cap (ref 57823607). Worse. Do not resubmit. |
 | Oct 31 | `phase2_fast_v3/` | not submitted | Temperature 0 copy of fast_v1. Folder removed before upload. |
+| Oct 31 | `phase2_fast_v4/` | | Upload. One knob: session 5 → 6 min. |
 | later | `phase2_retrieval_v1/` | | Hold until score > 0.12 |
 | later | `phase2_multagent_v1/` | | Hold until score > 0.12 |
 
