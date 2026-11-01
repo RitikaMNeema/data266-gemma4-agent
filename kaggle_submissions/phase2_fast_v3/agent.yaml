@@ -1,6 +1,6 @@
 # Same prompt, tools, and sampling as fast_v1 (scored 0.12).
 # One knob: session time 5 minutes → 6.
-name: fast_v4_developer_agent
+name: fast_v3_developer_agent
 model: gemma-4-31b-it-qat-w4a16-ct
 instruction: !include prompts/system.md
 tools:
