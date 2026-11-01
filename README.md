@@ -44,7 +44,8 @@ data266-gemma4-agent/
 │   ├── phase1_baseline/         ← Phase 1 — scored 0.12
 │   ├── phase2_prompting_v1/     ← scored 0.06 — do not resubmit
 │   ├── phase2_fast_v1/          ← scored 0.12 (tied baseline)
-│   ├── phase2_fast_v2/          ← submitted Oct 30 (pending score; do not re-upload)
+│   ├── phase2_fast_v2/          ← scored 0.08 — do not resubmit
+│   ├── phase2_fast_v3/          ← NEXT zip (temperature 0)
 │   ├── phase2_retrieval_v1/     ← hold until score > 0.12
 │   ├── phase2_multagent_v1/     ← hold
 │   ├── evidence/                ← screenshots after scores
@@ -106,8 +107,9 @@ Rules (required): https://www.kaggle.com/competitions/gemma-4-developer-agent/ru
 | 1 | Phase 1 | `kaggle_submissions/phase1_baseline/` | Done — **0.12** |
 | 2 | Phase 2 | `kaggle_submissions/phase2_prompting_v1/` | Done — **0.06** (do not resubmit) |
 | 3 | Phase 2 | `kaggle_submissions/phase2_fast_v1/` | Done — **0.12** (tied; do not resubmit) |
-| 4 | Phase 2 | `kaggle_submissions/phase2_fast_v2/` | **Submitted** Oct 30 — pending (ref 57823607). Do not re-upload. |
-| 5 | Phase 2 | `kaggle_submissions/phase2_retrieval_v1/` | Hold until score > 0.12 |
+| 4 | Phase 2 | `kaggle_submissions/phase2_fast_v2/` | Done — **0.08** (do not resubmit) |
+| 5 | Phase 2 | `kaggle_submissions/phase2_fast_v3/` | **Next upload** — temperature 0 |
+| 6 | Phase 2 | `kaggle_submissions/phase2_retrieval_v1/` | Hold until score > 0.12 |
 | 6 | Phase 2 | `kaggle_submissions/phase2_multagent_v1/` | Hold |
 
 ```bash
@@ -136,8 +138,9 @@ Full walkthrough: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submis
 | 1 | `phase1_baseline/` | Ritika | Oct 27 | 0.12 | best on LB | `evidence/phase1_baseline.png` | ☑ | ☑ |
 | 2 | `phase2_prompting_v1/` | Ritika | Oct 28 | 0.06 | did not replace 0.12 | `evidence/phase2_prompting_v1.png` | ☑ | ☑ |
 | 3 | `phase2_fast_v1/` | Sneha | Oct 29–30 | 0.12 | tied baseline (ref 57789284) | `evidence/phase2_fast_v1.png` | ☑ | ☑ |
-| 4 | `phase2_fast_v2/` | Sneha | Oct 30 | _pending_ | ref 57823607; do not re-upload | `evidence/phase2_fast_v2.png` | ☑ | ☐ |
-| 5 | `phase2_retrieval_v1/` | | | | | `evidence/phase2_retrieval_v1.png` | ☐ | ☐ |
+| 4 | `phase2_fast_v2/` | Sneha | Oct 30 | 0.08 | 15-call cap too tight (ref 57823607) | `evidence/phase2_fast_v2.png` | ☑ | ☑ |
+| 5 | `phase2_fast_v3/` | | Oct 31 | | temperature 0; uploading | `evidence/phase2_fast_v3.png` | ☐ | ☐ |
+| 6 | `phase2_retrieval_v1/` | | | | | `evidence/phase2_retrieval_v1.png` | ☐ | ☐ |
 | 6 | `phase2_multagent_v1/` | | | | | `evidence/phase2_multagent_v1.png` | ☐ | ☐ |
 
 ---

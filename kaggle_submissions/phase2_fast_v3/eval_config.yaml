@@ -1,0 +1,7 @@
+# Same 5 min / 30 calls / 40 turns as the 0.12 fast_v1.
+# Do not use the 15-call cap (fast_v2 scored 0.08).
+evaluation:
+  timeout_seconds: 120
+  max_tool_calls: 30
+  max_time_minutes: 5.0
+  max_turns: 40

@@ -47,7 +47,8 @@ Local work alone does **not** finish G.2 / G.4. After every Kaggle upload, updat
 | **Nov 1** | `phase1_baseline/` | ☑ | 0.12 | Ritika / Oct 27 | ☑ |
 | **Oct 28** | `phase2_prompting_v1/` | ☑ do not resubmit | 0.06 | Ritika / Oct 28 | ☑ |
 | **Oct 29–30** | `phase2_fast_v1/` | ☑ do not resubmit | 0.12 | Sneha / Oct 29–30 | ☑ |
-| **Oct 30** | `phase2_fast_v2/` | ☑ submitted — **do not re-upload** | pending | Sneha / Oct 30 · ref 57823607 | ☑ |
+| **Oct 30** | `phase2_fast_v2/` | ☑ do not resubmit | 0.08 | Sneha / Oct 30 | ☑ |
+| **Oct 31** | `phase2_fast_v3/` | ☐ uploading | | temperature 0 | ☐ |
 | **hold** | `phase2_retrieval_v1/` | ☐ after score > 0.12 | | | ☐ |
 | **hold** | `phase2_multagent_v1/` | ☐ after score > 0.12 | | | ☐ |
 
