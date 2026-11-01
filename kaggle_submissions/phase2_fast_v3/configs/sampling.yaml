@@ -1,8 +1,0 @@
-# One knob vs fast_v1: greedy decoding. Prompt and budget unchanged.
-temperature: 0.0
-top_p: 0.95
-top_k: 40
-max_output_tokens: 4096
-thinking_config:
-  thinking_budget: 512
-  include_thoughts: false

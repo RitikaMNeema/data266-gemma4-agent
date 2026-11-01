@@ -18,8 +18,8 @@
 |---|---|---|---|---|
 | G.1 | Competition understanding + setup | 5 | 🟡 Almost done | Re-check live Kaggle Overview/Rules before first submit |
 | G.2 | Data/env + baseline modeling | 5 | 🟢 Baseline scored | Screenshot of the 0.12 submit still missing |
-| G.3 | Model/agent improvement + experiments | 5 | 🟡 fast_v1 tied 0.12 | Next measured try is `phase2_fast_v2` (15-call cap) |
-| G.4 | Kaggle submission + performance tracking | 5 | 🟡 Three scores logged | Screenshots still missing; LB best is 0.12 |
+| G.3 | Model/agent improvement + experiments | 5 | 🟡 fast_v2 scored 0.08 | Below the 0.12 best. No folder queued. |
+| G.4 | Kaggle submission + performance tracking | 5 | 🟡 Four scores logged | Screenshots still missing; LB best is 0.12 |
 | G.5 | Final analysis + presentation | 5 | ⚪ Not started | Fill `reports/report.md` + slides (Phase 4–5) |
 | G.6 | Class ranking + improvement vs baseline | 10 | ⚪ Not started | Needs baseline + best Kaggle scores |
 | | **Total** | **35** | | |
@@ -48,7 +48,7 @@ Local work alone does **not** finish G.2 / G.4. After every Kaggle upload, updat
 | **Oct 28** | `phase2_prompting_v1/` | ☑ do not resubmit | 0.06 | Ritika / Oct 28 | ☑ |
 | **Oct 29–30** | `phase2_fast_v1/` | ☑ do not resubmit | 0.12 | Sneha / Oct 29–30 | ☑ |
 | **Oct 30** | `phase2_fast_v2/` | ☑ do not resubmit | 0.08 | Sneha / Oct 30 | ☑ |
-| **Oct 31** | `phase2_fast_v3/` | ☐ uploading | | temperature 0 | ☐ |
+| **Oct 31** | `phase2_fast_v3/` | ☑ removed, not submitted | | temperature 0 dropped | ☑ |
 | **hold** | `phase2_retrieval_v1/` | ☐ after score > 0.12 | | | ☐ |
 | **hold** | `phase2_multagent_v1/` | ☐ after score > 0.12 | | | ☐ |
 
@@ -60,7 +60,7 @@ Local work alone does **not** finish G.2 / G.4. After every Kaggle upload, updat
 |---|---|---|---|---|
 | **0** Proposal | submitted | Abstract + PDFs archived | 🟢 Done | — |
 | **1** Setup + baseline | Oct 26 – Nov 1 | Notes, data, split, baseline agent + zip | 🟢 Scored 0.12 | Screenshot in `kaggle_submissions/evidence/` |
-| **2** Experiments | Nov 2 – Nov 15 | Prompting 0.06; fast_v1 0.12; fast_v2 submitted | 🟡 Wait for score | Do not re-upload pending/scored zips |
+| **2** Experiments | Nov 2 – Nov 15 | Prompting 0.06; fast_v1 0.12; fast_v2 0.08 | 🟡 Best remains 0.12 | Do not re-upload scored zips |
 | **3** Merge + analysis | Nov 16 – Nov 25 | Candidate zip staged | ⚪ Not started | Pick best scorer; error analysis; team merger |
 | **4** Final package | Nov 26 – Dec 2 | Report outline only | ⚪ Not started | Final submit; fill report |
 | **5** Present + peer review | Early Dec | — | ⚪ Not started | Slides + peer forms |
@@ -81,13 +81,13 @@ Local work alone does **not** finish G.2 / G.4. After every Kaggle upload, updat
 |---|---|---|---|
 | 2.1 Prompting | Plan–act–verify prompt + `phase2_prompting_v1/` | 🟢 Scored 0.06 | Do not resubmit |
 | 2.1b Fast agent | `phase2_fast_v1/` short loop, thinking 512 | 🟢 Scored **0.12** | Tied baseline; do not resubmit |
-| 2.1c Fast v2 | `phase2_fast_v2/` tool calls 30→15 | 🟡 Submitted | Pending score (ref 57823607). **Do not re-upload.** |
+| 2.1c Fast v2 | `phase2_fast_v2/` tool calls 30→15 | 🟢 Scored **0.08** | ref 57823607. Do not resubmit. |
 | 2.2 Budgets | ~5 min / ~24–28 calls; ineffective 8m documented | 🟢 Done | — |
 | 2.3 Retrieval | Fast loop + one graph search in `phase2_retrieval_v1/` | 🟢 Rewritten Oct 29 | Hold until score > 0.12 |
 | 2.4 Multi-agent | Analyzer once, no shell, in `phase2_multagent_v1/` | 🟢 Rewritten Oct 29 | Hold |
 | 2.5 LoRA | Scaffold only (no weights) — **optional by design** | 🟢 Scaffold done | Train only after score rises |
 | 2.6 Docs / logs | Failed approach, strategy comparison, notebook Phase 2 sections | 🟢 Done | — |
-| 2.7 **Kaggle Phase 2 submits** | Prompting 0.06; fast_v1 0.12; fast_v2 pending | 🟡 In progress | Wait for score; hold retrieval and multi-agent |
+| 2.7 **Kaggle Phase 2 submits** | Prompting 0.06; fast_v1 0.12; fast_v2 0.08 | 🟡 Best is 0.12 | Hold retrieval and multi-agent |
 
 Details / checkboxes below · Plan: [`PROJECT_PLAN.md`](PROJECT_PLAN.md)
 
@@ -176,7 +176,7 @@ Split across **2 people**. Kaggle submit is **last** in this phase.
 
 # PHASE 2 — Parallel experiments (G.3 + G.4) · Nov 2 – Nov 15 · LOCAL DONE ✅
 
-**Overall:** prompting **0.06**; fast_v1 **0.12**; fast_v2 **submitted** (pending, ref 57823607). **Do not re-upload** any of these folders today.
+**Overall:** prompting **0.06**; fast_v1 **0.12**; fast_v2 **0.08** (ref 57823607). Leaderboard best stays **0.12**. Do not resubmit these folders.
 
 Every member must still build **2–3 agent architectures** and get work toward the leaderboard (course rule), even if day-to-day roles rotate.
 
@@ -223,8 +223,8 @@ Folder: `experiments/lora/` (not a submit package yet)
 ## 2F — Kaggle during Phase 2
 - [x] Prompting submitted Oct 28 — **0.06** (below baseline)
 - [x] Fast_v1 submitted — **0.12** (tied baseline)
-- [x] Fast_v2 submitted Oct 30 — pending (ref 57823607). **Team: do not re-upload.**
-- [ ] After score: log number + screenshot. Hold retrieval and multi-agent until score > 0.12
+- [x] Fast_v2 submitted Oct 30 — **0.08** (ref 57823607). Do not resubmit.
+- [x] Score logged. Screenshot still missing. Hold retrieval and multi-agent until a score is above 0.12.
 - [ ] After scores: save screenshots → `kaggle_submissions/evidence/` (create files when needed)
 - [ ] Evidence saved for each meaningful submit
 - [ ] Each member: record 2–3 architectures they personally built (for contribution table)
@@ -341,14 +341,16 @@ Path: `reports/report.md`
 
 # Current focus (next 3 actions)
 
-1. **Wait** for fast_v2 score (ref 57823607). Do not re-upload prompting, fast_v1, or fast_v2.
-2. **After the score:** log it in README, this file, and `logs/experiments/experiment_log.csv`. Screenshot → `kaggle_submissions/evidence/`.
-3. **Hold** retrieval and multi-agent until a score is above 0.12.
+1. **Do not upload** `phase2_fast_v3`. Removed Oct 31. It was fast_v1 with temperature 0 and was never submitted.
+2. **Do not re-upload** prompting (0.06), fast_v1 (0.12), or fast_v2 (0.08).
+3. **Hold** retrieval and multi-agent until a score is above 0.12. Next folder is not built yet.
 
 **Onboarding:** [README — Setup](README.md#20-first-time-setup-new-teammate) · [Kaggle §0.1](README.md#01-kaggle--team-submit--update-status)
 
 
 # Changelog
+
+- 2026-10-31 — Logged fast_v2 at 0.08 across the docs. Removed `phase2_fast_v3/` before upload. Temperature 0 was not submitted.
 
 - 2026-10-30 — fast_v2 submitted (ref 57823607, pending). Team must not re-upload scored or pending zips.
 
