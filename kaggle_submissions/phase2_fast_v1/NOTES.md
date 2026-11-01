@@ -4,4 +4,4 @@
 
 Strict pass on Oct 29, after the first draft failed review. Same six tools and 5 min / 30 calls as the baseline.
 
-Next upload: `kaggle_submissions/phase2_fast_v2/` (15-call cap).
+`phase2_fast_v2` (15-call cap) scored **0.08**. Do not resubmit either folder.

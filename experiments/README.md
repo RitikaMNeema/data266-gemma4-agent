@@ -1,6 +1,6 @@
 # experiments/
 
-**Agent configs for Phase 2 live in `kaggle_submissions/phase2_*/`** (edit there, then zip). Next upload is `phase2_fast_v2/` (15-call cap).  
+**Agent configs for Phase 2 live in `kaggle_submissions/phase2_*/`** (edit there, then zip). `phase2_fast_v2/` (15-call cap) scored **0.08**. Do not resubmit it.  
 This folder only holds **extras** that are not a full submit package:
 
 | Path | What |

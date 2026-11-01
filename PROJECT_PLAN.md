@@ -40,12 +40,12 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 |---|---|---|---|---|
 | 2.1 | **Prompting** — plan–act–verify | `kaggle_submissions/phase2_prompting_v1/` | Scored **0.06** | Do not resubmit |
 | 2.1b | **Fast agent** — one search, one edit, one test, thinking 512 | `kaggle_submissions/phase2_fast_v1/` | Scored **0.12** | Tied baseline; do not resubmit |
-| 2.1c | **Fast v2** — same agent, tool calls 30→15 | `kaggle_submissions/phase2_fast_v2/` | Submitted (pending) | ref 57823607. Do not re-upload. |
+| 2.1c | **Fast v2** — same agent, tool calls 30→15 | `kaggle_submissions/phase2_fast_v2/` | Scored **0.08** | ref 57823607. Do not resubmit. |
 | 2.2 | **Budgets** — ~5 min/task, ~24–28 tool calls; one knob per run | `experiments/budgets/` | Done | No full-run timeout; score logged |
 | 2.3 | **Retrieval** — fast loop + one `search_similar_code` | `kaggle_submissions/phase2_retrieval_v1/` | Rewritten Oct 29 | Hold until score > 0.12 |
 | 2.4 | **Multi-agent** — analyzer once (no shell) + coder on the fast loop | `kaggle_submissions/phase2_multagent_v1/` | Rewritten Oct 29 | Hold |
 | 2.5 | **LoRA last** (optional) | `experiments/lora/` | Scaffold only | Optional adapters later |
-| 2.6 | **Course hygiene** — score log, screenshots, member architectures | `logs/experiments/`, README score table, `kaggle_submissions/evidence/` | 0.12 / 0.06 / 0.12 logged | Screenshot after each new score |
+| 2.6 | **Course hygiene** — score log, screenshots, member architectures | `logs/experiments/`, README score table, `kaggle_submissions/evidence/` | 0.12 / 0.06 / 0.12 / 0.08 logged | Screenshots still missing |
 
 ### What NOT to do in Phase 2
 
@@ -53,7 +53,7 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 - Change five things in one submit  
 - Require full 21 GB snapshots unless building a local pass/fail harness  
 
-**Exit:** prompting is the measured loss (0.06). fast_v1 tied 0.12. Today’s zip is `phase2_fast_v2` (15-call cap). Retrieval/multi-agent only if score rises above 0.12.
+**Exit:** prompting scored 0.06. fast_v1 tied 0.12. fast_v2 scored 0.08. Leaderboard best stays 0.12. Retrieval and multi-agent wait until a score rises above 0.12.
 
 ---
 

@@ -45,7 +45,6 @@ data266-gemma4-agent/
 │   ├── phase2_prompting_v1/     ← scored 0.06 — do not resubmit
 │   ├── phase2_fast_v1/          ← scored 0.12 (tied baseline)
 │   ├── phase2_fast_v2/          ← scored 0.08 — do not resubmit
-│   ├── phase2_fast_v3/          ← NEXT zip (temperature 0)
 │   ├── phase2_retrieval_v1/     ← hold until score > 0.12
 │   ├── phase2_multagent_v1/     ← hold
 │   ├── evidence/                ← screenshots after scores
@@ -81,7 +80,7 @@ Competition cheat-sheet: [`reference_docs/technical_details.png`](reference_docs
 | **1** | Coder + core tools + simple prompt → `kaggle_submissions/phase1_baseline/` |
 | **2.1** | Plan–act–verify prompts → `phase2_prompting_v1/` (scored 0.06, do not resubmit) |
 | **2.1b** | Fast single agent → `phase2_fast_v1/` (scored **0.12**, tied baseline) |
-| **2.1c** | Fast v2 → `phase2_fast_v2/` (submitted; tool calls 30→15; **pending score**) |
+| **2.1c** | Fast v2 → `phase2_fast_v2/` (scored **0.08**; 15-call cap; do not resubmit) |
 | **2.2** | Budget variants (~5 min band; avoid 8 min) |
 | **2.3** | Graph retrieval on the fast loop → `phase2_retrieval_v1/` (hold until score > 0.12) |
 | **2.4** | Analyzer once + coder on the fast loop → `phase2_multagent_v1/` (hold) |
@@ -108,8 +107,7 @@ Rules (required): https://www.kaggle.com/competitions/gemma-4-developer-agent/ru
 | 2 | Phase 2 | `kaggle_submissions/phase2_prompting_v1/` | Done — **0.06** (do not resubmit) |
 | 3 | Phase 2 | `kaggle_submissions/phase2_fast_v1/` | Done — **0.12** (tied; do not resubmit) |
 | 4 | Phase 2 | `kaggle_submissions/phase2_fast_v2/` | Done — **0.08** (do not resubmit) |
-| 5 | Phase 2 | `kaggle_submissions/phase2_fast_v3/` | **Next upload** — temperature 0 |
-| 6 | Phase 2 | `kaggle_submissions/phase2_retrieval_v1/` | Hold until score > 0.12 |
+| 5 | Phase 2 | `kaggle_submissions/phase2_retrieval_v1/` | Hold until score > 0.12 |
 | 6 | Phase 2 | `kaggle_submissions/phase2_multagent_v1/` | Hold |
 
 ```bash
@@ -139,8 +137,7 @@ Full walkthrough: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submis
 | 2 | `phase2_prompting_v1/` | Ritika | Oct 28 | 0.06 | did not replace 0.12 | `evidence/phase2_prompting_v1.png` | ☑ | ☑ |
 | 3 | `phase2_fast_v1/` | Sneha | Oct 29–30 | 0.12 | tied baseline (ref 57789284) | `evidence/phase2_fast_v1.png` | ☑ | ☑ |
 | 4 | `phase2_fast_v2/` | Sneha | Oct 30 | 0.08 | 15-call cap too tight (ref 57823607) | `evidence/phase2_fast_v2.png` | ☑ | ☑ |
-| 5 | `phase2_fast_v3/` | | Oct 31 | | temperature 0; uploading | `evidence/phase2_fast_v3.png` | ☐ | ☐ |
-| 6 | `phase2_retrieval_v1/` | | | | | `evidence/phase2_retrieval_v1.png` | ☐ | ☐ |
+| 5 | `phase2_retrieval_v1/` | | | | | `evidence/phase2_retrieval_v1.png` | ☐ | ☐ |
 | 6 | `phase2_multagent_v1/` | | | | | `evidence/phase2_multagent_v1.png` | ☐ | ☐ |
 
 ---
@@ -256,7 +253,7 @@ adapters/               # optional LoRA
 |---|---|---|---|
 | 0 Proposal | Abstract + PDFs | ✅ Done | — |
 | 1 Setup + baseline | Notes, data, split, `phase1_baseline/` | ✅ Scored 0.12 | Screenshot still missing |
-| 2 Experiments | Prompting 0.06; fast_v1 0.12; fast_v2 submitted | 🟡 Wait for fast_v2 score | Do not re-upload any scored/pending zip today |
+| 2 Experiments | Prompting 0.06; fast_v1 0.12; fast_v2 0.08 | 🟡 Best remains 0.12 | Do not re-upload scored zips |
 | 3 Merge + analysis | — | 🔜 Nov 16–25 | After scores exist |
 | 4–5 Report + present | Outline only | 🔜 Later | Fill `reports/report.md` |
 
@@ -270,7 +267,7 @@ Folder map: [`kaggle_submissions/README.md`](kaggle_submissions/README.md) · fu
 |---|---|---|
 | 0 — Proposal | Done | Abstract submitted |
 | 1 — Setup + baseline | Oct 26 – Nov 1 | `phase1_baseline/` + first Kaggle score |
-| 2 — Experiments | Nov 2 – Nov 15 | Five agent folders. Next zip: `phase2_fast_v2/` (15-call cap). Retrieval/multi-agent only if score rises above 0.12. |
+| 2 — Experiments | Nov 2 – Nov 15 | Five agent folders. Scores: 0.06, 0.12, 0.08. Best is 0.12. Retrieval/multi-agent only if a score rises above 0.12. |
 | 3 — Merge + analysis | Nov 16 – Nov 25 | Best combo; failed approach |
 | 4 — Final package | Nov 26 – Dec 2 | Final submit; fill report |
 | 5 — Presentation | Early Dec | Slides + peer reviews |
