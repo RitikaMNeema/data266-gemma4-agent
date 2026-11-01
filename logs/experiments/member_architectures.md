@@ -18,7 +18,7 @@ Phase 2 has five agent folders. Zip a folder locally. Do not commit zips. One te
 | Prathmesh Mankar | | | | |
 | Rajesh Paruchuri | | | | |
 | Ritika Mukesh Neema | | | | |
-| Sneha Singh | Multi-agent (`phase2_multagent_v1/`) | Retrieval (`phase2_retrieval_v1/`) | Fast v1/v2 | fast_v1 scored 0.12; fast_v2 uploading Oct 30 |
+| Sneha Singh | Multi-agent (`phase2_multagent_v1/`) | Retrieval (`phase2_retrieval_v1/`) | Fast v1/v2/v3 | fast_v1 0.12; fast_v2 0.08; fast_v3 pending ref 57859685 |
 | Tejas Nandkishor Sawant | | | | |
 
 Steps: `kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`
