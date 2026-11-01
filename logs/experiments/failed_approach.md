@@ -16,11 +16,18 @@ Competition / forum evidence: ~12h across ~120 hidden tasks ⇒ ~5–6 min/task.
 ## Status
 Documented from research + public competitor notes **before** burning a Kaggle daily submit on it. If the team later confirms via one controlled submit, append the score here.
 
-## Measured failure — prompting v1 (do not repeat)
+## Measured failure — 15-call cap (fast_v2)
 
 | Item | Detail |
 |---|---|
-| Submit | `kaggle_submissions/phase2_prompting_v1/` on Oct 28 (ref 57749125) |
+| Submit | `phase2_fast_v2/` Oct 30 (ref 57823607) |
+| Score | **0.08**, versus fast_v1 and baseline **0.12** |
+| What changed | `max_tool_calls` 30 → 15, plus “submit by call 12” |
+| Lesson | Too few calls. The agent submitted before a real fix. Do not repeat. |
+
+## Measured failure — prompting v1 (do not repeat)
+
+| Item | Detail |
 | Score | **0.06**, versus baseline **0.12** (ref 57713680) |
 | What changed together | Long plan–act–verify prompt, “think before every call”, reproduce step, “never look in tests/”, tool calls 30→28, turns 40→60 |
 | Why it scored lower | The agent spent the 5-minute cap planning and often submitted no useful library edit. About 4 public tasks passed, versus about 7 for the short baseline. |

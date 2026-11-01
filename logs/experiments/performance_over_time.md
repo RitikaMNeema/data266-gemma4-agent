@@ -5,7 +5,8 @@
 | Oct 27 | `phase1_baseline/` | 0.12 | Phase 1 baseline (ref 57713680). Leaderboard best. |
 | Oct 28 | `phase2_prompting_v1/` | 0.06 | Plan–act–verify (ref 57749125). Below baseline. Do not resubmit. |
 | Oct 29–30 | `phase2_fast_v1/` | 0.12 | Tied baseline (ref 57789284). No gain. |
-| Oct 30 | `phase2_fast_v2/` | _pending_ | Submitted (ref 57823607). Do not re-upload. |
+| Oct 30 | `phase2_fast_v2/` | 0.08 | 15-call cap (ref 57823607). Worse. Do not resubmit. |
+| Oct 31 | `phase2_fast_v3/` | | Back to 30 calls. One knob: temperature 0. |
 | later | `phase2_retrieval_v1/` | | Hold until score > 0.12 |
 | later | `phase2_multagent_v1/` | | Hold until score > 0.12 |
 
