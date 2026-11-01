@@ -34,3 +34,12 @@ Documented from research + public competitor notes **before** burning a Kaggle d
 | What to do instead | Keep this folder as the negative result. fast_v1 later scored 0.12. Do not resubmit prompting. |
 
 Do **not** copy `eval_8m_32.yaml` into `kaggle_submissions/phase2_*` as the default `eval_config.yaml` for a primary upload.
+
+## Measured false negative — dry-run Phase-2 env (fixed Nov 1)
+
+| Item | Detail |
+|---|---|
+| Symptom | Every dry-run task `test_exit_code=2` / 0 PASS, even near-gold patches |
+| Causes | (1) `install_test_dependencies` no-ops on subprocess → missing `dirty_equals`; (2) host Starlette **1.x** removes `on_startup` → old FastAPI snapshots crash at collection |
+| Fix | Notebook injects test deps + Starlette 0.52.1 into each sandbox venv (`group4_kaggle_5task_dryrun.ipynb`) |
+| Lesson | Do not trust dry-run FAIL labels until gold controls resolve. LB Docker already has a correct env. |

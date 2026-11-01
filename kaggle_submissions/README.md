@@ -10,13 +10,15 @@
 | `phase2_prompting_v1/` | **Phase 2** | Plan–act–verify. Scored **0.06**. Do not resubmit. |
 | `phase2_fast_v1/` | **Phase 2** | Fast single agent. Scored **0.12** (tied). Do not resubmit. |
 | `phase2_fast_v2/` | **Phase 2** | 15-call cap. Scored **0.08**. Do not resubmit. |
-| `phase2_fast_v3/` | **Phase 2** | Submitted Oct 31. 6 min session. Pending ref 57859685. Do not re-upload. |
+| `phase2_fast_v3/` | **Phase 2** | Submitted Oct 31. 6 min session. Ref 57859685. Do not re-upload. |
+| `phase2_fast_v4/` | **Phase 2** | **Next zip.** No write_file; dry-run 3/5 PASS (Nov 1). |
 | `phase2_retrieval_v1/` | **Phase 2** | Graph tools. Hold until score > 0.12. |
 | `phase2_multagent_v1/` | **Phase 2** | Analyzer + coder. Hold. |
 | `evidence/` | After scores | Kaggle screenshots only |
 | `HOW_TO_SUBMIT_BASELINE.md` | — | Zip + upload steps |
 
-`phase2_fast_v3` is already submitted (ref 57859685). Do not zip it again until the score returns.
+Dry-run notebook (env fix + gold controls): [`../notebooks/group4_kaggle_5task_dryrun.ipynb`](../notebooks/group4_kaggle_5task_dryrun.ipynb).  
+Bible (phases / all agents): [`../notebooks/group4_gemma4_agent.ipynb`](../notebooks/group4_gemma4_agent.ipynb).
 
 Kaggle requires the upload filename **`submission.zip`**.
 
