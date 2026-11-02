@@ -356,7 +356,8 @@ Path: `reports/report.md`
 
 # Changelog
 
-- 2026-11-01 — Finalized today’s LB zip `phase2_fast_v4` + docs/git. Canonical dry-run 3/5 PASS; chase notebooks: `14371` PASS, `14186` PASS_formfeed_override. Next after LB score: `phase2_retrieval_v2`.
+- 2026-11-01 — Removed temporary chase notebooks; keep only bible + canonical dry-run + retrieval dry-run. Upload `submission.zip` today.
+- 2026-11-01 — Finalized today’s LB zip `phase2_fast_v4` + docs/git. Canonical dry-run 3/5 PASS; hard-task chases done (notebook-only, now removed). Next after LB score: `phase2_retrieval_v2`.
 - 2026-11-01 — LB zip ready: `phase2_fast_v4` (dry-run 3/5 PASS). Next strategy packaged: `phase2_retrieval_v2` + dry-run notebook `group4_kaggle_5task_dryrun_retrieval.ipynb` (run after v4 score). Env fix unchanged.
 - 2026-11-01 — Packaged `phase2_fast_v4` (no write_file; harness prompt). Fixed dry-run Phase-2 env (inject dirty_equals + Starlette 0.x into subprocess venv). Local 5-task dry-run: gold controls OK, **3/5 PASS**, 5/5 clean. Canonical notebook: `notebooks/group4_kaggle_5task_dryrun.ipynb`. Next: LB submit v4. Hold retrieval/multi until score > 0.12.
 - 2026-10-31 — Submitted `phase2_fast_v3` (ref 57859685, pending). Session time 6 minutes. Do not re-upload.
