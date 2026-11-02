@@ -18,8 +18,8 @@
 |---|---|---|---|---|
 | G.1 | Competition understanding + setup | 5 | 🟡 Almost done | Re-check live Kaggle Overview/Rules before first submit |
 | G.2 | Data/env + baseline modeling | 5 | 🟢 Baseline scored | Screenshot of the 0.12 submit still missing |
-| G.3 | Model/agent improvement + experiments | 5 | 🟡 fast_v4 packaged | Dry-run 3/5 PASS. Upload `phase2_fast_v4`. Best LB now **0.13** (v3). |
-| G.4 | Kaggle submission + performance tracking | 5 | 🟡 Scores logged | Screenshots missing; LB best **0.13** (v3); **upload fast_v4** then log score |
+| G.3 | Model/agent improvement + experiments | 5 | 🟡 fast_v4 pending | Dry-run 3/5 PASS. Best LB **0.13** (v3). Wait for v4 score. |
+| G.4 | Kaggle submission + performance tracking | 5 | 🟡 Scores logged | Screenshots missing; LB best **0.13** (v3); **fast_v4 submitted** — log score when posted |
 | G.5 | Final analysis + presentation | 5 | ⚪ Not started | Fill `reports/report.md` + slides (Phase 4–5) |
 | G.6 | Class ranking + improvement vs baseline | 10 | ⚪ Not started | Needs baseline + best Kaggle scores |
 | | **Total** | **35** | | |
@@ -49,7 +49,7 @@ Local work alone does **not** finish G.2 / G.4. After every Kaggle upload, updat
 | **Oct 29–30** | `phase2_fast_v1/` | ☑ do not resubmit | 0.12 | Sneha / Oct 29–30 | ☑ |
 | **Oct 30** | `phase2_fast_v2/` | ☑ do not resubmit | 0.08 | Sneha / Oct 30 | ☑ |
 | **Oct 31** | `phase2_fast_v3/` | ☑ submitted | **0.13** | ref 57859685, 6 min — scored Nov 2; do not resubmit | ☑ |
-| **Nov 1** | `phase2_fast_v4/` | ☑ zip ready — **submit today** | | Dry-run 3/5 + chase 14371/14186 PASS (notebook) | ☐ score TBD |
+| **Nov 2** | `phase2_fast_v4/` | ☑ submitted | | Dry-run 3/5 + chase 14371/14186 PASS (notebook); pending LB score | ☐ score TBD |
 | **next dry-run** | `phase2_retrieval_v2/` | ☐ after v4 LB score | | fast_v4 + graph tools; notebook ready | ☐ |
 | **hold** | `phase2_retrieval_v1/` | ☐ superseded by v2 | | old draft kept | ☐ |
 | **hold** | `phase2_multagent_v1/` | ☐ after score > 0.12 | | | ☐ |
@@ -62,7 +62,7 @@ Local work alone does **not** finish G.2 / G.4. After every Kaggle upload, updat
 |---|---|---|---|---|
 | **0** Proposal | submitted | Abstract + PDFs archived | 🟢 Done | — |
 | **1** Setup + baseline | Oct 26 – Nov 1 | Notes, data, split, baseline agent + zip | 🟢 Scored 0.12 | Screenshot in `kaggle_submissions/evidence/` |
-| **2** Experiments | Nov 2 – Nov 15 | Prompting 0.06; fast 0.12/0.08; v3 submitted; **v4** zip ready | 🟡 **Upload fast_v4 today** | Hold retrieval/multi until LB > 0.12 |
+| **2** Experiments | Nov 2 – Nov 15 | Prompting 0.06; fast 0.12/0.08; v3=0.13; **v4 submitted** | 🟡 Wait for v4 LB score | Hold retrieval/multi until LB > 0.13 |
 | **3** Merge + analysis | Nov 16 – Nov 25 | Candidate zip staged | ⚪ Not started | Pick best scorer; error analysis; team merger |
 | **4** Final package | Nov 26 – Dec 2 | Report outline only | ⚪ Not started | Final submit; fill report |
 | **5** Present + peer review | Early Dec | — | ⚪ Not started | Slides + peer forms |
@@ -85,13 +85,13 @@ Local work alone does **not** finish G.2 / G.4. After every Kaggle upload, updat
 | 2.1b Fast agent | `phase2_fast_v1/` short loop, thinking 512 | 🟢 Scored **0.12** | Tied baseline; do not resubmit |
 | 2.1c Fast v2 | `phase2_fast_v2/` tool calls 30→15 | 🟢 Scored **0.08** | ref 57823607. Do not resubmit. |
 | 2.1d Fast v3 | `phase2_fast_v3/` session 5→6 min | 🟢 Scored **0.13** | ref 57859685; new LB best; do not resubmit |
-| 2.1e Fast v4 | `phase2_fast_v4/` no write_file; alias/may_v1 prompt; dry-run env fixed | 🟡 Zip ready | Canonical 3/5 PASS; chase notebooks cleared 14371 + 14186; **upload today** |
+| 2.1e Fast v4 | `phase2_fast_v4/` no write_file; alias/may_v1 prompt; dry-run env fixed | 🟡 Submitted Nov 2 | Canonical 3/5 PASS; chase notebooks cleared 14371 + 14186; pending LB score |
 | 2.2 Budgets | ~5 min / ~24–28 calls; ineffective 8m documented | 🟢 Done | — |
 | 2.3 Retrieval | Fast loop + one graph search in `phase2_retrieval_v1/` | 🟢 Rewritten Oct 29 | Hold until score > 0.12 |
 | 2.4 Multi-agent | Analyzer once, no shell, in `phase2_multagent_v1/` | 🟢 Rewritten Oct 29 | Hold |
 | 2.5 LoRA | Scaffold only (no weights) — **optional by design** | 🟢 Scaffold done | Train only after score rises |
 | 2.6 Docs / logs | Failed approach, strategy comparison, notebook Phase 2 sections | 🟢 Done | — |
-| 2.7 **Kaggle Phase 2 submits** | Prompting 0.06; fast 0.12/0.08; v3 submitted; v4 zip ready | 🟡 **Upload fast_v4 today** | Hold retrieval and multi-agent |
+| 2.7 **Kaggle Phase 2 submits** | Prompting 0.06; fast 0.12/0.08; v3=0.13; v4 submitted | 🟡 Wait for v4 score | Hold retrieval and multi-agent |
 
 Details / checkboxes below · Plan: [`PROJECT_PLAN.md`](PROJECT_PLAN.md)
 
@@ -180,7 +180,7 @@ Split across **2 people**. Kaggle submit is **last** in this phase.
 
 # PHASE 2 — Parallel experiments (G.3 + G.4) · Nov 2 – Nov 15 · LOCAL DONE ✅
 
-**Overall:** prompting **0.06**; fast_v1 **0.12**; fast_v2 **0.08**; fast_v3 **0.13** (ref 57859685). **fast_v4** zip ready (dry-run 3/5 PASS). Leaderboard best **0.13**. Do not resubmit scored folders.
+**Overall:** prompting **0.06**; fast_v1 **0.12**; fast_v2 **0.08**; fast_v3 **0.13** (ref 57859685). **fast_v4** submitted Nov 2 (pending score). Leaderboard best **0.13**. Do not resubmit scored folders.
 
 Every member must still build **2–3 agent architectures** and get work toward the leaderboard (course rule), even if day-to-day roles rotate.
 
@@ -228,9 +228,9 @@ Folder: `experiments/lora/` (not a submit package yet)
 - [x] Prompting submitted Oct 28 — **0.06** (below baseline)
 - [x] Fast_v1 submitted — **0.12** (tied baseline)
 - [x] Fast_v2 submitted Oct 30 — **0.08** (ref 57823607). Do not resubmit.
-- [x] Fast_v3 submitted Oct 31 — ref 57859685 (log final score when visible). Do not re-upload.
-- [x] Fast_v4 packaged Nov 1 — dry-run fixed (dirty_equals + Starlette 0.x); local 3/5 PASS, 5/5 clean; chase notebooks cleared `14371` + `14186`. Zip in Downloads; not yet LB-scored.
-- [ ] **Submit `phase2_fast_v4/` today** (1/day). Hold retrieval and multi-agent until a score is above 0.12.
+- [x] Fast_v3 submitted Oct 31 — **0.13** (ref 57859685). Do not re-upload.
+- [x] Fast_v4 submitted Nov 2 — pending LB score. Do not re-upload.
+- [ ] Log fast_v4 LB score when posted. Hold retrieval/multi until score > 0.13.
 - [ ] After scores: save screenshots → `kaggle_submissions/evidence/` (create files when needed)
 - [ ] Evidence saved for each meaningful submit
 - [ ] Each member: record 2–3 architectures they personally built (for contribution table)
@@ -347,7 +347,7 @@ Path: `reports/report.md`
 
 # Current focus (next 3 actions)
 
-1. **Submit** `phase2_fast_v4/` today (dry-run gated + chase evidence). Log LB score same day.
+1. **Log** fast_v4 LB score when Kaggle posts it. Then decide retrieval_v2 vs next prompt tweak.
 2. **Do not re-upload** prompting (0.06), fast_v1 (0.12), fast_v2 (0.08), or fast_v3 (57859685).
 3. **Hold** retrieval and multi-agent until a score is above 0.12.
 
@@ -356,7 +356,8 @@ Path: `reports/report.md`
 
 # Changelog
 
-- 2026-11-02 — fast_v3 LB score **0.13** (new best). No change needed to fast_v4 zip (same 6m/30 budget; v4 adds no-write_file + stronger alias/may_v1 prompt). Upload `submission.zip` as planned.
+- 2026-11-02 — fast_v4 submitted to Kaggle (pending score). Do not re-upload.
+- 2026-11-02 — fast_v3 LB score **0.13** (new best). No change needed to fast_v4 zip (same 6m/30 budget; v4 adds no-write_file + stronger alias/may_v1 prompt).
 - 2026-11-01 — Notebooks trimmed to **2**: bible + canonical dry-run. One dry-run notebook covers any agent (swap `AGENT_DIR` / package). Upload `submission.zip` today.
 - 2026-11-01 — Removed temporary chase notebooks. Upload `submission.zip` today.
 - 2026-11-01 — Finalized today’s LB zip `phase2_fast_v4` + docs/git. Canonical dry-run 3/5 PASS; hard-task chases done (notebook-only, removed). Next after LB score: `phase2_retrieval_v2` (reuse same dry-run notebook).
