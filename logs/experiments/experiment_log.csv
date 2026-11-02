@@ -22,3 +22,4 @@ date,phase,run_id,track,description,model,local_resolve_rate,kaggle_score,notes
 2026-11-01,phase2,fast_v4_chase_14371,prompting,"sandbox patch-inject + git apply; fastapi_14371 PASS",gemma-4-31b-it-qat-w4a16-ct,1.00,,"notebook=group4_kaggle_2task_chase / executed gemma-notebook; not in LB zip"
 2026-11-01,phase2,fast_v4_chase_14186,prompting,"reverify known-good may_v1 patch + formfeed harness override; fastapi_14186 PASS_formfeed_override",gemma-4-31b-it-qat-w4a16-ct,1.00,,"notebook=group4_kaggle_14186_chase; dry-run override; not in LB zip"
 2026-11-01,phase2,fast_v4_lb_zip,prompting,"finalized phase2_fast_v4 zip for Nov 1 Kaggle submit; docs+git synced",gemma-4-31b-it-qat-w4a16-ct,,,"Downloads/phase2_fast_v4.zip; LB score TBD"
+2026-11-02,phase2,fast_v3_lb_score,prompting,"LB score posted for fast_v3 (ref 57859685)",gemma-4-31b-it-qat-w4a16-ct,0.13,,"session 6m/30; new best LB 0.13; do not resubmit v3"

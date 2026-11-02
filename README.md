@@ -144,8 +144,8 @@ Full walkthrough: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submis
 | 2 | `phase2_prompting_v1/` | Ritika | Oct 28 | 0.06 | did not replace 0.12 | `evidence/phase2_prompting_v1.png` | ☑ | ☑ |
 | 3 | `phase2_fast_v1/` | Sneha | Oct 29–30 | 0.12 | tied baseline (ref 57789284) | `evidence/phase2_fast_v1.png` | ☑ | ☑ |
 | 4 | `phase2_fast_v2/` | Sneha | Oct 30 | 0.08 | 15-call cap too tight (ref 57823607) | `evidence/phase2_fast_v2.png` | ☑ | ☑ |
-| 5 | `phase2_fast_v3/` | Sneha | Oct 31 | (check Submissions) | 6 min session (ref 57859685) | `evidence/phase2_fast_v3.png` | ☑ | ☑ |
-| 6 | `phase2_fast_v4/` | | | | Nov 1 zip ready; chase 14371/14186 notebook PASS; not LB-scored yet | `evidence/phase2_fast_v4.png` | ☐ | ☐ |
+| 5 | `phase2_fast_v3/` | Sneha | Oct 31 | **0.13** | new LB best (ref 57859685; scored Nov 2) | `evidence/phase2_fast_v3.png` | ☑ | ☑ |
+| 6 | `phase2_fast_v4/` | | | | Nov 1 zip ready; not LB-scored yet | `evidence/phase2_fast_v4.png` | ☐ | ☐ |
 | 7 | `phase2_retrieval_v1/` | | | | | `evidence/phase2_retrieval_v1.png` | ☐ | ☐ |
 | 8 | `phase2_multagent_v1/` | | | | | `evidence/phase2_multagent_v1.png` | ☐ | ☐ |
 
