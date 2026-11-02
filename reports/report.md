@@ -12,7 +12,7 @@ A Controlled Study of Prompting, Navigation, and Multi-Agent Strategies
 
 ## Abstract
 
-We enter the Gemma 4 Developer Agent competition on Kaggle, where an autonomous agent must navigate a frozen Python repository, reason about a GitHub-style issue, and produce a patch that passes hidden validation tests. Using the required Gemma 4 quantized instruction model and Google’s Agent Development Kit (ADK), we build a reproducible agent pipeline and improve it through controlled experiments. Phase 1 establishes a minimal single-agent baseline (simple prompt + core harness tools) and a fixed local validation split (97 train / 32 val). Phase 2 has a fast-agent line through v4. Prompting scored 0.06. Fast_v1 scored 0.12 (tied baseline). Fast_v2 (15-call cap) scored 0.08. Fast_v3 (6 min) was submitted (ref 57859685). Fast_v4 (no write_file; harness prompt) cleared a 5-task dry-run at 3/5 PASS on Nov 1 and is the next LB zip. Leaderboard best remains 0.12 until v4 scores. Retrieval and multi-agent stay on hold until a score rises above 0.12. Budget tuning and failed approaches (8-minute budget; the 0.06 prompting submit) are documented. LoRA is deferred. This report covers work through Phase 2; Phase 3–5 will merge the best components, complete error analysis, and fill final results.
+We enter the Gemma 4 Developer Agent competition on Kaggle, where an autonomous agent must navigate a frozen Python repository, reason about a GitHub-style issue, and produce a patch that passes hidden validation tests. Using the required Gemma 4 quantized instruction model and Google’s Agent Development Kit (ADK), we build a reproducible agent pipeline and improve it through controlled experiments. Phase 1 establishes a minimal single-agent baseline (simple prompt + core harness tools) and a fixed local validation split (97 train / 32 val). Phase 2 has a fast-agent line through v4. Prompting scored 0.06. Fast_v1 scored 0.12 (tied baseline). Fast_v2 (15-call cap) scored 0.08. Fast_v3 (6 min) was submitted (ref 57859685). Fast_v4 (no write_file; alias/may_v1 prompt) cleared a 5-task dry-run at 3/5 PASS on Nov 1 and is today’s LB zip; hard-task chase notebooks later cleared 14371/14186 (notebook-only). Leaderboard best remains 0.12 until v4 scores. Retrieval and multi-agent stay on hold until a score rises above 0.12. Budget tuning and failed approaches (8-minute budget; the 0.06 prompting submit) are documented. LoRA is deferred. This report covers work through Phase 2; Phase 3–5 will merge the best components, complete error analysis, and fill final results.
 
 **Index terms:** software engineering agents, large language models, code retrieval, multi-agent systems, Kaggle, Gemma 4
 
@@ -130,7 +130,7 @@ Phase 2 fast line through v4. Scored so far: prompting 0.06, fast_v1 0.12, fast_
 | Fast v1 | `kaggle_submissions/phase2_fast_v1/` | Short loop, one targeted test, thinking budget 512 | Scored **0.12** (tied baseline). |
 | Fast v2 | `kaggle_submissions/phase2_fast_v2/` | Same as fast_v1; tool calls 30→**15**; submit by call 12 | Scored **0.08**. Do not resubmit. |
 | Fast v3 | `kaggle_submissions/phase2_fast_v3/` | Same as fast_v1; session 5→6 min | Submitted Oct 31. Ref 57859685. |
-| Fast v4 | `kaggle_submissions/phase2_fast_v4/` | No write_file; harness prompt; dry-run env fixed | Dry-run **3/5 PASS** (Nov 1). **Next LB zip.** |
+| Fast v4 | `kaggle_submissions/phase2_fast_v4/` | No write_file; alias/may_v1 prompt; dry-run env fixed | Dry-run **3/5 PASS** (Nov 1). **Today’s LB zip.** |
 | Retrieval v1 | `kaggle_submissions/phase2_retrieval_v1/` | Fast loop + one symbol search. Rewritten Oct 29. | Hold until score > 0.12. |
 | Multi-agent v1 | `kaggle_submissions/phase2_multagent_v1/` | Analyzer once, no shell; coder on the fast loop. Rewritten Oct 29. | Hold. |
 | Budget variants | `experiments/budgets/` | 4m/5m/8m configs | Protect wall-clock; tune one knob |
@@ -194,7 +194,7 @@ Leaderboard best remains **0.12**. Kaggle keeps the best public score.
 | Oct 29–30 | `phase2_fast_v1/` | **0.12** | tied (ref 57789284) | `evidence/phase2_fast_v1.png` |
 | Oct 30 | `phase2_fast_v2/` | **0.08** | did not replace 0.12 (ref 57823607) | `evidence/phase2_fast_v2.png` |
 | Oct 31 | `phase2_fast_v3/` | (check Submissions) | ref 57859685 | `evidence/phase2_fast_v3.png` |
-| next | `phase2_fast_v4/` | | dry-run 3/5 PASS Nov 1 | `evidence/phase2_fast_v4.png` |
+| today | `phase2_fast_v4/` | | dry-run 3/5 PASS Nov 1; chase 14371/14186 notebook PASS | `evidence/phase2_fast_v4.png` |
 | hold | `phase2_retrieval_v1/` | | | `evidence/phase2_retrieval_v1.png` |
 | hold | `phase2_multagent_v1/` | | | `evidence/phase2_multagent_v1.png` |
 

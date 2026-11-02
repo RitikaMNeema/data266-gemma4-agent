@@ -235,3 +235,5 @@ kaggle_submissions/*.zip
 # Local wheel scratch
 .wheels_tmp/
 
+kaggle_submissions/**/test_deps_wheels/
+kaggle_submissions/*_BACKUP_*/
