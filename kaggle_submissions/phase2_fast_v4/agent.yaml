@@ -1,4 +1,4 @@
-# phase2_fast_v4 — dry-run 3/5 PASS, 5/5 clean (Nov 1). Next LB zip.
+# phase2_fast_v4 — Nov 1 LB zip. Dry-run 3/5 PASS + 5/5 clean; hard-task chases notebook-only.
 name: fast_v4_developer_agent
 model: gemma-4-31b-it-qat-w4a16-ct
 instruction: !include prompts/system.md

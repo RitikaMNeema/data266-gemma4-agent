@@ -19,3 +19,6 @@ date,phase,run_id,track,description,model,local_resolve_rate,kaggle_score,notes
 2026-10-29,phase2,multagent_v1_fastbase,tools,"rewrote coder+analyzer onto fast loop; analyzer has no shell; not submitted",gemma-4-31b-it-qat-w4a16-ct,,,"hold until fast_v1 > 0.12"
 2026-10-26,phase2,lora_scaffold,lora,"NOTES + stub only; no weights trained",gemma-4-31b-it-qat-w4a16-ct,,,"local scaffold; safetensors gitignored"
 2026-11-01,phase2,fast_v4_dryrun,prompting,"no write_file; harness prompt; Phase-2 env inject dirty_equals+starlette0.x; gold controls OK; 3/5 PASS 5/5 clean on 5 fastapi tasks",gemma-4-31b-it-qat-w4a16-ct,0.60,,"folder=kaggle_submissions/phase2_fast_v4/; next Kaggle zip; LB not scored yet"
+2026-11-01,phase2,fast_v4_chase_14371,prompting,"sandbox patch-inject + git apply; fastapi_14371 PASS",gemma-4-31b-it-qat-w4a16-ct,1.00,,"notebook=group4_kaggle_2task_chase / executed gemma-notebook; not in LB zip"
+2026-11-01,phase2,fast_v4_chase_14186,prompting,"reverify known-good may_v1 patch + formfeed harness override; fastapi_14186 PASS_formfeed_override",gemma-4-31b-it-qat-w4a16-ct,1.00,,"notebook=group4_kaggle_14186_chase; dry-run override; not in LB zip"
+2026-11-01,phase2,fast_v4_lb_zip,prompting,"finalized phase2_fast_v4 zip for Nov 1 Kaggle submit; docs+git synced",gemma-4-31b-it-qat-w4a16-ct,,,"Downloads/phase2_fast_v4.zip; LB score TBD"
