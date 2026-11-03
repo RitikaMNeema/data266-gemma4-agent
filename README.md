@@ -145,7 +145,7 @@ Full walkthrough: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submis
 | 3 | `phase2_fast_v1/` | Sneha | Oct 29–30 | 0.12 | tied baseline (ref 57789284) | `evidence/phase2_fast_v1.png` | ☑ | ☑ |
 | 4 | `phase2_fast_v2/` | Sneha | Oct 30 | 0.08 | 15-call cap too tight (ref 57823607) | `evidence/phase2_fast_v2.png` | ☑ | ☑ |
 | 5 | `phase2_fast_v3/` | Sneha | Oct 31 | **0.13** | new LB best (ref 57859685; scored Nov 2) | `evidence/phase2_fast_v3.png` | ☑ | ☑ |
-| 6 | `phase2_fast_v4/` | Sneha | Nov 2 | (pending) | submitted; wait for score | `evidence/phase2_fast_v4.png` | ☑ | ☑ |
+| 6 | `phase2_fast_v4/` | Sneha | Nov 2 | **0.13** | tied v3 (scored Nov 3) | `evidence/phase2_fast_v4.png` | ☑ | ☑ |
 | 7 | `phase2_retrieval_v1/` | | | | | `evidence/phase2_retrieval_v1.png` | ☐ | ☐ |
 | 8 | `phase2_multagent_v1/` | | | | | `evidence/phase2_multagent_v1.png` | ☐ | ☐ |
 
