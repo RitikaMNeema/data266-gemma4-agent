@@ -7,7 +7,8 @@
 | Oct 29–30 | `phase2_fast_v1/` | 0.12 | Tied baseline (ref 57789284). No gain. |
 | Oct 30 | `phase2_fast_v2/` | 0.08 | 15-call cap (ref 57823607). Worse. Do not resubmit. |
 | Oct 31 | `phase2_fast_v3/` | **0.13** | Scored Nov 2 (ref 57859685). Session 5 → 6 min. New LB best. Do not re-upload. |
-| Nov 2 | `phase2_fast_v4/` | (pending) | Submitted Nov 2. Dry-run 3/5 PASS; chase 14371/14186 notebook PASS. Do not re-upload. |
+| Nov 2 | `phase2_fast_v4/` | **0.13** | Scored Nov 3; tied v3. Same 6m/30; no-write_file + prompt did not lift LB. Do not re-upload. |
+| Nov 3 | `phase2_retrieval_v2/` dry-run | (local 4/5) | 8min/think256 cookbooks; 5/5 clean; 14371 params-only. Not uploaded. |
 | later | `phase2_retrieval_v1/` | | Hold until score > 0.12 |
 | later | `phase2_multagent_v1/` | | Hold until score > 0.12 |
 
