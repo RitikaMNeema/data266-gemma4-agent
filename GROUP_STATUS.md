@@ -348,7 +348,7 @@ Path: `reports/report.md`
 
 # Current focus (next 3 actions)
 
-1. **Logged** fast_v4 = **0.13** (tied v3). Finish 14371 (4-file alias) in dry-run; only then consider next submit.
+1. **fast_v5** ready: hard 4-file alias gate + think 256. Dry-run `group4_kaggle_5task_dryrun_fast_v5.ipynb`. Upload **only if `14371` PASS**.
 2. **Do not re-upload** prompting (0.06), fast_v1 (0.12), fast_v2 (0.08), or fast_v3 (57859685).
 3. **Hold** retrieval and multi-agent until a score is above 0.12.
 
@@ -357,6 +357,7 @@ Path: `reports/report.md`
 
 # Changelog
 
+- 2026-11-03 — Packaged `phase2_fast_v5` (alias checklist gate + think 256). Dry-run notebook in Downloads. Zip only after `14371` real PASS.
 - 2026-11-03 — fast_v4 LB **0.13** (tied v3). Expected: same 6m/30; zip lacked notebook-only chase fixes. retrieval_v2 dry-run **4/5** (14371 still params-only).
 - 2026-11-02 — fast_v4 submitted to Kaggle (pending score). Do not re-upload.
 - 2026-11-02 — fast_v3 LB score **0.13** (new best). No change needed to fast_v4 zip (same 6m/30 budget; v4 adds no-write_file + stronger alias/may_v1 prompt).
