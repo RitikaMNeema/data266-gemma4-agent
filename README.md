@@ -46,7 +46,7 @@ data266-gemma4-agent/
 │   ├── phase2_fast_v1/          ← scored 0.12 (tied baseline)
 │   ├── phase2_fast_v2/          ← scored 0.08 — do not resubmit
 │   ├── phase2_fast_v3/          ← submitted Oct 31 (ref 57859685)
-│   ├── phase2_fast_v4/          ← submitted Nov 2 (pending LB score)
+│   ├── phase2_fast_v4/          ← scored 0.13 (tied v3)
 │   ├── phase2_retrieval_v2/     ← next strategy dry-run (after v4 score)
 │   ├── phase2_retrieval_v1/     ← older draft; prefer v2
 │   ├── phase2_multagent_v1/     ← hold
@@ -85,7 +85,7 @@ Competition cheat-sheet: [`reference_docs/technical_details.png`](reference_docs
 | **2.1b** | Fast single agent → `phase2_fast_v1/` (scored **0.12**, tied baseline) |
 | **2.1c** | Fast v2 → `phase2_fast_v2/` (scored **0.08**; 15-call cap; do not resubmit) |
 | **2.1d** | Fast v3 → `phase2_fast_v3/` (submitted Oct 31; 6 min; ref 57859685) |
-| **2.1e** | Fast v4 → `phase2_fast_v4/` (no write_file; submitted Nov 2 — pending score) |
+| **2.1e** | Fast v4 → `phase2_fast_v4/` (no write_file; **0.13** tied v3) |
 | **2.2** | Budget variants (~5 min band; avoid 8 min) |
 | **2.3** | Graph retrieval on the fast loop → `phase2_retrieval_v1/` (hold until score > 0.12) |
 | **2.4** | Analyzer once + coder on the fast loop → `phase2_multagent_v1/` (hold) |
@@ -113,7 +113,7 @@ Rules (required): https://www.kaggle.com/competitions/gemma-4-developer-agent/ru
 | 3 | Phase 2 | `kaggle_submissions/phase2_fast_v1/` | Done — **0.12** (tied; do not resubmit) |
 | 4 | Phase 2 | `kaggle_submissions/phase2_fast_v2/` | Done — **0.08** (do not resubmit) |
 | 5 | Phase 2 | `kaggle_submissions/phase2_fast_v3/` | Submitted Oct 31 (ref 57859685). Do not re-upload. |
-| 6 | Phase 2 | `kaggle_submissions/phase2_fast_v4/` | **Submitted Nov 2** — pending LB score |
+| 6 | Phase 2 | `kaggle_submissions/phase2_fast_v4/` | **0.13** (tied v3) |
 | 7 | Phase 2 | `kaggle_submissions/phase2_retrieval_v1/` | Hold until score > 0.12 |
 | 8 | Phase 2 | `kaggle_submissions/phase2_multagent_v1/` | Hold |
 
@@ -262,7 +262,7 @@ adapters/               # optional LoRA
 |---|---|---|---|
 | 0 Proposal | Abstract + PDFs | ✅ Done | — |
 | 1 Setup + baseline | Notes, data, split, `phase1_baseline/` | ✅ Scored 0.12 | Screenshot still missing |
-| 2 Experiments | Prompting 0.06; fast 0.12/0.08; v3=0.13; **v4 submitted** | 🟡 Wait for v4 score | Hold retrieval/multi until LB > 0.13 |
+| 2 Experiments | Prompting 0.06; fast 0.12/0.08; v3=v4=**0.13** | 🟡 Need lift above 0.13 | Fix 14371 / new lever before next submit |
 | 3 Merge + analysis | — | 🔜 Nov 16–25 | After scores exist |
 | 4–5 Report + present | Outline only | 🔜 Later | Fill `reports/report.md` |
 
