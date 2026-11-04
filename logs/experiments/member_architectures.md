@@ -14,13 +14,13 @@ For evidence and Kaggle links → `kaggle_submissions/evidence/EVIDENCE_TODO.md`
 
 ## Architecture types tried — DO NOT duplicate these
 
-| # | Architecture type | Agents / variants | Core design decision | Why this approach | Owner |
-|---|---|---|---|---|---|
-| 1 | **Structured CoT prompt** | `phase2_prompting_v1` | Add explicit plan→act→verify reasoning steps before every edit | Hypothesis: structured reasoning improves bug localization | Sneha |
-| 2 | **Fast loop — budget tuning** | `phase2_fast_v1` → `phase2_fast_v4` | Tight agent loop; tune time (5→6 min) and call (15→30) budget; one targeted test per task | Cut reasoning overhead; finish tasks before timeout | Sneha |
-| 3 | **Correctness gate** | `phase2_fast_v5` | Hard rule: `submit_patch` blocked unless `git diff` shows ≥ 4 files changed; explicit `field_alias` schema fix in prompt | Root cause of task failures = model submits partial patches; gate forces complete fix | Sneha + Ritika |
-| 4 | **Graph retrieval** | `phase2_retrieval_v2` | Re-enable graph search tools (`get_code_neighbors`, `search_similar_code`, `get_code_subgraph`) + HARD STOP gate | Model guesses wrong file paths; graph tools provide structural context for accurate file location | Sneha |
-| 5 | **Multi-agent** | `phase2_multagent_v1` | Two agents: read-only analyzer diagnoses the bug; coder agent implements the fix | Separate diagnosis from implementation to reduce hallucinated edits | Sneha (scaffold only) |
+| # | Architecture type | Agents / variants | Core design decision | Why this approach | Key components | Owner |
+|---|---|---|---|---|---|---|
+| 1 | **Structured CoT prompt** | `phase2_prompting_v1` | Add explicit plan→act→verify reasoning steps before every edit | Hypothesis: structured reasoning improves bug localization | Custom prompt with reasoning chain; 28 calls / 5 min / 60 turns | Sneha |
+| 2 | **Fast loop — budget tuning** | `phase2_fast_v1` → `phase2_fast_v4` | Tight agent loop; tune time (5→6 min) and call (15→30) budget; one targeted test per task | Cut reasoning overhead; finish tasks before timeout; extra minute rescues tasks that die at cutoff | Short prompt; `thinking=512`; 6 min / 30 calls; no `write_file`; alias-aware patch instructions | Sneha |
+| 3 | **Correctness gate** | `phase2_fast_v5` | Hard rule: `submit_patch` blocked unless `git diff` shows ≥ 4 files changed; explicit `field_alias` property fix added to prompt path | Model submits partial patches (params.py only); schema tests fail without `field_alias`; gate enforces complete fix | HARD STOP shell check in prompt; `field_alias` code block in Path C; `thinking=256` | Sneha + Ritika |
+| 4 | **Graph retrieval** | `phase2_retrieval_v2` | Re-enable graph search tools alongside fast loop; HARD STOP gate prevents partial submit | Model guesses wrong file paths; graph tools give structural context (callers, neighbors, similar code) for accurate file location | `get_code_neighbors`, `search_similar_code`, `get_code_subgraph`; HARD STOP gate; 8 min / think 256 | Sneha |
+| 5 | **Multi-agent** | `phase2_multagent_v1` | Two-agent pipeline: read-only analyzer diagnoses root cause; coder agent implements the patch | Separate diagnosis from implementation; analyzer cannot modify files so cannot introduce bugs during investigation | Agent 1: read-only tools only; Agent 2: edit tools; handoff via shared context | Sneha (scaffold only) |
 
 ---
 
