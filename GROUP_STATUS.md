@@ -4,9 +4,9 @@
 **Course:** DATA 266 Fall 2026 · 35 marks (G.1–G.6)  
 **Competition:** [Gemma 4 Developer Agent](https://www.kaggle.com/competitions/gemma-4-developer-agent)  
 **Final Kaggle deadline:** Dec 2, 2026 · **Course baseline target:** Nov 1, 2026  
-**Last updated:** 2026-11-01  
+**Last updated:** 2026-11-04  
 
-> **How to use:** This is the **one** file for the whole project. Check `[x]` when done. Put name + date in Changelog. Roles rotate — slots below are ownership hints, not permanent assignments.
+> **How to use:** This is the **one** file for live project status. Check `[x]` when done. Experiment history → `logs/experiments/experiment_log.csv`. Roles rotate — slots below are ownership hints, not permanent assignments.
 
 > **IMPORTANT — team download Kaggle dataset:** Full set is **~20–21 GB** (includes `snapshots/`). Team standard: **selective ~880 MB** → `data/raw/` (skip `snapshots/`). See [README §2.4](README.md#24-competition-data--required-team).
 
@@ -352,76 +352,3 @@ Path: `reports/report.md`
 3. **Do not re-upload** prompting (0.06), fast_v1 (0.12), fast_v2 (0.08), fast_v3 (57859685), fast_v4 (0.13).
 
 **Onboarding:** [README — Setup](README.md#20-first-time-setup-new-teammate) · [Kaggle §0.1](README.md#01-kaggle--team-submit--update-status)
-
-
-# Changelog
-
-- 2026-11-03 — Packaged `phase2_fast_v5` (alias checklist gate + think 256). Dry-run notebook in Downloads. Zip only after `14371` real PASS.
-- 2026-11-03 — fast_v4 LB **0.13** (tied v3). Expected: same 6m/30; zip lacked notebook-only chase fixes. retrieval_v2 dry-run **4/5** (14371 still params-only).
-- 2026-11-02 — fast_v4 submitted to Kaggle (pending score). Do not re-upload.
-- 2026-11-02 — fast_v3 LB score **0.13** (new best). No change needed to fast_v4 zip (same 6m/30 budget; v4 adds no-write_file + stronger alias/may_v1 prompt).
-- 2026-11-01 — Notebooks trimmed to **2**: bible + canonical dry-run. One dry-run notebook covers any agent (swap `AGENT_DIR` / package). Upload `submission.zip` today.
-- 2026-11-01 — Removed temporary chase notebooks. Upload `submission.zip` today.
-- 2026-11-01 — Finalized today’s LB zip `phase2_fast_v4` + docs/git. Canonical dry-run 3/5 PASS; hard-task chases done (notebook-only, removed). Next after LB score: `phase2_retrieval_v2` (reuse same dry-run notebook).
-- 2026-11-01 — LB zip ready: `phase2_fast_v4` (dry-run 3/5 PASS). Next strategy: `phase2_retrieval_v2` after v4 score (reuse `group4_kaggle_5task_dryrun.ipynb`).
-- 2026-11-01 — Packaged `phase2_fast_v4` (no write_file; harness prompt). Fixed dry-run Phase-2 env (inject dirty_equals + Starlette 0.x into subprocess venv). Local 5-task dry-run: gold controls OK, **3/5 PASS**, 5/5 clean. Canonical notebook: `notebooks/group4_kaggle_5task_dryrun.ipynb`. Next: LB submit v4. Hold retrieval/multi until score > 0.12.
-- 2026-10-31 — Submitted `phase2_fast_v3` (ref 57859685, pending). Session time 6 minutes. Do not re-upload.
-
-- 2026-10-31 — Logged fast_v2 at 0.08 across the docs. Removed `phase2_fast_v3/` before upload. Temperature 0 was not submitted.
-
-- 2026-10-30 — fast_v2 submitted (ref 57823607, pending). Team must not re-upload scored or pending zips.
-
-- 2026-10-30 — fast_v1 scored 0.12 (tied). Added `phase2_fast_v2/` (15-call cap) as today’s upload. Docs updated for five Phase 2 agents.
-
-- 2026-10-29 — Docs aligned to four Phase 2 agents: prompting scored 0.06, fast_v1 is the next zip, retrieval and multi-agent follow only if the score rises.
-
-- 2026-10-29 — Rewrote retrieval and multi-agent onto the fast loop. They stay unsubmitted until `phase2_fast_v1` beats 0.12. Prompting v1 left unchanged because it already scored 0.06.
-
-- 2026-10-29 — Logged prompting_v1 at 0.06. Added `phase2_fast_v1/` as the next upload (short loop, one targeted test, thinking budget 512). Held retrieval and multi-agent.
-
-- 2026-10-26 — README: keep architecture SVG; add Kaggle submit+status tables right after architecture. GROUP_STATUS: matching Kaggle update table.
-
-- 2026-10-26 — Renamed `submissions/` → `kaggle_submissions/`; updated README + GROUP_STATUS + links.
-
-- 2026-10-26 — Deduped `experiments/`: removed prompting/retrieval/tools copies; agents live only in `kaggle_submissions/phase2_*`. Kept `experiments/budgets` + `lora`.
-
-- 2026-10-26 — Synced all .md docs to phase-folder submit model (`kaggle_submissions/README.md`, NOTES, report, plan, logs).
-
-- 2026-10-26 — Submissions are phase folders (`phase1_baseline/`, `phase2_*`); zip locally for Kaggle; no committed zips.
-
-- 2026-10-26 — Trimmed kaggle_submissions/: kept 4 zips + HOW_TO + evidence; removed candidate zip and PHASE2_LOCAL_*.md duplicates.
-
-- 2026-10-26 — Status tables: Status + What's pending; Phase 1/2 task+subtask rows; Kaggle called out as only open subtask for P1/P2. Synced README + report.
-
-- 2026-10-26 — Renamed `docs/` → `reference_docs/`. Earlier: flattened competition subfolder; removed empty optional folders.
-
-- 2026-10-26 — Flattened docs (removed competition/ subfolder); removed empty evaluation/scripts/meetings and agent stubs.
-
-- 2026-10-26 — README rewritten (status, find-what, setup, architecture image+flow); removed member table from README; PROJECT_PLAN aligned to Phase 2 local done.
-
-- 2026-10-26 — Phase 2 fully finished locally (comparison tables, calendar, member arch table, phase2_candidate zip). Only Kaggle submits remain.
-
-- 2026-10-26 — Merged into one notebook `notebooks/group4_gemma4_agent.ipynb` with phase headers; removed 01/02/03.
-
-- 2026-10-26 — Phase 2 local complete: retrieval + multi-agent zips, budget variants, failed_approach.md, LoRA scaffold. Kaggle still deferred.
-
-- 2026-10-26 — Started Phase 2.1: plan–act–verify prompt + `phase2_prompting_v1/` + `notebooks/group4_gemma4_agent.ipynb`.
-
-- 2026-10-26 — Clarified Phase 2–5 deliverables in PROJECT_PLAN + status.
-
-- 2026-10-26 — Added `reports/report.md` outline stub; removed `reports/final/` subfolder.
-
-- 2026-10-26 — Removed empty `presentation/` folder (slides later if needed). Phase 2 not started yet; review LoRA/RAG/SWE-agent papers first.
-
-- 2026-10-26 — Team decision: keep baseline zip local; Kaggle submit later (before Nov 1). Not a CSV/prediction submit — artifact is submission.zip.
-
-- 2026-10-26 — Phase 1: aligned agent.yaml tools to sample; re-packaged zip; Kaggle submit 403 until rules accepted for CreateSubmission.
-
-- 2026-10-26 — Selective download complete (0 failed): tasks.jsonl + graphs + embeddings + wheels + sample_submission (~880MB). Split written train=97 val=32.
-
-- 2026-10-26 — Selective data download: skip `snapshots/` (~21.5GB). Phase 1–2 use tasks.jsonl, sample_submission, graphs, embeddings, wheels, harness docs (~1GB).
-- 2026-10-26 — Flattened notebooks (no phase1/ folder); competition docs stay by artifact, not by phase.
-
-- 2026-10-26 — Phase 1 notebooks restyled to match course notebook pattern (numbered headers, Step 0, cell comments); Group 4 only (no individual names).
-- 2026-10-26 — Master plan expanded (full G.1–G.6 + all Kaggle + deliverables). Phase 1 local work done; data download + Kaggle submit still open.
-- 2026-10-26 — Phase 1 notebooks run; baseline `phase1_baseline/` (zip locally) packaged; status file created.
