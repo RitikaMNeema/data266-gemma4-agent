@@ -244,8 +244,8 @@ Folder: `experiments/lora/` (not a submit package yet)
 | Naga Sai Haritha Gottumukkala | | | | |
 | Prathmesh Mankar | | | | |
 | Rajesh Paruchuri | | | | |
-| Ritika Mukesh Neema | | | | |
-| Sneha Singh | Fast loop agent: `phase2_fast_v3/` LB **0.13** (Oct 31) | Fast loop v5: `phase2_fast_v5/` hard alias gate + think 256 (dry-run 4/5) | Retrieval: `phase2_retrieval_v2/` graph tools + hard gates (dry-run 4/5) | fast_v3 ✅ submitted; fast_v5 + retrieval_v2 pending GPU dry-run |
+| Ritika Mukesh Neema | Correctness gate (shared): `phase2_fast_v5/` Kaggle dry-run / iterate | | | Shared with Sneha; GPU dry-run pending |
+| Sneha Singh | Fast loop: `phase2_fast_v1`→`v4` (LB best **0.13**) | Correctness gate (shared): `phase2_fast_v5/` agent/prompt build | Retrieval: `phase2_retrieval_v2/` + multi-agent scaffold | v3/v4 ✅; v5 + retrieval pending GPU |
 | Tejas Nandkishor Sawant | | | | |
 
 ---

@@ -75,8 +75,6 @@ data266-gemma4-agent/
 | LoRA | **Optional / deferred** — only after prompting + tools plateau **and** we have Kaggle scores; scaffold in `experiments/lora/` (see notebook Phase 2.5) |
 | Logging | Every meaningful run → `logs/experiments/experiment_log.csv` |
 
-Competition cheat-sheet: [`reference_docs/technical_details.png`](reference_docs/technical_details.png)
-
 ### 0.0.2 Build roadmap
 
 | Phase | Implements |

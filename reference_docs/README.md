@@ -5,7 +5,6 @@ Course and competition reference materials (not code).
 | Keep | File |
 |---|---|
 | Architecture diagram | `architecture.svg` (linked from root README) |
-| Kaggle cheat-sheet | `technical_details.png` |
 | Competition notes | `competition_notes.md` |
 | Phase 2 research | `phase2_research_brief.md` |
 | Baseline vs sample | `baseline_vs_sample.md` |

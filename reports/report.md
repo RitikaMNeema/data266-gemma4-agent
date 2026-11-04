@@ -54,7 +54,7 @@ Our objective is to (1) ship a valid baseline early, (2) improve resolve rate wi
 | **Budget** | ~12 hours total compute across tasks; **1 Kaggle submit / day** |
 | **Public data** | 129 tasks (FastAPI, Requests, Rich, HTTPX); ~120 hidden for LB |
 
-Notes: [`reference_docs/competition_notes.md`](../reference_docs/competition_notes.md) · cheat-sheet: [`reference_docs/technical_details.png`](../reference_docs/technical_details.png)
+Notes: [`reference_docs/competition_notes.md`](../reference_docs/competition_notes.md)
 
 ---
 

@@ -31,4 +31,3 @@ Team folders: `kaggle_submissions/phase1_baseline/`, `kaggle_submissions/phase2_
 Minimal agent (simple prompt + core tools, no LoRA) packaged by Phase 1; Kaggle upload deferred to end of Phase 1 window (by Nov 1).
 
 ## Team cheat-sheet
-See `technical_details.png` in this folder (task, score, model, zip layout, what wins).
