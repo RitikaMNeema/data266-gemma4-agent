@@ -2,10 +2,6 @@
 
 Screenshots for course grading (G.2 / G.4).
 
-**Submissions screenshot** — all scored LB submits ✅
-
-![Kaggle submissions](kaggle_submissions_all_nov4.webp)
-
 ## All agents + score
 
 | Agent | Score |
@@ -20,6 +16,12 @@ Screenshots for course grading (G.2 / G.4).
 | `phase2_retrieval_v1` | not submitted |
 | `phase2_retrieval_v2` | dry-run 4/5 (not submitted) |
 | `phase2_multagent_v1` | not submitted |
+
+### Submissions screenshot
+
+All scored LB submits (proof for table above):
+
+<img src="kaggle_submissions_all_nov4.webp" alt="Kaggle submissions" width="720" />
 
 ---
 
