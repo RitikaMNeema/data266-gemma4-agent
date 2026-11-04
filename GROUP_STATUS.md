@@ -42,18 +42,19 @@ Local work alone does **not** finish G.2 / G.4. After every Kaggle upload, updat
 | 6 | Update README score log | [README §0.1 score table](README.md#01-kaggle--team-submit--update-status) |
 | 7 | Log CSV + screenshot | `logs/experiments/experiment_log.csv` · `kaggle_submissions/evidence/` |
 
-| Submit by | Folder | Done? | Score | Who / date | GROUP_STATUS updated? |
-|---|---|---|---|---|---|
-| **Nov 1** | `phase1_baseline/` | ☑ | 0.12 | Ritika / Oct 27 | ☑ |
-| **Oct 28** | `phase2_prompting_v1/` | ☑ do not resubmit | 0.06 | Ritika / Oct 28 | ☑ |
-| **Oct 29–30** | `phase2_fast_v1/` | ☑ do not resubmit | 0.12 | Sneha / Oct 29–30 | ☑ |
-| **Oct 30** | `phase2_fast_v2/` | ☑ do not resubmit | 0.08 | Sneha / Oct 30 | ☑ |
-| **Oct 31** | `phase2_fast_v3/` | ☑ submitted | **0.13** | ref 57859685, 6 min — scored Nov 2; do not resubmit | ☑ |
-| **Nov 2** | `phase2_fast_v4/` | ☑ submitted | **0.13** | scored Nov 3; tied v3; do not resubmit | ☑ |
-| **Nov 3** | `phase2_retrieval_v2/` dry-run | ☑ local only | | **4/5 PASS** 5/5 clean; 14371 params-only; not uploaded | ☐ |
-| **next dry-run** | `phase2_retrieval_v2/` | ☐ after v4 LB score | | fast_v4 + graph tools; notebook ready | ☐ |
-| **hold** | `phase2_retrieval_v1/` | ☐ superseded by v2 | | old draft kept | ☐ |
-| **hold** | `phase2_multagent_v1/` | ☐ after score > 0.12 | | | ☐ |
+| Submit by | Folder | Done? | Score | Built by | Submitted by / date | GROUP_STATUS updated? |
+|---|---|---|---|---|---|---|
+| **Nov 1** | `phase1_baseline/` | ☑ | 0.12 | Sneha | Ritika / Oct 27 | ☑ |
+| **Oct 28** | `phase2_prompting_v1/` | ☑ do not resubmit | 0.06 | Sneha | Ritika / Oct 28 | ☑ |
+| **Oct 29–30** | `phase2_fast_v1/` | ☑ do not resubmit | 0.12 | Sneha | Sneha / Oct 29–30 | ☑ |
+| **Oct 30** | `phase2_fast_v2/` | ☑ do not resubmit | 0.08 | Sneha | Sneha / Oct 30 | ☑ |
+| **Oct 31** | `phase2_fast_v3/` | ☑ submitted | **0.13** | Sneha | Sneha / Oct 31 — ref 57859685; do not resubmit | ☑ |
+| **Nov 2** | `phase2_fast_v4/` | ☑ submitted | **0.13** | Sneha | Sneha / Nov 2 — tied v3; do not resubmit | ☑ |
+| **pending** | `phase2_fast_v5/` | ☐ after GPU dry-run | — | Sneha | — | ☐ |
+| **Nov 3** | `phase2_retrieval_v2/` dry-run | ☑ local only | — | Sneha | not uploaded — 4/5 PASS; 14371 params-only | ☐ |
+| **pending** | `phase2_retrieval_v2/` | ☐ after prompt fix | — | Sneha | — | ☐ |
+| **hold** | `phase2_retrieval_v1/` | ☐ superseded by v2 | — | Sneha | old draft kept | ☐ |
+| **hold** | `phase2_multagent_v1/` | ☐ after score > 0.12 | — | Sneha | — | ☐ |
 
 ---
 
