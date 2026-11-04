@@ -148,7 +148,7 @@ Full walkthrough: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submis
 | 4 | `phase2_fast_v2/` | Sneha | Sneha | Oct 30 | 0.08 | 15-call cap too tight (ref 57823607) | `evidence/kaggle_submissions_all_nov4.webp` | ☑ | ☑ |
 | 5 | `phase2_fast_v3/` | Sneha | Sneha | Oct 31 | **0.13** | new LB best (ref 57859685; scored Nov 2) | `evidence/kaggle_submissions_all_nov4.webp` | ☑ | ☑ |
 | 6 | `phase2_fast_v4/` | Sneha | Sneha | Nov 2 | **0.13** | tied v3 (scored Nov 3) | `evidence/kaggle_submissions_all_nov4.webp` | ☑ | ☑ |
-| 7 | `phase2_fast_v5/` | Sneha | Sneha | pending | — | pending GPU dry-run | — | ☐ | ☐ |
+| 7 | `phase2_fast_v5/` | Sneha + Ritika | Ritika | pending | — | Sneha built; Ritika running + may modify | — | ☐ | ☐ |
 | 8 | `phase2_retrieval_v2/` | Sneha | Sneha | pending | — | pending prompt fix | — | ☐ | ☐ |
 
 ---
