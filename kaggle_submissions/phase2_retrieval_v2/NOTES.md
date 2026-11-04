@@ -1,11 +1,13 @@
 # Phase 2 — retrieval_v2 (fix remaining fails)
 
-## Latest speed-fix run: 2/5 (clean 5/5)
-PASS: 13537, 14303
+## Latest dry-run: 4/5 PASS (Nov 3, clean 5/5)
+PASS: 11194, 13537, 14186, 14303
 FAIL:
-- 11194 empty — need `_extract_form_body` / `first_field` fix then submit
-- 14371 params-only — need all 4 alias files
-- 14186 may_v1 missing `JsonSchemaValue` after rewire — `cp v1.py → may_v1.py` first
+- 14371 params-only — model only edits params.py; needs all 4 alias files
 
-## This prompt
-Cookbooks for A/C/D with explicit gates. Keep 8min dry-run + think 256 + formfeed override.
+## Fixes applied (pending re-run)
+- HARD STOP gate: `submit_patch` forbidden if `git diff --name-only | wc -l` < 4
+- Path C step 4: added `field_alias` schema title fix in `get_schema_from_model_field` (missing = ~149 schema tests red)
+
+## Gate for next run
+5/5 PASS + 14371 must NOT be params-only → upload zip

@@ -47,7 +47,32 @@ Wire `_get_multidict_value`, `request_params_to_args`, body key/loc to use it. *
 
 3) `fastapi/openapi/utils.py` — `name = get_validation_alias(param)`; header underscore guard must be **`name == param.name`** (delete `param.alias == param.name`).
 
-4) `fastapi/_compat/v2.py` — add `validation_alias` / `serialization_alias` properties (`isinstance(va, str)`). Do not overload `alias` with mode branches.
+4) `fastapi/_compat/v2.py` — **both** properties AND schema title fix:
+
+Properties (**return None**, no alias fallback):
+```
+@property
+def validation_alias(self) -> str | None:
+    va = self.field_info.validation_alias
+    if isinstance(va, str) and va:
+        return va
+    return None
+
+@property
+def serialization_alias(self) -> str | None:
+    sa = self.field_info.serialization_alias
+    return sa or None
+```
+**REQUIRED** in `get_schema_from_model_field` (missing = ~149 schema tests red):
+```
+field_alias = (
+    (field.validation_alias or field.alias)
+    if field.mode == "validation"
+    else (field.serialization_alias or field.alias)
+)
+```
+Use `field_alias` in the title line:
+`json_schema["title"] = field.field_info.title or field_alias.title().replace("_", " ")`
 
 Gate: `git diff --name-only` must list **all 4**. Then `submit_patch` immediately.
 
