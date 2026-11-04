@@ -12,7 +12,6 @@ Scores fill in after Kaggle submits. Each strategy is a **folder** under `kaggle
 | Fast v4 | `kaggle_submissions/phase2_fast_v4/` | No write_file; alias/may_v1 prompt | Cleaner patches | **0.13** (tied v3) | +0.01 |
 | Fast v5 | `kaggle_submissions/phase2_fast_v5/` | Hard 4-file alias gate + think 256 + field_alias schema fix | Fix 14371 fully | dry-run 4/5; pending LB | _TBD_ |
 | Retrieval v2 | `kaggle_submissions/phase2_retrieval_v2/` | Fast loop + HARD STOP gate + field_alias fix | Fix 14371 params-only | dry-run 4/5; pending LB | _TBD_ |
-| Retrieval v1 | `kaggle_submissions/phase2_retrieval_v1/` | Fast loop + one `search_similar_code` | Better file/symbol find | hold | superseded by v2 |
 | Multi-agent v1 | `kaggle_submissions/phase2_multagent_v1/` | Analyzer once (no shell) + coder | Cleaner diagnose vs edit | hold | hold |
 | Budget 8m (failed) | `experiments/budgets/eval_8m_32.yaml` | Too long per task | Often timeouts — **do not prefer** | _TBD optional_ | see failed_approach.md |
 
