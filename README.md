@@ -140,16 +140,16 @@ Full walkthrough: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submis
 
 ### Score log (fill when Kaggle returns a number)
 
-| # | Folder submitted | Who | Date | Kaggle score | Public LB | Evidence file | Updated GROUP_STATUS? | Logged in CSV? |
-|---|---|---|---|---|---|---|---|---|
-| 1 | `phase1_baseline/` | Ritika | Oct 27 | 0.12 | best on LB | `evidence/phase1_baseline.png` | ☑ | ☑ |
-| 2 | `phase2_prompting_v1/` | Ritika | Oct 28 | 0.06 | did not replace 0.12 | `evidence/phase2_prompting_v1.png` | ☑ | ☑ |
-| 3 | `phase2_fast_v1/` | Sneha | Oct 29–30 | 0.12 | tied baseline (ref 57789284) | `evidence/phase2_fast_v1.png` | ☑ | ☑ |
-| 4 | `phase2_fast_v2/` | Sneha | Oct 30 | 0.08 | 15-call cap too tight (ref 57823607) | `evidence/phase2_fast_v2.png` | ☑ | ☑ |
-| 5 | `phase2_fast_v3/` | Sneha | Oct 31 | **0.13** | new LB best (ref 57859685; scored Nov 2) | `evidence/phase2_fast_v3.png` | ☑ | ☑ |
-| 6 | `phase2_fast_v4/` | Sneha | Nov 2 | **0.13** | tied v3 (scored Nov 3) | `evidence/phase2_fast_v4.png` | ☑ | ☑ |
-| 7 | `phase2_retrieval_v1/` | | | | | `evidence/phase2_retrieval_v1.png` | ☐ | ☐ |
-| 8 | `phase2_multagent_v1/` | | | | | `evidence/phase2_multagent_v1.png` | ☐ | ☐ |
+| # | Folder submitted | Built by | Submitted by | Date | Kaggle score | Public LB | Evidence | Updated GROUP_STATUS? | Logged in CSV? |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | `phase1_baseline/` | Sneha | Ritika | Oct 27 | 0.12 | best on LB | `evidence/kaggle_submissions_all_nov4.webp` | ☑ | ☑ |
+| 2 | `phase2_prompting_v1/` | Sneha | Ritika | Oct 28 | 0.06 | did not replace 0.12 | `evidence/kaggle_submissions_all_nov4.webp` | ☑ | ☑ |
+| 3 | `phase2_fast_v1/` | Sneha | Sneha | Oct 29–30 | 0.12 | tied baseline (ref 57789284) | `evidence/kaggle_submissions_all_nov4.webp` | ☑ | ☑ |
+| 4 | `phase2_fast_v2/` | Sneha | Sneha | Oct 30 | 0.08 | 15-call cap too tight (ref 57823607) | `evidence/kaggle_submissions_all_nov4.webp` | ☑ | ☑ |
+| 5 | `phase2_fast_v3/` | Sneha | Sneha | Oct 31 | **0.13** | new LB best (ref 57859685; scored Nov 2) | `evidence/kaggle_submissions_all_nov4.webp` | ☑ | ☑ |
+| 6 | `phase2_fast_v4/` | Sneha | Sneha | Nov 2 | **0.13** | tied v3 (scored Nov 3) | `evidence/kaggle_submissions_all_nov4.webp` | ☑ | ☑ |
+| 7 | `phase2_fast_v5/` | Sneha | Sneha | pending | — | pending GPU dry-run | — | ☐ | ☐ |
+| 8 | `phase2_retrieval_v2/` | Sneha | Sneha | pending | — | pending prompt fix | — | ☐ | ☐ |
 
 ---
 
