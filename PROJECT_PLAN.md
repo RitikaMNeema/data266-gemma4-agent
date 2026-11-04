@@ -1,13 +1,11 @@
 # Project Plan — Group 4 Gemma 4 Agent
 
-**Architecture (follow this):** see [README — Architecture](README.md#architecture) — one full-project ADK design; phases only fill it in.
+**Architecture:** [README §0.0](README.md#00-architecture) — one ADK design; phases only fill it in.  
+**Live status:** [`GROUP_STATUS.md`](GROUP_STATUS.md) · **Architectures:** [`logs/experiments/member_architectures.md`](logs/experiments/member_architectures.md)  
+**Report:** [`reports/report.md`](reports/report.md) · **Research:** [`reference_docs/phase2_research_brief.md`](reference_docs/phase2_research_brief.md)  
+**Setup:** [README §2.0](README.md#20-first-time-setup-new-teammate)
 
-**Live checkboxes:** [`GROUP_STATUS.md`](GROUP_STATUS.md)  
-**Report stub:** [`reports/report.md`](reports/report.md)  
-**Phase 2 research:** [`reference_docs/phase2_research_brief.md`](reference_docs/phase2_research_brief.md)  
-**Team setup:** [README — Team setup](README.md#team-setup-clone--run)
-
-Roles rotate. Phases = timeline. One notebook: `notebooks/group4_gemma4_agent.ipynb` with `## Phase N` headers (no `phase1/` folders).
+Roles rotate. Phases = timeline. One notebook: `notebooks/group4_gemma4_agent.ipynb` (no `phase1/` folders).
 
 ---
 
@@ -34,7 +32,7 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 
 ## Phase 2 — Experiments (G.3 + G.4) · Nov 2 – Nov 15 · LOCAL DONE
 
-**Goal:** Beat the Phase 1 baseline (0.12) with one change per daily submit.
+**Goal:** Beat LB best (**0.13**) with one change per daily submit.
 
 | # | Work | Folder / files | Local status | Exit criteria |
 |---|---|---|---|---|
@@ -66,7 +64,7 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 |---|---|
 | Pick best pieces from Phase 2 into one agent | Merged config under `agent/` (or updated baseline path) |
 | Error taxonomy (localization / bad edit / fail tests / timeout) | `logs/experiments/error_analysis.md` |
-| **Write ≥1 failed approach** (required for full G.3) | `logs/experiments/failed_approach.md` *(stub written)* |
+| **Write ≥1 failed approach** (required for full G.3) | `logs/experiments/failed_approach.md` ✅ |
 | Keep submitting; finalize Kaggle team by **Nov 25** | Evidence + team merger done |
 
 **Exit:** one candidate agent + failed-approach write-up + team locked on Kaggle.  
