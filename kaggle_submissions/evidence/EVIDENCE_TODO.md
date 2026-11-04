@@ -7,7 +7,7 @@ Screenshots for course grading (G.2 / G.4).
 
 ## One notebook, multiple versions
 All dry-runs use the same Kaggle notebook. Each agent run = one **version**.
-Notebook base URL: `kaggle.com/code/snehasingh21/group4-kaggle-5task-dryrun/versions`
+Notebook: https://www.kaggle.com/code/snehasjsu/gemma-notebook/notebook
 
 | Submit | Score | Screenshot | Kaggle version URL |
 |---|---|---|---|
