@@ -38,7 +38,7 @@ After each score: update this table + [README §0.1](README.md#01-kaggle--team-s
 | `phase2_fast_v4/` | **0.13** | Sneha | Sneha | Nov 2 | tied v3 |
 | `phase2_fast_v5/` | — | Sneha + Ritika | pending | — | dry-run 4/5; upload if 14371 PASS |
 | `phase2_retrieval_v2/` | — | Sneha | pending | — | dry-run 4/5 |
-| `phase2_multagent_v1/` | — | Sneha | hold | — | dry-run pending |
+| `phase2_multagent_v1/` | — | Sneha | pending | — | architecture complete; dry-run pending |
 
 ---
 
@@ -57,6 +57,7 @@ After each score: update this table + [README §0.1](README.md#01-kaggle--team-s
 
 ## Current focus
 
-1. **fast_v5** dry-run → zip only if **14371 PASS**
-2. **retrieval_v2** re-run after GPU → zip only if 5/5
-3. Do **not** re-upload scored folders through fast_v4
+1. **fast_v5** dry-run → zip only if **14371 PASS** (Ritika running)
+2. **retrieval_v2** re-run after GPU → zip only if 5/5 (Sneha)
+3. **multagent_v1** dry-run → zip only if ≥ 4/5 (Sneha)
+4. Do **not** re-upload scored folders through fast_v4
