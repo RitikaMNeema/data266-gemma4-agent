@@ -131,7 +131,7 @@ Phase 2 fast line through v4. Scored so far: prompting 0.06, fast_v1 0.12, fast_
 | Fast v2 | `kaggle_submissions/phase2_fast_v2/` | Same as fast_v1; tool calls 30→**15**; submit by call 12 | Scored **0.08**. Do not resubmit. |
 | Fast v3 | `kaggle_submissions/phase2_fast_v3/` | Same as fast_v1; session 5→6 min | Submitted Oct 31. Ref 57859685. |
 | Fast v4 | `kaggle_submissions/phase2_fast_v4/` | No write_file; alias/may_v1 prompt; dry-run env fixed | Dry-run **3/5 PASS** (Nov 1). **Today’s LB zip.** |
-| Retrieval v1 | `kaggle_submissions/phase2_retrieval_v1/` | Fast loop + one symbol search. Rewritten Oct 29. | Hold until score > 0.12. |
+| Retrieval v2 | `kaggle_submissions/phase2_retrieval_v2/` | Cookbook gates + think 256. Dry-run 4/5. | Hold until 14371 PASS. |
 | Multi-agent v1 | `kaggle_submissions/phase2_multagent_v1/` | Analyzer once, no shell; coder on the fast loop. Rewritten Oct 29. | Hold. |
 | Budget variants | `experiments/budgets/` | 4m/5m/8m configs | Protect wall-clock; tune one knob |
 | LoRA (deferred) | `experiments/lora/` | Scaffold only | Train later if loop plateaus |
@@ -195,7 +195,7 @@ Leaderboard best remains **0.12**. Kaggle keeps the best public score.
 | Oct 30 | `phase2_fast_v2/` | **0.08** | did not replace 0.12 (ref 57823607) | `evidence/phase2_fast_v2.png` |
 | Oct 31 | `phase2_fast_v3/` | (check Submissions) | ref 57859685 | `evidence/phase2_fast_v3.png` |
 | today | `phase2_fast_v4/` | | dry-run 3/5 PASS Nov 1; chase 14371/14186 notebook PASS | `evidence/phase2_fast_v4.png` |
-| hold | `phase2_retrieval_v1/` | | | `evidence/phase2_retrieval_v1.png` |
+| hold | `phase2_retrieval_v2/` | | | `evidence/kaggle_submissions_all_nov4.webp` |
 | hold | `phase2_multagent_v1/` | | | `evidence/phase2_multagent_v1.png` |
 
 | Strategy | vs baseline |
@@ -285,7 +285,7 @@ Phase 3 will deepen failure analysis once Kaggle numbers exist.
 | Prathmesh Mankar | | |
 | Rajesh Paruchuri | | |
 | Ritika Mukesh Neema | | |
-| Sneha Singh | Multi-agent architecture design + retrieval agent + report writing | Built multi-agent Analyzer+Coder (`phase2_multagent_v1/`) and retrieval agent with graph tools (`phase2_retrieval_v1/`); authored report outline + Future Work section; notebook Phase 2 sections |
+| Sneha Singh | Multi-agent architecture design + retrieval agent + report writing | Built multi-agent Analyzer+Coder (`phase2_multagent_v1/`) and retrieval agent (`phase2_retrieval_v2/`); authored report outline + Future Work section; notebook Phase 2 sections |
 | Tejas Nandkishor Sawant | | |
 
 *(Fill as members claim architectures / submits — see `logs/experiments/member_architectures.md`.)*

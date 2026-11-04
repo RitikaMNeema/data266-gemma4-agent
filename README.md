@@ -50,7 +50,6 @@ data266-gemma4-agent/
 │   ├── phase2_fast_v4/          ← scored 0.13 (tied v3) — do not resubmit
 │   ├── phase2_fast_v5/          ← dry-run 4/5 — pending GPU run + LB upload
 │   ├── phase2_retrieval_v2/     ← dry-run 4/5 — pending prompt fix + LB upload
-│   ├── phase2_retrieval_v1/     ← older draft; prefer v2
 │   ├── phase2_multagent_v1/     ← hold
 │   ├── evidence/                ← screenshots after scores
 │   ├── README.md
@@ -89,7 +88,7 @@ Competition cheat-sheet: [`reference_docs/technical_details.png`](reference_docs
 | **2.1d** | Fast v3 → `phase2_fast_v3/` (submitted Oct 31; 6 min; ref 57859685) |
 | **2.1e** | Fast v4 → `phase2_fast_v4/` (no write_file; **0.13** tied v3) |
 | **2.2** | Budget variants (~5 min band; avoid 8 min) |
-| **2.3** | Graph retrieval on the fast loop → `phase2_retrieval_v1/` (hold until score > 0.12) |
+| **2.3** | Graph retrieval on the fast loop → `phase2_retrieval_v2/` (dry-run 4/5; hold until > 0.13) |
 | **2.4** | Analyzer once + coder on the fast loop → `phase2_multagent_v1/` (hold) |
 | **2.5** | LoRA scaffold (train later if needed) |
 | **3–5** | Merge best · report · present |
@@ -116,7 +115,7 @@ Rules (required): https://www.kaggle.com/competitions/gemma-4-developer-agent/ru
 | 4 | Phase 2 | `kaggle_submissions/phase2_fast_v2/` | Done — **0.08** (do not resubmit) |
 | 5 | Phase 2 | `kaggle_submissions/phase2_fast_v3/` | Submitted Oct 31 (ref 57859685). Do not re-upload. |
 | 6 | Phase 2 | `kaggle_submissions/phase2_fast_v4/` | **0.13** (tied v3) |
-| 7 | Phase 2 | `kaggle_submissions/phase2_retrieval_v1/` | Hold until score > 0.12 |
+| 7 | Phase 2 | `kaggle_submissions/phase2_retrieval_v2/` | Hold until dry-run clears 14371 |
 | 8 | Phase 2 | `kaggle_submissions/phase2_multagent_v1/` | Hold |
 
 ```bash

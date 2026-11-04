@@ -87,7 +87,7 @@ Local work alone does **not** finish G.2 / G.4. After every Kaggle upload, updat
 | 2.1d Fast v3 | `phase2_fast_v3/` session 5→6 min | 🟢 Scored **0.13** | ref 57859685; new LB best; do not resubmit |
 | 2.1e Fast v4 | `phase2_fast_v4/` no write_file; alias/may_v1 prompt; dry-run env fixed | 🟢 Scored **0.13** | Tied v3; same 6m/30; do not resubmit |
 | 2.2 Budgets | ~5 min / ~24–28 calls; ineffective 8m documented | 🟢 Done | — |
-| 2.3 Retrieval | Fast loop + one graph search in `phase2_retrieval_v1/` | 🟢 Rewritten Oct 29 | Hold until score > 0.12 |
+| 2.3 Retrieval | Cookbook gates in `phase2_retrieval_v2/` | 🟡 Dry-run 4/5 | Hold until 14371 PASS / score > 0.13 |
 | 2.4 Multi-agent | Analyzer once, no shell, in `phase2_multagent_v1/` | 🟢 Rewritten Oct 29 | Hold |
 | 2.5 LoRA | Scaffold only (no weights) — **optional by design** | 🟢 Scaffold done | Train only after score rises |
 | 2.6 Docs / logs | Failed approach, strategy comparison, notebook Phase 2 sections | 🟢 Done | — |
@@ -200,13 +200,13 @@ Folder: `kaggle_submissions/phase2_prompting_v1/` (scored; do not zip again)
 - [x] Kaggle submit Oct 28 — scored **0.06**. Do not resubmit.
 
 ## 2C — Track: Retrieval (code graphs + embeddings)
-Folder: `kaggle_submissions/phase2_retrieval_v1/`
+Folder: `kaggle_submissions/phase2_retrieval_v2/`
 - [x] Hypothesis / NOTES written
-- [x] Graph tools wired in agent.yaml + prompt
-- [x] Oct 29: prompt replaced with the fast loop plus one `search_similar_code` (old plan–act–verify text removed)
+- [x] Cookbook A/C/D gates + think 256
+- [x] Nov 3 dry-run 4/5 (14371 params-only)
 - [ ] Local eval on val split (optional harness)
 - [x] Log row in experiment_log.csv
-- [ ] Hold the Kaggle submit until `phase2_fast_v1` scores above 0.12
+- [ ] Hold Kaggle submit until 14371 PASS / score > 0.13
 
 ## 2D — Track: Tools / multi-agent
 Folder: `kaggle_submissions/phase2_multagent_v1/`

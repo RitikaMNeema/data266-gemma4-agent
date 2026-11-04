@@ -12,7 +12,7 @@ This competition scores an **agent zip**, not a CSV.
 | **Phase 2** | `kaggle_submissions/phase2_fast_v1/` | Done — **0.12** (tied). Do not resubmit. |
 | **Done** | `kaggle_submissions/phase2_fast_v2/` | **0.08**. Do not resubmit. |
 | **Pending** | `kaggle_submissions/phase2_fast_v3/` | Submitted Oct 31 (ref 57859685). 6 min session. Do not re-upload. |
-| **Hold** | `kaggle_submissions/phase2_retrieval_v1/` | After score > 0.12 |
+| **Hold** | `kaggle_submissions/phase2_retrieval_v2/` | After dry-run clears 14371 / score > 0.13 |
 | **Hold** | `kaggle_submissions/phase2_multagent_v1/` | After score > 0.12 |
 
 Each folder already has `agent.yaml` at its root (required by Kaggle).

@@ -45,5 +45,5 @@ Every member still needs 2–3 architectures. Rotate who owns each experiment; l
 - Classic doc RAG / diffusion / prompt-injection papers (Lab set) for this competition
 
 ## Where packages live now
-Phase 2 folders: `phase2_prompting_v1/` (0.06), `phase2_fast_v1/` (0.12 tied), `phase2_fast_v2/` (0.08, 15-call cap), `phase2_retrieval_v1/` and `phase2_multagent_v1/` (hold until score > 0.12).  
+Phase 2 folders: `phase2_prompting_v1/` (0.06), `phase2_fast_v1/` (0.12 tied), `phase2_fast_v2/` (0.08, 15-call cap), `phase2_retrieval_v2/` and `phase2_multagent_v1/` (hold until score > 0.13).  
 Zip locally for Kaggle — see `kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md` (do not commit `.zip` files).
