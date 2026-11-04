@@ -13,7 +13,6 @@ Screenshots for course grading (G.2 / G.4).
 | `phase2_fast_v3` | **0.13** |
 | `phase2_fast_v4` | **0.13** |
 | `phase2_fast_v5` | dry-run 4/5 (not submitted) |
-| `phase2_retrieval_v1` | not submitted |
 | `phase2_retrieval_v2` | dry-run 4/5 (not submitted) |
 | `phase2_multagent_v1` | not submitted |
 
@@ -36,7 +35,6 @@ All scored LB submits (proof for table above):
 | `phase2_fast_v3` | Sneha | Sneha | Oct 31 | **0.13** | https://www.kaggle.com/code/snehasjsu/gemma-notebook | |
 | `phase2_fast_v4` | Sneha | Sneha | Nov 2 | **0.13** | https://www.kaggle.com/code/snehasjsu/gemma-notebook | |
 | `phase2_fast_v5` | Sneha | Sneha (dry-run) | — | dry-run 4/5 | — | — |
-| `phase2_retrieval_v1` | Sneha | — | — | not submitted | — | — |
 | `phase2_retrieval_v2` | Sneha | Sneha (dry-run) | — | dry-run 4/5 | https://www.kaggle.com/code/snehasjsu/gemma-notebook | |
 | `phase2_multagent_v1` | Sneha | — | — | not submitted | — | — |
 | *(new agent)* | | | | | *(member notebook URL)* | |
@@ -54,7 +52,6 @@ All scored LB submits (proof for table above):
 | **Oct 26** | `phase1_baseline/` | build | Zip ready | Minimal prompt + tools |
 | **Oct 27** | `phase1_baseline/` | LB submit | **0.12** | ref `57713680` |
 | **Oct 26–28** | `phase2_prompting_v1/` | build → LB | **0.06** | ref `57749125` |
-| **Oct 26** | `phase2_retrieval_v1/` | build | Scaffold | Graph tools; not submitted |
 | **Oct 26** | `phase2_multagent_v1/` | build | Scaffold | Coder+analyzer; not submitted |
 | **Oct 29–30** | `phase2_fast_v1/` | build → LB | **0.12** | Tied baseline; ref `57789284` |
 | **Oct 30** | `phase2_fast_v2/` | build → LB | **0.08** | 15-call cap; ref `57823607` |
