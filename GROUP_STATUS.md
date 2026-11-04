@@ -246,7 +246,7 @@ Folder: `experiments/lora/` (not a submit package yet)
 | Prathmesh Mankar | | | | |
 | Rajesh Paruchuri | | | | |
 | Ritika Mukesh Neema | | | | |
-| Sneha Singh | Multi-agent: Analyzer+Coder (`phase2_multagent_v1/`, rewritten Oct 29) | Retrieval: graph tools (`phase2_retrieval_v1/`, rewritten Oct 29) | | Hold both until `phase2_fast_v1` scores above 0.12 |
+| Sneha Singh | Fast loop agent: `phase2_fast_v3/` LB **0.13** (Oct 31) | Fast loop v5: `phase2_fast_v5/` hard alias gate + think 256 (dry-run 4/5) | Retrieval: `phase2_retrieval_v2/` graph tools + hard gates (dry-run 4/5) | fast_v3 ✅ submitted; fast_v5 + retrieval_v2 pending GPU dry-run |
 | Tejas Nandkishor Sawant | | | | |
 
 ---
@@ -348,9 +348,9 @@ Path: `reports/report.md`
 
 # Current focus (next 3 actions)
 
-1. **fast_v5** ready: hard 4-file alias gate + think 256. Dry-run `group4_kaggle_5task_dryrun_fast_v5.ipynb`. Upload **only if `14371` PASS**.
-2. **Do not re-upload** prompting (0.06), fast_v1 (0.12), fast_v2 (0.08), or fast_v3 (57859685).
-3. **Hold** retrieval and multi-agent until a score is above 0.12.
+1. **fast_v5** ready: hard 4-file alias gate + think 256. Open `notebooks/group4_kaggle_5task_dryrun.ipynb`, set `SUBMISSION = 'phase2_fast_v5'` in Cell 1, run on Kaggle. Upload zip **only if `14371` PASS**.
+2. **retrieval_v2** dry-run 4/5 (14371 params-only). Prompt hardened with FORBIDDEN submit gate. Re-run dry-run after GPU quota resets; upload if 5/5.
+3. **Do not re-upload** prompting (0.06), fast_v1 (0.12), fast_v2 (0.08), fast_v3 (57859685), fast_v4 (0.13).
 
 **Onboarding:** [README — Setup](README.md#20-first-time-setup-new-teammate) · [Kaggle §0.1](README.md#01-kaggle--team-submit--update-status)
 

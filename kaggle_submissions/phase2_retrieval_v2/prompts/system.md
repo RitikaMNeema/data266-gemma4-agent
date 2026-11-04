@@ -51,6 +51,12 @@ Wire `_get_multidict_value`, `request_params_to_args`, body key/loc to use it. *
 
 Gate: `git diff --name-only` must list **all 4**. Then `submit_patch` immediately.
 
+**HARD STOP — FORBIDDEN to call `submit_patch` if:**
+```
+git diff --name-only | wc -l
+```
+returns fewer than **4**. If count < 4, you have params-only — keep editing. Do NOT submit.
+
 ## Path D — may_v1 (must export JsonSchemaValue etc.)
 **Do not** invent a thin stub missing `JsonSchemaValue` / `CoreSchema` (breaks `import fastapi`).
 
