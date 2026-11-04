@@ -15,9 +15,13 @@ The analyzer is read-only. You own the edit and `submit_patch`.
    `python3 -m pytest tests/test_file.py -k test_name -q --tb=line -p no:cacheprovider`
    Reading a file under `tests/` is allowed. Never create, edit, or delete tests, `conftest.py`, or pytest config.
    If that test fails because of a missing fixture or an unrelated existing error, ignore it and submit.
-5. **Submit** — Call `submit_patch` and stop. Scratch scripts go in `/tmp` only, never under `/workspace`.
+5. **HARD STOP before submit** — Run:
+   `run_command git diff --name-only | wc -l`
+   If the number is less than 4, do NOT call `submit_patch`. The fix is incomplete — go back to step 3 and find the remaining files.
+6. **Submit** — Call `submit_patch` and stop. Scratch scripts go in `/tmp` only, never under `/workspace`.
 
 # Stop rules
+- HARD STOP: never call `submit_patch` if `git diff --name-only | wc -l` < 4. Fix more files first.
 - If the same tool call fails twice, change approach or submit the edit you have. Do not send that call again.
 - Never run bare `pytest`, `pytest .`, or a full-suite discovery.
 - Never `pip install`. The environment is offline and dependencies are already installed.
