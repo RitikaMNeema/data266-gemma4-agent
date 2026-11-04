@@ -1,49 +1,60 @@
-# Evidence
+# Evidence Checklist
 
-**Submissions screenshot:** `kaggle_submissions_all_nov4.webp` — all 6 LB submits ✅
+Screenshots for course grading (G.2 / G.4).
+
+**Submissions screenshot:** `kaggle_submissions_all_nov4.webp` — all scored LB submits ✅
 
 ---
 
-## LB submissions (all successful ✅)
+## All agents (build → run → score)
 
-| Agent | LB score | Built by | Submitted by |
+| Agent | Built by | Ran / submitted by | Submit date | Score | Kaggle notebook URL | Version |
+|---|---|---|---|---|---|---|
+| `phase1_baseline` | Sneha | Ritika | Oct 27 | **0.12** | — | — |
+| `phase2_prompting_v1` | Sneha | Ritika | Oct 28 | 0.06 | — | — |
+| `phase2_retrieval_v1` | Sneha | — | — | not submitted | — | — |
+| `phase2_multagent_v1` | Sneha | — | — | not submitted | — | — |
+| `phase2_fast_v1` | Sneha | Sneha | Oct 29–30 | **0.12** | — | — |
+| `phase2_fast_v2` | Sneha | Sneha | Oct 30 | 0.08 | — | — |
+| `phase2_fast_v3` | Sneha | Sneha | Oct 31 | **0.13** | — | — |
+| `phase2_fast_v4` | Sneha | Sneha | Nov 2 | **0.13** | https://www.kaggle.com/code/snehasjsu/gemma-notebook | |
+| `phase2_retrieval_v2` | Sneha | Sneha (dry-run) | — | dry-run 4/5 | https://www.kaggle.com/code/snehasjsu/gemma-notebook | |
+| `phase2_fast_v5` | Sneha | Sneha (dry-run) | — | dry-run 4/5 | https://www.kaggle.com/code/snehasjsu/gemma-notebook | |
+| *(new agent)* | | | | | *(member notebook URL)* | |
+
+**Version:** notebook Save number only (`N`). Full link = notebook URL + `/versions/N`. Leave blank for LB-only submits with no dry-run Save.
+
+**Add a teammate row:** put their notebook URL in the URL column; fill Version after each Save.
+
+---
+
+## Day-by-day: what we built / what we ran
+
+| Date | Folder / build | Kind | Result | Notes |
+|---|---|---|---|---|
+| **Oct 26** | `phase1_baseline/` | build | Zip ready | Minimal prompt + tools |
+| **Oct 27** | `phase1_baseline/` | LB submit | **0.12** | ref `57713680` |
+| **Oct 26–28** | `phase2_prompting_v1/` | build → LB | **0.06** | ref `57749125` |
+| **Oct 26** | `phase2_retrieval_v1/` | build | Scaffold | Graph tools; not submitted |
+| **Oct 26** | `phase2_multagent_v1/` | build | Scaffold | Coder+analyzer; not submitted |
+| **Oct 29–30** | `phase2_fast_v1/` | build → LB | **0.12** | Tied baseline; ref `57789284` |
+| **Oct 30** | `phase2_fast_v2/` | build → LB | **0.08** | 15-call cap; ref `57823607` |
+| **Oct 31** | `phase2_fast_v3/` | build → LB | **0.13** | 6 min; ref `57859685` |
+| **Nov 1** | `phase2_fast_v4/` | dry-run | 3/5 PASS, 5/5 clean | Fill Version in table above |
+| **Nov 1** | `phase2_fast_v4/` chase | dry-run | 14371 / 14186 notebook-only PASS | Not in LB zip |
+| **Nov 2** | `phase2_fast_v4/` | LB submit | **0.13** | Tied v3; scored Nov 3 |
+| **Nov 3** | `phase2_retrieval_v2/` | dry-run | 4/5; 14371 params-only | Fill Version in table above |
+| **Nov 3–4** | `phase2_fast_v5/` | dry-run | 4/5; 14371 pending | Confirm after GPU |
+| *next GPU* | `phase2_fast_v5/` | dry-run → zip? | Upload only if **14371 PASS** | |
+
+---
+
+## Fast agent line only
+
+| Agent | LB score | What changed | Status |
 |---|---|---|---|
-| `phase1_baseline` | 0.12 | Sneha | Ritika |
-| `phase2_prompting_v1` | 0.06 | Sneha | Ritika |
-| `phase2_fast_v1` | 0.12 | Sneha | Sneha |
-| `phase2_fast_v2` | 0.08 | Sneha | Sneha |
-| `phase2_fast_v3` | **0.13** | Sneha | Sneha |
-| `phase2_fast_v4` | **0.13** | Sneha | Sneha |
-
----
-
-## Kaggle dry-run notebooks (per person)
-
-Each person uses their own Kaggle account. Add your notebook URL + version below when you run.
-
-### Sneha — https://www.kaggle.com/code/snehasjsu/gemma-notebook
-
-| Agent | Dry-run result | Version URL |
-|---|---|---|
-| `phase2_retrieval_v2` | 4/5 — 14371 params-only | add version URL |
-| `phase2_fast_v5` | 4/5 — 14371 pending | add version URL |
-
-### Ritika — add notebook URL here
-
-| Agent | Dry-run result | Version URL |
-|---|---|---|
-| `phase2_fast_v5` | pending GPU run | add version URL after run |
-
-### Other members — add your section below when you run
-
-```
-### <Name> — https://www.kaggle.com/code/<username>/<notebook-name>
-
-| Agent | Dry-run result | Version URL |
-|---|---|---|
-| `phase2_<your_agent>` | X/5 | add URL |
-```
-
----
-
-**To add a version URL:** Kaggle → your notebook → Versions tab → match by date → copy URL → paste above → commit.
+| `phase2_fast_v1` | 0.12 | Short loop, think 512 | Done — do not resubmit |
+| `phase2_fast_v2` | 0.08 | 15-call cap | Done — do not resubmit |
+| `phase2_fast_v3` | **0.13** | Session 5 → **6 min** | Done — do not resubmit |
+| `phase2_fast_v4` | **0.13** | No `write_file` + stronger prompt | Done — do not resubmit |
+| `phase2_fast_v5` | TBD | Alias gate + think 256 + `field_alias` | Lab only until 14371 PASS |
