@@ -43,22 +43,4 @@ All scored LB submits (proof for table above):
 
 **Add a teammate row:** put their notebook URL in the URL column; fill Version after each Save.
 
----
-
-## Day-by-day: what we built / what we ran
-
-| Date | Folder / build | Kind | Result | Notes |
-|---|---|---|---|---|
-| **Oct 26** | `phase1_baseline/` | build | Zip ready | Minimal prompt + tools |
-| **Oct 27** | `phase1_baseline/` | LB submit | **0.12** | ref `57713680` |
-| **Oct 26–28** | `phase2_prompting_v1/` | build → LB | **0.06** | ref `57749125` |
-| **Oct 26** | `phase2_multagent_v1/` | build | Scaffold | Coder+analyzer; not submitted |
-| **Oct 29–30** | `phase2_fast_v1/` | build → LB | **0.12** | Tied baseline; ref `57789284` |
-| **Oct 30** | `phase2_fast_v2/` | build → LB | **0.08** | 15-call cap; ref `57823607` |
-| **Oct 31** | `phase2_fast_v3/` | build → LB | **0.13** | 6 min; ref `57859685` |
-| **Nov 1** | `phase2_fast_v4/` | dry-run | 3/5 PASS, 5/5 clean | Fill Version in table above |
-| **Nov 1** | `phase2_fast_v4/` chase | dry-run | 14371 / 14186 notebook-only PASS | Not in LB zip |
-| **Nov 2** | `phase2_fast_v4/` | LB submit | **0.13** | Tied v3; scored Nov 3 |
-| **Nov 3** | `phase2_retrieval_v2/` | dry-run | 4/5; 14371 params-only | Fill Version in table above |
-| **Nov 3–4** | `phase2_fast_v5/` | dry-run | 4/5; 14371 pending | Confirm after GPU |
-| *next GPU* | `phase2_fast_v5/` | dry-run → zip? | Upload only if **14371 PASS** | |
+Day-by-day history → `logs/experiments/experiment_log.csv` · `logs/experiments/performance_over_time.md`
