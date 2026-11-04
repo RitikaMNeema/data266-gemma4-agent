@@ -2,7 +2,9 @@
 
 Screenshots for course grading (G.2 / G.4).
 
-**Submissions screenshot:** `kaggle_submissions_all_nov4.webp` — all scored LB submits ✅
+**Submissions screenshot** — all scored LB submits ✅
+
+![Kaggle submissions](kaggle_submissions_all_nov4.webp)
 
 ## All agents + score
 
