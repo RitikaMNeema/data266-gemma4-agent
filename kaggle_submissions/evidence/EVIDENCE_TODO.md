@@ -4,6 +4,21 @@ Screenshots for course grading (G.2 / G.4).
 
 **Submissions screenshot:** `kaggle_submissions_all_nov4.webp` — all scored LB submits ✅
 
+## All agents + score
+
+| Agent | Score |
+|---|---|
+| `phase1_baseline` | **0.12** |
+| `phase2_prompting_v1` | 0.06 |
+| `phase2_fast_v1` | **0.12** |
+| `phase2_fast_v2` | 0.08 |
+| `phase2_fast_v3` | **0.13** |
+| `phase2_fast_v4` | **0.13** |
+| `phase2_fast_v5` | dry-run 4/5 (not submitted) |
+| `phase2_retrieval_v1` | not submitted |
+| `phase2_retrieval_v2` | dry-run 4/5 (not submitted) |
+| `phase2_multagent_v1` | not submitted |
+
 ---
 
 ## All agents (build → run → score)
@@ -12,11 +27,11 @@ Screenshots for course grading (G.2 / G.4).
 |---|---|---|---|---|---|---|
 | `phase1_baseline` | Sneha | Ritika | Oct 27 | **0.12** | — | — |
 | `phase2_prompting_v1` | Sneha | Ritika | Oct 28 | 0.06 | — | — |
-| `phase2_fast_v1` | Sneha | Sneha | Oct 29–30 | **0.12** | — | — |
-| `phase2_fast_v2` | Sneha | Sneha | Oct 30 | 0.08 | — | — |
-| `phase2_fast_v3` | Sneha | Sneha | Oct 31 | **0.13** | — | — |
+| `phase2_fast_v1` | Sneha | Sneha | Oct 29–30 | **0.12** | https://www.kaggle.com/code/snehasjsu/gemma-notebook | |
+| `phase2_fast_v2` | Sneha | Sneha | Oct 30 | 0.08 | https://www.kaggle.com/code/snehasjsu/gemma-notebook | |
+| `phase2_fast_v3` | Sneha | Sneha | Oct 31 | **0.13** | https://www.kaggle.com/code/snehasjsu/gemma-notebook | |
 | `phase2_fast_v4` | Sneha | Sneha | Nov 2 | **0.13** | https://www.kaggle.com/code/snehasjsu/gemma-notebook | |
-| `phase2_fast_v5` | Sneha | Sneha (dry-run) | — | dry-run 4/5 | https://www.kaggle.com/code/snehasjsu/gemma-notebook | |
+| `phase2_fast_v5` | Sneha | Sneha (dry-run) | — | dry-run 4/5 | — | — |
 | `phase2_retrieval_v1` | Sneha | — | — | not submitted | — | — |
 | `phase2_retrieval_v2` | Sneha | Sneha (dry-run) | — | dry-run 4/5 | https://www.kaggle.com/code/snehasjsu/gemma-notebook | |
 | `phase2_multagent_v1` | Sneha | — | — | not submitted | — | — |
@@ -46,15 +61,3 @@ Screenshots for course grading (G.2 / G.4).
 | **Nov 3** | `phase2_retrieval_v2/` | dry-run | 4/5; 14371 params-only | Fill Version in table above |
 | **Nov 3–4** | `phase2_fast_v5/` | dry-run | 4/5; 14371 pending | Confirm after GPU |
 | *next GPU* | `phase2_fast_v5/` | dry-run → zip? | Upload only if **14371 PASS** | |
-
----
-
-## Fast agent line only
-
-| Agent | LB score | What changed | Status |
-|---|---|---|---|
-| `phase2_fast_v1` | 0.12 | Short loop, think 512 | Done — do not resubmit |
-| `phase2_fast_v2` | 0.08 | 15-call cap | Done — do not resubmit |
-| `phase2_fast_v3` | **0.13** | Session 5 → **6 min** | Done — do not resubmit |
-| `phase2_fast_v4` | **0.13** | No `write_file` + stronger prompt | Done — do not resubmit |
-| `phase2_fast_v5` | TBD | Alias gate + think 256 + `field_alias` | Lab only until 14371 PASS |
