@@ -39,7 +39,8 @@ data266-gemma4-agent/
 ├── requirements.txt
 ├── agent/baseline/              ← Phase 1 source
 ├── experiments/                 ← budgets/ + lora/ only (no duplicate agents)
-├── notebooks/group4_gemma4_agent.ipynb
+├── notebooks/group4_gemma4_agent.ipynb        ← bible: exploration, phase notes, data analysis
+├── notebooks/group4_kaggle_5task_dryrun.ipynb  ← dry-run template: use this to test any agent on Kaggle
 ├── kaggle_submissions/
 │   ├── phase1_baseline/         ← Phase 1 — scored 0.12
 │   ├── phase2_prompting_v1/     ← scored 0.06 — do not resubmit
@@ -198,13 +199,27 @@ python3 -m kaggle auth login
 Then accept rules in the browser (required or submit returns **403**):  
 https://www.kaggle.com/competitions/gemma-4-developer-agent/rules
 
-### 2.3 Open the notebook
+### 2.3 Notebooks
+
+There are **two notebooks** — do not add more:
+
+| Notebook | Purpose |
+|---|---|
+| [`group4_gemma4_agent.ipynb`](notebooks/group4_gemma4_agent.ipynb) | Bible — exploration, phase notes, data analysis. Phases are markdown headers (`## Phase 1`, `## Phase 2`, …). |
+| [`group4_kaggle_5task_dryrun.ipynb`](notebooks/group4_kaggle_5task_dryrun.ipynb) | **Dry-run template** — use this every time you test an agent on Kaggle. |
+
+**Golden rule for dry-run notebook:**
+1. Upload to Kaggle (or open existing version)
+2. **Change Cell 1 only** — set `SUBMISSION = 'your_agent_folder'` (e.g. `phase2_fast_v5`)
+3. Set accelerator: GPU L4 x4 · Internet: Off
+4. Run All → check results
+5. Save Kaggle version → share URL as evidence
+
+Each team member uses the **same notebook** for all their agents. No per-agent notebooks.
 
 ```bash
 jupyter notebook notebooks/group4_gemma4_agent.ipynb
 ```
-
-Phases are markdown headers inside **one** notebook (`## Phase 1`, `## Phase 2`, …) — no `phase1/` notebook folders.
 
 ### 2.4 Competition data — **required (team)**
 
