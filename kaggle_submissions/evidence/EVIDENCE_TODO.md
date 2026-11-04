@@ -28,7 +28,7 @@ All scored LB submits (proof for table above):
 
 | Agent | Built by | Ran / submitted by | Submit date | Score | Kaggle notebook URL | Version |
 |---|---|---|---|---|---|---|
-| `phase1_baseline` | Sneha | Ritika | Oct 27 | **0.12** | https://www.kaggle.com/code/snehasjsu/gemma-notebook | — |
+| `phase1_baseline` | Sneha | Ritika | Oct 27 | **0.12** | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 4 |
 | `phase2_prompting_v1` | Sneha | Ritika | Oct 28 | 0.06 | *(Ritika to add)* | — |
 | `phase2_fast_v1` | Sneha | Sneha | Oct 29–30 | **0.12** | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 8 |
 | `phase2_fast_v2` | Sneha | Sneha | Oct 30 | 0.08 | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 15 |
