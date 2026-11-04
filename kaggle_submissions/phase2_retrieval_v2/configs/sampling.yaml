@@ -1,8 +1,8 @@
-# Smaller thinking + larger output reduces truncated </tool_call> on edits (harness guide).
+# Lower thinking = more tool calls inside the session (dry-run was timing out at ~4 calls/6m).
 temperature: 0.2
 top_p: 0.95
 top_k: 40
 max_output_tokens: 8192
 thinking_config:
-  thinking_budget: 512
+  thinking_budget: 256
   include_thoughts: false

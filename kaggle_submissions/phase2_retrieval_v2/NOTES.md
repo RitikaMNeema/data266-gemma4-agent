@@ -1,11 +1,11 @@
-# Phase 2 — retrieval_v2
+# Phase 2 — retrieval_v2 (fix remaining fails)
 
-Built from `phase2_fast_v4` (no write_file, harness prompt) plus graph tools.
+## Latest speed-fix run: 2/5 (clean 5/5)
+PASS: 13537, 14303
+FAIL:
+- 11194 empty — need `_extract_form_body` / `first_field` fix then submit
+- 14371 params-only — need all 4 alias files
+- 14186 may_v1 missing `JsonSchemaValue` after rewire — `cp v1.py → may_v1.py` first
 
-## When to use
-After today’s `phase2_fast_v4` LB score. Run local 5-task dry-run first.
-Upload only if dry-run ≥ fast_v4 (3/5) **and** you are ready to spend the daily submit on retrieval.
-
-## Tools
-Same as fast_v4, plus `search_similar_code` / `get_code_neighbors` / `get_code_subgraph`.
-One search first; do not wander the graph.
+## This prompt
+Cookbooks for A/C/D with explicit gates. Keep 8min dry-run + think 256 + formfeed override.

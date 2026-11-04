@@ -1,22 +1,19 @@
-# Phase 2 — fast_v5 (today’s upgrade candidate)
+# Phase 2 — fast_v5 (FROZEN final zip)
 
-## Why (vs v4 = 0.13)
-v4 ≈ v3 budget (6m/30) + small prompt. LB tied **0.13**.
-v5 zip-visible levers:
-1. **Hard Path C gate** — mandatory 4-file alias checklist before `submit_patch` (fixes repeated `14371` params-only)
-2. **thinking_budget 256** (more tool calls in-session; dry-run evidence)
-3. Path A / may_v1 cookbooks from retrieval dry-runs (no graph tools)
-4. Scratch ban (`/tmp` only)
+## LB zip (what to upload)
+`Downloads/submission.zip` (= `phase2_fast_v5.zip`)
+Contains: `agent.yaml`, `prompts/system.md`, `eval_config.yaml` (**6 min / 32 calls**), `configs/sampling.yaml` (**think 256**), `NOTES.md`.
 
-## LB zip contents (what Kaggle gets)
-`agent.yaml`, `prompts/system.md`, `eval_config.yaml` (**6.0** min), `configs/sampling.yaml` (think **256**).
-**Not** in zip: notebook inject, formfeed override, 8-min dry-run override.
+## Levers vs v4 (0.13)
+- Hard 4-file alias Path C + correct `validation_alias → None`
+- **`field_alias` in `get_schema_from_model_field`** (schema titles)
+- Path A / may_v1 cookbooks; no graph tools; no `write_file`
+- 32 tool calls (was 30)
 
-## Upload gate (dry-run first)
-Notebook: `notebooks/group4_kaggle_5task_dryrun_fast_v5.ipynb`
-- gold OK
-- **≥4/5 PASS**, **5/5 clean**
-- **`fastapi_14371` must be real PASS** (all 4 alias files in patch)
-- `14186` may be `PASS_formfeed_override` in notebook only
+## Dry-run status at freeze
+Best local: often **4/5**. `14371` never fully PASSed (last: 4 files + None props, missing field_alias in the *run*; prompt now includes it). GPU quota blocked a v5g confirm run.
 
-If `14371` fails → **do not upload** today.
+## Upload advice
+- Prefer one dry-run after GPU quota resets, then upload if `14371` PASS.
+- If uploading blind: accept risk of another ~0.13; still a real prompt upgrade vs v4.
+- Do **not** resubmit v3/v4. Next strategy after this score: multi-agent or retrieval only if score stays ≤0.13.
