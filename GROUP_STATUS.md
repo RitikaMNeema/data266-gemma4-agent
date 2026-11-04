@@ -50,8 +50,7 @@ Local work alone does **not** finish G.2 / G.4. After every Kaggle upload, updat
 | **Oct 30** | `phase2_fast_v2/` | ☑ do not resubmit | 0.08 | Sneha | Sneha / Oct 30 | ☑ |
 | **Oct 31** | `phase2_fast_v3/` | ☑ submitted | **0.13** | Sneha | Sneha / Oct 31 — ref 57859685; do not resubmit | ☑ |
 | **Nov 2** | `phase2_fast_v4/` | ☑ submitted | **0.13** | Sneha | Sneha / Nov 2 — tied v3; do not resubmit | ☑ |
-| **pending** | `phase2_fast_v5/` | ☐ after GPU dry-run | — | Sneha | — | ☐ |
-| **pending** | `phase2_fast_v5/` | ☐ after GPU dry-run PASS | — | Sneha | — | ☐ |
+| **pending** | `phase2_fast_v5/` | ☐ after GPU dry-run 5/5 | — | Sneha | dry-run 4/5; 14371 needs PASS; hard alias gate + think 256 | ☐ |
 | **pending** | `phase2_retrieval_v2/` | ☐ after local dry-run 5/5 | — | Sneha | dry-run 4/5; 14371 params-only; prompt hardened | ☐ |
 | **hold** | `phase2_multagent_v1/` | ☐ after score > 0.13 | — | Sneha | — | ☐ |
 
