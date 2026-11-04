@@ -46,9 +46,10 @@ data266-gemma4-agent/
 │   ├── phase2_prompting_v1/     ← scored 0.06 — do not resubmit
 │   ├── phase2_fast_v1/          ← scored 0.12 (tied baseline)
 │   ├── phase2_fast_v2/          ← scored 0.08 — do not resubmit
-│   ├── phase2_fast_v3/          ← submitted Oct 31 (ref 57859685)
-│   ├── phase2_fast_v4/          ← scored 0.13 (tied v3)
-│   ├── phase2_retrieval_v2/     ← next strategy dry-run (after v4 score)
+│   ├── phase2_fast_v3/          ← scored 0.13 (ref 57859685) — do not resubmit
+│   ├── phase2_fast_v4/          ← scored 0.13 (tied v3) — do not resubmit
+│   ├── phase2_fast_v5/          ← dry-run 4/5 — pending GPU run + LB upload
+│   ├── phase2_retrieval_v2/     ← dry-run 4/5 — pending prompt fix + LB upload
 │   ├── phase2_retrieval_v1/     ← older draft; prefer v2
 │   ├── phase2_multagent_v1/     ← hold
 │   ├── evidence/                ← screenshots after scores
