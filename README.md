@@ -274,7 +274,7 @@ adapters/               # optional LoRA
 | Phase | Local work | Status | What's pending |
 |---|---|---|---|
 | 0 Proposal | Abstract + PDFs | ✅ Done | — |
-| 1 Setup + baseline | Notes, data, split, `phase1_baseline/` | ✅ Scored 0.12 | Screenshot still missing |
+| 1 Setup + baseline | Notes, data, split, `phase1_baseline/` | ✅ Scored 0.12 | Evidence screenshot ✅ |
 | 2 Experiments | Prompting 0.06; fast 0.12/0.08; v3=v4=**0.13** | 🟡 Need lift above 0.13 | Fix 14371 / new lever before next submit |
 | 3 Merge + analysis | — | 🔜 Nov 16–25 | After scores exist |
 | 4–5 Report + present | Outline only | 🔜 Later | Fill `reports/report.md` |
@@ -289,7 +289,7 @@ Folder map: [`kaggle_submissions/README.md`](kaggle_submissions/README.md) · fu
 |---|---|---|
 | 0 — Proposal | Done | Abstract submitted |
 | 1 — Setup + baseline | Oct 26 – Nov 1 | `phase1_baseline/` + first Kaggle score |
-| 2 — Experiments | Nov 2 – Nov 15 | Fast line through v4. Scores: 0.06, 0.12, 0.08; v4 next. Retrieval/multi only if LB > 0.12. |
+| 2 — Experiments | Nov 2 – Nov 15 | Fast through v4 = **0.13**. Next: v5/retrieval/multi only if dry-run beats 0.13. |
 | 3 — Merge + analysis | Nov 16 – Nov 25 | Best combo; failed approach |
 | 4 — Final package | Nov 26 – Dec 2 | Final submit; fill report |
 | 5 — Presentation | Early Dec | Slides + peer reviews |

@@ -17,9 +17,9 @@
 | ID | Component | Marks | Status | What's pending |
 |---|---|---|---|---|
 | G.1 | Competition understanding + setup | 5 | 🟡 Almost done | Re-check live Kaggle Overview/Rules before first submit |
-| G.2 | Data/env + baseline modeling | 5 | 🟢 Baseline scored | Screenshot of the 0.12 submit still missing |
-| G.3 | Model/agent improvement + experiments | 5 | 🟡 v3/v4 tied 0.13 | Need a lift above 0.13. retrieval_v2 dry-run 4/5 (14371 still fails). |
-| G.4 | Kaggle submission + performance tracking | 5 | 🟡 Scores logged | Screenshots missing; LB best **0.13** (v3=v4). Next zip only if dry-run clearly better. |
+| G.2 | Data/env + baseline modeling | 5 | 🟢 Baseline scored | Combined submissions screenshot in evidence ✅ |
+| G.3 | Model/agent improvement + experiments | 5 | 🟡 v3/v4 tied 0.13 | Need a lift above 0.13. retrieval_v2 / fast_v5 dry-run 4/5 (14371 still fails). |
+| G.4 | Kaggle submission + performance tracking | 5 | 🟡 Scores logged | LB best **0.13** (v3=v4); evidence checklist updated. Next zip only if dry-run clearly better. |
 | G.5 | Final analysis + presentation | 5 | ⚪ Not started | Fill `reports/report.md` + slides (Phase 4–5) |
 | G.6 | Class ranking + improvement vs baseline | 10 | ⚪ Not started | Needs baseline + best Kaggle scores |
 | | **Total** | **35** | | |
@@ -61,7 +61,7 @@ Local work alone does **not** finish G.2 / G.4. After every Kaggle upload, updat
 | Phase | Window | Local work | Status | What's pending |
 |---|---|---|---|---|
 | **0** Proposal | submitted | Abstract + PDFs archived | 🟢 Done | — |
-| **1** Setup + baseline | Oct 26 – Nov 1 | Notes, data, split, baseline agent + zip | 🟢 Scored 0.12 | Screenshot in `kaggle_submissions/evidence/` |
+| **1** Setup + baseline | Oct 26 – Nov 1 | Notes, data, split, baseline agent + zip | 🟢 Scored 0.12 | Evidence screenshot ✅ |
 | **2** Experiments | Nov 2 – Nov 15 | Prompting 0.06; fast 0.12/0.08; v3=v4=**0.13** | 🟡 Need lift above 0.13 | Fix 14371 / new strategy before next submit |
 | **3** Merge + analysis | Nov 16 – Nov 25 | Candidate zip staged | ⚪ Not started | Pick best scorer; error analysis; team merger |
 | **4** Final package | Nov 26 – Dec 2 | Report outline only | ⚪ Not started | Final submit; fill report |
