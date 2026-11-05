@@ -1,6 +1,6 @@
 # Phase 2 — ensemble_v1 (Ritika, architecture 3)
 
-**Status:** not submitted. Dry-run first (same 5 val tasks as names_first_v1).
+**Status:** dry run 4/5 — 1 crash in the parallel stage (`logs/experiments/dryrun_pipeline_ensemble_v1.md`). Fix before submitting.
 
 ## Structure: parallel localization ensemble, then one fixer
 ```
