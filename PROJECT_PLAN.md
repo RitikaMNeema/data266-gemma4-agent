@@ -43,7 +43,7 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 | 2.1e | **Fast v4** — drop write_file; alias/may_v1 prompt | `kaggle_submissions/phase2_fast_v4/` | Scored **0.13** | Tied v3; do not re-upload |
 | 2.1f | **Fast v5** — correctness gate + field_alias | `kaggle_submissions/phase2_fast_v5/` | Dry-run 4/5 | Upload only if 14371 PASS |
 | 2.2 | **Budgets** — ~5 min/task, ~24–28 tool calls; one knob per run | `experiments/budgets/` | Done | No full-run timeout; score logged |
-| 2.3 | **Retrieval** — cookbook gates + think 256 | `kaggle_submissions/phase2_retrieval_v2/` | Dry-run 4/5 | Hold until 14371 PASS / score > 0.13 |
+| 2.3 | **Retrieval** — cookbook gates + think 256 | `kaggle_submissions/phase2_retrieval_v2/` | Submitted Nov 5 (ref 58015858) | Score pending |
 | 2.4 | **Multi-agent** — analyzer once (no shell) + coder | `kaggle_submissions/phase2_multagent_v1/` | Role-split cleaned | Dry-run pending |
 | 2.5 | **LoRA last** (optional) | `experiments/lora/` | Scaffold only | Optional adapters later |
 | 2.6 | **Course hygiene** — score log, screenshots, member architectures | `logs/experiments/`, README, `evidence/EVIDENCE_TODO.md` | Through v4 logged | Combined screenshot ✅ |

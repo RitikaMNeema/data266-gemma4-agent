@@ -49,7 +49,7 @@ data266-gemma4-agent/
 │   ├── phase2_fast_v3/          ← scored 0.13 (ref 57859685) — do not resubmit
 │   ├── phase2_fast_v4/          ← scored 0.13 (tied v3) — do not resubmit
 │   ├── phase2_fast_v5/          ← dry-run 4/5 — pending GPU run + LB upload
-│   ├── phase2_retrieval_v2/     ← dry-run 4/5 — pending prompt fix + LB upload
+│   ├── phase2_retrieval_v2/     ← submitted Nov 5 (ref 58015858) — score pending
 │   ├── phase2_multagent_v1/     ← hold
 │   ├── evidence/                ← screenshots after scores
 │   ├── README.md
@@ -113,7 +113,7 @@ Rules (required): https://www.kaggle.com/competitions/gemma-4-developer-agent/ru
 | 4 | Phase 2 | `kaggle_submissions/phase2_fast_v2/` | Done — **0.08** (do not resubmit) |
 | 5 | Phase 2 | `kaggle_submissions/phase2_fast_v3/` | Submitted Oct 31 (ref 57859685). Do not re-upload. |
 | 6 | Phase 2 | `kaggle_submissions/phase2_fast_v4/` | **0.13** (tied v3) |
-| 7 | Phase 2 | `kaggle_submissions/phase2_retrieval_v2/` | Hold until dry-run clears 14371 |
+| 7 | Phase 2 | `kaggle_submissions/phase2_retrieval_v2/` | Submitted Nov 5 (ref 58015858) — score pending |
 | 8 | Phase 2 | `kaggle_submissions/phase2_multagent_v1/` | Hold |
 
 ```bash
@@ -146,7 +146,7 @@ Full walkthrough: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submis
 | 5 | `phase2_fast_v3/` | Sneha | Sneha | Oct 31 | **0.13** | new LB best (ref 57859685; scored Nov 2) | `evidence/kaggle_submissions_all_nov4.webp` | ☑ | ☑ |
 | 6 | `phase2_fast_v4/` | Sneha | Sneha | Nov 2 | **0.13** | tied v3 (scored Nov 3) | `evidence/kaggle_submissions_all_nov4.webp` | ☑ | ☑ |
 | 7 | `phase2_fast_v5/` | Sneha + Ritika | Ritika | pending | — | Sneha built; Ritika running + may modify | — | ☐ | ☐ |
-| 8 | `phase2_retrieval_v2/` | Sneha | Sneha | pending | — | pending prompt fix | — | ☐ | ☐ |
+| 8 | `phase2_retrieval_v2/` | Sneha | Sneha | Nov 5 | pending | ref 58015858; first LB zip | — | ☑ | ☑ |
 
 ---
 
