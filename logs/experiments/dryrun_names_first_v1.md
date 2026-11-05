@@ -1,6 +1,7 @@
 # Dry run — `phase2_ritika_names_first_v1` (2026-11-04)
 
-Notebook: `notebooks/group4_kaggle_5task_dryrun_names_first.ipynb` · Kaggle: `ritikamukeshneema/group4-dryrun-names-first-v1` (version 3) · GPU L4 x4, internet off.
+Notebook (historical): Kaggle `ritikamukeshneema/group4-dryrun-names-first-v1` (version 3) · GPU L4 x4, internet off.  
+Repo copy of that per-agent notebook was removed — use canonical `notebooks/group4_kaggle_5task_dryrun.ipynb` for future dry-runs.
 
 Budget matches the LB zip: 6 min / 30 tool calls per task. Tasks are local **val** tasks that no prompt was written for.
 
