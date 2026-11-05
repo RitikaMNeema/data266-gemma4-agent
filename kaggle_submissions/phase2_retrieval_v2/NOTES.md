@@ -1,13 +1,13 @@
-# Phase 2 — retrieval_v2 (fix remaining fails)
+# Phase 2 — retrieval_v2 (LB zip v1)
 
-## Latest dry-run: 4/5 PASS (Nov 3, clean 5/5)
-PASS: 11194, 13537, 14186, 14303
-FAIL:
-- 14371 params-only — model only edits params.py; needs all 4 alias files
+**Status:** ready to zip — first LB submit (never scored). Dry-run best ~4/5 (notebook v39–45); fail mode was 14371 params-only.
 
-## Fixes applied (pending re-run)
-- HARD STOP gate: `submit_patch` forbidden if `git diff --name-only | wc -l` < 4
-- Path C step 4: added `field_alias` schema title fix in `get_schema_from_model_field` (missing = ~149 schema tests red)
+## In this zip
+`agent.yaml` + graph tools, `prompts/system.md` (Path A–D + HARD STOP ≥4 files + `field_alias`), `eval_config.yaml` (**6 min / 30**), `configs/sampling.yaml` (think **256**).
 
-## Gate for next run
-5/5 PASS + 14371 must NOT be params-only → upload zip
+## Levers vs fast_v4 (0.13)
+- Graph tools re-enabled (use ≤1 call; Path cookbooks first)
+- HARD STOP + `field_alias` schema title (same gate idea as fast_v5)
+
+## Do not
+Re-upload scored fast_v3/v4. Notebook dry-run ≠ LB.
