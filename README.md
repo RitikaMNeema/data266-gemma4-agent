@@ -86,7 +86,7 @@ data266-gemma4-agent/
 | **2.1d** | Fast v3 → `phase2_fast_v3/` (submitted Oct 31; 6 min; ref 57859685) |
 | **2.1e** | Fast v4 → `phase2_fast_v4/` (no write_file; **0.13** tied v3) |
 | **2.2** | Budget variants (~5 min band; avoid 8 min) |
-| **2.3** | Graph retrieval on the fast loop → `phase2_retrieval_v2/` (dry-run 4/5; hold until > 0.13) |
+| **2.3** | Graph retrieval on the fast loop → `phase2_retrieval_v2/` (submitted Nov 5, ref 58015858 — score pending) |
 | **2.4** | Analyzer once + coder on the fast loop → `phase2_multagent_v1/` (hold) |
 | **2.5** | LoRA scaffold (train later if needed) |
 | **3–5** | Merge best · report · present |
