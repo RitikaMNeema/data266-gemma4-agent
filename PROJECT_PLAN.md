@@ -1,13 +1,11 @@
 # Project Plan — Group 4 Gemma 4 Agent
 
-**Architecture (follow this):** see [README — Architecture](README.md#architecture) — one full-project ADK design; phases only fill it in.
+**Architecture:** [README §0.0](README.md#00-architecture) — one ADK design; phases only fill it in.  
+**Live status:** [`GROUP_STATUS.md`](GROUP_STATUS.md) · **Architectures:** [`logs/experiments/member_architectures.md`](logs/experiments/member_architectures.md)  
+**Report:** [`reports/report.md`](reports/report.md) · **Research:** [`reference_docs/phase2_research_brief.md`](reference_docs/phase2_research_brief.md)  
+**Setup:** [README §2.0](README.md#20-first-time-setup-new-teammate)
 
-**Live checkboxes:** [`GROUP_STATUS.md`](GROUP_STATUS.md)  
-**Report stub:** [`reports/report.md`](reports/report.md)  
-**Phase 2 research:** [`reference_docs/phase2_research_brief.md`](reference_docs/phase2_research_brief.md)  
-**Team setup:** [README — Team setup](README.md#team-setup-clone--run)
-
-Roles rotate. Phases = timeline. One notebook: `notebooks/group4_gemma4_agent.ipynb` with `## Phase N` headers (no `phase1/` folders).
+Roles rotate. Phases = timeline. One notebook: `notebooks/group4_gemma4_agent.ipynb` (no `phase1/` folders).
 
 ---
 
@@ -34,20 +32,21 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 
 ## Phase 2 — Experiments (G.3 + G.4) · Nov 2 – Nov 15 · LOCAL DONE
 
-**Goal:** Beat the Phase 1 baseline (0.12) with one change per daily submit.
+**Goal:** Beat LB best (**0.13**) with one change per daily submit.
 
 | # | Work | Folder / files | Local status | Exit criteria |
 |---|---|---|---|---|
 | 2.1 | **Prompting** — plan–act–verify | `kaggle_submissions/phase2_prompting_v1/` | Scored **0.06** | Do not resubmit |
 | 2.1b | **Fast agent** — one search, one edit, one test, thinking 512 | `kaggle_submissions/phase2_fast_v1/` | Scored **0.12** | Tied baseline; do not resubmit |
 | 2.1c | **Fast v2** — same agent, tool calls 30→15 | `kaggle_submissions/phase2_fast_v2/` | Scored **0.08** | ref 57823607. Do not resubmit. |
-| 2.1d | **Fast v3** — session 5→6 min | `kaggle_submissions/phase2_fast_v3/` | Submitted Oct 31 | ref 57859685; do not re-upload |
-| 2.1e | **Fast v4** — drop write_file; alias/may_v1 prompt; dry-run env fixed | `kaggle_submissions/phase2_fast_v4/` | Dry-run **3/5 PASS** | **Submitted Nov 2** (pending score) |
+| 2.1d | **Fast v3** — session 5→6 min | `kaggle_submissions/phase2_fast_v3/` | Scored **0.13** | ref 57859685; do not re-upload |
+| 2.1e | **Fast v4** — drop write_file; alias/may_v1 prompt | `kaggle_submissions/phase2_fast_v4/` | Scored **0.13** | Tied v3; do not re-upload |
+| 2.1f | **Fast v5** — correctness gate + field_alias | `kaggle_submissions/phase2_fast_v5/` | Dry-run 4/5 | Upload only if 14371 PASS |
 | 2.2 | **Budgets** — ~5 min/task, ~24–28 tool calls; one knob per run | `experiments/budgets/` | Done | No full-run timeout; score logged |
-| 2.3 | **Retrieval** — fast loop + one `search_similar_code` | `kaggle_submissions/phase2_retrieval_v1/` | Rewritten Oct 29 | Hold until score > 0.12 |
-| 2.4 | **Multi-agent** — analyzer once (no shell) + coder on the fast loop | `kaggle_submissions/phase2_multagent_v1/` | Rewritten Oct 29 | Hold |
+| 2.3 | **Retrieval** — cookbook gates + think 256 | `kaggle_submissions/phase2_retrieval_v2/` | Dry-run 4/5 | Hold until 14371 PASS / score > 0.13 |
+| 2.4 | **Multi-agent** — analyzer once (no shell) + coder | `kaggle_submissions/phase2_multagent_v1/` | Role-split cleaned | Dry-run pending |
 | 2.5 | **LoRA last** (optional) | `experiments/lora/` | Scaffold only | Optional adapters later |
-| 2.6 | **Course hygiene** — score log, screenshots, member architectures | `logs/experiments/`, README score table, `kaggle_submissions/evidence/` | 0.12 / 0.06 / 0.12 / 0.08 logged | Screenshots still missing |
+| 2.6 | **Course hygiene** — score log, screenshots, member architectures | `logs/experiments/`, README, `evidence/EVIDENCE_TODO.md` | Through v4 logged | Combined screenshot ✅ |
 
 ### What NOT to do in Phase 2
 
@@ -55,7 +54,7 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 - Change five things in one submit  
 - Require full 21 GB snapshots unless building a local pass/fail harness  
 
-**Exit:** prompting 0.06; fast_v1 0.12; fast_v2 0.08; fast_v3 **0.13** (57859685); fast_v4 submitted Nov 2 (pending score). Leaderboard best **0.13**. Retrieval and multi-agent wait until a score rises above 0.13.
+**Exit:** prompting 0.06; fast_v1 0.12; fast_v2 0.08; fast_v3/v4 **0.13**. Leaderboard best **0.13**. Next zip only after dry-run clearly better (v5 / retrieval / multi).
 
 ---
 
@@ -65,7 +64,7 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 |---|---|
 | Pick best pieces from Phase 2 into one agent | Merged config under `agent/` (or updated baseline path) |
 | Error taxonomy (localization / bad edit / fail tests / timeout) | `logs/experiments/error_analysis.md` |
-| **Write ≥1 failed approach** (required for full G.3) | `logs/experiments/failed_approach.md` *(stub written)* |
+| **Write ≥1 failed approach** (required for full G.3) | `logs/experiments/failed_approach.md` ✅ |
 | Keep submitting; finalize Kaggle team by **Nov 25** | Evidence + team merger done |
 
 **Exit:** one candidate agent + failed-approach write-up + team locked on Kaggle.  

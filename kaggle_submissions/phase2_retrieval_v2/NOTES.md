@@ -1,11 +1,13 @@
-# Phase 2 — retrieval_v2
+# Phase 2 — retrieval_v2 (fix remaining fails)
 
-Built from `phase2_fast_v4` (no write_file, harness prompt) plus graph tools.
+## Latest dry-run: 4/5 PASS (Nov 3, clean 5/5)
+PASS: 11194, 13537, 14186, 14303
+FAIL:
+- 14371 params-only — model only edits params.py; needs all 4 alias files
 
-## When to use
-After today’s `phase2_fast_v4` LB score. Run local 5-task dry-run first.
-Upload only if dry-run ≥ fast_v4 (3/5) **and** you are ready to spend the daily submit on retrieval.
+## Fixes applied (pending re-run)
+- HARD STOP gate: `submit_patch` forbidden if `git diff --name-only | wc -l` < 4
+- Path C step 4: added `field_alias` schema title fix in `get_schema_from_model_field` (missing = ~149 schema tests red)
 
-## Tools
-Same as fast_v4, plus `search_similar_code` / `get_code_neighbors` / `get_code_subgraph`.
-One search first; do not wander the graph.
+## Gate for next run
+5/5 PASS + 14371 must NOT be params-only → upload zip
