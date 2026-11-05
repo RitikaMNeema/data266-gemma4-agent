@@ -1,4 +1,4 @@
-# Phase 2 — names_first_v2 (Ritika, architecture 2)
+# Phase 2 — names_first_v2 (Ritika, variant 1b of architecture 1)
 
 **Status:** not submitted. Dry-run first with `notebooks/group4_kaggle_5task_dryrun_names_first.ipynb` (swap the agent folder), same 5 val tasks as v1.
 
