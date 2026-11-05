@@ -19,6 +19,15 @@ This competition scores an **agent zip**, not a CSV.
 
 Each folder already has `agent.yaml` at its root (required by Kaggle).
 
+## Dry-run before you zip (notebook rule)
+
+1. Use **only** [`../notebooks/group4_kaggle_5task_dryrun.ipynb`](../notebooks/group4_kaggle_5task_dryrun.ipynb)  
+2. Set Cell 1: `SUBMISSION = 'phase2_<your_folder>'`  
+3. Run on Kaggle (GPU) → if gate passes, zip **that folder** (not a new `.ipynb`)  
+4. **Do not** commit a separate per-agent notebook to this repo  
+
+Details: [`README.md` in this folder](README.md#notebooks-team-rule--read-before-you-push) · [root README §2.3](../README.md#23-notebooks)
+
 ## Zip + upload
 
 **1 submit per day.** After the score appears, same day:
