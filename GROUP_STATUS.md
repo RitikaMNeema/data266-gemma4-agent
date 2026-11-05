@@ -39,6 +39,7 @@ After each score: update this table + [README §0.1](README.md#01-kaggle--team-s
 | `phase2_fast_v5/` | — | Sneha + Ritika | pending | — | dry-run 4/5; upload if 14371 PASS |
 | `phase2_retrieval_v2/` | — | Sneha | pending | — | dry-run 4/5 |
 | `phase2_multagent_v1/` | — | Sneha | pending | — | architecture complete; dry-run pending |
+| `phase2_ritika_names_first_v1/` | pending | Ritika | Ritika | Nov 4 | ref 57992173; dry-run 4/5; Ritika arch 1 |
 
 ---
 
@@ -61,3 +62,4 @@ After each score: update this table + [README §0.1](README.md#01-kaggle--team-s
 2. **retrieval_v2** re-run after GPU → zip only if 5/5 (Sneha)
 3. **multagent_v1** dry-run → zip only if ≥ 4/5 (Sneha)
 4. Do **not** re-upload scored folders through fast_v4
+5. **names_first_v1** (Ritika arch 1) submitted Nov 4 → log score; next: names_first_v2 (top-3 file check, no scratch files in patch)
