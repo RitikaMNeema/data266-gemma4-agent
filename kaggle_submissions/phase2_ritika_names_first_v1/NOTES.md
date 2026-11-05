@@ -1,6 +1,6 @@
 # Phase 2 — names_first_v1 (Ritika, architecture 1)
 
-**Status:** not submitted. Dry-run first with `notebooks/group4_kaggle_5task_dryrun_names_first.ipynb`.
+**Status:** submitted 2026-11-04 (ref 57992173), score pending. Dry run 4/5 — see `logs/experiments/dryrun_names_first_v1.md`.
 
 Parent: `phase2_fast_v3` (LB 0.13). Same eval budget (6 min / 30 calls), sampling (temp 0.2, thinking 512) and steps 3–6.
 
