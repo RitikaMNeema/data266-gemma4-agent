@@ -34,7 +34,7 @@ All scored LB submits (proof for table above):
 | `phase2_fast_v2` | Sneha | Sneha | Oct 30 | 0.08 | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 15 |
 | `phase2_fast_v3` | Sneha | Sneha | Oct 31 | **0.13** | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 20 |
 | `phase2_fast_v4` | Sneha | Sneha | Nov 2 | **0.13** | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 25 |
-| `phase2_fast_v5` | Sneha + Ritika | Ritika (running) | — | dry-run 4/5 | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 48 |
+| `phase2_fast_v5` | Sneha + Ritika | Ritika (running) | — | dry-run 4/5 | |  |
 | `phase2_retrieval_v2` | Sneha | Sneha | Nov 5 | pending (ref 58015858) | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 42 |
 | `phase2_multagent_v1` | Sneha | — | — | not submitted | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 51 |
 | *(new agent)* | | | | | *(member notebook URL)* | |
