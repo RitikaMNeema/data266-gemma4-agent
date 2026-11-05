@@ -12,7 +12,7 @@ A Controlled Study of Prompting, Navigation, and Multi-Agent Strategies
 
 ## Abstract
 
-We enter the Gemma 4 Developer Agent competition on Kaggle, where an autonomous agent must navigate a frozen Python repository, reason about a GitHub-style issue, and produce a patch that passes hidden validation tests. Using the required Gemma 4 quantized instruction model and Google’s Agent Development Kit (ADK), we build a reproducible agent pipeline and improve it through controlled experiments. Phase 1 establishes a minimal single-agent baseline (simple prompt + core harness tools) and a fixed local validation split (97 train / 32 val). Phase 2 has a fast-agent line through v4. Prompting scored 0.06. Fast_v1 scored 0.12 (tied baseline). Fast_v2 (15-call cap) scored 0.08. Fast_v3 (6 min) was submitted (ref 57859685). Fast_v4 (no write_file; alias/may_v1 prompt) cleared a 5-task dry-run at 3/5 PASS on Nov 1 and is today’s LB zip; hard-task chase notebooks later cleared 14371/14186 (notebook-only). Leaderboard best remains 0.12 until v4 scores. Retrieval and multi-agent stay on hold until a score rises above 0.12. Budget tuning and failed approaches (8-minute budget; the 0.06 prompting submit) are documented. LoRA is deferred. This report covers work through Phase 2; Phase 3–5 will merge the best components, complete error analysis, and fill final results.
+We enter the Gemma 4 Developer Agent competition on Kaggle, where an autonomous agent must navigate a frozen Python repository, reason about a GitHub-style issue, and produce a patch that passes hidden validation tests. Using the required Gemma 4 quantized instruction model and Google’s Agent Development Kit (ADK), we build a reproducible agent pipeline and improve it through controlled experiments. Phase 1 establishes a minimal single-agent baseline (simple prompt + core harness tools) and a fixed local validation split (97 train / 32 val). Phase 2 scores: prompting **0.06**; fast_v1 **0.12**; fast_v2 **0.08**; fast_v3 / fast_v4 **0.13** (LB best). Fast_v5 (correctness gate) and retrieval_v2 are dry-run only (4/5; 14371 still open). Multi-agent is a cleaned role-split scaffold. Dry-run ≠ LB (notebook chase/inject does not ship in the zip). Budget failures and the 0.06 prompting submit are documented. LoRA is deferred. This report covers work through early Phase 2; Phase 3–5 will merge the best components and fill final results.
 
 **Index terms:** software engineering agents, large language models, code retrieval, multi-agent systems, Kaggle, Gemma 4
 
@@ -54,7 +54,7 @@ Our objective is to (1) ship a valid baseline early, (2) improve resolve rate wi
 | **Budget** | ~12 hours total compute across tasks; **1 Kaggle submit / day** |
 | **Public data** | 129 tasks (FastAPI, Requests, Rich, HTTPX); ~120 hidden for LB |
 
-Notes: [`reference_docs/competition_notes.md`](../reference_docs/competition_notes.md) · cheat-sheet: [`reference_docs/technical_details.png`](../reference_docs/technical_details.png)
+Notes: [`reference_docs/competition_notes.md`](../reference_docs/competition_notes.md)
 
 ---
 
@@ -113,14 +113,14 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 
 | Run | Date | Kaggle score | Notes |
 |---|---|---|---|
-| `baseline_v1` | Oct 27 | **0.12** | ref 57713680. Leaderboard best. |
+| `baseline_v1` | Oct 27 | **0.12** | ref 57713680. First LB score. |
 
 ---
 
 ## 7. Phase 2 — Methods and experiments (G.3)
 
 Research before coding: [`reference_docs/phase2_research_brief.md`](../reference_docs/phase2_research_brief.md).  
-Phase 2 fast line through v4. Scored so far: prompting 0.06, fast_v1 0.12, fast_v2 0.08. Fast_v4 is the next LB candidate after a 3/5 dry-run. Retrieval and multi-agent are rewritten and held.
+Phase 2 LB best is **0.13** (fast_v3 = fast_v4). Next lift needs a dry-run that beats that bar (fast_v5 / retrieval / multi-agent).
 
 ### 7.1 Strategy overview
 
@@ -129,14 +129,15 @@ Phase 2 fast line through v4. Scored so far: prompting 0.06, fast_v1 0.12, fast_
 | Prompting v1 | `kaggle_submissions/phase2_prompting_v1/` | Plan–act–verify prompt; ~5 min / ~28 calls | Scored **0.06**. Do not resubmit. |
 | Fast v1 | `kaggle_submissions/phase2_fast_v1/` | Short loop, one targeted test, thinking budget 512 | Scored **0.12** (tied baseline). |
 | Fast v2 | `kaggle_submissions/phase2_fast_v2/` | Same as fast_v1; tool calls 30→**15**; submit by call 12 | Scored **0.08**. Do not resubmit. |
-| Fast v3 | `kaggle_submissions/phase2_fast_v3/` | Same as fast_v1; session 5→6 min | Submitted Oct 31. Ref 57859685. |
-| Fast v4 | `kaggle_submissions/phase2_fast_v4/` | No write_file; alias/may_v1 prompt; dry-run env fixed | Dry-run **3/5 PASS** (Nov 1). **Today’s LB zip.** |
-| Retrieval v1 | `kaggle_submissions/phase2_retrieval_v1/` | Fast loop + one symbol search. Rewritten Oct 29. | Hold until score > 0.12. |
-| Multi-agent v1 | `kaggle_submissions/phase2_multagent_v1/` | Analyzer once, no shell; coder on the fast loop. Rewritten Oct 29. | Hold. |
+| Fast v3 | `kaggle_submissions/phase2_fast_v3/` | Same as fast_v1; session 5→6 min | Scored **0.13** (ref 57859685). |
+| Fast v4 | `kaggle_submissions/phase2_fast_v4/` | No write_file; alias/may_v1 prompt | Scored **0.13** (tied v3). |
+| Fast v5 | `kaggle_submissions/phase2_fast_v5/` | 4-file HARD STOP + `field_alias`; think 256; 32 calls | Dry-run 4/5; not uploaded. |
+| Retrieval v2 | `kaggle_submissions/phase2_retrieval_v2/` | Graph tools + cookbook A/C/D | Dry-run 4/5; hold until 14371 PASS. |
+| Multi-agent v1 | `kaggle_submissions/phase2_multagent_v1/` | Read-only analyzer + coder via `agent_tool` | Role-split cleaned; dry-run pending. |
 | Budget variants | `experiments/budgets/` | 4m/5m/8m configs | Protect wall-clock; tune one knob |
 | LoRA (deferred) | `experiments/lora/` | Scaffold only | Train later if loop plateaus |
 
-Do not resubmit prompting (0.06), fast_v1 (0.12), fast_v2 (0.08), or fast_v3. Submit fast_v4 next. Retrieval and multi-agent only if a score rises above 0.12.
+Do not resubmit scored folders (through fast_v4). Next zip only after a dry-run clearly better than **0.13**.
 
 ### 7.2 Prompting (scored)
 
@@ -150,21 +151,25 @@ The submitted prompt told the model to plan before every call, reproduce the bug
 
 Same agent as fast_v1. One knob: `max_tool_calls` 30→**15**, and the prompt requires `submit_patch` by call 12. Scored **0.08** (ref 57823607). Worse than 0.12. Do not resubmit.
 
-### 7.2d Fast agent v3 (submitted)
+### 7.2d Fast agent v3 (scored)
 
-Same agent as fast_v1. One knob: session time 5→6 minutes. Submitted Oct 31 (ref 57859685). Do not re-upload.
+Same agent as fast_v1. One knob: session time 5→6 minutes. Scored **0.13** (ref 57859685). Do not re-upload.
 
-### 7.2e Fast agent v4 (next submit)
+### 7.2e Fast agent v4 (scored)
 
-Dropped `write_file` (stops scratch-file pollution via `git add -N`). Harness-aligned prompt (hidden F2P tests, `/tmp` only). Local 5-task dry-run after fixing subprocess verify (`dirty_equals` + Starlette 0.x inject): gold controls OK, **3/5 PASS**, 5/5 clean. Folder: `phase2_fast_v4/`. Dry-run notebook: `notebooks/group4_kaggle_5task_dryrun.ipynb`.
+Dropped `write_file`; alias/may_v1 prompt. Scored **0.13** (tied v3). Dry-run chase for 14371/14186 was notebook-only and did not lift LB.
 
-### 7.3 Retrieval (rewritten, not yet submitted)
+### 7.2f Fast agent v5 (dry-run)
 
-Same fast loop, plus one `search_similar_code` call on the symbol name. `get_code_neighbors` is only for a wrong first hit. This is code-graph lookup, not document RAG.
+Correctness gate: HARD STOP if fewer than 4 changed files; Path C `field_alias`; think 256; 32 calls. Shared build (Sneha) / Kaggle run (Ritika). Upload only if 14371 PASS.
 
-### 7.4 Multi-agent (rewritten, not yet submitted)
+### 7.3 Retrieval (dry-run, not yet submitted)
 
-The analyzer is read-only and has no shell. The coder calls it once, then edits, runs one test, and submits. Graph tools sit on the analyzer only.
+Graph tools + cookbook A/C/D on the fast loop. Dry-run 4/5; 14371 still params-only. Code-graph lookup, not document RAG.
+
+### 7.4 Multi-agent (scaffold, not yet submitted)
+
+Read-only analyzer (graph tools, no shell) + coder (`agent_tool`). Role-split only — no 4-file HARD STOP (that stays on fast_v5).
 
 ### 7.5 LoRA (optional — deferred)
 
@@ -185,28 +190,28 @@ Full write-up: [`logs/experiments/failed_approach.md`](../logs/experiments/faile
 
 ## 8. Results (G.4) — through Phase 2
 
-Leaderboard best remains **0.12**. Kaggle keeps the best public score.
+Leaderboard best is **0.13** (v3 = v4). Kaggle keeps the best public score.
 
 | Date | Folder submitted | Kaggle score | Public LB | Evidence |
 |---|---|---|---|---|
-| Oct 27 | `phase1_baseline/` | **0.12** | best | `evidence/phase1_baseline.png` |
-| Oct 28 | `phase2_prompting_v1/` | **0.06** | did not replace 0.12 | `evidence/phase2_prompting_v1.png` |
-| Oct 29–30 | `phase2_fast_v1/` | **0.12** | tied (ref 57789284) | `evidence/phase2_fast_v1.png` |
-| Oct 30 | `phase2_fast_v2/` | **0.08** | did not replace 0.12 (ref 57823607) | `evidence/phase2_fast_v2.png` |
-| Oct 31 | `phase2_fast_v3/` | (check Submissions) | ref 57859685 | `evidence/phase2_fast_v3.png` |
-| today | `phase2_fast_v4/` | | dry-run 3/5 PASS Nov 1; chase 14371/14186 notebook PASS | `evidence/phase2_fast_v4.png` |
-| hold | `phase2_retrieval_v1/` | | | `evidence/phase2_retrieval_v1.png` |
-| hold | `phase2_multagent_v1/` | | | `evidence/phase2_multagent_v1.png` |
+| Oct 27 | `phase1_baseline/` | **0.12** | first score | `evidence/kaggle_submissions_all_nov4.webp` |
+| Oct 28 | `phase2_prompting_v1/` | **0.06** | did not replace 0.12 | same |
+| Oct 29–30 | `phase2_fast_v1/` | **0.12** | tied (ref 57789284) | same |
+| Oct 30 | `phase2_fast_v2/` | **0.08** | did not replace 0.12 (ref 57823607) | same |
+| Oct 31 | `phase2_fast_v3/` | **0.13** | new best (ref 57859685; scored Nov 2) | same |
+| Nov 2 | `phase2_fast_v4/` | **0.13** | tied v3 (scored Nov 3) | same |
+| hold | `phase2_fast_v5/` | dry-run 4/5 | not uploaded | — |
+| hold | `phase2_retrieval_v2/` | dry-run 4/5 | not uploaded | — |
+| hold | `phase2_multagent_v1/` | — | dry-run pending | — |
 
 | Strategy | vs baseline |
 |---|---|
 | Prompting v1 | **−0.06** (0.06 vs 0.12) |
 | Fast v1 | **0** (0.12 vs 0.12) |
 | Fast v2 | **−0.04** (0.08 vs 0.12) |
-| Fast v3 | submitted |
-| Fast v4 | dry-run ready; LB pending |
-| Retrieval v1 | *held* |
-| Multi-agent v1 | *held* |
+| Fast v3 | **+0.01** (0.13 vs 0.12) |
+| Fast v4 | **+0.01** (0.13 vs 0.12; tied v3) |
+| Fast v5 / retrieval / multi | *lab only* |
 
 Tracking: [`logs/experiments/experiment_log.csv`](../logs/experiments/experiment_log.csv) · [`logs/experiments/performance_over_time.md`](../logs/experiments/performance_over_time.md) · comparison table: [`logs/experiments/strategy_comparison.md`](../logs/experiments/strategy_comparison.md)
 
@@ -269,9 +274,9 @@ Phase 3 will deepen failure analysis once Kaggle numbers exist.
 | Phase | Local work | Status | Pending |
 |---|---|---|---|
 | 0 Proposal | Abstract + PDF archived | Done | — |
-| 1 Setup + baseline | Notes, data, split, `phase1_baseline/` | Scored **0.12** | Screenshot |
-| 2 Experiments | Prompting **0.06**; fast_v1 **0.12**; fast_v2 **0.08**; fast_v3 pending | Wait for fast_v3 (ref 57859685) | Hold retrieval and multi-agent |
-| 3–5 | Merge, report polish, present | Not started | After scores |
+| 1 Setup + baseline | Notes, data, split, `phase1_baseline/` | Scored **0.12** | — |
+| 2 Experiments | Prompting 0.06; fast 0.12/0.08; v3=v4=**0.13** | Need lift above 0.13 | fast_v5 / retrieval / multi dry-runs |
+| 3–5 | Merge, report polish, present | Not started | After next LB lift |
 
 ---
 
@@ -285,7 +290,7 @@ Phase 3 will deepen failure analysis once Kaggle numbers exist.
 | Prathmesh Mankar | | |
 | Rajesh Paruchuri | | |
 | Ritika Mukesh Neema | | |
-| Sneha Singh | Multi-agent architecture design + retrieval agent + report writing | Built multi-agent Analyzer+Coder (`phase2_multagent_v1/`) and retrieval agent with graph tools (`phase2_retrieval_v1/`); authored report outline + Future Work section; notebook Phase 2 sections |
+| Sneha Singh | Multi-agent architecture design + retrieval agent + report writing | Built multi-agent Analyzer+Coder (`phase2_multagent_v1/`) and retrieval agent (`phase2_retrieval_v2/`); authored report outline + Future Work section; notebook Phase 2 sections |
 | Tejas Nandkishor Sawant | | |
 
 *(Fill as members claim architectures / submits — see `logs/experiments/member_architectures.md`.)*

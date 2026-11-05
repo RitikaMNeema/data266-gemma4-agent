@@ -1,6 +1,0 @@
-# Same budget as phase2_fast_v1. Graph lookup is one extra call, not a longer session.
-evaluation:
-  timeout_seconds: 120
-  max_tool_calls: 28
-  max_time_minutes: 5.0
-  max_turns: 40

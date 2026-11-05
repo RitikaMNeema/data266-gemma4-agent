@@ -39,16 +39,17 @@ data266-gemma4-agent/
 ├── requirements.txt
 ├── agent/baseline/              ← Phase 1 source
 ├── experiments/                 ← budgets/ + lora/ only (no duplicate agents)
-├── notebooks/group4_gemma4_agent.ipynb
+├── notebooks/group4_gemma4_agent.ipynb        ← bible: exploration, phase notes, data analysis
+├── notebooks/group4_kaggle_5task_dryrun.ipynb  ← dry-run template: use this to test any agent on Kaggle
 ├── kaggle_submissions/
 │   ├── phase1_baseline/         ← Phase 1 — scored 0.12
 │   ├── phase2_prompting_v1/     ← scored 0.06 — do not resubmit
 │   ├── phase2_fast_v1/          ← scored 0.12 (tied baseline)
 │   ├── phase2_fast_v2/          ← scored 0.08 — do not resubmit
-│   ├── phase2_fast_v3/          ← submitted Oct 31 (ref 57859685)
-│   ├── phase2_fast_v4/          ← scored 0.13 (tied v3)
-│   ├── phase2_retrieval_v2/     ← next strategy dry-run (after v4 score)
-│   ├── phase2_retrieval_v1/     ← older draft; prefer v2
+│   ├── phase2_fast_v3/          ← scored 0.13 (ref 57859685) — do not resubmit
+│   ├── phase2_fast_v4/          ← scored 0.13 (tied v3) — do not resubmit
+│   ├── phase2_fast_v5/          ← dry-run 4/5 — pending GPU run + LB upload
+│   ├── phase2_retrieval_v2/     ← dry-run 4/5 — pending prompt fix + LB upload
 │   ├── phase2_multagent_v1/     ← hold
 │   ├── evidence/                ← screenshots after scores
 │   ├── README.md
@@ -74,8 +75,6 @@ data266-gemma4-agent/
 | LoRA | **Optional / deferred** — only after prompting + tools plateau **and** we have Kaggle scores; scaffold in `experiments/lora/` (see notebook Phase 2.5) |
 | Logging | Every meaningful run → `logs/experiments/experiment_log.csv` |
 
-Competition cheat-sheet: [`reference_docs/technical_details.png`](reference_docs/technical_details.png)
-
 ### 0.0.2 Build roadmap
 
 | Phase | Implements |
@@ -87,7 +86,7 @@ Competition cheat-sheet: [`reference_docs/technical_details.png`](reference_docs
 | **2.1d** | Fast v3 → `phase2_fast_v3/` (submitted Oct 31; 6 min; ref 57859685) |
 | **2.1e** | Fast v4 → `phase2_fast_v4/` (no write_file; **0.13** tied v3) |
 | **2.2** | Budget variants (~5 min band; avoid 8 min) |
-| **2.3** | Graph retrieval on the fast loop → `phase2_retrieval_v1/` (hold until score > 0.12) |
+| **2.3** | Graph retrieval on the fast loop → `phase2_retrieval_v2/` (dry-run 4/5; hold until > 0.13) |
 | **2.4** | Analyzer once + coder on the fast loop → `phase2_multagent_v1/` (hold) |
 | **2.5** | LoRA scaffold (train later if needed) |
 | **3–5** | Merge best · report · present |
@@ -114,7 +113,7 @@ Rules (required): https://www.kaggle.com/competitions/gemma-4-developer-agent/ru
 | 4 | Phase 2 | `kaggle_submissions/phase2_fast_v2/` | Done — **0.08** (do not resubmit) |
 | 5 | Phase 2 | `kaggle_submissions/phase2_fast_v3/` | Submitted Oct 31 (ref 57859685). Do not re-upload. |
 | 6 | Phase 2 | `kaggle_submissions/phase2_fast_v4/` | **0.13** (tied v3) |
-| 7 | Phase 2 | `kaggle_submissions/phase2_retrieval_v1/` | Hold until score > 0.12 |
+| 7 | Phase 2 | `kaggle_submissions/phase2_retrieval_v2/` | Hold until dry-run clears 14371 |
 | 8 | Phase 2 | `kaggle_submissions/phase2_multagent_v1/` | Hold |
 
 ```bash
@@ -138,16 +137,16 @@ Full walkthrough: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submis
 
 ### Score log (fill when Kaggle returns a number)
 
-| # | Folder submitted | Who | Date | Kaggle score | Public LB | Evidence file | Updated GROUP_STATUS? | Logged in CSV? |
-|---|---|---|---|---|---|---|---|---|
-| 1 | `phase1_baseline/` | Ritika | Oct 27 | 0.12 | best on LB | `evidence/phase1_baseline.png` | ☑ | ☑ |
-| 2 | `phase2_prompting_v1/` | Ritika | Oct 28 | 0.06 | did not replace 0.12 | `evidence/phase2_prompting_v1.png` | ☑ | ☑ |
-| 3 | `phase2_fast_v1/` | Sneha | Oct 29–30 | 0.12 | tied baseline (ref 57789284) | `evidence/phase2_fast_v1.png` | ☑ | ☑ |
-| 4 | `phase2_fast_v2/` | Sneha | Oct 30 | 0.08 | 15-call cap too tight (ref 57823607) | `evidence/phase2_fast_v2.png` | ☑ | ☑ |
-| 5 | `phase2_fast_v3/` | Sneha | Oct 31 | **0.13** | new LB best (ref 57859685; scored Nov 2) | `evidence/phase2_fast_v3.png` | ☑ | ☑ |
-| 6 | `phase2_fast_v4/` | Sneha | Nov 2 | **0.13** | tied v3 (scored Nov 3) | `evidence/phase2_fast_v4.png` | ☑ | ☑ |
-| 7 | `phase2_retrieval_v1/` | | | | | `evidence/phase2_retrieval_v1.png` | ☐ | ☐ |
-| 8 | `phase2_multagent_v1/` | | | | | `evidence/phase2_multagent_v1.png` | ☐ | ☐ |
+| # | Folder submitted | Built by | Submitted by | Date | Kaggle score | Public LB | Evidence | Updated GROUP_STATUS? | Logged in CSV? |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | `phase1_baseline/` | Sneha | Ritika | Oct 27 | 0.12 | best on LB | `evidence/kaggle_submissions_all_nov4.webp` | ☑ | ☑ |
+| 2 | `phase2_prompting_v1/` | Sneha | Ritika | Oct 28 | 0.06 | did not replace 0.12 | `evidence/kaggle_submissions_all_nov4.webp` | ☑ | ☑ |
+| 3 | `phase2_fast_v1/` | Sneha | Sneha | Oct 29–30 | 0.12 | tied baseline (ref 57789284) | `evidence/kaggle_submissions_all_nov4.webp` | ☑ | ☑ |
+| 4 | `phase2_fast_v2/` | Sneha | Sneha | Oct 30 | 0.08 | 15-call cap too tight (ref 57823607) | `evidence/kaggle_submissions_all_nov4.webp` | ☑ | ☑ |
+| 5 | `phase2_fast_v3/` | Sneha | Sneha | Oct 31 | **0.13** | new LB best (ref 57859685; scored Nov 2) | `evidence/kaggle_submissions_all_nov4.webp` | ☑ | ☑ |
+| 6 | `phase2_fast_v4/` | Sneha | Sneha | Nov 2 | **0.13** | tied v3 (scored Nov 3) | `evidence/kaggle_submissions_all_nov4.webp` | ☑ | ☑ |
+| 7 | `phase2_fast_v5/` | Sneha + Ritika | Ritika | pending | — | Sneha built; Ritika running + may modify | — | ☐ | ☐ |
+| 8 | `phase2_retrieval_v2/` | Sneha | Sneha | pending | — | pending prompt fix | — | ☐ | ☐ |
 
 ---
 
@@ -198,13 +197,27 @@ python3 -m kaggle auth login
 Then accept rules in the browser (required or submit returns **403**):  
 https://www.kaggle.com/competitions/gemma-4-developer-agent/rules
 
-### 2.3 Open the notebook
+### 2.3 Notebooks
+
+There are **two notebooks** — do not add more:
+
+| Notebook | Purpose |
+|---|---|
+| [`group4_gemma4_agent.ipynb`](notebooks/group4_gemma4_agent.ipynb) | Bible — exploration, phase notes, data analysis. Phases are markdown headers (`## Phase 1`, `## Phase 2`, …). |
+| [`group4_kaggle_5task_dryrun.ipynb`](notebooks/group4_kaggle_5task_dryrun.ipynb) | **Dry-run template** — use this every time you test an agent on Kaggle. |
+
+**Golden rule for dry-run notebook:**
+1. Upload to Kaggle (or open existing version)
+2. **Change Cell 1 only** — set `SUBMISSION = 'your_agent_folder'` (e.g. `phase2_fast_v5`)
+3. Set accelerator: GPU L4 x4 · Internet: Off
+4. Run All → check results
+5. Save Kaggle version → share URL as evidence
+
+Each team member uses the **same notebook** for all their agents. No per-agent notebooks.
 
 ```bash
 jupyter notebook notebooks/group4_gemma4_agent.ipynb
 ```
-
-Phases are markdown headers inside **one** notebook (`## Phase 1`, `## Phase 2`, …) — no `phase1/` notebook folders.
 
 ### 2.4 Competition data — **required (team)**
 
@@ -261,7 +274,7 @@ adapters/               # optional LoRA
 | Phase | Local work | Status | What's pending |
 |---|---|---|---|
 | 0 Proposal | Abstract + PDFs | ✅ Done | — |
-| 1 Setup + baseline | Notes, data, split, `phase1_baseline/` | ✅ Scored 0.12 | Screenshot still missing |
+| 1 Setup + baseline | Notes, data, split, `phase1_baseline/` | ✅ Scored 0.12 | Evidence screenshot ✅ |
 | 2 Experiments | Prompting 0.06; fast 0.12/0.08; v3=v4=**0.13** | 🟡 Need lift above 0.13 | Fix 14371 / new lever before next submit |
 | 3 Merge + analysis | — | 🔜 Nov 16–25 | After scores exist |
 | 4–5 Report + present | Outline only | 🔜 Later | Fill `reports/report.md` |
@@ -276,7 +289,7 @@ Folder map: [`kaggle_submissions/README.md`](kaggle_submissions/README.md) · fu
 |---|---|---|
 | 0 — Proposal | Done | Abstract submitted |
 | 1 — Setup + baseline | Oct 26 – Nov 1 | `phase1_baseline/` + first Kaggle score |
-| 2 — Experiments | Nov 2 – Nov 15 | Fast line through v4. Scores: 0.06, 0.12, 0.08; v4 next. Retrieval/multi only if LB > 0.12. |
+| 2 — Experiments | Nov 2 – Nov 15 | Fast through v4 = **0.13**. Next: v5/retrieval/multi only if dry-run beats 0.13. |
 | 3 — Merge + analysis | Nov 16 – Nov 25 | Best combo; failed approach |
 | 4 — Final package | Nov 26 – Dec 2 | Final submit; fill report |
 | 5 — Presentation | Early Dec | Slides + peer reviews |

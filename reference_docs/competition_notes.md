@@ -1,4 +1,4 @@
-# Phase 1 — Competition notes (G.1)
+# Competition notes (G.1)
 
 ## Task
 Autonomous agent navigates a Python repo, reasons about a GitHub-style issue, and produces a patch that passes validation tests (SWE-bench style).
@@ -18,17 +18,24 @@ Percentage of issues resolved (PASS/FAIL after patch apply + hidden tests).
 
 ## Submission format
 Zip a folder that has `agent.yaml` at archive root (prompts, configs, optional skills/adapters).  
-Team folders: `kaggle_submissions/phase1_baseline/`, `kaggle_submissions/phase2_*` — zip locally before Kaggle upload.
+Upload filename on Kaggle must be **`submission.zip`**.  
+Team folders: `kaggle_submissions/phase1_baseline/`, `kaggle_submissions/phase2_*` — zip locally; do not commit `.zip` files.
 
 ## Constraints
-- Allowed models only (Gemma 4 QAT variants); one model per submission
-- ~12 hour total compute budget across tasks
-- 1 Kaggle submission per day
+- Allowed models only (Gemma 4 QAT variants); one model per submission — we use `gemma-4-31b-it-qat-w4a16-ct`
+- ~12 hour total compute budget across tasks → ~5–6 min/task band
+- **1 Kaggle submission per day**
 - Tools limited to harness tools + declared AgentTools
 - Public set: 129 tasks (FastAPI, Requests, Rich, HTTPX)
+- Sandbox offline; GPU notebooks subject to weekly accelerator quota
 
-## Baseline plan
-Minimal agent (simple prompt + core tools, no LoRA) packaged by Phase 1; Kaggle upload deferred to end of Phase 1 window (by Nov 1).
+## Baseline (done)
+Minimal agent (`phase1_baseline/`) scored **0.12** (Oct 27).  
+Live scores / agents → `GROUP_STATUS.md` · evidence → `kaggle_submissions/evidence/EVIDENCE_TODO.md` · architectures → `logs/experiments/member_architectures.md`
 
-## Team cheat-sheet
-See `technical_details.png` in this folder (task, score, model, zip layout, what wins).
+## Hard lessons (from our runs)
+- **Dry-run ≠ LB** — notebook inject / formfeed override / chase fixes do not ship in the zip
+- Prefer **`edit_file`**; `write_file` can pollute the patch with scratch files
+- Alias tasks (e.g. PR #14371) need multi-file Path C + `field_alias` in schema — params-only fails
+- Graph retrieval burns budget if overused; keep cookbooks tight
+- After every LB score: update README score log, `GROUP_STATUS`, `experiment_log.csv`, and `EVIDENCE_TODO.md`

@@ -1,24 +1,39 @@
-# Member architectures (course: 2–3 each)
+# Member Architectures
 
-Phase 2 has five agent folders. Zip a folder locally. Do not commit zips. One team upload per day. Upload filename must be `submission.zip`.
+Each member must design and build **2–3 distinct agent architectures**.  
+For scores → `GROUP_STATUS.md` | For evidence → `kaggle_submissions/evidence/EVIDENCE_TODO.md`
 
-1. `baseline` — `kaggle_submissions/phase1_baseline/` — scored **0.12**
-2. `prompting_v1` — `kaggle_submissions/phase2_prompting_v1/` — scored **0.06**. Do not resubmit.
-3. `fast_v1` — `kaggle_submissions/phase2_fast_v1/` — scored **0.12** (tied). Do not resubmit.
-4. `fast_v2` — `kaggle_submissions/phase2_fast_v2/` — scored **0.08**. Do not resubmit.
-5. `retrieval_v1` — `kaggle_submissions/phase2_retrieval_v1/` — hold until score > 0.12
-6. `multagent_v1` — `kaggle_submissions/phase2_multagent_v1/` — hold
-7. LoRA — not ready (scaffold only in `experiments/lora/`)
+---
 
-| Member | Arch 1 | Arch 2 | Arch 3 | Submitted? |
-|---|---|---|---|---|
-| Ameya Satish Khond | | | | |
-| Centhurvelan Ramalingam Sakthivel | | | | |
-| Naga Sai Haritha Gottumukkala | | | | |
-| Prathmesh Mankar | | | | |
-| Rajesh Paruchuri | | | | |
-| Ritika Mukesh Neema | | | | |
-| Sneha Singh | Multi-agent (`phase2_multagent_v1/`) | Retrieval (`phase2_retrieval_v1/`) | Fast v1/v2/v3 | fast_v1 0.12; fast_v2 0.08; fast_v3 pending ref 57859685 |
-| Tejas Nandkishor Sawant | | | | |
+## Reference baseline (starting point for everyone — not an architecture)
 
-Steps: `kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`
+`phase1_baseline/` — minimal prompt + 6 core tools: `run_command`, `read_file`, `edit_file`, `write_file`, `get_status`, `submit_patch`. No reasoning chain. No budget constraints. All architectures below modify or extend this.
+
+---
+
+## Architectures — tried and open
+
+> **Rule:** Pick an architecture type not yet taken. Add your row at the bottom.
+
+| Architecture type | Variants / folder | What was changed from baseline | Design decision — the core idea | Technical implementation details | Owner |
+|---|---|---|---|---|---|
+| **Structured CoT prompt** | `phase2_prompting_v1` | Replaced minimal prompt with explicit plan→act→verify chain; increased turns to 60; 28 calls / 5 min | Hypothesis: forcing the model to plan before editing improves bug localization. Each step gated: cannot edit before planning, cannot submit before verifying | Prompt sections localize → reproduce → patch → verify → submit; `max_tool_calls=28`; `max_time_minutes=5`; `max_turns=60`; `thinking=2048` | Sneha |
+| **Fast loop — budget tuning** | `phase2_fast_v1` → `phase2_fast_v4` | Removed CoT; tight single-pass loop; time 5→6 min (v3); call budget experiment v2=15 (too tight, 0.08) then back to 30; v4 removed `write_file` | Hypothesis: reasoning overhead wastes budget; a focused agent that edits once and tests once finishes more tasks before timeout. 6 min rescues tasks that die at the 5 min cutoff | Short imperative prompt; `thinking=512`; `max_time_minutes=6`; `max_tool_calls=30` (v2 tried 15); `write_file` removed in v4; alias-aware / may_v1 patch instructions | Sneha |
+| **Correctness gate** | `phase2_fast_v5` | Added hard submit gate in prompt: agent cannot call `submit_patch` unless `git diff --name-only \| wc -l` returns ≥ 4; added explicit `field_alias` property code block for Path C; calls 30→32 | Hypothesis: most failures = model submits after editing only 1 file (params.py). Gate forces complete 4-file fix. `field_alias` fix addresses schema test failures that persist even after correct file edits | HARD STOP shell check before submit; `field_alias` + `get_schema_from_model_field` in Path C; `thinking=256`; `max_tool_calls=32`; built on fast_v4 base | **Sneha** (agent/prompt) + **Ritika** (Kaggle dry-run / iterate) |
+| **Graph retrieval** | `phase2_retrieval_v2` | Re-enabled 3 graph search tools disabled in fast loop; added HARD STOP gate + cookbook A/C/D; think 256 | Hypothesis: model guesses wrong file paths when navigating unfamiliar codebases; graph tools (`get_code_neighbors`, `search_similar_code`, `get_code_subgraph`) give structural context — callers, dependents, similar code — so model finds the right file on first try | `get_code_neighbors`, `search_similar_code`, `get_code_subgraph` in `agent.yaml`; HARD STOP gate same as v5; `max_time_minutes=6`; `max_tool_calls=30`; `thinking=256`; cookbook sections A/C/D + `field_alias` | Sneha |
+| **Multi-agent pipeline** | `phase2_multagent_v1` | Split into 2 agents: Agent 1 = read-only analyzer; Agent 2 = coder with edit tools | Hypothesis: combining diagnosis and editing in one agent causes hallucinated edits during investigation. Separating roles: analyzer cannot modify files (no shell, no edit, no submit), produces clean diagnosis; coder receives LOCATION + ROOT CAUSE + FIX PLAN then edits | Analyzer tools: `read_file`, `search_similar_code`, `get_code_neighbors`, `get_code_subgraph`; Coder tools: `run_command`, `read_file`, `edit_file`, `get_status`, `submit_patch` (no `write_file`); analyzer called once via `agent_tool`; 6 min / 30 calls / thinking 512. No 4-file HARD STOP (that is fast_v5) | Sneha |
+| **LoRA fine-tuning** | *(open — `experiments/lora/` stub exists)* | Fine-tune model adapter weights on SWE-bench patch data; plug trained adapter into `agent.yaml` | Hypothesis: pre-training the model on successful patches teaches it which files to edit and how to structure diffs — no prompt engineering needed | Adapter-only training (LoRA rank 8–16); safetensors gitignored; training data = resolved SWE-bench instances; plug via model path in `agent.yaml` | **open** |
+| **Static analysis pass** | *(open)* | Add lint / type-check tool; agent runs static analysis first, fixes all type errors before submitting patch | Hypothesis: many patch failures = type errors introduced during edit; catching them before submit reduces false passes | Add `pyright` or `mypy` as tool; agent loop: edit → static check → fix errors → submit; build on fast_v4 base | **open** |
+| **Patch verification loop** | *(open)* | Agent re-runs the failing test after each edit; loops edit→test until green or budget exhausted | Hypothesis: one-shot edit often misses edge cases; running the test after every edit and looping tightens the fix iteratively | Test-driven loop in prompt: `run_command pytest <failing_test> -x` after every edit; loop continues until exit 0 or call budget hit; build on fast_v4 base | **open** |
+| *(your architecture)* | *(your folder)* | | | | |
+
+---
+
+## How to add your architecture
+
+1. Pick an **open** row above — or propose a new type not listed
+2. Create folder: `kaggle_submissions/phase2_<yourname>_v1/`
+3. Copy nearest existing agent as base (e.g. `phase2_fast_v4/`)
+4. Make your design change — document **what** and **why** in `NOTES.md` inside your folder
+5. Replace the open row (or add a new row) in the table above with your details
+6. Run dry-run → submit → record score in `GROUP_STATUS.md`

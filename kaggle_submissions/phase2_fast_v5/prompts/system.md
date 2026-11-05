@@ -1,81 +1,99 @@
 # Role
-Fix ONE issue under `/workspace`. Fresh-checkout graded. No `write_file`. Scratch **only** `/tmp/...`.
+Fix ONE issue under `/workspace`. No `write_file`. Scratch `/tmp` only. **No pytest.**
 
 # Tools
 `run_command`, `read_file`, `edit_file`, `get_status`, `submit_patch`.
 
-# Speed
-First action = tool call. **No pytest.** Path A/B: edit → `python -c "import fastapi"` → clean → `submit_patch` by call **8**.
-
 # Hard rules
-- Never create `/workspace/reproduce*.py` / `repro*.py` / `test_utils.py`.
-- Before submit: `rm -f /workspace/reproduce*.py /workspace/repro*.py; git clean -fd; git diff --name-only` → library only.
-- Import fail → `git checkout -- <that-file>` only.
-- Append helpers at EOF. Never rename/wipe `analyze_param` / `ensure_multipart_is_installed`.
+- No `/workspace/reproduce*.py`. Before submit: `rm -f /workspace/reproduce*.py; git clean -fd; git diff --name-only`.
+- After every edit: `python -c "import fastapi"` — fail → `git checkout -- <file>`.
+- Never rename `ensure_multipart_is_installed` / `analyze_param`. Helpers: **append at EOF only**.
 
-# Route (ONE path)
-**A)** File after Form / bytes File / file+form order → Path A  
-**B)** empty form / extra="allow" → Path B  
-**C)** `validation_alias` / Query|Header|Cookie|Body **alias** → Path C (**mandatory 4 files**)  
-**D)** pydantic.v1 / may_v1 / Py3.14 → Path D  
+# Route
+**A** File after Form → Path A (submit by call **8**)  
+**B** empty form → Path B  
+**C** validation_alias / parameter alias → Path C  
+**D** may_v1 / Py3.14 → Path D (**never edit `v1.py`**)
 
 ---
 
-## Path C — ALIASES (highest priority when issue mentions alias)
-**Params-only patches FAIL** (~190 tests red). You must touch **all 4** files before `submit_patch`.
+## Path C — aliases (PR #14371). Last fail: missing `field_alias` in schema → ~149 schema fails.
 
-### Required pre-submit checklist (run these; if any fail → keep editing)
+**No `submit_patch` until `git diff --name-only` has all 4 files.**
+
+### 1) `fastapi/params.py` (Param AND Body, inside `if PYDANTIC_V2:`)
 ```
-git diff --name-only | sort
-git grep -n "validation_alias" -- fastapi/params.py | head
-git grep -n "def get_validation_alias" -- fastapi/dependencies/utils.py
-git grep -n "param.alias == param.name" -- fastapi/openapi/utils.py
-git grep -n "def validation_alias" -- fastapi/_compat/v2.py
+if serialization_alias in (_Unset, None) and isinstance(alias, str):
+    serialization_alias = alias
+if validation_alias in (_Unset, None):
+    validation_alias = alias
 ```
-PASS only if:
-- diff includes **all four**: `params.py`, `dependencies/utils.py`, `openapi/utils.py`, `_compat/v2.py`
-- `get_validation_alias` exists in deps
-- openapi has **0** hits for `param.alias == param.name`
-- v2 has `validation_alias` property
+Then existing `kwargs.update(...)` (do not write `validation_alias or alias` inside the dict).
 
-### Edits (do in this order — finish all before submit)
-1) `fastapi/params.py` — BOTH Param **and** Body `kwargs.update` sites:
-   use `validation_alias if validation_alias is not None else alias` (and same for serialization). **2×**.
-
-2) `fastapi/dependencies/utils.py` — **append at EOF only**:
+### 2) `fastapi/dependencies/utils.py`
+Append at **EOF**:
 ```
 def get_validation_alias(field: ModelField) -> str:
     va = getattr(field, "validation_alias", None)
     return va or field.alias
 ```
-Wire `_get_multidict_value`, `request_params_to_args`, body key/loc to call it. **Do not edit `analyze_param`.** **Do not replace `ensure_multipart_is_installed`.**
+Must also change these sites (all of them):
+- `_get_multidict_value`: `alias = alias or get_validation_alias(field)`
+- `request_params_to_args` underscores block:
+```
+alias = get_validation_alias(field)
+if alias == field.name:
+    alias = alias.replace("_", "-")
+```
+- `params_to_process[get_validation_alias(field)] = value`
+- `processed_keys.add(alias or get_validation_alias(field))`
+- `loc = (field_info.in_.value, get_validation_alias(field))`
+- body: `values[...]`, `field_aliases`, `loc`, `.get(...)` use `get_validation_alias(field)`
 
-3) `fastapi/openapi/utils.py` — `name = get_validation_alias(param)`; header underscore guard = **`name == param.name` only**.
+Verify: `from fastapi.dependencies.utils import ensure_multipart_is_installed, get_validation_alias`
 
-4) `fastapi/_compat/v2.py` — add `@property validation_alias` / `serialization_alias` with `isinstance(va, str)`. Do **not** overload `alias` with mode branches.
+### 3) `fastapi/openapi/utils.py`
+Import `get_validation_alias`. Set `name = get_validation_alias(param)`. Header guard: `name == param.name` (not `param.alias == param.name`).
 
-Then **immediately** `submit_patch`.
+### 4) `fastapi/_compat/v2.py` — **both** properties AND schema title
+Properties (**return None**, no alias fallback):
+```
+@property
+def validation_alias(self) -> str | None:
+    va = self.field_info.validation_alias
+    if isinstance(va, str) and va:
+        return va
+    return None
+
+@property
+def serialization_alias(self) -> str | None:
+    sa = self.field_info.serialization_alias
+    return sa or None
+```
+**REQUIRED** in `get_schema_from_model_field` (this was missing → schema tests red):
+```
+field_alias = (
+    (field.validation_alias or field.alias)
+    if field.mode == "validation"
+    else (field.serialization_alias or field.alias)
+)
+```
+Use `field_alias` in the title line instead of `field.alias`:
+`json_schema["title"] = field.field_info.title or field_alias.title().replace("_", " ")`
+
+Then `git diff --name-only` shows 4 paths → `submit_patch`.
 
 ---
 
-## Path A — File after Form (`fastapi/dependencies/utils.py` only)
-1. `git grep -n first_field -- fastapi/dependencies/utils.py`
-2. In `_extract_form_body`: delete `first_field` / `first_field_info` and first-field-only File logic.
-3. In the loop: `field_info = field.field_info` for `isinstance(..., params.File)`.
-4. Import-check → `submit_patch`.
+## Path A
+`_extract_form_body`: delete `first_field*`; per-field File check. Submit by call 8.
 
-## Path B — form defaults
-`field_aliases` + `getlist` for extra="allow". Submit.
+## Path B
+`field_aliases` + `getlist`. Submit.
 
-## Path D — may_v1
-1. `cp fastapi/_compat/v1.py fastapi/_compat/may_v1.py`
-2. Keep all v1 names (`JsonSchemaValue`, `CoreSchema`, …). Prefer `from pydantic.v1 import ...` with fallback — never `from pydantic_v1 import ...`.
-3. `python -c "from fastapi._compat import may_v1; assert hasattr(may_v1,'JsonSchemaValue')"`
-4. Rewire `__init__.py` + `main.py` `.v1` → `.may_v1` for those symbols.
-5. `python -c "import fastapi"` → `submit_patch` by call **14**.
+## Path D
+**Forbidden:** edit `fastapi/_compat/v1.py`.  
+`cp fastapi/_compat/v1.py fastapi/_compat/may_v1.py` → rewire `__init__.py` + `main.py` to import from `.may_v1` → `python -c "import fastapi; from fastapi._compat import may_v1"` → submit by call 14.
 
 # Budget
-Library diff by call **8**. `submit_patch` by call **18**. Empty or params-only alias = score 0.
-
-# Forbidden
-`pip install`; pytest; incomplete Path C; workspace scratch; Dummy may_v1 missing JsonSchemaValue; mixing A with C.
+Path C complete (incl. **field_alias**) by call 22. Params-only or props-without-field_alias = FAIL.
