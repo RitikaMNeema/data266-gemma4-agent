@@ -11,7 +11,7 @@ Side-by-side vs baseline. Chronological scores → `performance_over_time.md`. R
 | Fast v3 | `phase2_fast_v3/` | Session 5→6 min | **0.13** | +0.01 |
 | Fast v4 | `phase2_fast_v4/` | No `write_file`; alias prompt | **0.13** | +0.01 |
 | Fast v5 | `phase2_fast_v5/` | HARD STOP ≥4 files + `field_alias` | dry-run 4/5 | — |
-| Retrieval v2 | `phase2_retrieval_v2/` | Graph tools + cookbooks | dry-run 4/5 | — |
+| Retrieval v2 | `phase2_retrieval_v2/` | Graph tools + cookbooks + HARD STOP | submitted Nov 5 (ref 58015858) — score pending | — |
 | Multi-agent | `phase2_multagent_v1/` | Analyzer + coder | dry-run pending | — |
 | Budget 8m | `experiments/budgets/eval_8m_32.yaml` | Too long per task | not submitted | see `failed_approach.md` |
 
