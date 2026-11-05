@@ -1,4 +1,4 @@
-# Ritika arch 2 — names_first_v1 with its two dry-run failures fixed.
+# Ritika arch 1, variant 1b — names_first_v1 with its two dry-run failures fixed.
 # Same tools, budget and sampling as v1. Prompt only: compare top-3 files before editing; remove scratch files before submit.
 name: names_first_v2_developer_agent
 model: gemma-4-31b-it-qat-w4a16-ct
