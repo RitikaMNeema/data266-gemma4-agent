@@ -13,3 +13,6 @@ Prior submit ref 58015858 — Notebook Threw Exception (no score).
 
 ## Result
 Graph + cookbooks did **not** lift LB vs fast loop. Next Sneha agent: `phase2_multagent_v1` dry-run → zip.
+
+## Evidence
+Dry-run notebook: https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/45 (retrieval Saves v39–45). LB zip ref **58038995**.
