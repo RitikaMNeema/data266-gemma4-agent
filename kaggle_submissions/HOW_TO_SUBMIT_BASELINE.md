@@ -14,7 +14,7 @@ This competition scores an **agent zip**, not a CSV.
 | **Phase 2** | `kaggle_submissions/phase2_fast_v3/` | Done — **0.13**. Do not resubmit. |
 | **Phase 2** | `kaggle_submissions/phase2_fast_v4/` | Done — **0.13**. Do not resubmit. |
 | **Next?** | `kaggle_submissions/phase2_fast_v5/` | Dry-run 4/5 — upload only if **14371 PASS** |
-| **Submitted** | `kaggle_submissions/phase2_retrieval_v2/` | Nov 5 ref 58015858 — score pending |
+| **Done** | `kaggle_submissions/phase2_retrieval_v2/` | **0.12** (ref 58038995). Do not resubmit. |
 | **Hold** | `kaggle_submissions/phase2_multagent_v1/` | Role-split cleaned — after dry-run |
 
 Each folder already has `agent.yaml` at its root (required by Kaggle).
