@@ -12,7 +12,7 @@ A Controlled Study of Prompting, Navigation, and Multi-Agent Strategies
 
 ## Abstract
 
-We enter the Gemma 4 Developer Agent competition on Kaggle, where an autonomous agent must navigate a frozen Python repository, reason about a GitHub-style issue, and produce a patch that passes hidden validation tests. Using the required Gemma 4 quantized instruction model and Google’s Agent Development Kit (ADK), we build a reproducible agent pipeline and improve it through controlled experiments. Phase 1 establishes a minimal single-agent baseline (simple prompt + core harness tools) and a fixed local validation split (97 train / 32 val). Phase 2 scores: prompting **0.06**; fast_v1 **0.12**; fast_v2 **0.08**; fast_v3 / fast_v4 **0.13** (LB best). Fast_v5 (correctness gate) and retrieval_v2 are dry-run only (4/5; 14371 still open). Multi-agent is a cleaned role-split scaffold. Dry-run ≠ LB (notebook chase/inject does not ship in the zip). Budget failures and the 0.06 prompting submit are documented. LoRA is deferred. This report covers work through early Phase 2; Phase 3–5 will merge the best components and fill final results.
+We enter the Gemma 4 Developer Agent competition on Kaggle, where an autonomous agent must navigate a frozen Python repository, reason about a GitHub-style issue, and produce a patch that passes hidden validation tests. Using the required Gemma 4 quantized instruction model and Google’s Agent Development Kit (ADK), we build a reproducible agent pipeline and improve it through controlled experiments. Phase 1 establishes a minimal single-agent baseline (simple prompt + core harness tools) and a fixed local validation split (97 train / 32 val). Phase 2 scores: prompting **0.06**; fast_v1 **0.12**; fast_v2 **0.08**; fast_v3 / fast_v4 **0.13** (LB best); retrieval_v2 **0.12** (no lift). Fast_v5 (correctness gate) remains dry-run only (4/5; 14371 still open). Multi-agent is a cleaned role-split scaffold. Dry-run ≠ LB (notebook chase/inject does not ship in the zip). Budget failures and the 0.06 prompting submit are documented. LoRA is deferred. This report covers work through early Phase 2; Phase 3–5 will merge the best components and fill final results.
 
 **Index terms:** software engineering agents, large language models, code retrieval, multi-agent systems, Kaggle, Gemma 4
 
@@ -132,7 +132,7 @@ Phase 2 LB best is **0.13** (fast_v3 = fast_v4). Next lift needs a dry-run that 
 | Fast v3 | `kaggle_submissions/phase2_fast_v3/` | Same as fast_v1; session 5→6 min | Scored **0.13** (ref 57859685). |
 | Fast v4 | `kaggle_submissions/phase2_fast_v4/` | No write_file; alias/may_v1 prompt | Scored **0.13** (tied v3). |
 | Fast v5 | `kaggle_submissions/phase2_fast_v5/` | 4-file HARD STOP + `field_alias`; think 256; 32 calls | Dry-run 4/5; not uploaded. |
-| Retrieval v2 | `kaggle_submissions/phase2_retrieval_v2/` | Graph tools + cookbook A/C/D | Dry-run 4/5; hold until 14371 PASS. |
+| Retrieval v2 | `kaggle_submissions/phase2_retrieval_v2/` | Graph tools + cookbook A/C/D | LB **0.12** (ref 58038995); no lift vs fast 0.13. |
 | Multi-agent v1 | `kaggle_submissions/phase2_multagent_v1/` | Read-only analyzer + coder via `agent_tool` | Role-split cleaned; dry-run pending. |
 | Budget variants | `experiments/budgets/` | 4m/5m/8m configs | Protect wall-clock; tune one knob |
 | LoRA (deferred) | `experiments/lora/` | Scaffold only | Train later if loop plateaus |
@@ -201,7 +201,7 @@ Leaderboard best is **0.13** (v3 = v4). Kaggle keeps the best public score.
 | Oct 31 | `phase2_fast_v3/` | **0.13** | new best (ref 57859685; scored Nov 2) | same |
 | Nov 2 | `phase2_fast_v4/` | **0.13** | tied v3 (scored Nov 3) | same |
 | hold | `phase2_fast_v5/` | dry-run 4/5 | not uploaded | — |
-| hold | `phase2_retrieval_v2/` | dry-run 4/5 | not uploaded | — |
+| done | `phase2_retrieval_v2/` | **0.12** | ref 58038995 | no lift vs 0.13 |
 | hold | `phase2_multagent_v1/` | — | dry-run pending | — |
 
 | Strategy | vs baseline |

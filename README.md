@@ -49,7 +49,7 @@ data266-gemma4-agent/
 │   ├── phase2_fast_v3/          ← scored 0.13 (ref 57859685) — do not resubmit
 │   ├── phase2_fast_v4/          ← scored 0.13 (tied v3) — do not resubmit
 │   ├── phase2_fast_v5/          ← dry-run 4/5 — pending GPU run + LB upload
-│   ├── phase2_retrieval_v2/     ← retry ref 58038995 PENDING (minimal zip); prior 58015858 errored
+│   ├── phase2_retrieval_v2/     ← scored **0.12** (ref 58038995) — do not resubmit
 │   ├── phase2_multagent_v1/     ← hold
 │   ├── evidence/                ← screenshots after scores
 │   ├── README.md
@@ -86,7 +86,7 @@ data266-gemma4-agent/
 | **2.1d** | Fast v3 → `phase2_fast_v3/` (submitted Oct 31; 6 min; ref 57859685) |
 | **2.1e** | Fast v4 → `phase2_fast_v4/` (no write_file; **0.13** tied v3) |
 | **2.2** | Budget variants (~5 min band; avoid 8 min) |
-| **2.3** | Graph retrieval on the fast loop → `phase2_retrieval_v2/` (retry ref 58038995 PENDING) |
+| **2.3** | Graph retrieval on the fast loop → `phase2_retrieval_v2/` (scored **0.12**, ref 58038995; no lift vs 0.13) |
 | **2.4** | Analyzer once + coder on the fast loop → `phase2_multagent_v1/` (hold) |
 | **2.5** | LoRA scaffold (train later if needed) |
 | **3–5** | Merge best · report · present |
@@ -113,7 +113,7 @@ Rules (required): https://www.kaggle.com/competitions/gemma-4-developer-agent/ru
 | 4 | Phase 2 | `kaggle_submissions/phase2_fast_v2/` | Done — **0.08** (do not resubmit) |
 | 5 | Phase 2 | `kaggle_submissions/phase2_fast_v3/` | Done — **0.13** (ref 57859685). Do not re-upload. |
 | 6 | Phase 2 | `kaggle_submissions/phase2_fast_v4/` | Done — **0.13** (tied v3) |
-| 7 | Phase 2 | `kaggle_submissions/phase2_retrieval_v2/` | Retry submitted (ref **58038995**) — score pending. Prior 58015858 errored. |
+| 7 | Phase 2 | `kaggle_submissions/phase2_retrieval_v2/` | Done — **0.12** (ref 58038995). Do not resubmit. |
 | 8 | Phase 2 | `kaggle_submissions/phase2_multagent_v1/` | Hold |
 
 ```bash
@@ -146,7 +146,7 @@ Full walkthrough: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submis
 | 5 | `phase2_fast_v3/` | Sneha | Sneha | Oct 31 | **0.13** | new LB best (ref 57859685; scored Nov 2) | `evidence/kaggle_submissions_all_nov4.webp` | ☑ | ☑ |
 | 6 | `phase2_fast_v4/` | Sneha | Sneha | Nov 2 | **0.13** | tied v3 (scored Nov 3) | `evidence/kaggle_submissions_all_nov4.webp` | ☑ | ☑ |
 | 7 | `phase2_fast_v5/` | Sneha + Ritika | Ritika | pending | — | Sneha built; Ritika running + may modify | — | ☐ | ☐ |
-| 8 | `phase2_retrieval_v2/` | Sneha | Sneha | Nov 5–6 | pending | ref **58038995** minimal zip retry (58015858 errored) | — | ☑ | ☑ |
+| 8 | `phase2_retrieval_v2/` | Sneha | Sneha | Nov 5–6 | **0.12** | ref 58038995; no lift vs fast 0.13; 58015858 errored | — | ☑ | ☑ |
 
 ---
 
