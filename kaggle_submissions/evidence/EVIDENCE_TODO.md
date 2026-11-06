@@ -13,7 +13,7 @@ Screenshots for course grading (G.2 / G.4).
 | `phase2_fast_v3` | **0.13** |
 | `phase2_fast_v4` | **0.13** |
 | `phase2_fast_v5` | dry-run 4/5 (not submitted) |
-| `phase2_retrieval_v2` | Nov 5 ref 58015858 — error (no score); retry pending |
+| `phase2_retrieval_v2` | retry ref 58038995 pending (58015858 errored) |
 | `phase2_multagent_v1` | not submitted |
 
 ### Submissions screenshot
@@ -35,7 +35,7 @@ All scored LB submits (proof for table above):
 | `phase2_fast_v3` | Sneha | Sneha | Oct 31 | **0.13** | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 20 |
 | `phase2_fast_v4` | Sneha | Sneha | Nov 2 | **0.13** | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 25 |
 | `phase2_fast_v5` | Sneha + Ritika | Ritika (running) | — | dry-run 4/5 | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 48 |
-| `phase2_retrieval_v2` | Sneha | Sneha | Nov 5 | — (error, ref 58015858) | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 42 |
+| `phase2_retrieval_v2` | Sneha | Sneha | Nov 5–6 | pending (ref 58038995) | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 42 |
 | `phase2_multagent_v1` | Sneha | — | — | not submitted | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 51 |
 | *(new agent)* | | | | | *(member notebook URL)* | |
 

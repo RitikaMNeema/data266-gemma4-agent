@@ -1,13 +1,11 @@
-# Phase 2 — retrieval_v2 (LB zip v1)
+# Phase 2 — retrieval_v2 (LB zip)
 
-**Status:** first submit 2026-11-05 (ref **58015858**) — **Notebook Threw Exception**, no public score. Minimal zip ready in `Downloads/submission.zip` for retry after daily reset.
+**Status:** retry submitted 2026-11-06 UTC (ref **58038995**), score pending.  
+Prior submit ref 58015858 — Notebook Threw Exception (no score).
 
-## In this zip
-`agent.yaml` + graph tools, `prompts/system.md` (Path A–D + HARD STOP ≥4 files + `field_alias`), `eval_config.yaml` (**6 min / 30**), `configs/sampling.yaml` (think **256**). Retry zip omits NOTES + wheels.
+## Zip contents (minimal retry)
+`agent.yaml`, `eval_config.yaml` (6 min / 30), `configs/sampling.yaml` (think 256), `prompts/system.md` (Path A–D + HARD STOP + field_alias; graph ≤1 call). No NOTES/wheels in the upload zip.
 
 ## Levers vs fast_v4 (0.13)
 - Graph tools re-enabled (≤1 call; Path cookbooks first)
 - HARD STOP + `field_alias` schema title
-
-## Dry-run history
-Notebook `gemma-notebook` v39–45; best ~4/5 (14371 params-only). Soft-fixed graph budget before zip.

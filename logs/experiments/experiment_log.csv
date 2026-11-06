@@ -27,3 +27,4 @@ date,phase,run_id,track,description,model,local_resolve_rate,kaggle_score,notes
 2026-11-03,phase2,retrieval_v2_dryrun,prompting,"cookbook A/C/D; 8min/think256; 4/5 PASS 5/5 clean; 14371 params-only still",gemma-4-31b-it-qat-w4a16-ct,0.80,,"notebook-only; not LB zip"
 2026-11-04,phase2,fast_v5_dryrun,prompting,"hard alias gate + think 256; 4/5 PASS 5/5 clean; 14371 missing field_alias in schema",gemma-4-31b-it-qat-w4a16-ct,0.80,,"notebook-only; not LB zip; field_alias fix added to prompt"
 2026-11-05,phase2,retrieval_v2_kaggle,retrieval,"first LB zip; graph tools capped; Path A-D + HARD STOP + field_alias; 6m/30 think 256",gemma-4-31b-it-qat-w4a16-ct,,,"ref 58015858; score pending"
+2026-11-06,phase2,retrieval_v2_kaggle_retry,retrieval,"minimal zip retry after Notebook Threw Exception on 58015858",gemma-4-31b-it-qat-w4a16-ct,,,"ref 58038995; score pending"
