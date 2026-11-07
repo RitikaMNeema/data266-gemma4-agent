@@ -1,6 +1,6 @@
 # Phase 2 — ensemble_v2 (Ritika, architecture 3, v2)
 
-**Status:** dry run pending (Kaggle `ritikamukeshneema/group4-dryrun-ensemble-v2`). Not submitted.
+**Status:** dry run **2/5** (2026-11-07) — worse than v1. Do not submit. See `logs/experiments/dryrun_pipeline_ensemble_v1.md`.
 
 ## Change vs ensemble_v1 (dry run 4/5)
 v1 crashed on `fastapi_15589` in the parallel stage (`unhandled errors in a TaskGroup`) after the three locators made 20 calls and read whole files. v2 keeps the structure and makes each locator small:
