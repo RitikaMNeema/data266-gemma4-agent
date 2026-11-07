@@ -16,8 +16,8 @@ Live status only. Plan → [`PROJECT_PLAN.md`](PROJECT_PLAN.md) · Architectures
 |---|---|---|---|---|
 | G.1 | Competition understanding + setup | 5 | 🟡 | Re-check live Kaggle Overview/Rules |
 | G.2 | Data/env + baseline | 5 | 🟢 0.12 | Evidence screenshot ✅ |
-| G.3 | Experiments | 5 | 🟡 LB **0.13** | retrieval_v2 **0.12** (no lift); next multi dry-run |
-| G.4 | Kaggle tracking | 5 | 🟡 | Evidence screenshot for retrieval 0.12 |
+| G.3 | Experiments | 5 | 🟡 LB **0.13** | multagent zip submitted Nov 6 — **score pending** |
+| G.4 | Kaggle tracking | 5 | 🟡 | Evidence for retrieval 0.12 + multagent score when posted |
 | G.5 | Report + presentation | 5 | ⚪ | `reports/report.md` + slides |
 | G.6 | Ranking vs baseline | 10 | ⚪ | Final best vs 0.12 |
 | | **Total** | **35** | | |
@@ -36,8 +36,8 @@ After each score: update this table + [README §0.1](README.md#01-kaggle--team-s
 | `phase2_fast_v2/` | 0.08 | Sneha | Sneha | Oct 30 | do not resubmit |
 | `phase2_fast_v3/` | **0.13** | Sneha | Sneha | Oct 31 | ref 57859685 |
 | `phase2_fast_v4/` | **0.13** | Sneha | Sneha | Nov 2 | tied v3 |
-| `phase2_retrieval_v2/` | **0.12** | Sneha | Sneha | Nov 5–6 | ref **58038995**; below 0.13; do not resubmit |
-| `phase2_multagent_v1/` | — | Rajesh | Sneha (Kaggle upload; Rajesh had an access issue) | — | architecture complete; dry-run pending |
+| `phase2_retrieval_v2/` | **0.12** | Sneha | Sneha | Nov 5–6 | ref **58038995**; do not resubmit |
+| `phase2_multagent_v1/` | **pending** | Rajesh (arch) / Sneha (LB zip) | Sneha | Nov 6 | LB-safe zip (fast_v4 checklists; no analyzer; no notebook inject). Dry-run v1g 4/5 ≠ LB. |
 | `phase2_ritika_names_first_v1/` | pending | Ritika | Ritika | Nov 4 | ref 57992173; dry-run 4/5; Ritika arch 1 |
 
 ---
@@ -48,7 +48,7 @@ After each score: update this table + [README §0.1](README.md#01-kaggle--team-s
 |---|---|---|---|
 | 0 Proposal | done | 🟢 | — |
 | 1 Baseline | Oct 26 – Nov 1 | 🟢 0.12 | — |
-| 2 Experiments | Nov 2 – Nov 15 | 🟡 best **0.13** | beat 0.13 |
+| 2 Experiments | Nov 2 – Nov 15 | 🟡 best **0.13** | wait multagent LB score |
 | 3 Merge | Nov 16 – Nov 25 | ⚪ | pick best; error analysis |
 | 4 Final | Nov 26 – Dec 2 | ⚪ | final submit + report |
 | 5 Present | Early Dec | ⚪ | slides + peer review |
@@ -57,6 +57,6 @@ After each score: update this table + [README §0.1](README.md#01-kaggle--team-s
 
 ## Current focus
 
-1. **multagent_v1** dry-run (GPU after renew) → zip only if ≥ 4/5
+1. Wait for **multagent_v1** Kaggle score → screenshot + log
 2. Do **not** re-upload scored folders (through retrieval_v2)
-3. Screenshot LB for retrieval **0.12** → evidence/
+3. Screenshot LB for retrieval **0.12** → evidence/ (if still missing)
