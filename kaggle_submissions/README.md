@@ -12,7 +12,6 @@
 | `phase2_fast_v2/` | **Phase 2** | 15-call cap. Scored **0.08**. Do not resubmit. |
 | `phase2_fast_v3/` | **Phase 2** | Submitted Oct 31. 6 min session. Ref 57859685. Do not re-upload. |
 | `phase2_fast_v4/` | **Phase 2** | Scored **0.13** (tied v3). Do not resubmit. |
-| `phase2_fast_v5/` | **Phase 2** | Correctness gate + think 256. Upload only if dry-run `14371` PASS. |
 | `phase2_retrieval_v2/` | **Phase 2** | Graph + cookbooks. Scored **0.12** (ref 58038995). Do not resubmit. |
 | `phase2_multagent_v1/` | **Phase 2** | Two-agent pipeline (owner **Rajesh**; Kaggle upload **Sneha** — Rajesh access issue). Architecture complete. Dry-run pending. |
 | `evidence/` | After scores | Kaggle screenshots only |

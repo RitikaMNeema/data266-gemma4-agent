@@ -48,7 +48,6 @@ data266-gemma4-agent/
 │   ├── phase2_fast_v2/          ← scored 0.08 — do not resubmit
 │   ├── phase2_fast_v3/          ← scored 0.13 (ref 57859685) — do not resubmit
 │   ├── phase2_fast_v4/          ← scored 0.13 (tied v3) — do not resubmit
-│   ├── phase2_fast_v5/          ← dry-run 4/5 — pending GPU run + LB upload
 │   ├── phase2_retrieval_v2/     ← scored **0.12** (ref 58038995) — do not resubmit
 │   ├── phase2_multagent_v1/     ← hold (owner Rajesh; Kaggle upload Sneha)
 │   ├── evidence/                ← screenshots after scores
@@ -145,8 +144,7 @@ Full walkthrough: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submis
 | 4 | `phase2_fast_v2/` | Sneha | Sneha | Oct 30 | 0.08 | 15-call cap too tight (ref 57823607) | `evidence/kaggle_submissions_all_nov4.webp` | ☑ | ☑ |
 | 5 | `phase2_fast_v3/` | Sneha | Sneha | Oct 31 | **0.13** | new LB best (ref 57859685; scored Nov 2) | `evidence/kaggle_submissions_all_nov4.webp` | ☑ | ☑ |
 | 6 | `phase2_fast_v4/` | Sneha | Sneha | Nov 2 | **0.13** | tied v3 (scored Nov 3) | `evidence/kaggle_submissions_all_nov4.webp` | ☑ | ☑ |
-| 7 | `phase2_fast_v5/` | Sneha + Ritika | Ritika | pending | — | Sneha built; Ritika running + may modify | — | ☐ | ☐ |
-| 8 | `phase2_retrieval_v2/` | Sneha | Sneha | Nov 5–6 | **0.12** | ref 58038995; no lift vs fast 0.13; 58015858 errored | — | ☑ | ☑ |
+| 7 | `phase2_retrieval_v2/` | Sneha | Sneha | Nov 5–6 | **0.12** | ref 58038995; no lift vs fast 0.13; 58015858 errored | — | ☑ | ☑ |
 
 ---
 
@@ -208,7 +206,7 @@ There are **two notebooks** — do not add more:
 
 **Golden rule for dry-run notebook:**
 1. Upload to Kaggle (or open existing version)
-2. **Change Cell 1 only** — set `SUBMISSION = 'your_agent_folder'` (e.g. `phase2_fast_v5`)
+2. **Change Cell 1 only** — set `SUBMISSION = 'your_agent_folder'` (e.g. `phase2_fast_v4`)
 3. Set accelerator: GPU L4 x4 · Internet: Off
 4. Run All → check results
 5. Save Kaggle version → share URL as evidence
@@ -275,7 +273,7 @@ adapters/               # optional LoRA
 |---|---|---|---|
 | 0 Proposal | Abstract + PDFs | ✅ Done | — |
 | 1 Setup + baseline | Notes, data, split, `phase1_baseline/` | ✅ Scored 0.12 | Evidence screenshot ✅ |
-| 2 Experiments | Prompting 0.06; fast 0.12/0.08; v3=v4=**0.13** | 🟡 Need lift above 0.13 | Fix 14371 / new lever before next submit |
+| 2 Experiments | Prompting 0.06; fast 0.12/0.08; v3=v4=**0.13** | 🟡 Need lift above 0.13 | multi dry-run / new lever before next submit |
 | 3 Merge + analysis | — | 🔜 Nov 16–25 | After scores exist |
 | 4–5 Report + present | Outline only | 🔜 Later | Fill `reports/report.md` |
 
@@ -289,7 +287,7 @@ Folder map: [`kaggle_submissions/README.md`](kaggle_submissions/README.md) · fu
 |---|---|---|
 | 0 — Proposal | Done | Abstract submitted |
 | 1 — Setup + baseline | Oct 26 – Nov 1 | `phase1_baseline/` + first Kaggle score |
-| 2 — Experiments | Nov 2 – Nov 15 | Fast through v4 = **0.13**. Next: v5/retrieval/multi only if dry-run beats 0.13. |
+| 2 — Experiments | Nov 2 – Nov 15 | Fast through v4 = **0.13**. Next: multi dry-run only if it beats 0.13. |
 | 3 — Merge + analysis | Nov 16 – Nov 25 | Best combo; failed approach |
 | 4 — Final package | Nov 26 – Dec 2 | Final submit; fill report |
 | 5 — Presentation | Early Dec | Slides + peer reviews |

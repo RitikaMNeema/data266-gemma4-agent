@@ -13,7 +13,7 @@ This competition scores an **agent zip**, not a CSV.
 | **Phase 2** | `kaggle_submissions/phase2_fast_v2/` | Done — **0.08**. Do not resubmit. |
 | **Phase 2** | `kaggle_submissions/phase2_fast_v3/` | Done — **0.13**. Do not resubmit. |
 | **Phase 2** | `kaggle_submissions/phase2_fast_v4/` | Done — **0.13**. Do not resubmit. |
-| **Next?** | `kaggle_submissions/phase2_fast_v5/` | Dry-run 4/5 — upload only if **14371 PASS** |
+| **Next?** | `kaggle_submissions/phase2_multagent_v1/` | Hold — dry-run then zip only if clearly > **0.13** |
 | **Done** | `kaggle_submissions/phase2_retrieval_v2/` | **0.12** (ref 58038995). Do not resubmit. |
 | **Hold** | `kaggle_submissions/phase2_multagent_v1/` | Owner Rajesh; Kaggle upload Sneha (Rajesh access issue) — after dry-run |
 

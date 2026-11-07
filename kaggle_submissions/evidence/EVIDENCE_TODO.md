@@ -12,7 +12,6 @@ Screenshots for course grading (G.2 / G.4).
 | `phase2_fast_v2` | 0.08 |
 | `phase2_fast_v3` | **0.13** |
 | `phase2_fast_v4` | **0.13** |
-| `phase2_fast_v5` | dry-run 4/5 (not submitted) |
 | `phase2_retrieval_v2` | **0.12** (ref 58038995) |
 | `phase2_multagent_v1` | not submitted |
 
@@ -34,12 +33,11 @@ All scored LB submits (proof for table above):
 | `phase2_fast_v2` | Sneha | Sneha | Oct 30 | 0.08 | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 18 |
 | `phase2_fast_v3` | Sneha | Sneha | Oct 31 | **0.13** | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 25 |
 | `phase2_fast_v4` | Sneha | Sneha | Nov 2 | **0.13** | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 35 |
-| `phase2_fast_v5` | Sneha + Ritika | Ritika (running) | — | dry-run 4/5 | — | — |
 | `phase2_retrieval_v2` | Sneha | Sneha | Nov 5–6 | **0.12** (ref 58038995) | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/45 | 45 |
 | `phase2_multagent_v1` | Rajesh | Sneha (Kaggle upload; Rajesh had an access issue) | — | not submitted | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 55 |
 | *(new agent)* | | | | | *(member notebook URL)* | |
 
-**Version:** notebook Save `N` used **before we packaged that agent's zip**. Same notebook URL for fast dry-runs. Full link = notebook URL + `/versions/N`. Leave blank if no zip yet (e.g. fast_v5).
+**Version:** notebook Save `N` used **before we packaged that agent's zip**. Same notebook URL for fast dry-runs. Full link = notebook URL + `/versions/N`. Leave blank if no zip yet (e.g. a folder not yet zipped).
 
 **Add a teammate row:** put their notebook URL in the URL column; fill Version after each Save.
 
