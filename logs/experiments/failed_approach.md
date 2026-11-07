@@ -64,7 +64,17 @@ Do **not** copy `eval_8m_32.yaml` into `kaggle_submissions/phase2_*` as the defa
 | Runs | Dry-run v1e **3/5**, v1f **2/5** (temp_pydantic poison), v1g **4/5**, v1h **3/5** (AUTO-APPLY abort) |
 | Why ineffective for LB | Notebook AUTO-APPLY / gold re-verify **does not ship** in the agent zip. High dry-run ≠ LB score. |
 | Extra failure modes | Agent freestyle on Path C/D; `temp_pydantic_v1_params` circular import; workspace not ready at `SubprocessManager.start` |
-| What we shipped instead | LB-safe `phase2_multagent_v1` zip (single coder, fast_v4 alias/may_v1 checklists; no analyzer; no inject). Score **pending**. |
-| Lesson | Never treat harness-chase dry-runs as submit-ready. Zip only self-contained prompts/tools. |
+| What we shipped instead | LB-safe `phase2_multagent_v1` zip (single coder, fast_v4 alias/may_v1 checklists; no analyzer; no inject). |
+| LB result | **0.08** (below fast **0.13**). Do not resubmit. |
+| Lesson | Never treat harness-chase dry-runs as submit-ready. Self-contained zip still underperformed the short fast loop. |
 
-**G.3 note:** Course requires ≥1 failed/ineffective approach — already covered above (budget 8m, fast_v2, prompting, retrieval no-lift). Append LB score for multagent when posted.
+## Measured no-lift — multagent_v1 LB (Nov 6–7)
+
+| Item | Detail |
+|---|---|
+| Submit | `phase2_multagent_v1/` Nov 6 (Sneha upload; owner Rajesh) |
+| Score | **0.08** vs fast_v3/v4 **0.13** |
+| Evidence | `kaggle_submissions/evidence/multagent_v1_score_0.08.png` |
+| Lesson | Multi / single-coder “LB-safe” package did not beat fast. Keep **0.13** as team best. Do not resubmit. |
+
+**G.3 note:** Failed/ineffective approaches documented: budget 8m, fast_v2, prompting, retrieval no-lift, multagent **0.08**.

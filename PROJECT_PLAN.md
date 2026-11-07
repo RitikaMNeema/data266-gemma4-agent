@@ -43,7 +43,7 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 | 2.1e | **Fast v4** — drop write_file; alias/may_v1 prompt | `kaggle_submissions/phase2_fast_v4/` | Scored **0.13** | Tied v3; do not re-upload |
 | 2.2 | **Budgets** — ~5 min/task, ~24–28 tool calls; one knob per run | `experiments/budgets/` | Done | No full-run timeout; score logged |
 | 2.3 | **Retrieval** — cookbook gates + think 256 | `kaggle_submissions/phase2_retrieval_v2/` | **0.12** (ref 58038995) | No lift vs fast 0.13; do not resubmit |
-| 2.4 | **Multi-agent** — LB-safe single coder (fast_v4 checklists; no analyzer in zip) | `kaggle_submissions/phase2_multagent_v1/` | Submitted Nov 6 (Sneha); score pending | Fill score when posted |
+| 2.4 | **Multi-agent** — LB-safe single coder (fast_v4 checklists; no analyzer in zip) | `kaggle_submissions/phase2_multagent_v1/` | Scored **0.08** | Below fast 0.13; do not resubmit |
 | 2.5 | **LoRA last** (optional) | `experiments/lora/` | Scaffold only | Optional adapters later |
 | 2.6 | **Course hygiene** — score log, screenshots, member architectures | `logs/experiments/`, README, `evidence/EVIDENCE_TODO.md` | Through v4 logged | Combined screenshot ✅ |
 
@@ -53,7 +53,7 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 - Change five things in one submit  
 - Require full 21 GB snapshots unless building a local pass/fail harness  
 
-**Exit:** prompting 0.06; fast_v1 0.12; fast_v2 0.08; fast_v3/v4 **0.13**; retrieval_v2 **0.12**; multagent_v1 submitted Nov 6 (score pending). Leaderboard best **0.13**.
+**Exit:** prompting 0.06; fast_v1 0.12; fast_v2 0.08; fast_v3/v4 **0.13**; retrieval_v2 **0.12**; multagent_v1 **0.08**. Leaderboard best **0.13**.
 
 ---
 
