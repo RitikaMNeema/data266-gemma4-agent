@@ -81,9 +81,11 @@ zip -r ../phase2_fast_v4.zip agent.yaml eval_config.yaml prompts configs
 | Update | Where |
 |---|---|
 | Score + who | [`GROUP_STATUS.md`](GROUP_STATUS.md) |
-| Run row | [`logs/experiments/experiment_log.csv`](logs/experiments/experiment_log.csv) |
+| Run row (`kaggle_score`) | [`logs/experiments/experiment_log.csv`](logs/experiments/experiment_log.csv) |
 | Timeline | [`logs/experiments/performance_over_time.md`](logs/experiments/performance_over_time.md) |
-| Screenshot | `kaggle_submissions/evidence/` |
+| Evidence checklist + screenshot | [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kaggle_submissions/evidence/EVIDENCE_TODO.md) + drop image in `kaggle_submissions/evidence/` |
+
+Optional later (not every score): score line in [`reports/report.md`](reports/report.md); architecture row in [`logs/experiments/member_architectures.md`](logs/experiments/member_architectures.md) if that agent’s LB score changed.
 
 Do **not** keep a duplicate score table in this README.
 
