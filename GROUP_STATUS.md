@@ -38,7 +38,7 @@ After each score: update this table + [README §0.1](README.md#01-kaggle--team-s
 | `phase2_fast_v4/` | **0.13** | Sneha | Sneha | Nov 2 | tied v3 |
 | `phase2_fast_v5/` | — | Sneha + Ritika | pending | — | dry-run 4/5; upload if 14371 PASS |
 | `phase2_retrieval_v2/` | **0.12** | Sneha | Sneha | Nov 5–6 | ref **58038995**; below 0.13; do not resubmit |
-| `phase2_multagent_v1/` | — | Sneha | pending | — | architecture complete; dry-run pending |
+| `phase2_multagent_v1/` | — | Rajesh | Sneha (Kaggle upload; Rajesh had an access issue) | — | architecture complete; dry-run pending |
 | `phase2_ritika_names_first_v1/` | pending | Ritika | Ritika | Nov 4 | ref 57992173; dry-run 4/5; Ritika arch 1 |
 
 ---

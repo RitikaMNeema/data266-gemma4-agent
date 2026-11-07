@@ -12,6 +12,6 @@
 | Nov 3 | `phase2_retrieval_v2/` dry-run | (local 4/5) | Graph + cookbooks; think 256; 14371 params-only. |
 | Nov 5 | `phase2_retrieval_v2/` | — (error) | Ref 58015858 Notebook Threw Exception; no score. |
 | Nov 6 | `phase2_retrieval_v2/` | **0.12** | Minimal zip retry (ref 58038995). No lift vs fast 0.13. Do not resubmit. |
-| later | `phase2_multagent_v1/` | | Hold until dry-run + score > 0.13 |
+| later | `phase2_multagent_v1/` | | Owner Rajesh; Kaggle upload Sneha. Hold until dry-run + score > 0.13 |
 
 Zip each folder locally before upload — see `kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`.

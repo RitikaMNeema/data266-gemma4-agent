@@ -44,7 +44,7 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 | 2.1f | **Fast v5** — correctness gate + field_alias | `kaggle_submissions/phase2_fast_v5/` | Dry-run 4/5 | Upload only if 14371 PASS |
 | 2.2 | **Budgets** — ~5 min/task, ~24–28 tool calls; one knob per run | `experiments/budgets/` | Done | No full-run timeout; score logged |
 | 2.3 | **Retrieval** — cookbook gates + think 256 | `kaggle_submissions/phase2_retrieval_v2/` | **0.12** (ref 58038995) | No lift vs fast 0.13; do not resubmit |
-| 2.4 | **Multi-agent** — analyzer once (no shell) + coder | `kaggle_submissions/phase2_multagent_v1/` | Role-split cleaned | Dry-run pending |
+| 2.4 | **Multi-agent** — analyzer once (no shell) + coder | `kaggle_submissions/phase2_multagent_v1/` | Owner Rajesh; Kaggle upload Sneha (Rajesh access issue) | Dry-run pending |
 | 2.5 | **LoRA last** (optional) | `experiments/lora/` | Scaffold only | Optional adapters later |
 | 2.6 | **Course hygiene** — score log, screenshots, member architectures | `logs/experiments/`, README, `evidence/EVIDENCE_TODO.md` | Through v4 logged | Combined screenshot ✅ |
 
