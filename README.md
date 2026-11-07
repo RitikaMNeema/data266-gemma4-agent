@@ -22,9 +22,7 @@ Autonomous software-engineering agent on **Gemma 4** (Google ADK). Given a GitHu
 
 ## 0.0 Architecture
 
-One architecture for the whole project. Phases only implement pieces of it — we do not redesign later.
-
-![Architecture — Analyzer + Coder ADK agent scored by Kaggle harness](reference_docs/architecture.svg)
+One architecture for the whole project. Phases only implement pieces of it — we do not redesign later. Diagram file (optional): `reference_docs/architecture.svg` (no separate `architecture.md`).
 
 ### Repository structure
 
@@ -188,15 +186,15 @@ Live checklist: [`GROUP_STATUS.md`](GROUP_STATUS.md)
 
 ---
 
-## 6.0 Reference
+## 6.0 Key links
 
 | Document | Path |
 |---|---|
-| Submit folders | [`kaggle_submissions/README.md`](kaggle_submissions/README.md) |
-| How to zip | [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md) |
 | Master status | [`GROUP_STATUS.md`](GROUP_STATUS.md) |
 | Experiment log | [`logs/experiments/experiment_log.csv`](logs/experiments/experiment_log.csv) |
+| Evidence checklist | [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kaggle_submissions/evidence/EVIDENCE_TODO.md) |
+| Submit folders | [`kaggle_submissions/README.md`](kaggle_submissions/README.md) |
+| How to zip | [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md) |
 | Report | [`reports/report.md`](reports/report.md) |
-| Architecture | [`reference_docs/architecture.svg`](reference_docs/architecture.svg) |
 
 Follow Kaggle competition rules for code sharing.
