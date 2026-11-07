@@ -14,7 +14,7 @@ A Controlled Study of Prompting, Navigation, and Multi-Agent Strategies
 
 ## Abstract
 
-We enter the Gemma 4 Developer Agent competition on Kaggle, where an autonomous agent must navigate a frozen Python repository, reason about a GitHub-style issue, and produce a patch that passes hidden validation tests. Using the required Gemma 4 quantized instruction model and Google’s Agent Development Kit (ADK), we build a reproducible agent pipeline and improve it through controlled experiments. Phase 1 establishes a minimal single-agent baseline (simple prompt + core harness tools) and a fixed local validation split (97 train / 32 val). Phase 2 scores: prompting **0.06**; fast_v1 **0.12**; fast_v2 **0.08**; fast_v3 / fast_v4 **0.13** (LB best); retrieval_v2 **0.12** (no lift). Fast_v5 (correctness gate) remains dry-run only (4/5; 14371 still open). Multi-agent is a cleaned role-split scaffold. Dry-run ≠ LB (notebook chase/inject does not ship in the zip). Budget failures and the 0.06 prompting submit are documented. LoRA is deferred. This report covers work through early Phase 2; Phase 3–5 will merge the best components and fill final results.
+We enter the Gemma 4 Developer Agent competition on Kaggle, where an autonomous agent must navigate a frozen Python repository, reason about a GitHub-style issue, and produce a patch that passes hidden validation tests. Using the required Gemma 4 quantized instruction model and Google’s Agent Development Kit (ADK), we build a reproducible agent pipeline and improve it through controlled experiments. Phase 1 establishes a minimal single-agent baseline (simple prompt + core harness tools) and a fixed local validation split (97 train / 32 val). Phase 2 scores: prompting **0.06**; fast_v1 **0.12**; fast_v2 **0.08**; fast_v3 / fast_v4 **0.13** (LB best); retrieval_v2 **0.12** (no lift). Multi-agent is a cleaned role-split scaffold. Dry-run ≠ LB (notebook chase/inject does not ship in the zip). Budget failures and the 0.06 prompting submit are documented. LoRA is deferred. This report covers work through early Phase 2; Phase 3–5 will merge the best components and fill final results.
 
 **Index terms:** software engineering agents, large language models, code retrieval, multi-agent systems, Kaggle, Gemma 4
 
@@ -165,13 +165,12 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 | Fast v2 | `phase2_fast_v2/` | Tool calls 30→**15**; submit by call 12 | **0.08** — do not resubmit |
 | Fast v3 | `phase2_fast_v3/` | Session 5→**6** min | **0.13** (ref 57859685) |
 | Fast v4 | `phase2_fast_v4/` | No `write_file`; alias/may_v1 prompt | **0.13** (tied v3) |
-| Fast v5 | `phase2_fast_v5/` | 4-file HARD STOP + `field_alias`; think 256 | Dry-run 4/5; not uploaded |
 | Retrieval v2 | `phase2_retrieval_v2/` | Graph tools + cookbook A/C/D | **0.12** (ref 58038995); no lift |
 | Multi-agent v1 | `phase2_multagent_v1/` | Analyzer + coder via `agent_tool` | Role-split cleaned; dry-run pending |
 | Budget 8m | `experiments/budgets/eval_8m_32.yaml` | Too long per task | Not submitted; failed approach |
 | LoRA | `experiments/lora/` | Scaffold only | Deferred |
 
-**Justification summary.** We change **one knob per submit**. The short fast loop with a 6-minute session is the current best. Heavy ReAct-style prompting and a 15-call cap hurt. Graph retrieval did not beat the fast loop on the public LB. Multi-agent and fast_v5 remain candidates only if dry-runs clearly beat **0.13**.
+**Justification summary.** We change **one knob per submit**. The short fast loop with a 6-minute session is the current best. Heavy ReAct-style prompting and a 15-call cap hurt. Graph retrieval did not beat the fast loop on the public LB. Multi-agent remains a candidate only if dry-runs clearly beat **0.13**.
 
 ### Strategy details
 
@@ -179,7 +178,6 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 
 **Fast v1–v4.** Six tools; short localize → edit → verify → submit loop. v1 tied baseline (**0.12**). v2’s 15-call cap scored **0.08**. v3’s 6-minute session scored **0.13**. v4 dropped `write_file` and tied **0.13**.
 
-**Fast v5 (dry-run).** HARD STOP if fewer than 4 changed files; Path C `field_alias`. Upload only if 14371 PASS.
 
 **Retrieval v2.** Code-graph lookup + cookbooks (not document RAG). LB **0.12**; no lift vs fast **0.13**.
 
@@ -214,7 +212,6 @@ Leaderboard best so far: **0.13** (fast_v3 = fast_v4). Kaggle keeps the best pub
 | Oct 30 | `phase2_fast_v2/` | **0.08** | did not replace 0.12 (ref 57823607) | same |
 | Oct 31 | `phase2_fast_v3/` | **0.13** | new best (ref 57859685; scored Nov 2) | same |
 | Nov 2 | `phase2_fast_v4/` | **0.13** | tied v3 (scored Nov 3) | same |
-| hold | `phase2_fast_v5/` | dry-run 4/5 | not uploaded | — |
 | Nov 5–6 | `phase2_retrieval_v2/` | **0.12** | ref 58038995 | no lift vs 0.13 |
 | hold | `phase2_multagent_v1/` | — | dry-run pending | — |
 
@@ -228,7 +225,7 @@ Leaderboard best so far: **0.13** (fast_v3 = fast_v4). Kaggle keeps the best pub
 | Fast v3 | **+0.01** |
 | Fast v4 | **+0.01** (tied v3) |
 | Retrieval v2 | **0** (tied baseline; −0.01 vs fast) |
-| Fast v5 / multi-agent | *lab only — not on LB* |
+| Multi-agent | *lab only — not on LB* |
 
 Evidence screenshot (submissions through early Nov): [`kaggle_submissions/evidence/kaggle_submissions_all_nov4.webp`](../kaggle_submissions/evidence/kaggle_submissions_all_nov4.webp). A dedicated screenshot for retrieval **0.12** is still pending in `EVIDENCE_TODO.md`.
 
@@ -268,7 +265,7 @@ Evidence screenshot (submissions through early Nov): [`kaggle_submissions/eviden
 |---|---|---|---|
 | 0 Proposal | Abstract + PDF archived | Done | — |
 | 1 Setup + baseline | Notes, data, split, `phase1_baseline/` | Scored **0.12** | — |
-| 2 Experiments | Prompting 0.06; fast 0.12/0.08; v3=v4=**0.13**; retrieval **0.12** | Need lift above 0.13 | fast_v5 / multi dry-runs |
+| 2 Experiments | Prompting 0.06; fast 0.12/0.08; v3=v4=**0.13**; retrieval **0.12** | Need lift above 0.13 | multi dry-run |
 | 3–5 | Merge, report polish, present | In progress | Final LB + presentation |
 
 ### Future work
