@@ -22,7 +22,8 @@ Autonomous software-engineering agent on **Gemma 4** (Google ADK). Given a GitHu
 
 ## 0.0 Architecture
 
-One architecture for the whole project. Phases only implement pieces of it — we do not redesign later. Diagram file (optional): `reference_docs/architecture.svg` (no separate `architecture.md`).
+One architecture for the whole project. Phases only implement pieces of it — we do not redesign later.  
+Member architecture table: [`logs/experiments/member_architectures.md`](logs/experiments/member_architectures.md).
 
 ### Repository structure
 
@@ -192,6 +193,7 @@ Live checklist: [`GROUP_STATUS.md`](GROUP_STATUS.md)
 |---|---|
 | Master status | [`GROUP_STATUS.md`](GROUP_STATUS.md) |
 | Experiment log | [`logs/experiments/experiment_log.csv`](logs/experiments/experiment_log.csv) |
+| Member architectures | [`logs/experiments/member_architectures.md`](logs/experiments/member_architectures.md) |
 | Evidence checklist | [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kaggle_submissions/evidence/EVIDENCE_TODO.md) |
 | Submit folders | [`kaggle_submissions/README.md`](kaggle_submissions/README.md) |
 | How to zip | [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md) |
