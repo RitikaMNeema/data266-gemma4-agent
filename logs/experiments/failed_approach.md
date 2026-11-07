@@ -45,3 +45,26 @@ Do **not** copy `eval_8m_32.yaml` into `kaggle_submissions/phase2_*` as the defa
 | Causes | (1) `install_test_dependencies` no-ops on subprocess → missing `dirty_equals`; (2) host Starlette **1.x** removes `on_startup` → old FastAPI snapshots crash at collection |
 | Fix | Notebook injects test deps + Starlette 0.52.1 into each sandbox venv (`group4_kaggle_5task_dryrun.ipynb`) |
 | Lesson | Do not trust dry-run FAIL labels until gold controls resolve. LB Docker already has a correct env. |
+
+## Measured no-lift — retrieval_v2 (Nov 5–6)
+
+| Item | Detail |
+|---|---|
+| Submit | `phase2_retrieval_v2/` Nov 5–6 |
+| First attempt | Ref **58015858** — Notebook Threw Exception; **no score** |
+| Retry | Ref **58038995** — scored **0.12** |
+| Versus | fast_v3 / fast_v4 LB best **0.13** |
+| What changed | Graph tools + cookbooks + HARD STOP; think 256 |
+| Lesson | Graph retrieval did **not** beat the short fast loop on public LB. Do not resubmit retrieval. Keep fast 0.13 as reference. |
+
+## Ineffective dry-run path — multagent notebook inject (Nov 6)
+
+| Item | Detail |
+|---|---|
+| Runs | Dry-run v1e **3/5**, v1f **2/5** (temp_pydantic poison), v1g **4/5**, v1h **3/5** (AUTO-APPLY abort) |
+| Why ineffective for LB | Notebook AUTO-APPLY / gold re-verify **does not ship** in the agent zip. High dry-run ≠ LB score. |
+| Extra failure modes | Agent freestyle on Path C/D; `temp_pydantic_v1_params` circular import; workspace not ready at `SubprocessManager.start` |
+| What we shipped instead | LB-safe `phase2_multagent_v1` zip (single coder, fast_v4 alias/may_v1 checklists; no analyzer; no inject). Score **pending**. |
+| Lesson | Never treat harness-chase dry-runs as submit-ready. Zip only self-contained prompts/tools. |
+
+**G.3 note:** Course requires ≥1 failed/ineffective approach — already covered above (budget 8m, fast_v2, prompting, retrieval no-lift). Append LB score for multagent when posted.
