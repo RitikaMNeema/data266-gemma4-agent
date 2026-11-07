@@ -35,7 +35,7 @@ Our objective is to (1) ship a valid baseline early, (2) improve resolve rate wi
 | Improve beyond baseline | ≥2 controlled strategies with logged changes (G.3) |
 | Track Kaggle performance | Regular submits, score log, screenshots (G.4) |
 | Document failure | Ineffective 8-minute budget written up (G.3) |
-| Deliver report + presentation | This document + Phase 5 slides |
+| Deliver final report | This document (Phase 4 package) |
 
 **Team milestones (from proposal):** baseline submitted by Nov 1, 2026; Phase 2 experiments Nov 2–15; merge Nov 16–25; final package by Dec 2, 2026.
 
@@ -266,7 +266,7 @@ Evidence screenshot (submissions through early Nov): [`kaggle_submissions/eviden
 | 0 Proposal | Abstract + PDF archived | Done | — |
 | 1 Setup + baseline | Notes, data, split, `phase1_baseline/` | Scored **0.12** | — |
 | 2 Experiments | Prompting 0.06; fast 0.12/0.08; v3=v4=**0.13**; retrieval **0.12** | Need lift above 0.13 | multi dry-run |
-| 3–5 | Merge, report polish, present | In progress | Final LB + presentation |
+| 3–5 | Merge + report polish | In progress | Final LB + complete report |
 
 ### Future work
 
@@ -276,7 +276,6 @@ Evidence screenshot (submissions through early Nov): [`kaggle_submissions/eviden
 | Error analysis on failed tasks | Localization vs bad edit vs test fail | After more traces |
 | Train LoRA adapters (if loop plateaus) | PEFT once tools are stable | Optional |
 | Stronger verify-before-submit policy | Reduce patches that fail hidden tests | Phase 3–4 |
-| Presentation slides | Canvas presentation rubric (70 pts) | Phase 5 |
 
 **After project done — complete here:**
 
@@ -336,4 +335,4 @@ https://www.kaggle.com/competitions/gemma-4-developer-agent/rules
 
 ---
 
-*Report structured for the Canvas Group Project Report (codes + report, 50 pts). Update §3 after each new Kaggle score; complete Future work TBDs in Phase 4–5.*
+*Report structured for the Canvas Group Project Report requirements. Update §3 after each new Kaggle score; complete Future work TBDs in Phase 4.*
