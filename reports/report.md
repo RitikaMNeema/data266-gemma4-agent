@@ -265,7 +265,7 @@ Evidence screenshot (submissions through early Nov): [`kaggle_submissions/eviden
 |---|---|---|---|
 | 0 Proposal | Abstract + PDF archived | Done | — |
 | 1 Setup + baseline | Notes, data, split, `phase1_baseline/` | Scored **0.12** | — |
-| 2 Experiments | Prompting 0.06; fast 0.12/0.08; v3=v4=**0.13**; retrieval **0.12**; multi submitted | Need lift above 0.13 | multagent LB score |
+| 2 Experiments | Prompting 0.06; fast 0.12/0.08; v3=v4=**0.13**; retrieval **0.12**; multi **0.08** | Need lift above 0.13 | new lever |
 | 3–5 | Merge + report polish | In progress | Final LB + complete report |
 
 ### Future work
