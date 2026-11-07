@@ -28,3 +28,21 @@ Same 5 val tasks, controls and budget (6 min / 30 calls) as `dryrun_names_first_
 
 ## Caveat
 Five public tasks; one task = 20%. Public FastAPI/Rich tasks may be in the model's training data.
+
+---
+
+# Dry run — `ensemble_v2` (2026-11-07)
+
+Kaggle `ritikamukeshneema/group4-dryrun-ensemble-v2` (version 1), same tasks/controls/budget. Controls passed. **2/5 — worse than v1 (4/5). Do not submit.**
+
+| Task | Result | Calls (names / grep / graph / fixer) | Note |
+|---|---|---|---|
+| `fastapi_14463` | PASS | 3 / 1 / 10 / 9 | |
+| `fastapi_14873` | FAIL | 1 / 1 / 8 / 16 | hit the 6-min session timeout |
+| `fastapi_15589` | FAIL | 9 / 6 / 3 / 6 | wrong edit; 3 scratch `repro*.py` files in patch |
+| `rich_2943` | PASS | 3 / 3 / 2 / 11 | |
+| `rich_3067` | FAIL (empty) | 3 / **21** / 6 / 3 | grep locator used 21 calls; 30-call budget gone before the fixer could edit |
+
+No crash this time, so removing `read_file` fixed the parallel-stage error. But without file reads the locators searched more, not less: the prompt caps ("at most 3 calls") are ignored, and in a `ParallelAgent` every locator draws on the one shared 30-call / 6-min budget, leaving the fixer too little.
+
+**Lesson:** per-agent limits written in the prompt do not hold, and the harness only enforces a session-wide budget. A parallel stage is risky under a fixed budget; a sequential pipeline (pipeline_v1, 5/5) spends it more predictably.
