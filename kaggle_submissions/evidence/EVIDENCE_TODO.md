@@ -29,14 +29,14 @@ All scored LB submits (proof for table above):
 | Agent | Built by | Ran / submitted by | Submit date | Score | Kaggle notebook URL | Version |
 |---|---|---|---|---|---|---|
 | `phase1_baseline` | Sneha | Ritika | Oct 27 | **0.12** | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 4 |
-| `phase2_prompting_v1` | Sneha | Ritika | Oct 28 | 0.06 | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 5 |
-| `phase2_fast_v1` | Sneha | Sneha | Oct 29–30 | **0.12** | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 8 |
-| `phase2_fast_v2` | Sneha | Sneha | Oct 30 | 0.08 | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 15 |
-| `phase2_fast_v3` | Sneha | Sneha | Oct 31 | **0.13** | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 20 |
-| `phase2_fast_v4` | Sneha | Sneha | Nov 2 | **0.13** | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 25 |
+| `phase2_prompting_v1` | Sneha | Ritika | Oct 28 | 0.06 | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 6 |
+| `phase2_fast_v1` | Sneha | Sneha | Oct 29–30 | **0.12** | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 11 |
+| `phase2_fast_v2` | Sneha | Sneha | Oct 30 | 0.08 | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 18 |
+| `phase2_fast_v3` | Sneha | Sneha | Oct 31 | **0.13** | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 25 |
+| `phase2_fast_v4` | Sneha | Sneha | Nov 2 | **0.13** | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 35 |
 | `phase2_fast_v5` | Sneha + Ritika | Ritika (running) | — | dry-run 4/5 | — | — |
 | `phase2_retrieval_v2` | Sneha | Sneha | Nov 5–6 | **0.12** (ref 58038995) | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/45 | 45 |
-| `phase2_multagent_v1` | Rajesh | Sneha (Kaggle upload; Rajesh had an access issue) | — | not submitted | https://www.kaggle.com/code/snehasjsu/gemma-notebook | — |
+| `phase2_multagent_v1` | Rajesh | Sneha (Kaggle upload; Rajesh had an access issue) | — | not submitted | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 55 |
 | *(new agent)* | | | | | *(member notebook URL)* | |
 
 **Version:** notebook Save `N` used **before we packaged that agent's zip**. Same notebook URL for fast dry-runs. Full link = notebook URL + `/versions/N`. Leave blank if no zip yet (e.g. fast_v5).
