@@ -133,7 +133,7 @@ Phase 2 LB best is **0.13** (fast_v3 = fast_v4). Next lift needs a dry-run that 
 | Fast v4 | `kaggle_submissions/phase2_fast_v4/` | No write_file; alias/may_v1 prompt | Scored **0.13** (tied v3). |
 | Fast v5 | `kaggle_submissions/phase2_fast_v5/` | 4-file HARD STOP + `field_alias`; think 256; 32 calls | Dry-run 4/5; not uploaded. |
 | Retrieval v2 | `kaggle_submissions/phase2_retrieval_v2/` | Graph tools + cookbook A/C/D | LB **0.12** (ref 58038995); no lift vs fast 0.13. |
-| Multi-agent v1 | `kaggle_submissions/phase2_multagent_v1/` | Read-only analyzer + coder via `agent_tool` | Role-split cleaned; dry-run pending. |
+| Multi-agent v1 | `kaggle_submissions/phase2_multagent_v1/` | Read-only analyzer + coder via `agent_tool` (owner Rajesh; Kaggle upload Sneha) | Role-split cleaned; dry-run pending. |
 | Budget variants | `experiments/budgets/` | 4m/5m/8m configs | Protect wall-clock; tune one knob |
 | LoRA (deferred) | `experiments/lora/` | Scaffold only | Train later if loop plateaus |
 
@@ -168,6 +168,8 @@ Correctness gate: HARD STOP if fewer than 4 changed files; Path C `field_alias`;
 Graph tools + cookbook A/C/D on the fast loop. Dry-run 4/5; 14371 still params-only. Code-graph lookup, not document RAG.
 
 ### 7.4 Multi-agent (scaffold, not yet submitted)
+
+**Built by / owner:** Rajesh Paruchuri. **Kaggle upload:** Sneha Singh (Rajesh had an access issue).
 
 Read-only analyzer (graph tools, no shell) + coder (`agent_tool`). Role-split only — no 4-file HARD STOP (that stays on fast_v5).
 
@@ -288,9 +290,9 @@ Phase 3 will deepen failure analysis once Kaggle numbers exist.
 | Centhurvelan Ramalingam Sakthivel | | |
 | Naga Sai Haritha Gottumukkala | | |
 | Prathmesh Mankar | | |
-| Rajesh Paruchuri | | |
+| Rajesh Paruchuri | Multi-agent architecture design (Analyzer + Coder) | Owner / built `phase2_multagent_v1/` (multi-agent role-split). Kaggle dry-run/upload run by Sneha Singh because Rajesh had an access issue. |
 | Ritika Mukesh Neema | | |
-| Sneha Singh | Multi-agent architecture design + retrieval agent + report writing | Built multi-agent Analyzer+Coder (`phase2_multagent_v1/`) and retrieval agent (`phase2_retrieval_v2/`); authored report outline + Future Work section; notebook Phase 2 sections |
+| Sneha Singh | Retrieval agent + report writing + Kaggle upload for multi-agent | Built retrieval agent (`phase2_retrieval_v2/`); authored report outline + Future Work section; notebook Phase 2 sections. Runs/uploads `phase2_multagent_v1/` on Kaggle for Rajesh (access issue). |
 | Tejas Nandkishor Sawant | | |
 
 *(Fill as members claim architectures / submits — see `logs/experiments/member_architectures.md`.)*

@@ -13,7 +13,7 @@ Each stage is a separate `LlmAgent` with its own prompt and tools. Results pass 
 
 ## How it differs
 - vs **names_first_v1** (arch 1): one agent does everything there. Here the order is fixed and no stage can skip ahead; the locator cannot edit and the fixer cannot submit.
-- vs **multagent_v1** (Sneha): there the coder *decides* when to call an analyzer through `agent_tool`. Here the harness runs every stage in order, and a separate reviewer checks the diff before submitting.
+- vs **multagent_v1** (Rajesh; Kaggle upload Sneha): there the coder *decides* when to call an analyzer through `agent_tool`. Here the harness runs every stage in order, and a separate reviewer checks the diff before submitting.
 
 ## Why
 - v1's dry-run failures were a wrong file (`rich_3067`) and scratch files in the patch (2 of 5). A dedicated locator compares the top 3 files; a dedicated reviewer reads the diff and removes scratch files.

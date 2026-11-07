@@ -45,6 +45,6 @@ Every member still needs 2–3 architectures. Rotate who owns each experiment; l
 - Classic doc RAG / diffusion / prompt-injection papers (Lab set) for this competition
 
 ## Where packages live now
-`phase2_prompting_v1/` (0.06) · `phase2_fast_v1`–`v4` (best **0.13**) · `phase2_fast_v5/` (correctness gate; dry-run) · `phase2_retrieval_v2/` (**0.12**) · `phase2_multagent_v1/` (role-split; dry-run pending).  
+`phase2_prompting_v1/` (0.06) · `phase2_fast_v1`–`v4` (best **0.13**) · `phase2_fast_v5/` (correctness gate; dry-run) · `phase2_retrieval_v2/` (**0.12**) · `phase2_multagent_v1/` (role-split; owner Rajesh; Kaggle upload Sneha; dry-run pending).  
 Architecture claim board: `logs/experiments/member_architectures.md`.  
 Zip locally for Kaggle — see `kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md` (do not commit `.zip` files).
