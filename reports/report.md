@@ -41,7 +41,23 @@ Our objective is to (1) ship a valid baseline early, (2) improve resolve rate wi
 
 ---
 
-## 3. Competition understanding (G.1)
+## 3. Related work
+
+We situate the Gemma 4 Developer Agent against standard software-engineering agent literature and note where our Phase 1–2 agents follow or diverge from each idea.
+
+| Paper / idea | How it relates to our agents |
+|---|---|
+| SWE-bench [6] | Same task shape: GitHub-style issue + frozen repo + hidden tests. Our competition metric is **% issues resolved**. |
+| SWE-agent [7] | Tool loop (read / edit / run / submit). Our baseline and fast agents use the same ACI pattern on the required Gemma 4 model and Google ADK. |
+| ReAct [8] | Plan–act–verify prompting. We tried this in `phase2_prompting_v1` (**0.06**), which underperformed the short fast loop (**0.13**). |
+| RAG / retrieval [12] | Classic RAG retrieves documents. We used competition **code graphs + embeddings** in `phase2_retrieval_v2` (**0.12**), with no lift over fast_v3/v4 (**0.13**). |
+| Multi-agent | Read-only analyzer + coder split in `phase2_multagent_v1` (built; dry-run pending). Role separation is an optional Phase 2 track, not required for the literature comparison. |
+
+Full citations appear in §15 References.
+
+---
+
+## 4. Competition understanding (G.1)
 
 | Item | Detail |
 |---|---|
@@ -58,13 +74,13 @@ Notes: [`reference_docs/competition_notes.md`](../reference_docs/competition_not
 
 ---
 
-## 4. Data and environment (G.2)
+## 5. Data and environment (G.2)
 
-### 4.1 Dataset
+### 5.1 Dataset
 
 The public development set provides `tasks.jsonl`, code graphs, embeddings, wheels, and a sample agent. Full competition assets are about **~20–21 GB** (including `snapshots/`). **Team standard:** selective download into `data/raw/` (~**880 MB**), skipping `snapshots/`. Data are gitignored; see README §2.4.
 
-### 4.2 Local validation split
+### 5.2 Local validation split
 
 | Split | Count | Seed |
 |---|---|---|
@@ -73,7 +89,7 @@ The public development set provides `tasks.jsonl`, code graphs, embeddings, whee
 
 Path: [`data/splits/local_split.json`](../data/splits/local_split.json)
 
-### 4.3 Stack
+### 5.3 Stack
 
 - **Model:** Gemma 4 31B IT QAT (competition-required)  
 - **Framework:** Google ADK / YAML agent configs  
@@ -82,7 +98,7 @@ Path: [`data/splits/local_split.json`](../data/splits/local_split.json)
 
 ---
 
-## 5. Architecture (design rules)
+## 6. Architecture (design rules)
 
 One architecture for the whole project (diagram: [`reference_docs/architecture.svg`](../reference_docs/architecture.svg)):
 
@@ -98,9 +114,9 @@ One architecture for the whole project (diagram: [`reference_docs/architecture.s
 
 ---
 
-## 6. Phase 1 — Baseline agent (G.2)
+## 7. Phase 1 — Baseline agent (G.2)
 
-### 6.1 Design
+### 7.1 Design
 
 Minimal single-agent baseline: simple system prompt, core file/search/edit tools, no graph retrieval, no LoRA. Compared against the official sample in [`reference_docs/baseline_vs_sample.md`](../reference_docs/baseline_vs_sample.md).
 
@@ -109,7 +125,7 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 | Dev source | `agent/baseline/` |
 | Submit folder | `kaggle_submissions/phase1_baseline/` |
 
-### 6.2 Baseline result
+### 7.2 Baseline result
 
 | Run | Date | Kaggle score | Notes |
 |---|---|---|---|
@@ -117,12 +133,12 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 
 ---
 
-## 7. Phase 2 — Methods and experiments (G.3)
+## 8. Phase 2 — Methods and experiments (G.3)
 
 Research before coding: [`reference_docs/phase2_research_brief.md`](../reference_docs/phase2_research_brief.md).  
 Phase 2 LB best is **0.13** (fast_v3 = fast_v4). Next lift needs a dry-run that beats that bar (fast_v5 / retrieval / multi-agent).
 
-### 7.1 Strategy overview
+### 8.1 Strategy overview
 
 | Strategy | Submit folder | What changed vs baseline | Expected benefit |
 |---|---|---|---|
@@ -139,45 +155,45 @@ Phase 2 LB best is **0.13** (fast_v3 = fast_v4). Next lift needs a dry-run that 
 
 Do not resubmit scored folders (through fast_v4). Next zip only after a dry-run clearly better than **0.13**.
 
-### 7.2 Prompting (scored)
+### 8.2 Prompting (scored)
 
 The submitted prompt told the model to plan before every call, reproduce the bug, and avoid `tests/`. It scored **0.06**. That folder is the negative result.
 
-### 7.2b Fast agent v1 (scored)
+### 8.2b Fast agent v1 (scored)
 
 `phase2_fast_v1` used six tools and the baseline budget (5 minutes, 30 calls, 40 turns). Thinking budget 512. Scored **0.12** — tied the baseline, no gain.
 
-### 7.2c Fast agent v2 (scored)
+### 8.2c Fast agent v2 (scored)
 
 Same agent as fast_v1. One knob: `max_tool_calls` 30→**15**, and the prompt requires `submit_patch` by call 12. Scored **0.08** (ref 57823607). Worse than 0.12. Do not resubmit.
 
-### 7.2d Fast agent v3 (scored)
+### 8.2d Fast agent v3 (scored)
 
 Same agent as fast_v1. One knob: session time 5→6 minutes. Scored **0.13** (ref 57859685). Do not re-upload.
 
-### 7.2e Fast agent v4 (scored)
+### 8.2e Fast agent v4 (scored)
 
 Dropped `write_file`; alias/may_v1 prompt. Scored **0.13** (tied v3). Dry-run chase for 14371/14186 was notebook-only and did not lift LB.
 
-### 7.2f Fast agent v5 (dry-run)
+### 8.2f Fast agent v5 (dry-run)
 
 Correctness gate: HARD STOP if fewer than 4 changed files; Path C `field_alias`; think 256; 32 calls. Shared build (Sneha) / Kaggle run (Ritika). Upload only if 14371 PASS.
 
-### 7.3 Retrieval (dry-run, not yet submitted)
+### 8.3 Retrieval (dry-run, not yet submitted)
 
 Graph tools + cookbook A/C/D on the fast loop. Dry-run 4/5; 14371 still params-only. Code-graph lookup, not document RAG.
 
-### 7.4 Multi-agent (scaffold, not yet submitted)
+### 8.4 Multi-agent (scaffold, not yet submitted)
 
 **Built by / owner:** Rajesh Paruchuri. **Kaggle upload:** Sneha Singh (Rajesh had an access issue).
 
 Read-only analyzer (graph tools, no shell) + coder (`agent_tool`). Role-split only — no 4-file HARD STOP (that stays on fast_v5).
 
-### 7.5 LoRA (optional — deferred)
+### 8.5 LoRA (optional — deferred)
 
 Scaffold only (`experiments/lora/`). We defer training until (1) prompting/tools/retrieval have Kaggle numbers and (2) the agent loop is stable. Rationale also in notebook Phase 2.5.
 
-### 7.6 Failed / ineffective approach (required)
+### 8.6 Failed / ineffective approach (required)
 
 | Item | Detail |
 |---|---|
@@ -190,7 +206,7 @@ Full write-up: [`logs/experiments/failed_approach.md`](../logs/experiments/faile
 
 ---
 
-## 8. Results (G.4) — through Phase 2
+## 9. Results (G.4) — through Phase 2
 
 Leaderboard best is **0.13** (v3 = v4). Kaggle keeps the best public score.
 
@@ -219,7 +235,7 @@ Tracking: [`logs/experiments/experiment_log.csv`](../logs/experiments/experiment
 
 ---
 
-## 9. Challenges and resources (so far)
+## 10. Challenges and resources (so far)
 
 | Challenge | Mitigation (Phase 1–2) |
 |---|---|
@@ -234,7 +250,7 @@ Phase 3 will deepen failure analysis once Kaggle numbers exist.
 
 ---
 
-## 10. Lessons learned (Phase 1–2, preliminary)
+## 11. Lessons learned (Phase 1–2, preliminary)
 
 1. A valid **minimal baseline** and fixed **local split** are prerequisites for fair comparisons.  
 2. **Prompts and budgets** come before LoRA; an oversized per-task budget is an easy failure mode.  
@@ -246,7 +262,7 @@ Phase 3 will deepen failure analysis once Kaggle numbers exist.
 
 ---
 
-## 11. Future work
+## 12. Future work
 
 *Fill and refine this section when the project is complete (Phase 4–5). Starter directions based on Phase 1–2:*
 
@@ -271,7 +287,7 @@ Phase 3 will deepen failure analysis once Kaggle numbers exist.
 
 ---
 
-## 12. Status through Phase 2
+## 13. Status through Phase 2
 
 | Phase | Local work | Status | Pending |
 |---|---|---|---|
@@ -282,7 +298,7 @@ Phase 3 will deepen failure analysis once Kaggle numbers exist.
 
 ---
 
-## 13. Contribution table
+## 14. Contribution table
 
 | Member | Responsibilities | Work completed |
 |---|---|---|
@@ -299,7 +315,7 @@ Phase 3 will deepen failure analysis once Kaggle numbers exist.
 
 ---
 
-## 14. References
+## 15. References
 
 [1] Google / Kaggle, “The Gemma 4 Developer Agent,” competition page.  
 https://www.kaggle.com/competitions/gemma-4-developer-agent  
@@ -336,4 +352,4 @@ https://www.kaggle.com/competitions/gemma-4-developer-agent/rules
 
 ---
 
-*Report body through Phase 2 (local). Update §8 Results and §12 Contributions after each Kaggle score.*
+*Report body through Phase 2 (local). Update §9 Results and §14 Contributions after each Kaggle score.*
