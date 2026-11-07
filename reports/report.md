@@ -14,7 +14,7 @@ A Controlled Study of Prompting, Navigation, and Multi-Agent Strategies
 
 ## Abstract
 
-We enter the Gemma 4 Developer Agent competition on Kaggle, where an autonomous agent must navigate a frozen Python repository, reason about a GitHub-style issue, and produce a patch that passes hidden validation tests. Using the required Gemma 4 quantized instruction model and Google’s Agent Development Kit (ADK), we build a reproducible agent pipeline and improve it through controlled experiments. Phase 1 establishes a minimal single-agent baseline (simple prompt + core harness tools) and a fixed local validation split (97 train / 32 val). Phase 2 scores: prompting **0.06**; fast_v1 **0.12**; fast_v2 **0.08**; fast_v3 / fast_v4 **0.13** (LB best); retrieval_v2 **0.12** (no lift). Multi zip submitted Nov 6 as LB-safe single coder (fast_v4 checklists; no analyzer; score pending). Dry-run ≠ LB (notebook chase/inject does not ship in the zip). Budget failures and the 0.06 prompting submit are documented. LoRA is deferred. This report covers work through early Phase 2; Phase 3–5 will merge the best components and fill final results.
+We enter the Gemma 4 Developer Agent competition on Kaggle, where an autonomous agent must navigate a frozen Python repository, reason about a GitHub-style issue, and produce a patch that passes hidden validation tests. Using the required Gemma 4 quantized instruction model and Google’s Agent Development Kit (ADK), we build a reproducible agent pipeline and improve it through controlled experiments. Phase 1 establishes a minimal single-agent baseline (simple prompt + core harness tools) and a fixed local validation split (97 train / 32 val). Phase 2 scores: prompting **0.06**; fast_v1 **0.12**; fast_v2 **0.08**; fast_v3 / fast_v4 **0.13** (LB best); retrieval_v2 **0.12** (no lift); multagent_v1 **0.08** (no lift). Dry-run ≠ LB (notebook chase/inject does not ship in the zip). Budget failures and the 0.06 prompting submit are documented. LoRA is deferred. This report covers work through early Phase 2; Phase 3–5 will merge the best components and fill final results.
 
 **Index terms:** software engineering agents, large language models, code retrieval, multi-agent systems, Kaggle, Gemma 4
 
@@ -64,7 +64,7 @@ We situate the Gemma 4 Developer Agent against standard software-engineering age
 | SWE-agent [7] | Tool loop (read / edit / run / submit). Our baseline and fast agents use the same ACI pattern on the required Gemma 4 model and Google ADK. |
 | ReAct [8] | Plan–act–verify prompting. We tried this in `phase2_prompting_v1` (**0.06**), which underperformed the short fast loop (**0.13**). |
 | RAG / retrieval [12] | Classic RAG retrieves documents. We used competition **code graphs + embeddings** in `phase2_retrieval_v2` (**0.12**), with no lift over fast_v3/v4 (**0.13**). |
-| Multi-agent | `phase2_multagent_v1` — submitted Nov 6 as LB-safe single coder (fast_v4 alias/may_v1; analyzer removed from zip). Score pending. |
+| Multi-agent | `phase2_multagent_v1` — LB-safe single coder (fast_v4 alias/may_v1; analyzer removed). Scored **0.08** (below fast **0.13**). |
 | LoRA [9] | Deferred. Scaffold only in `experiments/lora/` until the agent loop plateaus on the leaderboard. |
 
 Full citations appear in §4 References.
@@ -166,11 +166,11 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 | Fast v3 | `phase2_fast_v3/` | Session 5→**6** min | **0.13** (ref 57859685) |
 | Fast v4 | `phase2_fast_v4/` | No `write_file`; alias/may_v1 prompt | **0.13** (tied v3) |
 | Retrieval v2 | `phase2_retrieval_v2/` | Graph tools + cookbook A/C/D | **0.12** (ref 58038995); no lift |
-| Multi-agent v1 | `phase2_multagent_v1/` | LB-safe single coder (fast_v4 checklists; no analyzer in zip) | Submitted Nov 6; score pending |
+| Multi-agent v1 | `phase2_multagent_v1/` | LB-safe single coder (fast_v4 checklists; no analyzer in zip) | **0.08** (below fast 0.13) |
 | Budget 8m | `experiments/budgets/eval_8m_32.yaml` | Too long per task | Not submitted; failed approach |
 | LoRA | `experiments/lora/` | Scaffold only | Deferred |
 
-**Justification summary.** We change **one knob per submit**. The short fast loop with a 6-minute session is the current best. Heavy ReAct-style prompting and a 15-call cap hurt. Graph retrieval did not beat the fast loop on the public LB. Multi zip ships the same proven checklists without notebook inject (score pending vs **0.13**).
+**Justification summary.** We change **one knob per submit**. The short fast loop with a 6-minute session is the current best. Heavy ReAct-style prompting and a 15-call cap hurt. Graph retrieval and multagent (**0.08**) did not beat the fast loop on the public LB.
 
 ### Strategy details
 
@@ -181,7 +181,7 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 
 **Retrieval v2.** Code-graph lookup + cookbooks (not document RAG). LB **0.12**; no lift vs fast **0.13**.
 
-**Multi-agent v1.** Architecture owner: Rajesh Paruchuri. LB zip (Nov 6): Sneha — single coder, no analyzer tool, fast_v4 alias/may_v1 checklists. Score pending.
+**Multi-agent v1.** Architecture owner: Rajesh Paruchuri. LB zip (Nov 6, Sneha upload): single coder, no analyzer, fast_v4 alias/may_v1 checklists. Scored **0.08**.
 
 **LoRA.** Deferred until the tool loop plateaus with Kaggle numbers.
 
@@ -213,7 +213,7 @@ Leaderboard best so far: **0.13** (fast_v3 = fast_v4). Kaggle keeps the best pub
 | Oct 31 | `phase2_fast_v3/` | **0.13** | new best (ref 57859685; scored Nov 2) | same |
 | Nov 2 | `phase2_fast_v4/` | **0.13** | tied v3 (scored Nov 3) | same |
 | Nov 5–6 | `phase2_retrieval_v2/` | **0.12** | ref 58038995 | no lift vs 0.13 |
-| Nov 6 | `phase2_multagent_v1/` | pending | LB-safe zip (Sneha) | wait for score |
+| Nov 6 | `phase2_multagent_v1/` | **0.08** | below fast 0.13 | do not resubmit |
 
 ### Result visualization (score deltas vs baseline)
 

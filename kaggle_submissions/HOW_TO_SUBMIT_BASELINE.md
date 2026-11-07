@@ -14,23 +14,9 @@ This competition scores an **agent zip**, not a CSV.
 | **Phase 2** | `kaggle_submissions/phase2_fast_v3/` | Done — **0.13**. Do not resubmit. |
 | **Phase 2** | `kaggle_submissions/phase2_fast_v4/` | Done — **0.13**. Do not resubmit. |
 | **Phase 2** | `kaggle_submissions/phase2_retrieval_v2/` | Done — **0.12** (ref 58038995). Do not resubmit. |
-| **Phase 2** | `kaggle_submissions/phase2_multagent_v1/` | **Submitted Nov 6** (Sneha) — score pending. Zip = `agent.yaml` at root only (no `patches/`, no wheels, no nested folder). |
+| **Phase 2** | `kaggle_submissions/phase2_multagent_v1/` | Done — **0.08**. Do not resubmit. |
 
 Each folder already has `agent.yaml` at its root (required by Kaggle).
-
-### multagent zip recipe (Nov 6)
-
-```bash
-cd kaggle_submissions/phase2_multagent_v1
-zip -r ../phase2_multagent_v1.zip agent.yaml eval_config.yaml prompts configs
-# Upload as submission.zip — do NOT nest phase2_multagent_v1/ inside the archive.
-```
-
-Upload comment:
-
-```text
-phase2_multagent_v1 — Sneha. Single coder (no analyzer). LB-safe: fast_v4 alias+may_v1 checklists; agent.yaml at zip root. Dry-run inject not included.
-```
 
 ## Dry-run before you zip (notebook rule)
 
