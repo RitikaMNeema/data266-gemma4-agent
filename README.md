@@ -22,7 +22,10 @@ Autonomous software-engineering agent on **Gemma 4** (Google ADK). Given a GitHu
 
 ## 0.0 Architecture
 
-One architecture for the whole project. Phases only implement pieces of it — we do not redesign later.  
+One architecture for the whole project. Phases only implement pieces of it — we do not redesign later.
+
+![Architecture — Analyzer + Coder ADK agent scored by Kaggle harness](reference_docs/architecture.svg)
+
 Member architecture table: [`logs/experiments/member_architectures.md`](logs/experiments/member_architectures.md).
 
 ### Repository structure
