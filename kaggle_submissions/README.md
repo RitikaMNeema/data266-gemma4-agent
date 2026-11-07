@@ -13,7 +13,7 @@
 | `phase2_fast_v3/` | **Phase 2** | Submitted Oct 31. 6 min session. Ref 57859685. Do not re-upload. |
 | `phase2_fast_v4/` | **Phase 2** | Scored **0.13** (tied v3). Do not resubmit. |
 | `phase2_retrieval_v2/` | **Phase 2** | Graph + cookbooks. Scored **0.12** (ref 58038995). Do not resubmit. |
-| `phase2_multagent_v1/` | **Phase 2** | Two-agent pipeline (owner **Rajesh**; Kaggle upload **Sneha** — Rajesh access issue). Architecture complete. Dry-run pending. |
+| `phase2_multagent_v1/` | **Phase 2** | LB zip **submitted Nov 6** (Sneha). Single coder, no analyzer; fast_v4 alias/may_v1 checklists. Score **pending**. Dry-run inject does not ship. |
 | `evidence/` | After scores | Kaggle screenshots only |
 | `HOW_TO_SUBMIT_BASELINE.md` | — | Zip + upload steps |
 

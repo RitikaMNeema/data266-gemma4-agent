@@ -49,7 +49,7 @@ data266-gemma4-agent/
 │   ├── phase2_fast_v3/          ← scored 0.13 (ref 57859685) — do not resubmit
 │   ├── phase2_fast_v4/          ← scored 0.13 (tied v3) — do not resubmit
 │   ├── phase2_retrieval_v2/     ← scored **0.12** (ref 58038995) — do not resubmit
-│   ├── phase2_multagent_v1/     ← hold (owner Rajesh; Kaggle upload Sneha)
+│   ├── phase2_multagent_v1/     ← submitted Nov 6 (Sneha) — score pending
 │   ├── evidence/                ← screenshots after scores
 │   ├── README.md
 │   └── HOW_TO_SUBMIT_BASELINE.md
@@ -86,7 +86,7 @@ data266-gemma4-agent/
 | **2.1e** | Fast v4 → `phase2_fast_v4/` (no write_file; **0.13** tied v3) |
 | **2.2** | Budget variants (~5 min band; avoid 8 min) |
 | **2.3** | Graph retrieval on the fast loop → `phase2_retrieval_v2/` (scored **0.12**, ref 58038995; no lift vs 0.13) |
-| **2.4** | Analyzer once + coder on the fast loop → `phase2_multagent_v1/` (hold; owner Rajesh; Kaggle upload Sneha) |
+| **2.4** | Multi LB zip → `phase2_multagent_v1/` (submitted Nov 6, Sneha; single coder / fast_v4 checklists; score pending) |
 | **2.5** | LoRA scaffold (train later if needed) |
 | **3–5** | Merge best · report · present |
 
@@ -113,7 +113,7 @@ Rules (required): https://www.kaggle.com/competitions/gemma-4-developer-agent/ru
 | 5 | Phase 2 | `kaggle_submissions/phase2_fast_v3/` | Done — **0.13** (ref 57859685). Do not re-upload. |
 | 6 | Phase 2 | `kaggle_submissions/phase2_fast_v4/` | Done — **0.13** (tied v3) |
 | 7 | Phase 2 | `kaggle_submissions/phase2_retrieval_v2/` | Done — **0.12** (ref 58038995). Do not resubmit. |
-| 8 | Phase 2 | `kaggle_submissions/phase2_multagent_v1/` | Hold (owner Rajesh; Kaggle upload Sneha) |
+| 8 | Phase 2 | `kaggle_submissions/phase2_multagent_v1/` | Submitted Nov 6 (Sneha) — score pending |
 
 ```bash
 cd kaggle_submissions/phase1_baseline
@@ -145,6 +145,7 @@ Full walkthrough: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submis
 | 5 | `phase2_fast_v3/` | Sneha | Sneha | Oct 31 | **0.13** | new LB best (ref 57859685; scored Nov 2) | `evidence/kaggle_submissions_all_nov4.webp` | ☑ | ☑ |
 | 6 | `phase2_fast_v4/` | Sneha | Sneha | Nov 2 | **0.13** | tied v3 (scored Nov 3) | `evidence/kaggle_submissions_all_nov4.webp` | ☑ | ☑ |
 | 7 | `phase2_retrieval_v2/` | Sneha | Sneha | Nov 5–6 | **0.12** | ref 58038995; no lift vs fast 0.13; 58015858 errored | — | ☑ | ☑ |
+| 8 | `phase2_multagent_v1/` | Rajesh (arch) / Sneha (LB zip) | Sneha | Nov 6 | **pending** | LB-safe zip (no analyzer; fast_v4 alias/may_v1; agent.yaml at root). Dry-run ≠ LB. | — | ☑ | ☑ |
 
 ---
 
