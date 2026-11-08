@@ -6,6 +6,18 @@ Teams land LoRA on the leaderboard by building `submission.zip` **inside Kaggle*
 
 Limit: zip **≤ ~3 GiB**. Ours is ~374 MB. Rank 16 is allowed (host: adapters ≤ rank 64 have scored).
 
+## PRE-SUBMIT GATE (mandatory — burned a day once)
+
+| Check | Safe | Unsafe (do not submit) |
+|---|---|---|
+| `max_time_minutes` | **≤ 5.5** (prefer **5.0** with LoRA) | **7–8** → Notebook Timeout (ref 58114338) |
+| `max_tool_calls` | **≤ 30** | 40+ with long sessions |
+| Zip layout | `agent.yaml` at root + `adapter: main_lora` | Missing adapter / wrong model |
+| Zip size | ≤ ~3 GiB | — |
+| vs LB best | Only if dry-run (no gold) justifies beating **0.13** | Same 7m/40 pack again |
+
+**Measured:** LoRA CLI pack Nov 7–8 → **Notebook Timeout**. Packaging was fine; budget was not.
+
 ---
 
 ## One-time: upload agent as a Dataset

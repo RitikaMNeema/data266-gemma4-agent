@@ -38,6 +38,7 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 | `phase2_fast_v4/` | **0.13** | Sneha | Sneha | Nov 2 | tied v3 |
 | `phase2_retrieval_v2/` | **0.12** | Sneha | Sneha | Nov 5–6 | ref **58038995**; do not resubmit |
 | `phase2_multagent_v1/` | **0.08** | Rajesh | Sneha | Nov 6 | below fast 0.13; do not resubmit; evidence `multagent_v1_score_0.08.png` |
+| `phase2_lora_v1/` | **TIMEOUT** | Sneha | Sneha | Nov 7–8 | ref **58114338**; zip OK (374 MB); **Notebook Timeout** — was 7m/40; fixed to 5m/30 in repo; do not resubmit old zip |
 | `phase2_ritika_names_first_v1/` | pending | Ritika | Ritika | Nov 4 | ref 57992173; dry-run 4/5; Ritika arch 1 |
 
 ---
@@ -57,6 +58,7 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 
 ## Current focus
 
-1. Do **not** resubmit multagent / retrieval / prompting / fast_v2  
+1. Do **not** resubmit multagent / retrieval / prompting / fast_v2 / LoRA **7m** zip  
 2. Keep LB best **0.13** (fast_v3/v4) as reference  
-3. Next submit only if a new lever can beat **0.13**
+3. Next submit only if a new lever can beat **0.13**  
+4. Any LoRA retry: **`max_time_minutes ≤ 5.0`**, ≤30 calls — pre-check before zip
