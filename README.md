@@ -35,7 +35,7 @@ data266-gemma4-agent/
 ├── GROUP_STATUS.md              ← live scores (update after every Kaggle score)
 ├── PROJECT_PLAN.md
 ├── agent/baseline/
-├── experiments/                 ← budgets/ + lora/ only (not submit folders)
+├── experiments/                 ← budgets/ only (not submit folders)
 ├── notebooks/group4_gemma4_agent.ipynb
 ├── notebooks/group4_kaggle_5task_dryrun.ipynb
 ├── kaggle_submissions/          ← zip these folders for Kaggle
@@ -57,7 +57,6 @@ Folder map: [`kaggle_submissions/README.md`](kaggle_submissions/README.md)
 | Analyzer | Read-only — no `edit_file` / `write_file` / `submit_patch` |
 | Coder | Owns edits + `submit_patch` |
 | Budget | ~5–6 min/task · ~24–30 tool calls |
-| LoRA | Optional / deferred — `experiments/lora/` scaffold only |
 | Logging | Every meaningful run → `logs/experiments/experiment_log.csv` (`owner` column) |
 
 Local split: **97 train / 32 val**, seed 42 → [`data/splits/local_split.json`](data/splits/local_split.json)
