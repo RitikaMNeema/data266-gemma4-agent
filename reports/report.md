@@ -14,7 +14,7 @@ A Controlled Study of Prompting, Navigation, and Multi-Agent Strategies
 
 ## Abstract
 
-We enter the Gemma 4 Developer Agent competition on Kaggle, where an autonomous agent must navigate a frozen Python repository, reason about a GitHub-style issue, and produce a patch that passes hidden validation tests. Using the required Gemma 4 quantized instruction model and Google’s Agent Development Kit (ADK), we build a reproducible agent pipeline and improve it through controlled experiments. Phase 1 establishes a minimal single-agent baseline (simple prompt + core harness tools) and a fixed local validation split (97 train / 32 val). Phase 2 scores: prompting **0.06**; fast_v1 **0.12**; fast_v2 **0.08**; fast_v3 / fast_v4 **0.13** (LB best); retrieval_v2 **0.12** (no lift); multagent_v1 **0.08** (no lift). Dry-run ≠ LB (notebook chase/inject does not ship in the zip). Budget failures and the 0.06 prompting submit are documented. LoRA is deferred. This report covers work through early Phase 2; Phase 3–5 will merge the best components and fill final results.
+We enter the Gemma 4 Developer Agent competition on Kaggle, where an autonomous agent must navigate a frozen Python repository, reason about a GitHub-style issue, and produce a patch that passes hidden validation tests. Using the required Gemma 4 quantized instruction model and Google’s Agent Development Kit (ADK), we build a reproducible agent pipeline and improve it through controlled experiments. Phase 1 establishes a minimal single-agent baseline (simple prompt + core harness tools) and a fixed local validation split (97 train / 32 val). Phase 2 scores: prompting **0.06**; fast_v1 **0.12**; fast_v2 **0.08**; fast_v3 / fast_v4 **0.13** (LB best); retrieval_v2 **0.12** (no lift); multagent_v1 **0.08** (no lift); lora_v1 **0.10** (no lift; prior 7m timeout). Dry-run ≠ LB (notebook chase/inject does not ship in the zip). Budget failures and the 0.06 prompting submit are documented. This report covers work through Phase 2 LoRA; Phase 3–5 will merge the best components and fill final results.
 
 **Index terms:** software engineering agents, large language models, code retrieval, multi-agent systems, Kaggle, Gemma 4
 
@@ -65,7 +65,7 @@ We situate the Gemma 4 Developer Agent against standard software-engineering age
 | ReAct [8] | Plan–act–verify prompting. We tried this in `phase2_prompting_v1` (**0.06**), which underperformed the short fast loop (**0.13**). |
 | RAG / retrieval [12] | Classic RAG retrieves documents. We used competition **code graphs + embeddings** in `phase2_retrieval_v2` (**0.12**), with no lift over fast_v3/v4 (**0.13**). |
 | Multi-agent | `phase2_multagent_v1` — LB-safe single coder (fast_v4 alias/may_v1; analyzer removed). Scored **0.08** (below fast **0.13**). |
-| LoRA [9] | Deferred. Scaffold only in `experiments/lora/` until the agent loop plateaus on the leaderboard. |
+| LoRA [9] | `phase2_lora_v1` traj short PEFT (`main_lora`, r=16). Timeout at 7m/40 (ref 58114338); scored **0.10** at 5m/30 (ref 58147267). No lift vs fast **0.13**. |
 
 Full citations appear in §4 References.
 
@@ -138,7 +138,7 @@ Path: [`data/splits/local_split.json`](../data/splits/local_split.json)
 | Workflow | localize → reproduce → minimal patch → short verify → submit |
 | Retrieval | Competition graph tools + embeddings (not Wikipedia RAG) |
 | Budget | ~5 min/task · ~24–28 tool calls (protect the 12 h window) |
-| LoRA | Optional / last — only after prompt + tools plateau **and** Kaggle scores exist |
+| LoRA | Tried after prompt/tools plateau; LB **0.10** (no lift). Do not resubmit. |
 
 ## 2.3 Model selection (agent / strategy selection)
 
@@ -167,10 +167,10 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 | Fast v4 | `phase2_fast_v4/` | No `write_file`; alias/may_v1 prompt | **0.13** (tied v3) |
 | Retrieval v2 | `phase2_retrieval_v2/` | Graph tools + cookbook A/C/D | **0.12** (ref 58038995); no lift |
 | Multi-agent v1 | `phase2_multagent_v1/` | LB-safe single coder (fast_v4 checklists; no analyzer in zip) | **0.08** (below fast 0.13) |
+| LoRA v1 | `phase2_lora_v1/` | Traj short LoRA r16; 5m/30 after 7m timeout | **0.10** (ref 58147267); no lift |
 | Budget 8m | `experiments/budgets/eval_8m_32.yaml` | Too long per task | Not submitted; failed approach |
-| LoRA | `experiments/lora/` | Scaffold only | Deferred |
 
-**Justification summary.** We change **one knob per submit**. The short fast loop with a 6-minute session is the current best. Heavy ReAct-style prompting and a 15-call cap hurt. Graph retrieval and multagent (**0.08**) did not beat the fast loop on the public LB.
+**Justification summary.** We change **one knob per submit**. The short fast loop with a 6-minute session is the current best. Heavy ReAct-style prompting and a 15-call cap hurt. Graph retrieval, multagent (**0.08**), and LoRA (**0.10**) did not beat the fast loop on the public LB.
 
 ### Strategy details
 
@@ -183,9 +183,9 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 
 **Multi-agent v1.** Architecture owner: Rajesh Paruchuri. LB zip (Nov 6, Sneha upload): single coder, no analyzer, fast_v4 alias/may_v1 checklists. Scored **0.08**.
 
-**LoRA.** Deferred until the tool loop plateaus with Kaggle numbers.
+**LoRA v1.** Traj short PEFT on competition QAT 31B (`main_lora`, r=16). First LB zip timed out at 7m/40; retry at 5m/30 scored **0.10**. Dry-run GATE_PASS needed notebook gold inject (does not ship). Do not resubmit.
 
-**Failed approach (required).** 8-minute per-task budget (`eval_8m_32.yaml`) risks exhausting the ~12 h window. Prefer ~5 min / ~24–28 calls. Full write-up: [`logs/experiments/failed_approach.md`](../logs/experiments/failed_approach.md).
+**Failed approach (required).** 8-minute per-task budget (`eval_8m_32.yaml`) risks exhausting the ~12 h window; LoRA **7m** confirmed **Notebook Timeout**. Prefer ~5 min / ≤30 calls (LoRA ≤**5.0**). Full write-up: [`logs/experiments/failed_approach.md`](../logs/experiments/failed_approach.md).
 
 ---
 
@@ -214,6 +214,8 @@ Leaderboard best so far: **0.13** (fast_v3 = fast_v4). Kaggle keeps the best pub
 | Nov 2 | `phase2_fast_v4/` | **0.13** | tied v3 (scored Nov 3) | same |
 | Nov 5–6 | `phase2_retrieval_v2/` | **0.12** | ref 58038995 | no lift vs 0.13 |
 | Nov 6 | `phase2_multagent_v1/` | **0.08** | below fast 0.13 | do not resubmit |
+| Nov 8 | `phase2_lora_v1/` | — (timeout) | ref 58114338 (7m/40) | do not resubmit 7m zip |
+| Nov 8–9 | `phase2_lora_v1/` | **0.10** | ref 58147267 (5m/30) | no lift; do not resubmit |
 
 ### Result visualization (score deltas vs baseline)
 
@@ -235,8 +237,9 @@ Evidence screenshot (submissions through early Nov): [`kaggle_submissions/eviden
 2. **Heavy planning prompts hurt.** ReAct-style plan–act–verify scored **0.06**.
 3. **Over-tight tool caps hurt.** Cutting to 15 tool calls scored **0.08**.
 4. **Retrieval did not lift LB.** Graph tools + cookbooks scored **0.12** vs fast **0.13**.
-5. **Dry-run ≠ leaderboard.** Notebook chase/inject fixes do not ship in the zip.
-6. **Error taxonomy (Phase 3).** Template ready in [`logs/experiments/error_analysis.md`](../logs/experiments/error_analysis.md); populate with failed-task traces during merge.
+5. **LoRA did not lift LB.** Traj short adapter scored **0.10**; 7m budget timed out.
+6. **Dry-run ≠ leaderboard.** Notebook chase/inject fixes do not ship in the zip.
+7. **Error taxonomy (Phase 3).** Template ready in [`logs/experiments/error_analysis.md`](../logs/experiments/error_analysis.md); populate with failed-task traces during merge.
 
 ### Challenges (so far)
 
@@ -247,7 +250,7 @@ Evidence screenshot (submissions through early Nov): [`kaggle_submissions/eviden
 | Localization under limited context | Fast loop first; graph/analyzer only after LB rises |
 | Large data footprint (~20–21 GB full) | Selective ~880 MB; skip `snapshots/` |
 | 1 submit / day | One controlled change per upload |
-| LoRA compute vs course timeline | Scaffold only; train only if needed after scores |
+| LoRA compute vs course timeline | Tried; **0.10** no lift — do not burn more days on same adapter |
 
 ### Lessons learned (preliminary)
 
@@ -265,7 +268,7 @@ Evidence screenshot (submissions through early Nov): [`kaggle_submissions/eviden
 |---|---|---|---|
 | 0 Proposal | Abstract + PDF archived | Done | — |
 | 1 Setup + baseline | Notes, data, split, `phase1_baseline/` | Scored **0.12** | — |
-| 2 Experiments | Prompting 0.06; fast 0.12/0.08; v3=v4=**0.13**; retrieval **0.12**; multi **0.08** | Need lift above 0.13 | new lever |
+| 2 Experiments | Prompting 0.06; fast 0.12/0.08; v3=v4=**0.13**; retrieval **0.12**; multi **0.08**; LoRA **0.10** | Need lift above 0.13 | new lever |
 | 3–5 | Merge + report polish | In progress | Final LB + complete report |
 
 ### Future work
@@ -274,7 +277,7 @@ Evidence screenshot (submissions through early Nov): [`kaggle_submissions/eviden
 |---|---|---|
 | Merge best Phase 2 pieces into one agent | Combine winning prompt + retrieval + multi-agent knobs | Phase 3 |
 | Error analysis on failed tasks | Localization vs bad edit vs test fail | After more traces |
-| Train LoRA adapters (if loop plateaus) | PEFT once tools are stable | Optional |
+| Stronger / longer LoRA (only if new trajectories + local A/B > 0.13) | Prior short LoRA scored **0.10** | Low priority |
 | Stronger verify-before-submit policy | Reduce patches that fail hidden tests | Phase 3–4 |
 
 **After project done — complete here:**
