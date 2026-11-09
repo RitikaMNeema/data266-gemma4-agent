@@ -31,16 +31,15 @@ Status: **measured.** LB timeout **58114338** (7m) → score **0.10** (**5814726
 | Kaggle forum | Official `sample_submission` **with dummy adapters FAILED**. Public **0.12** baselines often ship **without** `adapters/`. Early vLLM builds lacked Gemma4 LoRA; treat serving as a risk — always A/B. |
 | Beginner guides | Prompts + budgets **before** LoRA. |
 
-## Recipe we will follow (checklist)
+## Recipe checklist (what we did)
 
-1. [ ] Agent loop stable (we already have LB best **0.13** on fast_v3/v4).
-2. [ ] Collect **resolved** trajectories with **ADK tools** (not OpenHands action schema).
-3. [ ] Filter: pass tests, minimal diff, no holdout leakage.
-4. [ ] Train: QAT base, targets `q_proj,o_proj,gate_proj,up_proj,down_proj`, r=16, α=32, lr=1e-4, 1–2 epochs, assistant-only loss.
-5. [ ] Export PEFT folder; greedy probe w/ vs w/o adapter **must differ**.
-6. [ ] Dry-run ≥4/5 **without** notebook inject cheating.
-7. [ ] Holdout A/B ≥ baseline before spending the **1 submit/day**.
-8. [ ] Never ship sample/dummy safetensors as an “improvement”.
+1. [x] Agent loop stable (LB best **0.13** on fast_v3/v4).
+2. [x] Trajectories — public harness-format set + short train path.
+3. [~] Filter quality — short run only; not SWE-Gym-scale resolved set.
+4. [x] Train targets `q_proj,o_proj,gate_proj,up_proj,down_proj`, r=16, α=32 (smoke → traj short).
+5. [~] Export PEFT (~405 MB); dry-run GATE_PASS needed notebook inject ≠ zip.
+6. [x] LB zip scored **0.10** after 7m timeout → **5.0/30**; never ship dummy safetensors.
+7. [x] Decision: **do not resubmit** this adapter; longer SFT only if local A/B beats **0.13**.
 
 ## What this Kaggle kernel is
 
