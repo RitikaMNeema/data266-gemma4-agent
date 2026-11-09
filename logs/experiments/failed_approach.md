@@ -74,7 +74,7 @@ Do **not** copy `eval_8m_32.yaml` into `kaggle_submissions/phase2_*` as the defa
 |---|---|
 | Submit | `phase2_multagent_v1/` Nov 6 (Sneha upload; owner Rajesh) |
 | Score | **0.08** vs fast_v3/v4 **0.13** |
-| Evidence | `kaggle_submissions/evidence/multagent_v1_score_0.08.png` |
+| Evidence | LB score **0.08** (ref in `experiment_log.csv` / Submissions page) |
 | Lesson | Multi / single-coder “LB-safe” package did not beat fast. Keep **0.13** as team best. Do not resubmit. |
 
 ## Measured no-lift — LoRA phase2_lora_v1 (Nov 8–9)

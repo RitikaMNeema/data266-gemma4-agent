@@ -37,7 +37,7 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 | `phase2_fast_v3/` | **0.13** | Sneha | Sneha | Oct 31 | ref 57859685 |
 | `phase2_fast_v4/` | **0.13** | Sneha | Sneha | Nov 2 | tied v3 |
 | `phase2_retrieval_v2/` | **0.12** | Sneha | Sneha | Nov 5–6 | ref **58038995**; do not resubmit |
-| `phase2_multagent_v1/` | **0.08** | Rajesh | Sneha | Nov 6 | below fast 0.13; do not resubmit; evidence `multagent_v1_score_0.08.png` |
+| `phase2_multagent_v1/` | **0.08** | Rajesh | Sneha | Nov 6 | below fast 0.13; do not resubmit |
 | `phase2_lora_v1/` | **0.10** | Sneha | Sneha | Nov 8–9 | ref **58147267** (5m/30); below fast 0.13; prior 7m zip timeout **58114338**; do not resubmit |
 | `phase2_ritika_names_first_v1/` | pending | Ritika | Ritika | Nov 4 | ref 57992173; dry-run 4/5; Ritika arch 1 |
 

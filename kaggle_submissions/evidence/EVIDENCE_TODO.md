@@ -36,7 +36,7 @@ All scored LB submits (proof for table above):
 | `phase2_fast_v4` | Sneha | Sneha | Nov 2 | **0.13** | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 35 |
 | `phase2_retrieval_v2` | Sneha | Sneha | Nov 5–6 | **0.12** (ref 58038995) | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/45 | 45 |
 | `phase2_multagent_v1` | Rajesh | Sneha | Nov 6 | **0.08** | https://www.kaggle.com/code/snehasjsu/gemma-notebook | 62 |
-| `phase2_lora_v1` | Sneha | Sneha | Nov 8–9 | **0.10** (ref 58147267) | CLI zip submit | — |
+| `phase2_lora_v1` | Sneha | Sneha | Nov 8–9 | **0.10** (ref 58147267) | https://www.kaggle.com/code/snehasjsu/group4-lora-ab/versions/23 | 23 |
 | *(new agent)* | | | | | *(member notebook URL)* | |
 
 **Version:** notebook Save `N` used **before we packaged that agent's zip**. Same notebook URL for fast dry-runs. Full link = notebook URL + `/versions/N`. Leave blank if no zip yet (e.g. a folder not yet zipped).
