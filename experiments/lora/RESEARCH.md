@@ -1,6 +1,6 @@
 # LoRA research notes (Group 4) — do not treat as “will score high”
 
-Status: research + Kaggle train kernel scaffold. **No LB zip yet. No GROUP_STATUS / CSV update.**
+Status: **measured.** LB timeout **58114338** (7m) → score **0.10** (**58147267**, 5m/30). No lift vs fast **0.13**. Do not resubmit. Docs/CSV updated.
 
 ## Verdict
 
@@ -92,8 +92,7 @@ Kernel `snehasjsu/group4-lora-train` v9 **COMPLETE**.
 | Vision `Gemma4ClippableLinear` | unwrap + language_model regex targets |
 | peft vs torchao 0.10 | force `is_torchao_available=False` |
 
-### Still open before any LB zip
-1. ~~Build trajectories~~ → use public `adesolanke/gemma4-swe-agent-trajectories` (harness tool format). Wired in kernel **v10**.
-2. Wait for v10 (`MODE=short`, ~60 steps on curated trajs) — expect longer than 7 min.
-3. Greedy probe + dry-run A/B ≥ 0.13 before LB zip.
-4. Optional later: `LORA_MODE=traj_sft` for a longer session if short A/B is promising.
+### Measured after LB (Nov 8–9)
+1. ~~Build trajectories / short train / dry-run A/B~~ → done (GATE_PASS only with notebook inject ≠ zip).
+2. ~~LB zip~~ → timeout at 7m, then **0.10** at 5m/30 — **no lift** vs fast **0.13**.
+3. Do **not** resubmit this adapter. Longer traj SFT only if local A/B clearly beats **0.13**.

@@ -15,6 +15,7 @@ This competition scores an **agent zip**, not a CSV.
 | **Phase 2** | `kaggle_submissions/phase2_fast_v4/` | Done — **0.13**. Do not resubmit. |
 | **Phase 2** | `kaggle_submissions/phase2_retrieval_v2/` | Done — **0.12** (ref 58038995). Do not resubmit. |
 | **Phase 2** | `kaggle_submissions/phase2_multagent_v1/` | Done — **0.08**. Do not resubmit. |
+| **Phase 2** | `kaggle_submissions/phase2_lora_v1/` | Done — **0.10** (ref 58147267). Do not resubmit. Large zip → [`HOW_TO_SUBMIT_LORA.md`](HOW_TO_SUBMIT_LORA.md). |
 
 Each folder already has `agent.yaml` at its root (required by Kaggle).
 
