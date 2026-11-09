@@ -2,7 +2,7 @@
 
 **Repo:** https://github.com/RitikaMNeema/data266-gemma4-agent  
 **Competition:** [Gemma 4 Developer Agent](https://www.kaggle.com/competitions/gemma-4-developer-agent)  
-**Deadlines:** course baseline Nov 1 · Kaggle final Dec 2, 2026 · **Last updated:** 2026-11-07 (PST)  
+**Deadlines:** course baseline Nov 1 · Kaggle final Dec 2, 2026 · **Last updated:** 2026-11-09 (PST)  
 
 Live status only. Plan → [`PROJECT_PLAN.md`](PROJECT_PLAN.md) · Architectures (2–3 each) → [`logs/experiments/member_architectures.md`](logs/experiments/member_architectures.md) · Experiments → [`logs/experiments/experiment_log.csv`](logs/experiments/experiment_log.csv) · Evidence → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kaggle_submissions/evidence/EVIDENCE_TODO.md)
 
@@ -16,7 +16,7 @@ Live status only. Plan → [`PROJECT_PLAN.md`](PROJECT_PLAN.md) · Architectures
 |---|---|---|---|---|
 | G.1 | Competition understanding + setup | 5 | 🟡 | Re-check live Kaggle Overview/Rules |
 | G.2 | Data/env + baseline | 5 | 🟢 0.12 | Evidence screenshot ✅ |
-| G.3 | Experiments | 5 | 🟡 LB **0.13** | multagent **0.08** (no lift); need new lever above 0.13 |
+| G.3 | Experiments | 5 | 🟡 LB **0.13** | LoRA **0.10** (no lift); multagent **0.08**; need new lever above 0.13 |
 | G.4 | Kaggle tracking | 5 | 🟡 | Evidence for retrieval 0.12 if still missing |
 | G.5 | Report + presentation | 5 | ⚪ | `reports/report.md` + slides |
 | G.6 | Ranking vs baseline | 10 | ⚪ | Final best vs 0.12 |
@@ -38,6 +38,7 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 | `phase2_fast_v4/` | **0.13** | Sneha | Sneha | Nov 2 | tied v3 |
 | `phase2_retrieval_v2/` | **0.12** | Sneha | Sneha | Nov 5–6 | ref **58038995**; do not resubmit |
 | `phase2_multagent_v1/` | **0.08** | Rajesh | Sneha | Nov 6 | below fast 0.13; do not resubmit; evidence `multagent_v1_score_0.08.png` |
+| `phase2_lora_v1/` | **0.10** | Sneha | Sneha | Nov 8–9 | ref **58147267** (5m/30); below fast 0.13; prior 7m zip timeout **58114338**; do not resubmit |
 | `phase2_ritika_names_first_v1/` | pending | Ritika | Ritika | Nov 4 | ref 57992173; dry-run 4/5; Ritika arch 1 |
 
 ---
@@ -57,6 +58,6 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 
 ## Current focus
 
-1. Do **not** resubmit multagent / retrieval / prompting / fast_v2  
+1. Do **not** resubmit multagent / retrieval / prompting / fast_v2 / LoRA  
 2. Keep LB best **0.13** (fast_v3/v4) as reference  
 3. Next submit only if a new lever can beat **0.13**

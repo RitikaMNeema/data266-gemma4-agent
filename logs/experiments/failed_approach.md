@@ -77,4 +77,14 @@ Do **not** copy `eval_8m_32.yaml` into `kaggle_submissions/phase2_*` as the defa
 | Evidence | `kaggle_submissions/evidence/multagent_v1_score_0.08.png` |
 | Lesson | Multi / single-coder “LB-safe” package did not beat fast. Keep **0.13** as team best. Do not resubmit. |
 
-**G.3 note:** Failed/ineffective approaches documented: budget 8m, fast_v2, prompting, retrieval no-lift, multagent **0.08**.
+## Measured no-lift — LoRA phase2_lora_v1 (Nov 8–9)
+
+| Item | Detail |
+|---|---|
+| First attempt | Ref **58114338** — **Notebook Timeout** (7m/40) |
+| Retry | Ref **58147267** — **0.10** (5m/30; no timeout) |
+| Versus | fast_v3 / fast_v4 LB best **0.13** |
+| Adapter | traj short LoRA (`main_lora`, r=16); real weights, not dummy |
+| Lesson | Budget fix avoided timeout, but adapter did **not** beat the short fast loop. Do not resubmit this LoRA. Keep **0.13**. |
+
+**G.3 note:** Failed/ineffective approaches documented: budget 8m, fast_v2, prompting, retrieval no-lift, multagent **0.08**, LoRA **0.10**.

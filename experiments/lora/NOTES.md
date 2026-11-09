@@ -34,3 +34,8 @@ Reference in YAML: `adapter: main_lora` on coder / `adapter: tool_lora` on analy
 
 ## Local stub
 `train_lora_stub.py` — documents steps; does not download models or train.
+
+## Research + Kaggle train kernel
+See [`RESEARCH.md`](RESEARCH.md) (papers + forum + recipe checklist).
+Notebook: `notebooks/group4_lora_train.ipynb` → Kaggle `snehasjsu/group4-lora-train`.
+Internet must be **OFF** on competition kernels. Do not LB-submit smoke adapters.
