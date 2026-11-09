@@ -77,15 +77,4 @@ Do **not** copy `eval_8m_32.yaml` into `kaggle_submissions/phase2_*` as the defa
 | Evidence | `kaggle_submissions/evidence/multagent_v1_score_0.08.png` |
 | Lesson | Multi / single-coder “LB-safe” package did not beat fast. Keep **0.13** as team best. Do not resubmit. |
 
-## Measured failure — LoRA zip timeout (Nov 7–8)
-
-| Item | Detail |
-|---|---|
-| Submit | `phase2_lora_v1` CLI pack (ref **58114338**) |
-| Upload | **OK** — 374 MB LoRA zip accepted |
-| Result | **Notebook Timeout** (no score) — exceeded ~12 h wall-clock |
-| Root cause | `eval_config.yaml` was **7.0 min / 40 calls / 48 turns**. ~120 tasks × 7 min ≈ 14 h **before** LoRA slowdown. Same class of failure as the 8-minute budget. |
-| Fix in repo | `eval_config.yaml` now **5.0 min / 30 calls / 40 turns**. Do **not** resubmit 7m/40. |
-| Lesson | **Pre-submit gate:** `max_time_minutes ≤ 5.5` (prefer 5.0 with LoRA). Zip size ≠ score risk; **per-task budget** is. |
-
-**G.3 note:** Failed/ineffective approaches documented: budget 8m, fast_v2, prompting, retrieval no-lift, multagent **0.08**, LoRA **timeout** (7m/40).
+**G.3 note:** Failed/ineffective approaches documented: budget 8m, fast_v2, prompting, retrieval no-lift, multagent **0.08**.
