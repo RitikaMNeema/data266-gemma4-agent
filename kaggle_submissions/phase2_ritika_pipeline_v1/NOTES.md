@@ -1,6 +1,6 @@
 # Phase 2 — pipeline_v1 (Ritika, architecture 2)
 
-**Status:** dry run **5/5** (2026-11-04, `logs/experiments/dryrun_pipeline_ensemble_v1.md`). Not yet submitted.
+**Status:** dry run **5/5** (2026-11-04, `logs/experiments/dryrun_pipeline_ensemble_v1.md`). Submitted 2026-11-10 (ref 58212197), score pending.
 
 ## Structure: fixed 3-stage `SequentialAgent`
 ```
