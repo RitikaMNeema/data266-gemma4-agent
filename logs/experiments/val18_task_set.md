@@ -58,7 +58,7 @@ Same 17 gold-valid tasks. Kernel v1 and v2 failed before any task ran (Kaggle mo
 | Mean seconds | 214 | 239 | 311 |
 
 - Gained vs v1: `fastapi_11194` (v1 wrong edit), `fastapi_14372` (v1 turn cap). Lost: `fastapi_14430` (empty patch at the timeout).
-- **Slower thinking turns runs out of time.** 6 of the 9 failures are empty patches at 360 s. In 4 of them (`14371`, `14455`, `14978`, `3468`, `3675`) v1 had already edited the right file. More thinking did not buy better fixes within the budget.
+- **Slower thinking turns runs out of time.** 7 of the 9 failures are empty patches at 360 s. In 5 of them (`14371`, `14455`, `14978`, `3468`, `3675`) v1 had already edited the right file. More thinking did not buy better fixes within the budget.
 - Where it finished, quality looked similar; scratch file again on `fastapi_9425` (`reproduce_issue.py`, removed by the scorer's clean step but not by the agent).
 - 7 / 8 / 8 is within run-to-run noise on 17 tasks. Passed by at least one config: 9 of 17.
 
