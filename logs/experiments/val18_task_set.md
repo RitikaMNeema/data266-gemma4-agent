@@ -18,8 +18,8 @@ Protocol: every task gets a gold-patch control; tasks whose gold patch fails in 
 | Agent | Kaggle | Score | Empty | Timeouts | Notes |
 |---|---|---|---|---|---|
 | pipeline_v1 (LB 0.13) | group4-val18-pipeline-v1 | **7/17 = 41%** | 2 | 1 timeout, 1 turn cap | reference; mean 18.7 calls, 214 s |
-| pipeline_budget45 | group4-val18-pipeline-budget45 | pending | | | 4.5 min / 26 calls |
-| pipeline_think2048 | group4-val18-pipeline-think2048 | queued | | | thinking 2048 |
+| pipeline_budget45 | group4-val18-pipeline-budget45 | **8/17 = 47%** | 1 | 4 timeouts, 1 turn cap | 4.5 min / 26 calls; mean 16.6 calls |
+| pipeline_think2048 | group4-val18-pipeline-think2048 | rerun (v1 of the kernel failed: wheelhouse dataset not attached by Kaggle) | | | thinking 2048 |
 
 ## pipeline_v1 on val18 — where it loses (2026-11-11)
 
@@ -39,3 +39,9 @@ Findings:
 4. Scratch file in the patch again on 14455 (`reproduce_issue.py`).
 
 Implications for next experiments: fix quality (reproduce-then-fix, more thinking) and multi-file completeness matter more than file search; raise `max_turns` for the pipeline.
+
+## budget45 vs pipeline_v1 (2026-11-11)
+
+Same 17 gold-valid tasks. Pass/fail identical on 16 of 17; budget45 gained `fastapi_14372` (v1 hit the 40-turn cap there, budget45 passed in 93 s). One task in 17 is within run-to-run noise, so the honest reading is **no loss from the shorter budget**, not a gain.
+
+Per-task wall time did not drop locally (mean 239 s vs 214 s; it includes setup and verification), so the local run cannot confirm the coverage effect. That can only be tested on the leaderboard → submitted next (Nov 12 slot).

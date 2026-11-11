@@ -1,6 +1,6 @@
 # Phase 2 — pipeline_budget45 (Ritika, arch 2 knob test)
 
-**Status:** dry run on the 18-task val set pending. Not submitted.
+**Status:** val18 dry run **8/17** (pipeline_v1: 7/17). Queued for the Nov 12 LB slot.
 
 Parent: `phase2_ritika_pipeline_v1` (dry run 5/5, **LB 0.13**, ref 58212197).
 
