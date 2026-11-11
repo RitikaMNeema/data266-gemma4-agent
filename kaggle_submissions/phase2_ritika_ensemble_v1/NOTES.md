@@ -1,6 +1,6 @@
 # Phase 2 — ensemble_v1 (Ritika, architecture 3)
 
-**Status:** dry run 4/5 — 1 crash in the parallel stage (`logs/experiments/dryrun_pipeline_ensemble_v1.md`). Fix before submitting.
+**Status:** dry run 4/5 — 1 crash in the parallel stage (`logs/experiments/dryrun_pipeline_ensemble_v1.md`). Submitted 2026-11-11 as is (ref 58246143) so arch 3 has an LB score; v2 dry run was worse (2/5).
 
 ## Structure: parallel localization ensemble, then one fixer
 ```
