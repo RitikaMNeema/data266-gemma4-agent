@@ -1,6 +1,6 @@
 # Phase 2 — pipeline_think2048 (Ritika, arch 2 knob test)
 
-**Status:** dry run on the 18-task val set pending. Not submitted.
+**Status:** val18 **8/17** (same as budget45, v1 7/17) but 7 empty patches and 9 timeouts (`logs/experiments/val18_task_set.md`). **Not submitted**: the extra thinking runs out the 6-min budget.
 
 Parent: `phase2_ritika_pipeline_v1` (dry run 5/5, **LB 0.13**, ref 58212197).
 

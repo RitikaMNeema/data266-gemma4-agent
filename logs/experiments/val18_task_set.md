@@ -19,7 +19,7 @@ Protocol: every task gets a gold-patch control; tasks whose gold patch fails in 
 |---|---|---|---|---|---|
 | pipeline_v1 (LB 0.13) | group4-val18-pipeline-v1 | **7/17 = 41%** | 2 | 1 timeout, 1 turn cap | reference; mean 18.7 calls, 214 s |
 | pipeline_budget45 | group4-val18-pipeline-budget45 | **8/17 = 47%** | 1 | 4 timeouts, 1 turn cap | 4.5 min / 26 calls; mean 16.6 calls |
-| pipeline_think2048 | group4-val18-pipeline-think2048 | rerun (v1 of the kernel failed: wheelhouse dataset not attached by Kaggle) | | | thinking 2048 |
+| pipeline_think2048 | group4-val18-pipeline-think2048 (kernel v3) | **8/17 = 47%** | 7 | 9 timeouts | thinking 2048; mean 19.1 calls, 311 s |
 
 ## pipeline_v1 on val18 — where it loses (2026-11-11)
 
@@ -45,3 +45,21 @@ Implications for next experiments: fix quality (reproduce-then-fix, more thinkin
 Same 17 gold-valid tasks. Pass/fail identical on 16 of 17; budget45 gained `fastapi_14372` (v1 hit the 40-turn cap there, budget45 passed in 93 s). One task in 17 is within run-to-run noise, so the honest reading is **no loss from the shorter budget**, not a gain.
 
 Per-task wall time did not drop locally (mean 239 s vs 214 s; it includes setup and verification), so the local run cannot confirm the coverage effect. That can only be tested on the leaderboard → submitted next (Nov 12 slot).
+
+## think2048 vs pipeline_v1 / budget45 (2026-11-11)
+
+Same 17 gold-valid tasks. Kernel v1 and v2 failed before any task ran (Kaggle mounted the inputs at `/kaggle/input/<slug>`; the notebook now checks both layouts).
+
+| | pipeline_v1 | budget45 | think2048 |
+|---|---|---|---|
+| Pass | 7 | 8 | 8 |
+| Empty patch | 2 | 1 | **7** |
+| Hit 6-min timeout | 1 | 4 | **9** |
+| Mean seconds | 214 | 239 | 311 |
+
+- Gained vs v1: `fastapi_11194` (v1 wrong edit), `fastapi_14372` (v1 turn cap). Lost: `fastapi_14430` (empty patch at the timeout).
+- **Slower thinking turns runs out of time.** 6 of the 9 failures are empty patches at 360 s. In 4 of them (`14371`, `14455`, `14978`, `3468`, `3675`) v1 had already edited the right file. More thinking did not buy better fixes within the budget.
+- Where it finished, quality looked similar; scratch file again on `fastapi_9425` (`reproduce_issue.py`, removed by the scorer's clean step but not by the agent).
+- 7 / 8 / 8 is within run-to-run noise on 17 tasks. Passed by at least one config: 9 of 17.
+
+Decision: **do not submit think2048.** On the leaderboard the empty patches would be certain failures, and its timeout rate is the highest of the three. Nov 13 slot goes to the next structural change (reproduce-first pipeline_v2), not another knob.
