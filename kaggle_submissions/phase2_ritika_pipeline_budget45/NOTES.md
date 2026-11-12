@@ -1,6 +1,6 @@
 # Phase 2 — pipeline_budget45 (Ritika, arch 2 knob test)
 
-**Status:** val18 dry run **8/17** (pipeline_v1: 7/17). Submitted 2026-11-12 04:43 UTC (ref 58261221), score pending. (Kaggle rejected it at 00:02 UTC with a 400 while ensemble_v1 was still pending; it went through once that one finished scoring.)
+**Status:** val18 dry run **8/17** (pipeline_v1: 7/17). Submitted 2026-11-12 04:43 UTC (ref 58261221), **LB 0.13** (same as pipeline_v1). (Kaggle rejected it at 00:02 UTC with a 400 while ensemble_v1 was still pending; it went through once that one finished scoring.)
 
 Parent: `phase2_ritika_pipeline_v1` (dry run 5/5, **LB 0.13**, ref 58212197).
 
