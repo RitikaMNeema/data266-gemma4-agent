@@ -21,6 +21,7 @@ Protocol: every task gets a gold-patch control; tasks whose gold patch fails in 
 | pipeline_budget45 (LB 0.13) | group4-val18-pipeline-budget45 | **8/17 = 47%** | 1 | 4 timeouts, 1 turn cap | 4.5 min / 26 calls; mean 16.6 calls |
 | pipeline_v2 (reproduce-first) | group4-val18-pipeline-v2 | **8/17 = 47%** | 1 | 2 timeouts | repro in /tmp before/after edit; max_turns 60; mean 19.3 calls, 241 s |
 | pipeline_v2_big | group4-val18-pipeline-v2-big | **7/17 = 41%** | 2 | 7 timeouts (8-min cap) | v2 prompts + Budget-Fit budget (8 min, 4096 thinking); mean 20.7 calls, **371 s** |
+| names_first_big | group4-val18-names-first-big | **6/17 = 35%** | 2 | 2 timeouts (8-min cap) | names_first_v1 prompt + Budget-Fit budget; mean 18.6 calls, 278 s |
 | pipeline_think2048 | group4-val18-pipeline-think2048 (kernel v3) | **8/17 = 47%** | 7 | 9 timeouts | thinking 2048; mean 19.1 calls, 311 s |
 
 ## pipeline_v1 on val18 — where it loses (2026-11-11)
@@ -90,3 +91,9 @@ v2 prompts with the public Budget-Fit budget (8 min, 28 calls, 80 turns, 240 s c
 - Too slow for ~120 tasks in 12 h on this hardware, and not better. **Not submitted.** A 3-stage pipeline pays the thinking cost three times; the public agents using this budget are single agents. Next: the same budget on the single agent (`names_first_big`).
 
 Public-LB context (from public analyses of the competition): the public LB is **58 tasks** (one task ≈ 0.017), and identical files vary by up to 6 tasks between runs. Budget-Fit averages ~10/58 (0.17) over ten runs. Our 0.08–0.13 scores are single draws.
+
+## names_first_big: larger budget on the single agent (2026-11-12)
+
+names_first_v1 prompt with the Budget-Fit budget. **6/17**, 2 empty, mean 278 s. Lost `fastapi_9425`, `fastapi_11194`, `fastapi_14430` vs v2; gained nothing.
+
+**Conclusion on budget:** the larger public budget did not help either of our architectures on val18 (pipeline 7/17, single agent 6/17, vs 8/17 for pipeline_v2 at 6 min / 512 thinking). The public configs' higher LB average comes with their own prompt (edit by call 12, no graph tools), not from the budget alone. Nov 13 slot: **pipeline_v2** as is.

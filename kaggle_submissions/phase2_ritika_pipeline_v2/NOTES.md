@@ -1,6 +1,6 @@
 # Phase 2 — pipeline_v2 (Ritika, architecture 2, version 2)
 
-**Status:** val18 **8/17**, 1 empty, 2 timeouts (`logs/experiments/val18_task_set.md`). Not submitted.
+**Status:** val18 **8/17**, 1 empty, 2 timeouts (`logs/experiments/val18_task_set.md`). Scheduled for the Nov 13 LB slot (best val18 profile; the larger-budget variants scored 7/17 and 6/17).
 
 Parent: `phase2_ritika_pipeline_v1` (**LB 0.13**, val18 7/17). Same structure (SequentialAgent: locator → fixer → reviewer), same tools, sampling and time/call budget (6 min / 30 calls).
 
