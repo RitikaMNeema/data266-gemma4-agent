@@ -1,6 +1,6 @@
 # Phase 2 — names_first_big (Ritika, architecture 1 + larger budget)
 
-**Status:** val18 dry run pending. Not submitted.
+**Status:** val18 **6/17**, mean 278 s. **Not submitted** (worse than pipeline_v2).
 
 Parent: `phase2_ritika_names_first_v1` (LB 0.12). Prompt and tools byte-identical; only `eval_config.yaml` and `configs/sampling.yaml` change, to the public Budget-Fit budget (8 min, 28 calls, 80 turns, 240 s commands, 8192 output, 4096 thinking; verracodeguacas, Apache 2.0, ~0.17 averaged over ten public runs).
 
