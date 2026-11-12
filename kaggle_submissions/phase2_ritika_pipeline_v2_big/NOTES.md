@@ -1,6 +1,6 @@
 # Phase 2 — pipeline_v2_big (Ritika, architecture 2, v2 + larger budget)
 
-**Status:** val18 dry run pending. Not submitted.
+**Status:** val18 **7/17**, mean 371 s, 7 timeouts. **Not submitted** (slower and not better than v2).
 
 Parent: `phase2_ritika_pipeline_v2` (val18 8/17). Prompts, tools and stage structure are byte-identical; only `eval_config.yaml` and `configs/sampling.yaml` change.
 

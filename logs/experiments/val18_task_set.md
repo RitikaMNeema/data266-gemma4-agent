@@ -20,6 +20,7 @@ Protocol: every task gets a gold-patch control; tasks whose gold patch fails in 
 | pipeline_v1 (LB 0.13) | group4-val18-pipeline-v1 | **7/17 = 41%** | 2 | 1 timeout, 1 turn cap | reference; mean 18.7 calls, 214 s |
 | pipeline_budget45 (LB 0.13) | group4-val18-pipeline-budget45 | **8/17 = 47%** | 1 | 4 timeouts, 1 turn cap | 4.5 min / 26 calls; mean 16.6 calls |
 | pipeline_v2 (reproduce-first) | group4-val18-pipeline-v2 | **8/17 = 47%** | 1 | 2 timeouts | repro in /tmp before/after edit; max_turns 60; mean 19.3 calls, 241 s |
+| pipeline_v2_big | group4-val18-pipeline-v2-big | **7/17 = 41%** | 2 | 7 timeouts (8-min cap) | v2 prompts + Budget-Fit budget (8 min, 4096 thinking); mean 20.7 calls, **371 s** |
 | pipeline_think2048 | group4-val18-pipeline-think2048 (kernel v3) | **8/17 = 47%** | 7 | 9 timeouts | thinking 2048; mean 19.1 calls, 311 s |
 
 ## pipeline_v1 on val18 — where it loses (2026-11-11)
@@ -79,3 +80,13 @@ Decision: **do not submit think2048.** On the leaderboard the empty patches woul
 - Still failing: the 7 "right file, wrong fix" tasks mostly stay wrong. `rich_4076` became an empty patch (30 calls used).
 - **Scratch files still land in `/workspace`** despite the `/tmp` rule: `fastapi_14430` (patch was only `reproduce_issue.py`, timeout before the reviewer ran) and `rich_3772`. Next fix: a cleanup step that does not depend on the reviewer running.
 - budget45 scored **0.13** on the LB, the same as v1: the shorter budget did not raise coverage of the hidden set. All of 7–8/17 here map to 0.13; the local set cannot separate these variants.
+
+## pipeline_v2_big: larger budget on the pipeline (2026-11-12)
+
+v2 prompts with the public Budget-Fit budget (8 min, 28 calls, 80 turns, 240 s commands, 8192 output, 4096 thinking). **7/17**, 2 empty, 7 runs hit the 8-min cap, mean **371 s** (median 347 s, max 782 s).
+
+- vs v2: lost `fastapi_9425` (wrong edit) and stayed failing elsewhere; no new passes.
+- Scratch files in `/workspace` on 8 tasks (`reproduce_*.py`, `fix_openapi_utils.py`) despite the `/tmp` rule: more thinking made the model ignore it more often.
+- Too slow for ~120 tasks in 12 h on this hardware, and not better. **Not submitted.** A 3-stage pipeline pays the thinking cost three times; the public agents using this budget are single agents. Next: the same budget on the single agent (`names_first_big`).
+
+Public-LB context (from public analyses of the competition): the public LB is **58 tasks** (one task ≈ 0.017), and identical files vary by up to 6 tasks between runs. Budget-Fit averages ~10/58 (0.17) over ten runs. Our 0.08–0.13 scores are single draws.
