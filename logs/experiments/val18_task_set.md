@@ -18,7 +18,8 @@ Protocol: every task gets a gold-patch control; tasks whose gold patch fails in 
 | Agent | Kaggle | Score | Empty | Timeouts | Notes |
 |---|---|---|---|---|---|
 | pipeline_v1 (LB 0.13) | group4-val18-pipeline-v1 | **7/17 = 41%** | 2 | 1 timeout, 1 turn cap | reference; mean 18.7 calls, 214 s |
-| pipeline_budget45 | group4-val18-pipeline-budget45 | **8/17 = 47%** | 1 | 4 timeouts, 1 turn cap | 4.5 min / 26 calls; mean 16.6 calls |
+| pipeline_budget45 (LB 0.13) | group4-val18-pipeline-budget45 | **8/17 = 47%** | 1 | 4 timeouts, 1 turn cap | 4.5 min / 26 calls; mean 16.6 calls |
+| pipeline_v2 (reproduce-first) | group4-val18-pipeline-v2 | **8/17 = 47%** | 1 | 2 timeouts | repro in /tmp before/after edit; max_turns 60; mean 19.3 calls, 241 s |
 | pipeline_think2048 | group4-val18-pipeline-think2048 (kernel v3) | **8/17 = 47%** | 7 | 9 timeouts | thinking 2048; mean 19.1 calls, 311 s |
 
 ## pipeline_v1 on val18 — where it loses (2026-11-11)
@@ -63,3 +64,18 @@ Same 17 gold-valid tasks. Kernel v1 and v2 failed before any task ran (Kaggle mo
 - 7 / 8 / 8 is within run-to-run noise on 17 tasks. Passed by at least one config: 9 of 17.
 
 Decision: **do not submit think2048.** On the leaderboard the empty patches would be certain failures, and its timeout rate is the highest of the three. Nov 13 slot goes to the next structural change (reproduce-first pipeline_v2), not another knob.
+
+## pipeline_v2 (reproduce-first) vs the others (2026-11-12)
+
+| | pipeline_v1 | budget45 | think2048 | v2 |
+|---|---|---|---|---|
+| Pass | 7 | 8 | 8 | 8 |
+| Empty patch | 2 | 1 | 7 | 1 |
+| 6-min timeout | 1 | 4 | 9 | 2 |
+| Mean seconds | 214 | 239 | 311 | 241 |
+| LB | 0.13 | 0.13 | — | — |
+
+- Same passes as think2048 (gained `fastapi_11194`, `fastapi_14372` vs v1; lost `fastapi_14430`), but without the timeouts: reproduction did not cost the budget the way extra thinking did.
+- Still failing: the 7 "right file, wrong fix" tasks mostly stay wrong. `rich_4076` became an empty patch (30 calls used).
+- **Scratch files still land in `/workspace`** despite the `/tmp` rule: `fastapi_14430` (patch was only `reproduce_issue.py`, timeout before the reviewer ran) and `rich_3772`. Next fix: a cleanup step that does not depend on the reviewer running.
+- budget45 scored **0.13** on the LB, the same as v1: the shorter budget did not raise coverage of the hidden set. All of 7–8/17 here map to 0.13; the local set cannot separate these variants.
