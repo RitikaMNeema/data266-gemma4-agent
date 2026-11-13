@@ -1,6 +1,6 @@
 # Phase 2 — pipeline_v2 (Ritika, architecture 2, version 2)
 
-**Status:** val18 **8/17**, 1 empty, 2 timeouts (`logs/experiments/val18_task_set.md`). Submitted 2026-11-13 00:02 UTC (ref 58288232), score pending.
+**Status:** val18 **8/17**, 1 empty, 2 timeouts (`logs/experiments/val18_task_set.md`). Submitted 2026-11-13 00:02 UTC (ref 58288232): **LB 0.01** (about 1 of 58 tasks). Broken on the LB despite 8/17 locally; see "LB failure" below. **Do not resubmit.**
 
 Parent: `phase2_ritika_pipeline_v1` (**LB 0.13**, val18 7/17). Same structure (SequentialAgent: locator → fixer → reviewer), same tools, sampling and time/call budget (6 min / 30 calls).
 
@@ -19,3 +19,10 @@ Reproduction costs 2–3 calls and some time. If it raises timeouts or empty pat
 
 ## No task-specific hints
 No file names, function names or fixes from any public task are in the prompts.
+
+## LB failure (2026-11-13)
+LB 0.01 vs 0.13 for pipeline_v1 and budget45; far outside run-to-run noise (±6 of 58). The only changes from v1 are the `/tmp/repro.py` reproduction step and `max_turns` 60.
+
+Leading hypothesis (not confirmed): the scorer runs several tasks at once on one machine, so every task writes and runs the **same** `/tmp/repro.py`. Fixers then read another task's script output and edit the wrong thing. The local val18 notebook runs tasks one at a time, so it cannot show this. `pipeline_v3` has the same step and must not be submitted either.
+
+If reproduction is tried again: give each task its own file name (for example `/tmp/repro_$$_$RANDOM.py` written and run in the same command), and test with tasks run in parallel before submitting.
