@@ -1,6 +1,6 @@
 # Phase 2 — pipeline_v3 (Ritika, architecture 2, version 3)
 
-**Status:** val18 dry run pending. Not submitted.
+**Status:** val18 **7/17**, mean 246 s (v2: 8/17). Not better than v2; not submitted.
 
 Parent: `phase2_ritika_pipeline_v2` (val18 8/17, 241 s/task). Same 3-stage SequentialAgent, same budget (6 min / 30 calls / 60 turns, 512 thinking). Prompt and tool changes only.
 
