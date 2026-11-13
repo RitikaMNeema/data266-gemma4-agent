@@ -158,17 +158,18 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 
 ### Phase 2 — Strategy overview (G.3)
 
-| Strategy | Submit folder | What changed vs baseline | Result |
-|---|---|---|---|
-| Prompting v1 | `phase2_prompting_v1/` | Plan–act–verify prompt; ~5 min / ~28 calls | **0.06** — do not resubmit |
-| Fast v1 | `phase2_fast_v1/` | Short loop, one targeted test, thinking 512 | **0.12** (tied baseline) |
-| Fast v2 | `phase2_fast_v2/` | Tool calls 30→**15**; submit by call 12 | **0.08** — do not resubmit |
-| Fast v3 | `phase2_fast_v3/` | Session 5→**6** min | **0.13** (ref 57859685) |
-| Fast v4 | `phase2_fast_v4/` | No `write_file`; alias/may_v1 prompt | **0.13** (tied v3) |
-| Retrieval v2 | `phase2_retrieval_v2/` | Graph tools + cookbook A/C/D | **0.12** (ref 58038995); no lift |
-| Multi-agent v1 | `phase2_multagent_v1/` | LB-safe single coder (fast_v4 checklists; no analyzer in zip) | **0.08** (below fast 0.13) |
-| LoRA v1 | `phase2_lora_v1/` | Traj short LoRA r16; 5m/30 after 7m timeout | **0.10** (ref 58147267); no lift |
-| Budget 8m | `experiments/budgets/eval_8m_32.yaml` | Too long per task | Not submitted; failed approach |
+| Strategy | Architecture | Submit folder | What changed vs baseline | Result | Notebook |
+|---|---|---|---|---|---|
+| Prompting v1 | Structured CoT | `phase2_prompting_v1/` | Plan–act–verify prompt; ~5 min / ~28 calls | **0.06** — do not resubmit | [v6](https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/6) |
+| Fast v1 | Fast loop | `phase2_fast_v1/` | Short loop, one targeted test, thinking 512 | **0.12** (tied baseline) | [v11](https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/11) |
+| Fast v2 | Fast loop | `phase2_fast_v2/` | Tool calls 30→**15**; submit by call 12 | **0.08** — do not resubmit | [v18](https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/18) |
+| Fast v3 | Fast loop | `phase2_fast_v3/` | Session 5→**6** min | **0.13** (ref 57859685) | [v25](https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/25) |
+| Fast v4 | Fast loop | `phase2_fast_v4/` | No `write_file`; alias/may_v1 prompt | **0.13** (tied v3) | [v35](https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/35) |
+| Retrieval v2 | Graph retrieval | `phase2_retrieval_v2/` | Graph tools + cookbook A/C/D | **0.12** (ref 58038995); no lift | [v45](https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/45) |
+| Multi-agent v1 | Multi-agent | `phase2_multagent_v1/` | LB-safe single coder (fast_v4 checklists; no analyzer in zip) | **0.08** (below fast 0.13) | [v62](https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/62) |
+| LoRA v1 | LoRA | `phase2_lora_v1/` | Traj short LoRA r16; 5m/30 after 7m timeout | **0.10** (ref 58147267); no lift | [v23](https://www.kaggle.com/code/snehasjsu/group4-lora-ab/versions/23) |
+| Budget-Fit | Budget-Fit | `phase2_budgetfit_v1/` | Think 4096, 8 min / 28 calls, edit by call 12 | Not submitted. Zip ready. | [gemma-notebook](https://www.kaggle.com/code/snehasjsu/gemma-notebook) |
+| Budget 8m | Budgets | `experiments/budgets/eval_8m_32.yaml` | Too long per task | Not submitted; failed approach | — |
 
 **Justification summary.** We change **one knob per submit**. The short fast loop with a 6-minute session is the current best. Heavy ReAct-style prompting and a 15-call cap hurt. Graph retrieval, multagent (**0.08**), and LoRA (**0.10**) did not beat the fast loop on the public LB.
 
@@ -204,22 +205,23 @@ Leaderboard best so far: **0.13** (fast_v3 = fast_v4). Kaggle keeps the best pub
 
 ## 3.2 Results (through Phase 2)
 
-| Date | Folder submitted | Kaggle score | Public LB | Evidence |
-|---|---|---|---|---|
-| Oct 27 | `phase1_baseline/` | **0.12** | first score | `evidence/kaggle_submissions_all_nov4.webp` |
-| Oct 28 | `phase2_prompting_v1/` | **0.06** | did not replace 0.12 | same |
-| Oct 29–30 | `phase2_fast_v1/` | **0.12** | tied (ref 57789284) | same |
-| Oct 30 | `phase2_fast_v2/` | **0.08** | did not replace 0.12 (ref 57823607) | same |
-| Oct 31 | `phase2_fast_v3/` | **0.13** | new best (ref 57859685; scored Nov 2) | same |
-| Nov 2 | `phase2_fast_v4/` | **0.13** | tied v3 (scored Nov 3) | same |
-| Nov 5–6 | `phase2_retrieval_v2/` | **0.12** | ref 58038995 | no lift vs 0.13 |
-| Nov 6 | `phase2_multagent_v1/` | **0.08** | below fast 0.13 | do not resubmit |
-| Nov 8 | `phase2_lora_v1/` | — (timeout) | ref 58114338 (7m/40) | do not resubmit 7m zip |
-| Nov 8–9 | `phase2_lora_v1/` | **0.10** | ref 58147267 (5m/30) | no lift; do not resubmit |
+| Date | Architecture | Folder submitted | Kaggle score | Public LB | Notebook |
+|---|---|---|---|---|---|
+| Oct 27 | Baseline | `phase1_baseline/` | **0.12** | first score | [v4](https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/4) |
+| Oct 28 | Structured CoT | `phase2_prompting_v1/` | **0.06** | did not replace 0.12 | [v6](https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/6) |
+| Oct 29–30 | Fast loop | `phase2_fast_v1/` | **0.12** | tied (ref 57789284) | [v11](https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/11) |
+| Oct 30 | Fast loop | `phase2_fast_v2/` | **0.08** | did not replace 0.12 (ref 57823607) | [v18](https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/18) |
+| Oct 31 | Fast loop | `phase2_fast_v3/` | **0.13** | new best (ref 57859685; scored Nov 2) | [v25](https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/25) |
+| Nov 2 | Fast loop | `phase2_fast_v4/` | **0.13** | tied v3 (scored Nov 3) | [v35](https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/35) |
+| Nov 5–6 | Graph retrieval | `phase2_retrieval_v2/` | **0.12** | ref 58038995 | [v45](https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/45) |
+| Nov 6 | Multi-agent | `phase2_multagent_v1/` | **0.08** | below fast 0.13 | [v62](https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/62) |
+| Nov 8 | LoRA | `phase2_lora_v1/` | — (timeout) | ref 58114338 (7m/40) | — |
+| Nov 8–9 | LoRA | `phase2_lora_v1/` | **0.10** | ref 58147267 (5m/30) | [v23](https://www.kaggle.com/code/snehasjsu/group4-lora-ab/versions/23) |
+| Nov 12 | Budget-Fit | `phase2_budgetfit_v1/` | not submitted | zip ready | [gemma-notebook](https://www.kaggle.com/code/snehasjsu/gemma-notebook) |
 
 ### Result visualization (score deltas vs baseline)
 
-| Strategy | vs baseline 0.12 |
+| Architecture | vs baseline 0.12 |
 |---|---|
 | Prompting v1 | **−0.06** |
 | Fast v1 | **0** |
@@ -227,7 +229,9 @@ Leaderboard best so far: **0.13** (fast_v3 = fast_v4). Kaggle keeps the best pub
 | Fast v3 | **+0.01** |
 | Fast v4 | **+0.01** (tied v3) |
 | Retrieval v2 | **0** (tied baseline; −0.01 vs fast) |
-| Multi-agent | *lab only — not on LB* |
+| Multi-agent | **−0.04** |
+| LoRA | **−0.02** |
+| Budget-Fit | not submitted |
 
 Evidence screenshot (submissions through early Nov): [`kaggle_submissions/evidence/kaggle_submissions_all_nov4.webp`](../kaggle_submissions/evidence/kaggle_submissions_all_nov4.webp). A dedicated screenshot for retrieval **0.12** is still pending in `EVIDENCE_TODO.md`.
 
