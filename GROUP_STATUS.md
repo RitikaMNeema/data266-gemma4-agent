@@ -28,19 +28,19 @@ Live status only. Plan → [`PROJECT_PLAN.md`](PROJECT_PLAN.md) · Architectures
 
 After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`. **1 submit / day.**
 
-| Folder | Architecture | Score | Built by | Submitted by | Date | Notebook | Notes |
-|---|---|---|---|---|---|---|---|
-| `phase1_baseline/` | Baseline | **0.12** | Sneha | Ritika | Oct 27 | [gemma-notebook v4](https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/4) | do not resubmit |
-| `phase2_prompting_v1/` | Structured CoT | 0.06 | Sneha | Ritika | Oct 28 | [gemma-notebook v6](https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/6) | do not resubmit |
-| `phase2_fast_v1/` | Fast loop | **0.12** | Sneha | Sneha | Oct 29–30 | [gemma-notebook v11](https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/11) | do not resubmit |
-| `phase2_fast_v2/` | Fast loop | 0.08 | Sneha | Sneha | Oct 30 | [gemma-notebook v18](https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/18) | do not resubmit |
-| `phase2_fast_v3/` | Fast loop | **0.13** | Sneha | Sneha | Oct 31 | [gemma-notebook v25](https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/25) | ref 57859685 |
-| `phase2_fast_v4/` | Fast loop | **0.13** | Sneha | Sneha | Nov 2 | [gemma-notebook v35](https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/35) | tied v3 |
-| `phase2_retrieval_v2/` | Graph retrieval | **0.12** | Sneha | Sneha | Nov 5–6 | [gemma-notebook v45](https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/45) | ref **58038995**; do not resubmit |
-| `phase2_multagent_v1/` | Multi-agent | **0.08** | Rajesh | Sneha | Nov 6 | [gemma-notebook v62](https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/62) | below fast 0.13; do not resubmit |
-| `phase2_lora_v1/` | LoRA | **0.10** | Sneha | Sneha | Nov 8–9 | [group4-lora-ab v23](https://www.kaggle.com/code/snehasjsu/group4-lora-ab/versions/23) | ref **58147267** (5m/30); below fast 0.13; prior 7m zip timeout **58114338**; do not resubmit |
-| `phase2_ritika_names_first_v1/` | Names-first | pending | Ritika | Ritika | Nov 4 | | ref 57992173; dry-run 4/5; Ritika arch 1 |
-| `phase2_budgetfit_v1/` | Budget-Fit | not submitted | Sneha | Sneha | Nov 12 | [gemma-notebook](https://www.kaggle.com/code/snehasjsu/gemma-notebook) | zip ready in Downloads; same 31B model; direct upload |
+| Folder | Architecture | Score | Built by | Submitted by | Date | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| `phase1_baseline/` | Baseline | **0.12** | Sneha | Ritika | Oct 27 | do not resubmit |
+| `phase2_prompting_v1/` | Structured CoT | 0.06 | Sneha | Ritika | Oct 28 | do not resubmit |
+| `phase2_fast_v1/` | Fast loop | **0.12** | Sneha | Sneha | Oct 29–30 | do not resubmit |
+| `phase2_fast_v2/` | Fast loop | 0.08 | Sneha | Sneha | Oct 30 | do not resubmit |
+| `phase2_fast_v3/` | Fast loop | **0.13** | Sneha | Sneha | Oct 31 | ref 57859685 |
+| `phase2_fast_v4/` | Fast loop | **0.13** | Sneha | Sneha | Nov 2 | tied v3 |
+| `phase2_retrieval_v2/` | Graph retrieval | **0.12** | Sneha | Sneha | Nov 5–6 | ref **58038995**; do not resubmit |
+| `phase2_multagent_v1/` | Multi-agent | **0.08** | Rajesh | Sneha | Nov 6 | below fast 0.13; do not resubmit |
+| `phase2_lora_v1/` | LoRA | **0.10** | Sneha | Sneha | Nov 8–9 | ref **58147267** (5m/30); below fast 0.13; prior 7m zip timeout **58114338**; do not resubmit |
+| `phase2_ritika_names_first_v1/` | Names-first | pending | Ritika | Ritika | Nov 4 | ref 57992173; dry-run 4/5; Ritika arch 1 |
+| `phase2_budgetfit_v1/` | Budget-Fit | not submitted | Sneha | Sneha | Nov 12 | zip ready in Downloads; same 31B model; direct upload |
 
 ---
 
