@@ -50,7 +50,7 @@ Previous notebook saves used before those zips:
 | Fast loop | 18 | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/18 |
 | Fast loop | 25 | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/25 |
 | Fast loop | 35 | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/35 |
-| Graph retrieval | 39–45 | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/45 |
+| Graph retrieval | 39–45 | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/41 |
 | Multi-agent | 62 | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/62 |
 | LoRA | 23 | https://www.kaggle.com/code/snehasjsu/group4-lora-ab/versions/23 |
 
