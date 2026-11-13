@@ -34,19 +34,21 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 
 **Goal:** Beat LB best (**0.13**) with one change per daily submit.
 
-| # | Architecture | Folder / files | Local status | Notebook |
-|---|---|---|---|---|
-| 2.1 | **Structured CoT** — plan–act–verify | `kaggle_submissions/phase2_prompting_v1/` | Scored **0.06**. Do not resubmit | [v6](https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/6) |
-| 2.1b | **Fast loop** — one search, one edit, one test, thinking 512 | `kaggle_submissions/phase2_fast_v1/` | Scored **0.12**. Tied baseline | [v11](https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/11) |
-| 2.1c | **Fast loop** — tool calls 30→15 | `kaggle_submissions/phase2_fast_v2/` | Scored **0.08**. Do not resubmit | [v18](https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/18) |
-| 2.1d | **Fast loop** — session 5→6 min | `kaggle_submissions/phase2_fast_v3/` | Scored **0.13**. Do not re-upload | [v25](https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/25) |
-| 2.1e | **Fast loop** — drop write_file; alias/may_v1 prompt | `kaggle_submissions/phase2_fast_v4/` | Scored **0.13**. Tied v3 | [v35](https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/35) |
-| 2.2 | **Budgets** — ~5 min/task, ~24–28 tool calls | `experiments/budgets/` | Done. Not a separate LB zip | — |
-| 2.3 | **Graph retrieval** — cookbook gates + think 256 | `kaggle_submissions/phase2_retrieval_v2/` | **0.12** (ref 58038995). Do not resubmit | [v45](https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/45) |
-| 2.4 | **Multi-agent** — LB-safe single coder | `kaggle_submissions/phase2_multagent_v1/` | Scored **0.08**. Do not resubmit | [v62](https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/62) |
-| 2.5 | **LoRA** — traj short PEFT `main_lora` r16 | `kaggle_submissions/phase2_lora_v1/` | **0.10** (ref 58147267). Do not resubmit | [v23](https://www.kaggle.com/code/snehasjsu/group4-lora-ab/versions/23) |
-| 2.6 | **Budget-Fit** — think 4096, 8 min / 28 calls, edit by call 12 | `kaggle_submissions/phase2_budgetfit_v1/` | Zip ready. Not submitted | [gemma-notebook](https://www.kaggle.com/code/snehasjsu/gemma-notebook) |
-| 2.7 | **Course hygiene** — score log, screenshots, member architectures | `logs/experiments/`, README, `evidence/EVIDENCE_TODO.md` | Through LoRA logged | — |
+| # | Architecture | Folder / files | Local status |
+| --- | --- | --- | --- |
+| 2.1 | **Structured CoT** — plan–act–verify | `kaggle_submissions/phase2_prompting_v1/` | Scored **0.06**. Do not resubmit |
+| 2.1b | **Fast loop** — one search, one edit, one test, thinking 512 | `kaggle_submissions/phase2_fast_v1/` | Scored **0.12**. Tied baseline |
+| 2.1c | **Fast loop** — tool calls 30→15 | `kaggle_submissions/phase2_fast_v2/` | Scored **0.08**. Do not resubmit |
+| 2.1d | **Fast loop** — session 5→6 min | `kaggle_submissions/phase2_fast_v3/` | Scored **0.13**. Do not re-upload |
+| 2.1e | **Fast loop** — drop write_file; alias/may_v1 prompt | `kaggle_submissions/phase2_fast_v4/` | Scored **0.13**. Tied v3 |
+| 2.2 | **Budgets** — ~5 min/task, ~24–28 tool calls | `experiments/budgets/` | Done. Not a separate LB zip |
+| 2.3 | **Graph retrieval** — cookbook gates + think 256 | `kaggle_submissions/phase2_retrieval_v2/` | **0.12** (ref 58038995). Do not resubmit |
+| 2.4 | **Multi-agent** — LB-safe single coder | `kaggle_submissions/phase2_multagent_v1/` | Scored **0.08**. Do not resubmit |
+| 2.5 | **LoRA** — traj short PEFT `main_lora` r16 | `kaggle_submissions/phase2_lora_v1/` | **0.10** (ref 58147267). Do not resubmit |
+| 2.6 | **Budget-Fit** — think 4096, 8 min / 28 calls, edit by call 12 | `kaggle_submissions/phase2_budgetfit_v1/` | Zip ready. Not submitted |
+| 2.7 | **Course hygiene** — score log, screenshots, member architectures | `logs/experiments/`, README, `evidence/EVIDENCE_TODO.md` | Through LoRA logged |
+
+Notebook / version URLs → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kaggle_submissions/evidence/EVIDENCE_TODO.md) only.
 
 ### What NOT to do in Phase 2
 
