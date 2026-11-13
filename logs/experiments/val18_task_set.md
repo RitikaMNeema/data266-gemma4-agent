@@ -22,6 +22,7 @@ Protocol: every task gets a gold-patch control; tasks whose gold patch fails in 
 | pipeline_v2 (reproduce-first) | group4-val18-pipeline-v2 | **8/17 = 47%** | 1 | 2 timeouts | repro in /tmp before/after edit; max_turns 60; mean 19.3 calls, 241 s |
 | pipeline_v2_big | group4-val18-pipeline-v2-big | **7/17 = 41%** | 2 | 7 timeouts (8-min cap) | v2 prompts + Budget-Fit budget (8 min, 4096 thinking); mean 20.7 calls, **371 s** |
 | names_first_big | group4-val18-names-first-big | **6/17 = 35%** | 2 | 2 timeouts (8-min cap) | names_first_v1 prompt + Budget-Fit budget; mean 18.6 calls, 278 s |
+| pipeline_v3 | group4-val18-pipeline-v3 | **7/17 = 41%** | 1 | 4 timeouts | v2 + edit deadline, no graph tools, issue-as-spec, fixer cleanup; mean 18.5 calls, 246 s |
 | pipeline_think2048 | group4-val18-pipeline-think2048 (kernel v3) | **8/17 = 47%** | 7 | 9 timeouts | thinking 2048; mean 19.1 calls, 311 s |
 
 ## pipeline_v1 on val18 — where it loses (2026-11-11)
@@ -97,3 +98,9 @@ Public-LB context (from public analyses of the competition): the public LB is **
 names_first_v1 prompt with the Budget-Fit budget. **6/17**, 2 empty, mean 278 s. Lost `fastapi_9425`, `fastapi_11194`, `fastapi_14430` vs v2; gained nothing.
 
 **Conclusion on budget:** the larger public budget did not help either of our architectures on val18 (pipeline 7/17, single agent 6/17, vs 8/17 for pipeline_v2 at 6 min / 512 thinking). The public configs' higher LB average comes with their own prompt (edit by call 12, no graph tools), not from the budget alone. Nov 13 slot: **pipeline_v2** as is.
+
+## pipeline_v3: public prompt rules on the pipeline (2026-11-13)
+
+**7/17**, 1 empty, 4 timeouts, mean 246 s. Same passes as v2 except `fastapi_9425` (wrong file: `routing.py`). Scratch file in the patch on 1 task (was 2 in v2). Multi-file tasks (`14371`, `14978`, `3675`) still fail: listing parallel implementations did not get the agent to edit all needed files.
+
+**Plateau.** Nine configurations of architectures 1–3 now score 6–8/17 on val18, and the same tasks pass in almost all of them (`13537`, `14303`, `14492`, `3718`, `3882`, plus `14372`/`11194` in most). The remaining tasks need fixes the 31B model does not produce within these budgets, whichever prompt or structure is used. On the 58-task public LB, run-to-run noise (±6 tasks) is larger than any difference we can measure locally.
