@@ -35,10 +35,10 @@ All scored LB submits (proof for table above):
 | `phase2_fast_v2` | Fast loop | Sneha | Sneha | Oct 30 | 0.08 | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/18 | 18 |
 | `phase2_fast_v3` | Fast loop | Sneha | Sneha | Oct 31 | **0.13** | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/25 | 25 |
 | `phase2_fast_v4` | Fast loop | Sneha | Sneha | Nov 2 | **0.13** | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/35 | 35 |
-| `phase2_retrieval_v2` | Graph retrieval | Sneha | Sneha | Nov 5–6 | **0.12** (ref 58038995) | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/45 | 45 |
+| `phase2_retrieval_v2` | Graph retrieval | Sneha | Sneha | Nov 5–6 | **0.12** (ref 58038995) | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/40 | 40 |
 | `phase2_multagent_v1` | Multi-agent | Rajesh | Sneha | Nov 6 | **0.08** | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/62 | 62 |
 | `phase2_lora_v1` | LoRA | Sneha | Sneha | Nov 8–9 | **0.10** (ref 58147267) | https://www.kaggle.com/code/snehasjsu/group4-lora-ab/versions/23 | 23 |
-| `phase2_budgetfit_v1` | Budget-Fit | Sneha | Sneha | Nov 12 | not submitted | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/45 | 40 |
+| `phase2_budgetfit_v1` | Budget-Fit | Sneha | Sneha | Nov 12 | not submitted | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/45 | 45 |
 
 **Version:** notebook Save `N` used **before we packaged that agent's zip**. Full link = notebook URL + `/versions/N`.
 
