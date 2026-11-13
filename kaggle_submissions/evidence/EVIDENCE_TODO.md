@@ -40,22 +40,6 @@ All scored LB submits (proof for table above):
 | `phase2_lora_v1` | LoRA | Sneha | Sneha | Nov 8–9 | **0.10** (ref 58147267) | https://www.kaggle.com/code/snehasjsu/group4-lora-ab/versions/23 | 23 |
 | `phase2_budgetfit_v1` | Budget-Fit | Sneha | Sneha | Nov 12 | not submitted | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/45 | 45 |
 
-Previous notebook saves used before those zips:
-
-| Architecture | Save | Notebook |
-|---|---|---|
-| Baseline | 4 | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/4 |
-| Structured CoT | 6 | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/6 |
-| Fast loop | 11 | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/11 |
-| Fast loop | 18 | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/18 |
-| Fast loop | 25 | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/25 |
-| Fast loop | 35 | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/35 |
-| Graph retrieval | 39–45 | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/41 |
-| Multi-agent | 62 | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/62 |
-| LoRA | 23 | https://www.kaggle.com/code/snehasjsu/group4-lora-ab/versions/23 |
-
-**Version:** notebook Save `N` used **before we packaged that agent's zip**. Same notebook URL for fast dry-runs. Full link = notebook URL + `/versions/N`. Leave blank if no zip yet (e.g. a folder not yet zipped).
-
-**Add a teammate row:** put their notebook URL in the URL column; fill Version after each Save.
+**Version:** notebook Save `N` used **before we packaged that agent's zip**. Full link = notebook URL + `/versions/N`.
 
 Day-by-day history → `logs/experiments/experiment_log.csv` · `logs/experiments/performance_over_time.md`
