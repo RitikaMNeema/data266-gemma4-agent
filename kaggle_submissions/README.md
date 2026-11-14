@@ -15,6 +15,7 @@
 | `phase2_retrieval_v2/` | **Phase 2** | Graph + cookbooks. Scored **0.12** (ref 58038995). Do not resubmit. |
 | `phase2_multagent_v1/` | **Phase 2** | Scored **0.08** (Nov 6 submit). Below fast **0.13**. Do not resubmit. |
 | `phase2_lora_v1/` | **Phase 2** | Scored **0.10** (ref 58147267; prior timeout 58114338). Below fast **0.13**. Do not resubmit. |
+| `phase2_tejas_verify_loop_v1/` | **Phase 2** | Tejas arch 1 — capped edit→verify→retry on fast_v4 base. Local build; not submitted yet. |
 | `evidence/` | After scores | Kaggle screenshots only |
 | `HOW_TO_SUBMIT_BASELINE.md` | — | Zip + upload steps |
 | `HOW_TO_SUBMIT_LORA.md` | — | Large LoRA zip (≤3 GiB) submit path |
