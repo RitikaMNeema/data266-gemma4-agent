@@ -40,7 +40,8 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 | `phase2_multagent_v1/` | Multi-agent | **0.08** | Rajesh | Sneha | Nov 6 | below fast 0.13; do not resubmit |
 | `phase2_lora_v1/` | LoRA | **0.10** | Sneha | Sneha | Nov 8–9 | ref **58147267** (5m/30); below fast 0.13; prior 7m zip timeout **58114338**; do not resubmit |
 | `phase2_ritika_names_first_v1/` | Names-first | pending | Ritika | Ritika | Nov 4 | ref 57992173; dry-run 4/5; Ritika arch 1 |
-| `phase2_budgetfit_v1/` | Budget-Fit | not submitted | Sneha | Sneha | Nov 12 | zip ready in Downloads; same 31B model; direct upload |
+| `phase2_budgetfit_v1/` | Budget-Fit | pending | Sneha | Sneha | Nov 13 | uploaded; waiting on score |
+| `phase2_budgetfit_v2/` | Budget-Fit | not submitted | Sneha | Sneha | — | prompt-only v2; zip `~/Downloads/submission_budgetfit_v2.zip`; next UTC day after v1 |
 
 ---
 
@@ -60,5 +61,5 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 ## Current focus
 
 1. Do **not** resubmit multagent / retrieval / prompting / fast_v2 / LoRA  
-2. Keep LB best **0.13** (fast_v3/v4) as reference  
-3. Next submit only if a new lever can beat **0.13**
+2. Waiting on **budgetfit_v1** score (uploaded Nov 13)  
+3. Tomorrow UTC slot → **budgetfit_v2** (prompt-only) for 2nd final seat
