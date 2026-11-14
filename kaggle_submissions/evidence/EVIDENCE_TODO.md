@@ -15,7 +15,8 @@ Screenshots for course grading (G.2 / G.4).
 | `phase2_retrieval_v2` | Graph retrieval | **0.12** (ref 58038995) |
 | `phase2_multagent_v1` | Multi-agent | **0.08** |
 | `phase2_lora_v1` | LoRA | **0.10** (ref 58147267; timeout 58114338) |
-| `phase2_budgetfit_v1` | Budget-Fit | not submitted |
+| `phase2_budgetfit_v1` | Budget-Fit | pending (uploaded Nov 13) |
+| `phase2_budgetfit_v2` | Budget-Fit | not submitted (tomorrow slot) |
 
 ### Submissions screenshot
 
@@ -38,7 +39,8 @@ All scored LB submits (proof for table above):
 | `phase2_retrieval_v2` | Graph retrieval | Sneha | Sneha | Nov 5–6 | **0.12** (ref 58038995) | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/40 | 40 |
 | `phase2_multagent_v1` | Multi-agent | Rajesh | Sneha | Nov 6 | **0.08** | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/62 | 62 |
 | `phase2_lora_v1` | LoRA | Sneha | Sneha | Nov 8–9 | **0.10** (ref 58147267) | https://www.kaggle.com/code/snehasjsu/group4-lora-ab/versions/23 | 23 |
-| `phase2_budgetfit_v1` | Budget-Fit | Sneha | Sneha | Nov 12 | not submitted | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/45 | 45 |
+| `phase2_budgetfit_v1` | Budget-Fit | Sneha | Sneha | Nov 13 | pending | — | — |
+| `phase2_budgetfit_v2` | Budget-Fit | Sneha | Sneha | — | not submitted | — | — |
 
 **Version:** notebook Save `N` used **before we packaged that agent's zip**. Full link = notebook URL + `/versions/N`.
 

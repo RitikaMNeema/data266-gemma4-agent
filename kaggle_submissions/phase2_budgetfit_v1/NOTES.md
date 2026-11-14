@@ -1,6 +1,6 @@
 # Phase 2 — budgetfit_v1
 
-Public Budget-Fit single agent. Not submitted yet.
+Public Budget-Fit single agent. **Uploaded Nov 13** — score pending.
 
 Same four files as the bundle that scored **0.17** twice (Kaggle refs 58109075 and 58144231). One later identical upload scored **0.01** when scoring broke. Usual range for this zip is about **0.13–0.18**.
 
