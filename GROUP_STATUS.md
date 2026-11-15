@@ -2,7 +2,7 @@
 
 **Repo:** https://github.com/RitikaMNeema/data266-gemma4-agent  
 **Competition:** [Gemma 4 Developer Agent](https://www.kaggle.com/competitions/gemma-4-developer-agent)  
-**Deadlines:** course baseline Nov 1 · Kaggle final Dec 2, 2026 · **Last updated:** 2026-11-12 (PST)  
+**Deadlines:** course baseline Nov 1 · Kaggle final Dec 2, 2026 · **Last updated:** 2026-11-15 (PST)  
 
 Live status only. Plan → [`PROJECT_PLAN.md`](PROJECT_PLAN.md) · Architectures (2–3 each) → [`logs/experiments/member_architectures.md`](logs/experiments/member_architectures.md) · Experiments → [`logs/experiments/experiment_log.csv`](logs/experiments/experiment_log.csv) · Evidence → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kaggle_submissions/evidence/EVIDENCE_TODO.md)
 
@@ -41,7 +41,7 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 | `phase2_lora_v1/` | LoRA | **0.10** | Sneha | Sneha | Nov 8–9 | ref **58147267** (5m/30); below fast 0.13; prior 7m zip timeout **58114338**; do not resubmit |
 | `phase2_ritika_names_first_v1/` | Names-first | pending | Ritika | Ritika | Nov 4 | ref 57992173; dry-run 4/5; Ritika arch 1 |
 | `phase2_budgetfit_v1/` | Budget-Fit | **0.13** | Sneha | Sneha | Nov 13–14 | tied fast 0.13; no lift; do not resubmit identical v1 |
-| `phase2_budgetfit_v2/` | Budget-Fit | not submitted | Sneha | Sneha | — | prompt-only v2; zip `~/Downloads/submission_budgetfit_v2.zip`; next UTC day after v1 |
+| `phase2_budgetfit_v2/` | Budget-Fit | **0.12** | Sneha | Sneha | Nov 14–15 | prompt-only v2; below v1 0.13; do not resubmit |
 
 ---
 
@@ -60,6 +60,6 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 
 ## Current focus
 
-1. Do **not** resubmit multagent / retrieval / prompting / fast_v2 / LoRA  
-2. **budgetfit_v1 scored 0.13** (tied best; no lift)  
-3. Next UTC slot → **budgetfit_v2** (prompt-only) still worth one try for noise/2nd seat; do not resubmit v1
+1. Do **not** resubmit multagent / retrieval / prompting / fast_v2 / LoRA / budgetfit v1–v2  
+2. Best still **0.13** (fast_v3/v4 + budgetfit_v1); **budgetfit_v2 scored 0.12** (no lift)  
+3. Phase 3: pick final seats from existing 0.13 runs; new architecture not required for another Budget-Fit redraw

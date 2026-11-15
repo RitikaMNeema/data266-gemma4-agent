@@ -16,7 +16,7 @@
 | `phase2_multagent_v1/` | **Phase 2** | Multi-agent | Scored **0.08** (Nov 6 submit). Below fast **0.13**. Do not resubmit. |
 | `phase2_lora_v1/` | **Phase 2** | LoRA | Scored **0.10** (ref 58147267; prior timeout 58114338). Below fast **0.13**. Do not resubmit. |
 | `phase2_budgetfit_v1/` | **Phase 2** | Budget-Fit | Scored **0.13** (tied fast). Do not resubmit identical v1. |
-| `phase2_budgetfit_v2/` | **Phase 2** | Budget-Fit | Prompt-only delta on v1 (edit recovery / verify cap). Tomorrow slot after v1 score. |
+| `phase2_budgetfit_v2/` | **Phase 2** | Budget-Fit | Scored **0.12** (below v1 0.13). Do not resubmit. |
 | `evidence/` | After scores | — | Kaggle screenshots only |
 | `HOW_TO_SUBMIT_BASELINE.md` | — | — | Zip + upload steps |
 | `HOW_TO_SUBMIT_LORA.md` | — | — | Large LoRA zip (≤3 GiB) submit path |
