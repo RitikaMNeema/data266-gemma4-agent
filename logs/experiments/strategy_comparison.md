@@ -16,7 +16,7 @@ Side-by-side vs baseline. Chronological scores → `performance_over_time.md`. R
 | Budget-Fit | Budget-Fit | `phase2_budgetfit_v1/` | Public pacing: think 4096, 8 min / 28 calls, edit by call 12 | **0.13** | 0 (tied fast) |
 | Budget-Fit v2 | Budget-Fit | `phase2_budgetfit_v2/` | Same knobs as v1; prompt: edit recovery + verify ≤2 + git diff→submit | **0.12** | −0.01 vs v1 |
 | Budget-Fit v9 | Budget-Fit | `phase2_budgetfit_v9/` | v2 + batching rule: chain shell steps in one `run_command`, check edit in the same call | **0.17** (ref 58405808) | **+0.05** — team best (Ritika) |
-| Names-first | Single agent (Ritika arch 1) | `phase2_ritika_names_first_v1/` | fast_v3 + names-first localization (`git grep "(def|class) NAME"` before keywords) | **0.12** (ref 57992173) | 0 |
+| Names-first | Single agent (Ritika arch 1) | `phase2_ritika_names_first_v1/` | fast_v3 + names-first localization (`git grep "(def\|class) NAME"` before keywords) | **0.12** (ref 57992173) | 0 |
 | Pipeline | SequentialAgent (Ritika arch 2) | `phase2_ritika_pipeline_v1/` | locator → fixer → reviewer, separate prompts and tools; 6m/30 | **0.13** (ref 58212197) | +0.01 (tied fast) |
 | Pipeline budget45 | SequentialAgent | `phase2_ritika_pipeline_budget45/` | pipeline_v1 at 4.5 min / 26 calls | **0.13** (ref 58261221) | +0.01 (no change vs 6 min) |
 | Pipeline v2 | SequentialAgent | `phase2_ritika_pipeline_v2/` | fixer reproduces with `/tmp/repro.py` before/after edit; max_turns 60 | **0.01** (ref 58288232) | −0.11 — broken on LB (shared scratch file); see `failed_approach.md` |
