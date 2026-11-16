@@ -1,6 +1,6 @@
 # Phase 2 — all_sites_v1 (Ritika, variant 1c of architecture 1)
 
-**Status:** not submitted. Dry-run first with `notebooks/group4_kaggle_5task_dryrun_names_first.ipynb` (swap the agent folder). Include at least 2 val tasks whose reference patch touches 2+ library files.
+**Status:** not submitted. Dry-run with canonical `notebooks/group4_kaggle_5task_dryrun.ipynb` (`SUBMISSION=phase2_ritika_all_sites_v1`). Include at least 2 val tasks whose reference patch touches 2+ library files.
 
 Parent: `phase2_ritika_names_first_v1` (dry run 4/5, LB ref 57992173). Same tools, eval budget (6 min / 30 calls) and sampling.
 

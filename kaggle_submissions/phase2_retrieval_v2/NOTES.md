@@ -1,13 +1,18 @@
-# Phase 2 — retrieval_v2 (fix remaining fails)
+# Phase 2 — retrieval_v2 (LB zip)
 
-## Latest dry-run: 4/5 PASS (Nov 3, clean 5/5)
-PASS: 11194, 13537, 14186, 14303
-FAIL:
-- 14371 params-only — model only edits params.py; needs all 4 alias files
+**Status:** scored **0.12** (ref **58038995**, scored ~Nov 6). Below fast_v3/v4 (**0.13**). Do not resubmit.
 
-## Fixes applied (pending re-run)
-- HARD STOP gate: `submit_patch` forbidden if `git diff --name-only | wc -l` < 4
-- Path C step 4: added `field_alias` schema title fix in `get_schema_from_model_field` (missing = ~149 schema tests red)
+Prior submit ref 58015858 — Notebook Threw Exception (no score).
 
-## Gate for next run
-5/5 PASS + 14371 must NOT be params-only → upload zip
+## Zip contents (minimal scored zip)
+`agent.yaml`, `eval_config.yaml` (6 min / 30), `configs/sampling.yaml` (think 256), `prompts/system.md` (Path A–D + HARD STOP + field_alias; graph ≤1 call).
+
+## Levers vs fast_v4 (0.13)
+- Graph tools re-enabled (≤1 call; Path cookbooks first)
+- HARD STOP + `field_alias` schema title
+
+## Result
+Graph + cookbooks did **not** lift LB vs fast loop. Next agent `phase2_multagent_v1` scored **0.08** (also below fast 0.13).
+
+## Evidence
+Dry-run notebook: https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/45 (retrieval Saves v39–45). LB zip ref **58038995**.

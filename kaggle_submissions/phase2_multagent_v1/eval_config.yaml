@@ -1,4 +1,4 @@
-# Same budget as phase2_fast_v1. The analyzer is one call, not a longer session.
+# Harness tip: leave room for Phase 2 verify; avoid truncating edit_file tool calls.
 evaluation:
   timeout_seconds: 120
   max_tool_calls: 30

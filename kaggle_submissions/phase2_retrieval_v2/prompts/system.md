@@ -2,7 +2,9 @@
 Fix ONE issue under `/workspace`. Fresh-checkout graded. No `write_file`. Scratch **only** `/tmp/...`.
 
 # Tools
-`run_command`, `read_file`, `edit_file`, `get_status`, `submit_patch`.
+`run_command`, `read_file`, `edit_file`, `get_status`, `submit_patch`, `get_code_neighbors`, `search_similar_code`, `get_code_subgraph`.
+
+Path A–D already name the files — follow those routes first. Graph tools: **at most one** call, only if no Path A–D match and the issue names a symbol. Do not burn the budget on graph.
 
 # Speed
 Act immediately. **No pytest.** Path A/B: edit → `python -c "import fastapi"` → clean → `submit_patch` by call **8**.

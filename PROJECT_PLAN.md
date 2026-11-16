@@ -34,27 +34,29 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 
 **Goal:** Beat LB best (**0.13**) with one change per daily submit.
 
-| # | Work | Folder / files | Local status | Exit criteria |
-|---|---|---|---|---|
-| 2.1 | **Prompting** — plan–act–verify | `kaggle_submissions/phase2_prompting_v1/` | Scored **0.06** | Do not resubmit |
-| 2.1b | **Fast agent** — one search, one edit, one test, thinking 512 | `kaggle_submissions/phase2_fast_v1/` | Scored **0.12** | Tied baseline; do not resubmit |
-| 2.1c | **Fast v2** — same agent, tool calls 30→15 | `kaggle_submissions/phase2_fast_v2/` | Scored **0.08** | ref 57823607. Do not resubmit. |
-| 2.1d | **Fast v3** — session 5→6 min | `kaggle_submissions/phase2_fast_v3/` | Scored **0.13** | ref 57859685; do not re-upload |
-| 2.1e | **Fast v4** — drop write_file; alias/may_v1 prompt | `kaggle_submissions/phase2_fast_v4/` | Scored **0.13** | Tied v3; do not re-upload |
-| 2.1f | **Fast v5** — correctness gate + field_alias | `kaggle_submissions/phase2_fast_v5/` | Dry-run 4/5 | Upload only if 14371 PASS |
-| 2.2 | **Budgets** — ~5 min/task, ~24–28 tool calls; one knob per run | `experiments/budgets/` | Done | No full-run timeout; score logged |
-| 2.3 | **Retrieval** — cookbook gates + think 256 | `kaggle_submissions/phase2_retrieval_v2/` | Dry-run 4/5 | Hold until 14371 PASS / score > 0.13 |
-| 2.4 | **Multi-agent** — analyzer once (no shell) + coder | `kaggle_submissions/phase2_multagent_v1/` | Role-split cleaned | Dry-run pending |
-| 2.5 | **LoRA last** (optional) | `experiments/lora/` | Scaffold only | Optional adapters later |
-| 2.6 | **Course hygiene** — score log, screenshots, member architectures | `logs/experiments/`, README, `evidence/EVIDENCE_TODO.md` | Through v4 logged | Combined screenshot ✅ |
+| # | Architecture | Folder / files | Local status |
+| --- | --- | --- | --- |
+| 2.1 | **Structured CoT** — plan–act–verify | `kaggle_submissions/phase2_prompting_v1/` | Scored **0.06**. Do not resubmit |
+| 2.1b | **Fast loop** — one search, one edit, one test, thinking 512 | `kaggle_submissions/phase2_fast_v1/` | Scored **0.12**. Tied baseline |
+| 2.1c | **Fast loop** — tool calls 30→15 | `kaggle_submissions/phase2_fast_v2/` | Scored **0.08**. Do not resubmit |
+| 2.1d | **Fast loop** — session 5→6 min | `kaggle_submissions/phase2_fast_v3/` | Scored **0.13**. Do not re-upload |
+| 2.1e | **Fast loop** — drop write_file; alias/may_v1 prompt | `kaggle_submissions/phase2_fast_v4/` | Scored **0.13**. Tied v3 |
+| 2.2 | **Budgets** — ~5 min/task, ~24–28 tool calls | `experiments/budgets/` | Done. Not a separate LB zip |
+| 2.3 | **Graph retrieval** — cookbook gates + think 256 | `kaggle_submissions/phase2_retrieval_v2/` | **0.12** (ref 58038995). Do not resubmit |
+| 2.4 | **Multi-agent** — LB-safe single coder | `kaggle_submissions/phase2_multagent_v1/` | Scored **0.08**. Do not resubmit |
+| 2.5 | **LoRA** — traj short PEFT `main_lora` r16 | `kaggle_submissions/phase2_lora_v1/` | **0.10** (ref 58147267). Do not resubmit |
+| 2.6 | **Budget-Fit** — think 4096, 8 min / 28 calls, edit by call 12 | `kaggle_submissions/phase2_budgetfit_v1/` | Zip ready. Not submitted |
+| 2.7 | **Course hygiene** — score log, screenshots, member architectures | `logs/experiments/`, README, `evidence/EVIDENCE_TODO.md` | Through LoRA logged |
+
+Notebook / version URLs → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kaggle_submissions/evidence/EVIDENCE_TODO.md) only.
 
 ### What NOT to do in Phase 2
 
-- Skip straight to LoRA  
+- Burn another daily slot on the same LoRA / 7m budget  
 - Change five things in one submit  
 - Require full 21 GB snapshots unless building a local pass/fail harness  
 
-**Exit:** prompting 0.06; fast_v1 0.12; fast_v2 0.08; fast_v3/v4 **0.13**. Leaderboard best **0.13**. Next zip only after dry-run clearly better (v5 / retrieval / multi).
+**Exit:** prompting 0.06; fast_v1 0.12; fast_v2 0.08; fast_v3/v4 **0.13**; retrieval_v2 **0.12**; multagent_v1 **0.08**; lora_v1 **0.10**. Leaderboard best **0.13**.
 
 ---
 
