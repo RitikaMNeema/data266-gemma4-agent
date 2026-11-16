@@ -46,6 +46,7 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 | `phase2_ritika_pipeline_v2/` | Pipeline, reproduce-first fixer | **0.01** | Ritika | Ritika | Nov 13 | ref 58288232; val18 8/17 but broken on LB (likely shared `/tmp/repro.py` across concurrent tasks); **do not resubmit v2/v3** |
 | `phase2_budgetfit_v1/` | Budget-Fit | **0.13** | Sneha | Sneha | Nov 13–14 | tied fast 0.13; no lift; do not resubmit identical v1 |
 | `phase2_budgetfit_v2/` | Budget-Fit | **0.12** | Sneha | Sneha | Nov 14–15 | prompt-only v2; below v1 0.13; do not resubmit |
+| `phase2_budgetfit_v9/` | Budget-Fit + batching rule | **0.17** | Ritika | Ritika | Nov 16 | ref 58405808; **team best**; v2 + one prompt bullet; val32 16/32 |
 
 ---
 
@@ -65,5 +66,5 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 ## Current focus
 
 1. Do **not** resubmit multagent / retrieval / prompting / fast_v2 / LoRA / budgetfit v1–v2  
-2. Best still **0.13** (fast_v3/v4 + budgetfit_v1); **budgetfit_v2 scored 0.12** (no lift)  
+2. **Best now 0.17: `phase2_budgetfit_v9` (Ritika, Nov 16).** Earlier best 0.13 (fast_v3/v4, budgetfit_v1, pipeline_v1, pipeline_budget45); budgetfit_v2 scored 0.12  
 3. Phase 3: pick final seats from existing 0.13 runs; new architecture not required for another Budget-Fit redraw
