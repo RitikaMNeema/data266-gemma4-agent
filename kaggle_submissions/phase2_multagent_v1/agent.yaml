@@ -1,4 +1,5 @@
-# Analyzer once, then the coder edits. Graph tools live on the analyzer only.
+# LB-safe multi zip (Sneha). No notebook AUTO-APPLY — self-contained like fast_v4.
+# Analyzer tool removed (dry-run never called it; caused context blow-ups).
 name: multagent_v1_developer_agent
 model: gemma-4-31b-it-qat-w4a16-ct
 instruction: !include prompts/system.md
@@ -8,7 +9,4 @@ tools:
   - edit_file
   - get_status
   - submit_patch
-  - agent_tool:
-      config_path: sub_agents/code_analyzer.yaml
-      skip_summarization: true
 generate_content_config: !include configs/sampling.yaml

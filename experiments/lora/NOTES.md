@@ -1,36 +1,37 @@
-# Phase 2.5 — LoRA (scaffold only — local)
+# Phase 2.5 — LoRA (measured — no lift)
 
-**Status:** Prepared for later. No adapter weights in git (`*.safetensors` gitignored).  
-**Do not** treat dummy sample LoRAs as an improvement.
+**LB:** ref **58114338** Notebook Timeout (7m/40) → ref **58147267** **0.10** (5m/30).  
+Below team best **0.13** (fast_v3/v4). **Do not resubmit.**
 
-## Why optional (not done in Phase 2 local)
+Adapter weights are **gitignored** (`*.safetensors`). Config + docs live in:
+- `kaggle_submissions/phase2_lora_v1/` (agent + `eval_config` 5.0/30)
+- [`RESEARCH.md`](RESEARCH.md) (papers + train gotchas)
+- [`../../kaggle_submissions/HOW_TO_SUBMIT_LORA.md`](../../kaggle_submissions/HOW_TO_SUBMIT_LORA.md)
 
-1. Architecture: LoRA **last**, after prompting / retrieval / multi-agent.  
-2. No Kaggle scores yet — cannot measure uplift.  
-3. Need passing trajectories before PEFT is worthwhile.  
-4. Heavy compute. Course G.3 is covered by the four Phase 2 agents plus the failed prompting submit (0.06).  
+## What we ran
 
-See notebook **Phase 2.5** section for the same rationale.
+| Step | Result |
+|---|---|
+| Train smoke v9 | 1 step on 31B QAT — pipeline works |
+| Traj short + AB dry-runs | 3/5→4/5; GATE_PASS only with notebook gold inject ≠ LB |
+| LB 7m/40 | Timeout |
+| LB 5m/30 | **0.10** |
 
-## When to train
-Only after prompting + retrieval + multi-agent plateau (README architecture rule) **and** baseline + Phase 2 scores exist.
+## Layout (shipped)
 
-## Planned layout (when trained)
 ```text
-adapters/
-  main_lora/
+kaggle_submissions/phase2_lora_v1/
+  agent.yaml          # adapter: main_lora
+  eval_config.yaml    # 5.0 min / 30 calls
+  adapters/main_lora/
     adapter_config.json
-    adapter_model.safetensors
-  tool_lora/
-    adapter_config.json
-    adapter_model.safetensors
+    adapter_model.safetensors   # local only / gitignored
 ```
-Reference in YAML: `adapter: main_lora` on coder / `adapter: tool_lora` on analyzer.
-
-## Training sketch (future Kaggle GPU notebook)
-1. Collect successful trajectories on public tasks (or public trajectory datasets).
-2. PEFT LoRA on Gemma 4 31B QAT within competition rank limits.
-3. Copy adapters into a `kaggle_submissions/phase*` folder, zip locally for Kaggle; keep one base model for all agents.
 
 ## Local stub
 `train_lora_stub.py` — documents steps; does not download models or train.
+
+## Kernels
+- Train: `notebooks/group4_lora_train.ipynb` → Kaggle `snehasjsu/group4-lora-train`
+- AB dry-run: `snehasjsu/group4-lora-ab` (evidence uses **v23**)
+- Internet **OFF** on competition kernels. Never ship sample dummy LoRAs (~0.2 MB).
