@@ -56,7 +56,7 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 |---|---|---|---|
 | 0 Proposal | done | 🟢 | — |
 | 1 Baseline | Oct 26 – Nov 1 | 🟢 0.12 | — |
-| 2 Experiments | Nov 2 – Nov 15 | 🟡 best **0.13** | beat 0.13 |
+| 2 Experiments | Nov 2 – Nov 15 | 🟢 best **0.17** (budgetfit_v9) | — |
 | 3 Merge | Nov 16 – Nov 25 | ⚪ | pick best; error analysis |
 | 4 Final | Nov 26 – Dec 2 | ⚪ | final submit + report |
 | 5 Present | Early Dec | ⚪ | slides + peer review |
