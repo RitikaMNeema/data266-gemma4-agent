@@ -171,7 +171,7 @@ Do not commit `.zip` files (`kaggle_submissions/*.zip` is gitignored).
 |---|---|---|
 | 0 — Proposal | Done | Abstract |
 | 1 — Baseline | Oct 26 – Nov 1 | First Kaggle score (**0.12**) |
-| 2 — Experiments | Nov 2 – Nov 15 | Best so far **0.13** (fast_v3/v4); LoRA **0.10** (no lift) |
+| 2 — Experiments | Nov 2 – Nov 15 | Best **0.17** (budgetfit_v9, Nov 16); 0.13 for fast_v3/v4, budgetfit_v1, pipeline_v1; LoRA **0.10** (no lift) |
 | 3 — Merge | Nov 16 – Nov 25 | Best combo + failed approach |
 | 4 — Final | Nov 26 – Dec 2 | Final submit + report |
 | 5 — Present | Early Dec | Slides + peer reviews |
