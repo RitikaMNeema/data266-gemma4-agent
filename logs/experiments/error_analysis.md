@@ -10,4 +10,4 @@ Taxonomy for failed public tasks / traces:
 | Timeout / budget | Hit eval_config or 12h | Tighter budgets; submit earlier |
 | Context truncation | Tool output clipped | `tail` / short reads |
 
-*Phase 2 local prep: structure ready; populate with real traces after runs.*
+**Phase 2 notes so far:** LoRA 7m budget → wall-clock **Notebook Timeout**; dry-run GATE_PASS via notebook gold/AUTO-APPLY ≠ LB zip (same class of error as multagent inject). Fill full per-task taxonomy in Phase 3.

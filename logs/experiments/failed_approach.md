@@ -45,3 +45,46 @@ Do **not** copy `eval_8m_32.yaml` into `kaggle_submissions/phase2_*` as the defa
 | Causes | (1) `install_test_dependencies` no-ops on subprocess → missing `dirty_equals`; (2) host Starlette **1.x** removes `on_startup` → old FastAPI snapshots crash at collection |
 | Fix | Notebook injects test deps + Starlette 0.52.1 into each sandbox venv (`group4_kaggle_5task_dryrun.ipynb`) |
 | Lesson | Do not trust dry-run FAIL labels until gold controls resolve. LB Docker already has a correct env. |
+
+## Measured no-lift — retrieval_v2 (Nov 5–6)
+
+| Item | Detail |
+|---|---|
+| Submit | `phase2_retrieval_v2/` Nov 5–6 |
+| First attempt | Ref **58015858** — Notebook Threw Exception; **no score** |
+| Retry | Ref **58038995** — scored **0.12** |
+| Versus | fast_v3 / fast_v4 LB best **0.13** |
+| What changed | Graph tools + cookbooks + HARD STOP; think 256 |
+| Lesson | Graph retrieval did **not** beat the short fast loop on public LB. Do not resubmit retrieval. Keep fast 0.13 as reference. |
+
+## Ineffective dry-run path — multagent notebook inject (Nov 6)
+
+| Item | Detail |
+|---|---|
+| Runs | Dry-run v1e **3/5**, v1f **2/5** (temp_pydantic poison), v1g **4/5**, v1h **3/5** (AUTO-APPLY abort) |
+| Why ineffective for LB | Notebook AUTO-APPLY / gold re-verify **does not ship** in the agent zip. High dry-run ≠ LB score. |
+| Extra failure modes | Agent freestyle on Path C/D; `temp_pydantic_v1_params` circular import; workspace not ready at `SubprocessManager.start` |
+| What we shipped instead | LB-safe `phase2_multagent_v1` zip (single coder, fast_v4 alias/may_v1 checklists; no analyzer; no inject). |
+| LB result | **0.08** (below fast **0.13**). Do not resubmit. |
+| Lesson | Never treat harness-chase dry-runs as submit-ready. Self-contained zip still underperformed the short fast loop. |
+
+## Measured no-lift — multagent_v1 LB (Nov 6–7)
+
+| Item | Detail |
+|---|---|
+| Submit | `phase2_multagent_v1/` Nov 6 (Sneha upload; owner Rajesh) |
+| Score | **0.08** vs fast_v3/v4 **0.13** |
+| Evidence | LB score **0.08** (ref in `experiment_log.csv` / Submissions page) |
+| Lesson | Multi / single-coder “LB-safe” package did not beat fast. Keep **0.13** as team best. Do not resubmit. |
+
+## Measured no-lift — LoRA phase2_lora_v1 (Nov 8–9)
+
+| Item | Detail |
+|---|---|
+| First attempt | Ref **58114338** — **Notebook Timeout** (7m/40) |
+| Retry | Ref **58147267** — **0.10** (5m/30; no timeout) |
+| Versus | fast_v3 / fast_v4 LB best **0.13** |
+| Adapter | traj short LoRA (`main_lora`, r=16); real weights, not dummy |
+| Lesson | Budget fix avoided timeout, but adapter did **not** beat the short fast loop. Do not resubmit this LoRA. Keep **0.13**. |
+
+**G.3 note:** Failed/ineffective approaches documented: budget 8m, fast_v2, prompting, retrieval no-lift, multagent **0.08**, LoRA **0.10**.

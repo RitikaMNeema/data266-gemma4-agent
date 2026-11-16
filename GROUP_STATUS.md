@@ -2,7 +2,7 @@
 
 **Repo:** https://github.com/RitikaMNeema/data266-gemma4-agent  
 **Competition:** [Gemma 4 Developer Agent](https://www.kaggle.com/competitions/gemma-4-developer-agent)  
-**Deadlines:** course baseline Nov 1 · Kaggle final Dec 2, 2026 · **Last updated:** 2026-11-04  
+**Deadlines:** course baseline Nov 1 · Kaggle final Dec 2, 2026 · **Last updated:** 2026-11-15 (PST)  
 
 Live status only. Plan → [`PROJECT_PLAN.md`](PROJECT_PLAN.md) · Architectures (2–3 each) → [`logs/experiments/member_architectures.md`](logs/experiments/member_architectures.md) · Experiments → [`logs/experiments/experiment_log.csv`](logs/experiments/experiment_log.csv) · Evidence → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kaggle_submissions/evidence/EVIDENCE_TODO.md)
 
@@ -16,8 +16,8 @@ Live status only. Plan → [`PROJECT_PLAN.md`](PROJECT_PLAN.md) · Architectures
 |---|---|---|---|---|
 | G.1 | Competition understanding + setup | 5 | 🟡 | Re-check live Kaggle Overview/Rules |
 | G.2 | Data/env + baseline | 5 | 🟢 0.12 | Evidence screenshot ✅ |
-| G.3 | Experiments | 5 | 🟡 LB **0.13** | Need lift; v5/retrieval dry-run 4/5 (14371) |
-| G.4 | Kaggle tracking | 5 | 🟡 | Next zip only if dry-run > 0.13 |
+| G.3 | Experiments | 5 | 🟡 LB **0.13** | LoRA **0.10** (no lift); multagent **0.08**; need new lever above 0.13 |
+| G.4 | Kaggle tracking | 5 | 🟡 | Evidence for retrieval 0.12 if still missing |
 | G.5 | Report + presentation | 5 | ⚪ | `reports/report.md` + slides |
 | G.6 | Ranking vs baseline | 10 | ⚪ | Final best vs 0.12 |
 | | **Total** | **35** | | |
@@ -26,20 +26,22 @@ Live status only. Plan → [`PROJECT_PLAN.md`](PROJECT_PLAN.md) · Architectures
 
 ## Kaggle submits
 
-After each score: update this table + [README §0.1](README.md#01-kaggle--team-submit--update-status) + `experiment_log.csv` + `EVIDENCE_TODO.md`. **1 submit / day.**
+After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`. **1 submit / day.**
 
-| Folder | Score | Built by | Submitted by | Date | Notes |
-|---|---|---|---|---|---|
-| `phase1_baseline/` | **0.12** | Sneha | Ritika | Oct 27 | do not resubmit |
-| `phase2_prompting_v1/` | 0.06 | Sneha | Ritika | Oct 28 | do not resubmit |
-| `phase2_fast_v1/` | **0.12** | Sneha | Sneha | Oct 29–30 | do not resubmit |
-| `phase2_fast_v2/` | 0.08 | Sneha | Sneha | Oct 30 | do not resubmit |
-| `phase2_fast_v3/` | **0.13** | Sneha | Sneha | Oct 31 | ref 57859685 |
-| `phase2_fast_v4/` | **0.13** | Sneha | Sneha | Nov 2 | tied v3 |
-| `phase2_fast_v5/` | — | Sneha + Ritika | pending | — | dry-run 4/5; upload if 14371 PASS |
-| `phase2_retrieval_v2/` | — | Sneha | pending | — | dry-run 4/5 |
-| `phase2_multagent_v1/` | — | Sneha | pending | — | architecture complete; dry-run pending |
-| `phase2_ritika_names_first_v1/` | pending | Ritika | Ritika | Nov 4 | ref 57992173; dry-run 4/5; Ritika arch 1 |
+| Folder | Architecture | Score | Built by | Submitted by | Date | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| `phase1_baseline/` | Baseline | **0.12** | Sneha | Ritika | Oct 27 | do not resubmit |
+| `phase2_prompting_v1/` | Structured CoT | 0.06 | Sneha | Ritika | Oct 28 | do not resubmit |
+| `phase2_fast_v1/` | Fast loop | **0.12** | Sneha | Sneha | Oct 29–30 | do not resubmit |
+| `phase2_fast_v2/` | Fast loop | 0.08 | Sneha | Sneha | Oct 30 | do not resubmit |
+| `phase2_fast_v3/` | Fast loop | **0.13** | Sneha | Sneha | Oct 31 | ref 57859685 |
+| `phase2_fast_v4/` | Fast loop | **0.13** | Sneha | Sneha | Nov 2 | tied v3 |
+| `phase2_retrieval_v2/` | Graph retrieval | **0.12** | Sneha | Sneha | Nov 5–6 | ref **58038995**; do not resubmit |
+| `phase2_multagent_v1/` | Multi-agent | **0.08** | Rajesh | Sneha | Nov 6 | below fast 0.13; do not resubmit |
+| `phase2_lora_v1/` | LoRA | **0.10** | Sneha | Sneha | Nov 8–9 | ref **58147267** (5m/30); below fast 0.13; prior 7m zip timeout **58114338**; do not resubmit |
+| `phase2_ritika_names_first_v1/` | Names-first | pending | Ritika | Ritika | Nov 4 | ref 57992173; dry-run 4/5; Ritika arch 1 |
+| `phase2_budgetfit_v1/` | Budget-Fit | **0.13** | Sneha | Sneha | Nov 13–14 | tied fast 0.13; no lift; do not resubmit identical v1 |
+| `phase2_budgetfit_v2/` | Budget-Fit | **0.12** | Sneha | Sneha | Nov 14–15 | prompt-only v2; below v1 0.13; do not resubmit |
 
 ---
 
@@ -58,8 +60,6 @@ After each score: update this table + [README §0.1](README.md#01-kaggle--team-s
 
 ## Current focus
 
-1. **fast_v5** dry-run → zip only if **14371 PASS** (Ritika running)
-2. **retrieval_v2** re-run after GPU → zip only if 5/5 (Sneha)
-3. **multagent_v1** dry-run → zip only if ≥ 4/5 (Sneha)
-4. Do **not** re-upload scored folders through fast_v4
-5. **names_first_v1** (Ritika arch 1) submitted Nov 4 → log score; next: names_first_v2 (top-3 file check, no scratch files in patch)
+1. Do **not** resubmit multagent / retrieval / prompting / fast_v2 / LoRA / budgetfit v1–v2  
+2. Best still **0.13** (fast_v3/v4 + budgetfit_v1); **budgetfit_v2 scored 0.12** (no lift)  
+3. Phase 3: pick final seats from existing 0.13 runs; new architecture not required for another Budget-Fit redraw

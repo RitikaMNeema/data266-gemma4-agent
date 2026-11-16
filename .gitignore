@@ -237,3 +237,9 @@ kaggle_submissions/*.zip
 
 kaggle_submissions/**/test_deps_wheels/
 kaggle_submissions/*_BACKUP_*/
+
+# LoRA weights (keep config/notes only in git)
+kaggle_submissions/**/adapters/**/*.safetensors
+
+.tmp_adk/
+
