@@ -1,0 +1,8 @@
+# Thinking 256 (as fast_v5): the loop needs more tool calls inside 6 min. Large output avoids truncated edit_file calls.
+temperature: 0.2
+top_p: 0.95
+top_k: 40
+max_output_tokens: 8192
+thinking_config:
+  thinking_budget: 256
+  include_thoughts: false
