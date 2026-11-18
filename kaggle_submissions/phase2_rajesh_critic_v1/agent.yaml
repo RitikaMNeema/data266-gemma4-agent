@@ -1,0 +1,17 @@
+# Rajesh arch 3 — coder + post-edit critic.
+# The coder edits first, then calls a read-only patch_reviewer once. The reviewer compiles/imports the
+# changed files, checks the diff against the issue and every call site, and returns APPROVE or FIX items.
+# Differs from multagent_v1 (analyzer BEFORE editing) and Ritika pipeline_v1 (fixed stages; reviewer edits+submits).
+name: critic_v1_developer_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+instruction: !include prompts/system.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - get_status
+  - submit_patch
+  - agent_tool:
+      config_path: sub_agents/patch_reviewer.yaml
+      skip_summarization: true
+generate_content_config: !include configs/sampling.yaml
