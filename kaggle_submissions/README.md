@@ -15,6 +15,8 @@
 | `phase2_fast_v5/` | **Phase 2** | Correctness gate + think 256. Upload only if dry-run `14371` PASS. |
 | `phase2_retrieval_v2/` | **Phase 2** | Graph + cookbooks. Scored **0.12** (ref 58038995). Do not resubmit. |
 | `phase2_multagent_v1/` | **Phase 2** | Two-agent pipeline (owner **Rajesh**; Kaggle upload **Sneha** — Rajesh access issue). Architecture complete. Dry-run pending. |
+| `phase2_rajesh_verify_loop_v1/` | **Phase 2** | Rajesh arch 2: repro-first edit/recheck loop (single agent). Dry-run pending. |
+| `phase2_rajesh_critic_v1/` | **Phase 2** | Rajesh arch 3: coder + read-only post-edit reviewer (`agent_tool`). Dry-run pending. |
 | `evidence/` | After scores | Kaggle screenshots only |
 | `HOW_TO_SUBMIT_BASELINE.md` | — | Zip + upload steps |
 
@@ -26,6 +28,7 @@
 | [`../notebooks/group4_kaggle_5task_dryrun.ipynb`](../notebooks/group4_kaggle_5task_dryrun.ipynb) | **Only** dry-run template for **any** agent |
 
 **Do not** add or commit per-agent dry-run notebooks (e.g. `…_names_first.ipynb`, `…_retrieval.ipynb`).  
+Multi-agent folders (`sub_agents/`, extra prompts): generate Cell 1 with `python3 scripts/make_dryrun_cell1.py <folder>` (or `--notebook-out file.ipynb` for a ready-to-upload copy); Cell 2 writes `EXTRA_FILES`.  
 On Kaggle: upload/open the **canonical** dry-run → change Cell 1 only (`SUBMISSION = 'phase2_your_folder'`) → Save & Run All → paste the Kaggle version URL in `evidence/EVIDENCE_TODO.md`.
 
 Full rule: [README §2.3](../README.md#23-notebooks).

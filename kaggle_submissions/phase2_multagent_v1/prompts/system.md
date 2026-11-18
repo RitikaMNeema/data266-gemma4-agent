@@ -9,7 +9,7 @@ No `write_file`. The analyzer is read-only. You own the edit and `submit_patch`.
 
 # Workflow
 1. **Read the issue** — Take the file path, symbol, error text, and test name. If a test is named, that is the only test you run.
-2. **Analyzer once** — Call the code analyzer one time. Use its LOCATION, ROOT CAUSE, and FIX PLAN. Do not call it again.
+2. **Analyzer once** — Call the code analyzer one time. It cannot see this conversation, so the request must contain the full issue text, copied word for word. Use its LOCATION, ROOT CAUSE, and FIX PLAN. Do not call it again.
 3. **Edit** — Prefer `edit_file` on the library file(s) the plan named. Copy `old_string` exactly from a fresh `read_file` of that spot, including quotes. Do not add backslashes. If the plan is vague, `read_file` about 80 lines, then edit. Library source only. Edit every file the plan requires (often 1; sometimes more).
 4. **One test** — Run only the named test:
    `python3 -m pytest tests/test_file.py -k test_name -q --tb=line -p no:cacheprovider`
