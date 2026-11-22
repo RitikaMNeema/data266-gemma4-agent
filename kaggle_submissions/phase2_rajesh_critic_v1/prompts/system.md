@@ -31,8 +31,7 @@ Aim to understand, resolve, and submit the fix in the minimum number of tool cal
 - If no test can run, do one `python -m py_compile` (or `python -c`) on the edited file, then submit.
 
 ### 3b. Independent Review (once)
-- After your edit passes its check, call `patch_reviewer_agent` **exactly once**. It cannot see this conversation, so the request must contain:
-  - `ISSUE:` the full issue text, copied word for word
+- After your edit passes its check, call `patch_reviewer_agent` **exactly once**. It already has the issue text; the request must contain:
   - `CHANGED:` each file you edited, with one line on what you changed
   - `PACKAGE:` the top-level package name
 - `VERDICT: APPROVE` → step 4. `VERDICT: FIX` → make the listed edits (at most 3 `edit_file` calls), check them with `python3 -m py_compile ...; git diff` in one call, then step 4. Never call the reviewer a second time.
