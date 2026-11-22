@@ -22,7 +22,8 @@ coder: apply FIX items (≤3 edits) → git diff → submit_patch
 - vs **verify_loop_v1** (Rajesh arch 2): an independent reviewer instead of the agent's own check.
 
 ## Implementation notes
-- `agent_tool` sub-agents start with an empty conversation; the coder passes `ISSUE:` verbatim, `CHANGED:` and `PACKAGE:`.
+- `agent_tool` sub-agents start with an empty conversation, but session state is copied in: the reviewer reads the issue from `{problem_description?}` (HARNESS_README §5.1). The coder only passes `CHANGED:` and `PACKAGE:`.
+- Reviewer tool calls count toward the shared 28-call budget (HARNESS_README §6), hence the ≤3-call cap.
 - Reviewer writes no files (safe with concurrent tasks). `skip_summarization: true` passes the verdict through unedited.
 - Unknown until the dry-run: whether the reviewer's tool calls count toward the coder's 28-call cap. Watch `tool_calls` in triage.
 
