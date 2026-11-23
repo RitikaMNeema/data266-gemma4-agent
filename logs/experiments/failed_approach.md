@@ -119,6 +119,17 @@ Do **not** copy `eval_8m_32.yaml` into `kaggle_submissions/phase2_*` as the defa
 
 Lesson: thinking time must come with the matching time budget, and a 3-stage pipeline pays it three times. Budget alone does not lift our agents; Budget-Fit's gains come with its own prompt. **Correction to the "budget 8m" note above:** `phase2_budgetfit_v9` runs at 8 min / 28 calls and finished on the LB with **0.17**, so 8 minutes does not by itself exhaust the 12-hour limit.
 
+## Measured failure — adding steps to the 0.17 agent (Ritika, Nov 17–22)
+
+| Version | Added to v10 | val32 | Empty patches | LB |
+|---|---|---|---|---|
+| v10 (base) | — | 16/32 | 1 | 0.17 / 0.13 |
+| v11 | 4 localization rules (read top 3 files, run issue sample) | 15/32 | 5 | 0.15 |
+| v12 | broken-call recovery | 15/32 | 4 | 0.15 |
+| v13 | call-site sweep + compare output with the issue + unique scratch names | 14/32 | 5 | not submitted |
+
+Lesson: every added instruction raised empty patches. In v13's traces the model wrote repro scripts *before* its first edit even though the prompt placed the check after it (first edit at call 23 or 32, or never). A check step must be enforced by structure (a separate stage that runs after the edit), not by its position in the prompt.
+
 ## Plateau and LB noise (Ritika, Nov 13)
 
 Nine configurations across three architectures score 6–8/17 on val18, and the same tasks pass in almost all of them. The public LB is about 58 tasks (0.017 per task), and identical files vary by up to 6 tasks between runs, so single LB differences of ±0.03 cannot rank agents. Details: `val18_task_set.md`.
