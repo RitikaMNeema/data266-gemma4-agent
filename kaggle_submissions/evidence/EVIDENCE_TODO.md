@@ -33,6 +33,10 @@ All scored LB submits (proof for table above):
 
 <img src="kaggle_submissions_all_nov4.webp" alt="Kaggle submissions" width="720" />
 
+Updated Nov 22 (Ritika's submissions through budgetfit_v12; v10 0.17 selected for final scoring):
+
+<img src="kaggle_submissions_nov22.png" alt="Kaggle submissions Nov 22" width="720" />
+
 ---
 
 ## All agents (build → run → score)
