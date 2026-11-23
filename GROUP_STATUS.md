@@ -47,6 +47,8 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 | `phase2_budgetfit_v1/` | Budget-Fit | **0.13** | Sneha | Sneha | Nov 13–14 | tied fast 0.13; no lift; do not resubmit identical v1 |
 | `phase2_budgetfit_v2/` | Budget-Fit | **0.12** | Sneha | Sneha | Nov 14–15 | prompt-only v2; below v1 0.13; do not resubmit |
 | `phase2_budgetfit_v9/` | Budget-Fit + batching rule | **0.17** | Ritika | Ritika | Nov 16 | ref 58405808; **team best**; v2 + one prompt bullet; val32 16/32 |
+| `phase2_budgetfit_v10/` | Budget-Fit, prompt rewrite | **0.17** | Ritika | Ritika | Nov 17 | ref 58449389; **ties team best**; val32 16/32 |
+| `phase2_budgetfit_v11/` | Budget-Fit, v10 + 4 localization rules | **0.15** | Ritika | Ritika | Nov 18 | ref 58495968; val32 15/32 (5 empty); below v10, do not build on |
 
 ---
 
@@ -56,7 +58,7 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 |---|---|---|---|
 | 0 Proposal | done | 🟢 | — |
 | 1 Baseline | Oct 26 – Nov 1 | 🟢 0.12 | — |
-| 2 Experiments | Nov 2 – Nov 15 | 🟢 best **0.17** (budgetfit_v9) | — |
+| 2 Experiments | Nov 2 – Nov 15 | 🟢 best **0.17** (budgetfit_v9, v10) | — |
 | 3 Merge | Nov 16 – Nov 25 | ⚪ | pick best; error analysis |
 | 4 Final | Nov 26 – Dec 2 | ⚪ | final submit + report |
 | 5 Present | Early Dec | ⚪ | slides + peer review |
@@ -66,5 +68,5 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 ## Current focus
 
 1. Do **not** resubmit multagent / retrieval / prompting / fast_v2 / LoRA / budgetfit v1–v2  
-2. **Best now 0.17: `phase2_budgetfit_v9` (Ritika, Nov 16).** Earlier best 0.13 (fast_v3/v4, budgetfit_v1, pipeline_v1, pipeline_budget45); budgetfit_v2 scored 0.12  
+2. **Best now 0.17: `phase2_budgetfit_v9` (Nov 16) and `phase2_budgetfit_v10` (Nov 17), both Ritika.** v11 0.15. Earlier best 0.13 (fast_v3/v4, budgetfit_v1, pipeline_v1, pipeline_budget45); budgetfit_v2 scored 0.12  
 3. Phase 3: pick final seats from existing 0.13 runs; new architecture not required for another Budget-Fit redraw
