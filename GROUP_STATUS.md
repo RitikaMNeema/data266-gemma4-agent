@@ -49,6 +49,7 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 | `phase2_budgetfit_v9/` | Budget-Fit + batching rule | **0.17** | Ritika | Ritika | Nov 16 | ref 58405808; **team best**; v2 + one prompt bullet; val32 16/32 |
 | `phase2_budgetfit_v10/` | Budget-Fit, prompt rewrite | **0.17** | Ritika | Ritika | Nov 17 | ref 58449389; **ties team best**; val32 16/32 |
 | `phase2_budgetfit_v11/` | Budget-Fit, v10 + 4 localization rules | **0.15** | Ritika | Ritika | Nov 18 | ref 58495968; val32 15/32 (5 empty); below v10, do not build on |
+| `phase2_budgetfit_v13/` | Budget-Fit, v10 + sweep + compare-with-issue (Phase 3 candidate) | not submitted | Ritika | — | — | val32 14/32, 5 empty; rejected; see `merge_decision.md` |
 
 ---
 
@@ -59,7 +60,7 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 | 0 Proposal | done | 🟢 | — |
 | 1 Baseline | Oct 26 – Nov 1 | 🟢 0.12 | — |
 | 2 Experiments | Nov 2 – Nov 15 | 🟢 best **0.17** (budgetfit_v9, v10) | — |
-| 3 Merge | Nov 16 – Nov 25 | ⚪ | pick best; error analysis |
+| 3 Merge | Nov 16 – Nov 25 | 🟢 `agent/merged/` = v10 (0.17); error analysis done | confirm Kaggle team by Nov 25 |
 | 4 Final | Nov 26 – Dec 2 | ⚪ | final submit + report |
 | 5 Present | Early Dec | ⚪ | slides + peer review |
 
