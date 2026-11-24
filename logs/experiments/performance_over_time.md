@@ -4,6 +4,8 @@ Newest first.
 
 | Date | Folder submitted | Architecture | Kaggle score | Notes |
 | --- | --- | --- | --- | --- |
+| Nov 18 | `phase2_budgetfit_v11/` | Budget-Fit, v10 + 4 localization rules (Ritika) | **0.15** | Ref 58495968. val32 15/32 with 5 empty patches. Below v10. |
+| Nov 17 | `phase2_budgetfit_v10/` | Budget-Fit, prompt rewrite (Ritika) | **0.17** | Ref 58449389. Ties v9. val32 16/32. |
 | Nov 16 | `phase2_budgetfit_v9/` | Budget-Fit + batching rule (Ritika) | **0.17** | Ref 58405808. **New LB best.** budgetfit_v2 + one prompt rule; val32 16/32. |
 | Nov 14–15 | `phase2_budgetfit_v2/` | Budget-Fit | **0.12** | Prompt-only delta; below v1/fast **0.13**. Do not resubmit. |
 | Nov 13–14 | `phase2_budgetfit_v1/` | Budget-Fit | **0.13** | Tied fast_v3/v4. Public ~0.17 not reproduced this draw. Do not resubmit identical v1. |
