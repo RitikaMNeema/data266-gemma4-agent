@@ -2,7 +2,7 @@
 
 **Repo:** https://github.com/RitikaMNeema/data266-gemma4-agent  
 **Competition:** [Gemma 4 Developer Agent](https://www.kaggle.com/competitions/gemma-4-developer-agent)  
-**Deadlines:** course baseline Nov 1 · Kaggle final Dec 2, 2026 · **Last updated:** 2026-11-15 (PST)  
+**Deadlines:** course baseline Nov 1 · Kaggle final Dec 2, 2026 · **Last updated:** 2026-11-24 (PST)  
 
 Live status only. Plan → [`PROJECT_PLAN.md`](PROJECT_PLAN.md) · Architectures (2–3 each) → [`logs/experiments/member_architectures.md`](logs/experiments/member_architectures.md) · Experiments → [`logs/experiments/experiment_log.csv`](logs/experiments/experiment_log.csv) · Evidence → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kaggle_submissions/evidence/EVIDENCE_TODO.md)
 
@@ -16,10 +16,10 @@ Live status only. Plan → [`PROJECT_PLAN.md`](PROJECT_PLAN.md) · Architectures
 |---|---|---|---|---|
 | G.1 | Competition understanding + setup | 5 | 🟡 | Re-check live Kaggle Overview/Rules |
 | G.2 | Data/env + baseline | 5 | 🟢 0.12 | Evidence screenshot ✅ |
-| G.3 | Experiments | 5 | 🟡 LB **0.13** | LoRA **0.10** (no lift); multagent **0.08**; need new lever above 0.13 |
-| G.4 | Kaggle tracking | 5 | 🟡 | Evidence for retrieval 0.12 if still missing |
+| G.3 | Experiments | 5 | 🟡 LB **0.18** (Ameya v3) | Ameya v1 0.17 / v2 0.15 / v3 **0.18**; prior Ritika best 0.17 |
+| G.4 | Kaggle tracking | 5 | 🟡 | Ameya evidence rows added; screenshot still TODO |
 | G.5 | Report + presentation | 5 | ⚪ | `reports/report.md` + slides |
-| G.6 | Ranking vs baseline | 10 | ⚪ | Final best vs 0.12 |
+| G.6 | Ranking vs baseline | 10 | ⚪ | Final best vs 0.12 (current high **0.18**) |
 | | **Total** | **35** | | |
 
 ---
@@ -50,6 +50,9 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 | `phase2_budgetfit_v10/` | Budget-Fit, prompt rewrite | **0.17** | Ritika | Ritika | Nov 17 | ref 58449389; **ties team best**; val32 16/32 |
 | `phase2_budgetfit_v11/` | Budget-Fit, v10 + 4 localization rules | **0.15** | Ritika | Ritika | Nov 18 | ref 58495968; val32 15/32 (5 empty); below v10, do not build on |
 | `phase2_budgetfit_v13/` | Budget-Fit, v10 + sweep + compare-with-issue (Phase 3 candidate) | not submitted | Ritika | — | — | val32 14/32, 5 empty; rejected; see `merge_decision.md` |
+| `phase2_ameya_budgetfit_v1/` | Budget-Fit single agent (Ameya arch 1) | **0.17** | Ameya | Ameya | Nov 18 | ref **58487702**; local zip validation PASS |
+| `phase2_ameya_budgetfit_v2/` | Budget-Fit + cookbooks / no write_file (Ameya arch 2) | **0.15** | Ameya | Ameya | Nov 19 | ref **58536963**; no lift vs v1; do not resubmit |
+| `phase2_ameya_budgetfit_v3/` | Budget-Fit v10 recovery (Ameya arch 3) | **0.18** | Ameya | Ameya | Nov 23 | ref **58757014**; **current team high**; local zip validation PASS |
 | `phase2_rajesh_verify_loop_v1/` | Patch verification loop (Rajesh arch 2) | pending | Rajesh | Rajesh (team B) | Nov 24 | ref 58849093; val18 8/17 (ties v9), 0 polluted |
 | `phase2_rajesh_critic_v1/` | Post-edit critic (Rajesh arch 3) | not submitted | Rajesh | — | — | val18 6/17, 7 polluted (scratch repro files); first run 0/17 = YAML bug, fixed b12f615 |
 
@@ -62,7 +65,7 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 | 0 Proposal | done | 🟢 | — |
 | 1 Baseline | Oct 26 – Nov 1 | 🟢 0.12 | — |
 | 2 Experiments | Nov 2 – Nov 15 | 🟢 best **0.17** (budgetfit_v9, v10) | — |
-| 3 Merge | Nov 16 – Nov 25 | 🟢 `agent/merged/` = v10 (0.17); error analysis done | confirm Kaggle team by Nov 25 |
+| 3 Merge | Nov 16 – Nov 25 | 🟡 `agent/merged/` still v10 (0.17); Ameya v3 **0.18** logged | confirm Kaggle team by Nov 25; consider merge update |
 | 4 Final | Nov 26 – Dec 2 | ⚪ | final submit + report |
 | 5 Present | Early Dec | ⚪ | slides + peer review |
 
@@ -70,6 +73,6 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 
 ## Current focus
 
-1. Do **not** resubmit multagent / retrieval / prompting / fast_v2 / LoRA / budgetfit v1–v2  
-2. **Best now 0.17: `phase2_budgetfit_v9` (Nov 16) and `phase2_budgetfit_v10` (Nov 17), both Ritika.** v11 0.15. Earlier best 0.13 (fast_v3/v4, budgetfit_v1, pipeline_v1, pipeline_budget45); budgetfit_v2 scored 0.12  
-3. Phase 3: pick final seats from existing 0.13 runs; new architecture not required for another Budget-Fit redraw
+1. Do **not** resubmit multagent / retrieval / prompting / fast_v2 / LoRA / budgetfit v1–v2 / Ameya v2  
+2. **Best LB now 0.18: `phase2_ameya_budgetfit_v3` (Ameya, Nov 23, ref 58757014).** Prior best 0.17: Ritika budgetfit_v9/v10 and Ameya v1. Ameya v2 scored 0.15.  
+3. Phase 3: Ameya evidence/eval rows logged; `agent/merged/` on main is still v10 (0.17) — team should decide whether to retarget merge to Ameya v3 before Phase 4
