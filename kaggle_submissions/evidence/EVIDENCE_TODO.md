@@ -17,12 +17,27 @@ Screenshots for course grading (G.2 / G.4).
 | `phase2_lora_v1` | LoRA | **0.10** (ref 58147267; timeout 58114338) |
 | `phase2_budgetfit_v1` | Budget-Fit | **0.13** |
 | `phase2_budgetfit_v2` | Budget-Fit | **0.12** |
+| `phase2_ritika_names_first_v1` | Names-first (Ritika arch 1) | **0.12** (ref 57992173) |
+| `phase2_ritika_pipeline_v1` | Sequential pipeline (Ritika arch 2) | **0.13** (ref 58212197) |
+| `phase2_ritika_ensemble_v1` | Parallel ensemble (Ritika arch 3) | **0.10** (ref 58246143) |
+| `phase2_ritika_pipeline_budget45` | Pipeline, 4.5 min / 26 calls | **0.13** (ref 58261221) |
+| `phase2_ritika_pipeline_v2` | Pipeline, reproduce-first | **0.01** (ref 58288232) |
+| `phase2_budgetfit_v9` | Budget-Fit + batching | **0.17** (ref 58405808) — team best |
+| `phase2_budgetfit_v10` | Budget-Fit, prompt rewrite | **0.17** (ref 58449389); rerun **0.13** (ref 58534768) |
+| `phase2_budgetfit_v11` | Budget-Fit, v10 + localization rules | **0.15** (ref 58495968) |
+| `phase2_budgetfit_v12` | Budget-Fit, v10 + broken-call recovery | **0.15** (ref 58597328) |
+| `phase2_rajesh_verify_loop_v1` | Patch verification loop (Rajesh arch 2) | pending (ref 58849093, team B) |
+| `phase2_rajesh_critic_v1` | Post-edit critic (Rajesh arch 3) | not submitted (val18 6/17, 7 polluted patches) |
 
 ### Submissions screenshot
 
 All scored LB submits (proof for table above):
 
 <img src="kaggle_submissions_all_nov4.webp" alt="Kaggle submissions" width="720" />
+
+Updated Nov 22 (Ritika's submissions through budgetfit_v12; v10 0.17 selected for final scoring):
+
+<img src="kaggle_submissions_nov22.png" alt="Kaggle submissions Nov 22" width="720" />
 
 ---
 
@@ -41,7 +56,21 @@ All scored LB submits (proof for table above):
 | `phase2_lora_v1` | LoRA | Sneha | Sneha | Nov 8–9 | **0.10** (ref 58147267) | https://www.kaggle.com/code/snehasjsu/group4-lora-ab/versions/23 | 23 |
 | `phase2_budgetfit_v1` | Budget-Fit | Sneha | Sneha | Nov 13–14 | **0.13** | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/45 | 45 |
 | `phase2_budgetfit_v2` | Budget-Fit | Sneha | Sneha | Nov 14–15 | **0.12** | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/45 | 45 |
+| `phase2_ritika_names_first_v1` | Names-first (arch 1) | Ritika | Ritika | Nov 4 | **0.12** (ref 57992173) | https://www.kaggle.com/code/ritikamukeshneema/group4-dryrun-names-first-v1 | 3 |
+| `phase2_ritika_pipeline_v1` | Sequential pipeline (arch 2) | Ritika | Ritika | Nov 10 | **0.13** (ref 58212197) | https://www.kaggle.com/code/ritikamukeshneema/group4-dryrun-pipeline-v1 · val18: https://www.kaggle.com/code/ritikamukeshneema/group4-val18-pipeline-v1 | latest |
+| `phase2_ritika_ensemble_v1` | Parallel ensemble (arch 3) | Ritika | Ritika | Nov 11 | **0.10** (ref 58246143) | https://www.kaggle.com/code/ritikamukeshneema/group4-dryrun-ensemble-v1 | latest |
+| `phase2_ritika_pipeline_budget45` | Pipeline, 4.5 min / 26 calls | Ritika | Ritika | Nov 12 | **0.13** (ref 58261221) | https://www.kaggle.com/code/ritikamukeshneema/group4-val18-pipeline-budget45 | latest |
+| `phase2_ritika_pipeline_v2` | Pipeline, reproduce-first | Ritika | Ritika | Nov 13 | **0.01** (ref 58288232) | https://www.kaggle.com/code/ritikamukeshneema/group4-val18-pipeline-v2 | latest |
+| `phase2_budgetfit_v9` | Budget-Fit + batching | Ritika | Ritika | Nov 16 | **0.17** (ref 58405808) | https://www.kaggle.com/code/ritikamukeshneema/group4-val32-budgetfit-v9 | latest |
+| `phase2_budgetfit_v10` | Budget-Fit, prompt rewrite | Ritika | Ritika | Nov 17 | **0.17** (ref 58449389) | https://www.kaggle.com/code/ritikamukeshneema/group4-val32-budgetfit-v10 | latest |
+| `phase2_budgetfit_v11` | Budget-Fit, v10 + localization rules | Ritika | Ritika | Nov 18 | **0.15** (ref 58495968) | https://www.kaggle.com/code/ritikamukeshneema/group4-val32-budgetfit-v11 | latest |
+| `phase2_budgetfit_v10 (rerun)` | Budget-Fit, identical files | Ritika | Ritika | Nov 19 | **0.13** (ref 58534768) | https://www.kaggle.com/code/ritikamukeshneema/group4-val32-budgetfit-v10 | latest |
+| `phase2_budgetfit_v12` | Budget-Fit, v10 + broken-call recovery | Ritika | Ritika | Nov 20 | **0.15** (ref 58597328) | https://www.kaggle.com/code/ritikamukeshneema/group4-val32-budgetfit-v12 | latest |
+| `phase2_budgetfit_v9 (rerun)` | Budget-Fit, identical files | Ritika | Ritika | Nov 23 | pending (ref 58751212) | https://www.kaggle.com/code/ritikamukeshneema/group4-val32-budgetfit-v9 | latest |
+| `phase2_rajesh_verify_loop_v1` | Patch verification loop (Rajesh arch 2) | Rajesh | Rajesh (team B) | Nov 24 | pending (ref 58849093); val18 8/17 | https://www.kaggle.com/code/rajeshparuchuri/group4-val18-rajesh-verify-loop-v1 | 3 |
+| `phase2_rajesh_critic_v1` | Post-edit critic (Rajesh arch 3) | Rajesh | — (dry-run only) | — | not submitted; val18 6/17, 7/17 patches ship scratch files | https://www.kaggle.com/code/rajeshparuchuri/group4-val18-rajesh-critic-v1 | latest |
 
 **Version:** notebook Save `N` used **before we packaged that agent's zip**. Full link = notebook URL + `/versions/N`.
+For Ritika's rows, "latest" = the notebook's most recent saved run, which is the run that tested that agent (each notebook tests one agent; the Kaggle API does not return version numbers). Local results per notebook: `logs/experiments/val18_task_set.md` (pipeline/names-first) and each agent's `NOTES.md` (Budget-Fit val32).
 
 Day-by-day history → `logs/experiments/experiment_log.csv` · `logs/experiments/performance_over_time.md`
