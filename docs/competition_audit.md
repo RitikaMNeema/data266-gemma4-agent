@@ -131,3 +131,8 @@ Competition-wide runtime is shared (~12h). Final package uses 8 minutes / 28 cal
 | `notebooks/02_validate_submission_kaggle.ipynb` | Kaggle ZIP + architecture validation. |
 
 **Scores:** v1 package LB **0.17** (matched `budgetfit_v9`). v2 package LB: **not run** until submitted. Multi-agent / LoRA / ensemble were not selected (prior LB ≤0.10–0.13).
+
+
+## Update — final_reproducible_v3 (Phase 3 recovery)
+
+After **v2 LB 0.15**, package **v3** restores the proven single-agent Budget-Fit **v10** architecture with model `gemma-4-31b-it-qat-w4a16-ct`. No multi-agent / LoRA / alternate base model. LB for this folder: **not run** until submitted.
