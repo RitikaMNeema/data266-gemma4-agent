@@ -1,6 +1,6 @@
 # Phase 2 — critic_v1 (Rajesh, architecture 3)
 
-**Status:** built, not dry-run, not submitted.
+**Status:** val18 dry-run **6/17**, not submitted (below v9 8/17, and 7/17 patches ship scratch files).
 
 Parent: `phase2_budgetfit_v9` (LB 0.17, team best). Coder `eval_config.yaml`, `configs/sampling.yaml` and tools are identical to v9.
 
@@ -29,3 +29,15 @@ coder: apply FIX items (≤3 edits) → git diff → submit_patch
 
 ## Dry-run
 `python3 scripts/make_dryrun_cell1.py phase2_rajesh_critic_v1 --notebook-out ~/Desktop/dryrun_critic.ipynb` (17 val18 tasks; v9 = 8/17 there).
+
+## Result
+| Run | Result |
+|---|---|
+| val18 dry-run #1 | 0/17: every task failed in `compile_submission` (YAML `ScannerError`: unquoted `Input:` in `patch_reviewer.yaml` description). Fixed in b12f615. |
+| val18 dry-run #2 | **6/17**, 2 empty, **7 polluted**, 22.1 calls / 333 s per task |
+
+Why it lost to v9 and verify_loop:
+- The reviewer's calls share the 28-call budget, so 6 tasks hit the cap and 2 ended without an edit.
+- The coder wrote `reproduce_issue.py` / `repro.py` into `/workspace`, which `submit_patch` includes in the diff (same failure class as pipeline_v2's LB 0.01). Not safe to submit.
+
+Possible v2: forbid scratch files (inline checks as in verify_loop_v1), delete any before `submit_patch`, cap the reviewer at 2 calls.

@@ -1,6 +1,6 @@
 # Phase 2 — verify_loop_v1 (Rajesh, architecture 2)
 
-**Status:** built, not dry-run, not submitted.
+**Status:** val18 dry-run **8/17** (ties v9 8/17), 1 empty, 0 polluted patches, 18.9 calls / 269 s per task. Submitted Nov 24 from team B (ref 58849093), LB pending.
 
 Parent: `phase2_budgetfit_v9` (LB 0.17, team best). `eval_config.yaml` and `configs/sampling.yaml` are byte-identical to v9; tools are the same.
 
@@ -24,3 +24,11 @@ edit → python3 -m py_compile FILE; python3 - <<'PY' (check from the issue) PY 
 ## Dry-run
 `python3 scripts/make_dryrun_cell1.py phase2_rajesh_verify_loop_v1 --notebook-out ~/Desktop/dryrun_verify_loop.ipynb` (17 val18 tasks; v9 = 8/17 there).
 Note: the notebook runs tasks one at a time, so it cannot catch shared-file bugs. This design avoids files entirely for that reason.
+
+## Result
+| Run | Result |
+|---|---|
+| val18 dry-run (Kaggle L4 x4, notebook `rajeshparuchuri/group4-val18-rajesh-verify-loop-v1` v3) | **8/17**; pass: fastapi 9425, 13537, 14303, 14372, 14430, 14492, rich 3718, 3882 |
+| LB | pending (ref 58849093) |
+
+The inline check worked: no scratch files in any patch. It did not raise the pass count over v9: the remaining failures are still "right file, wrong fix" (8) plus one empty patch (fastapi_11194, 28 calls without an edit).
