@@ -17,6 +17,9 @@
 | `phase2_lora_v1/` | **Phase 2** | LoRA | Scored **0.10** (ref 58147267; prior timeout 58114338). Below fast **0.13**. Do not resubmit. |
 | `phase2_budgetfit_v1/` | **Phase 2** | Budget-Fit | Scored **0.13** (tied fast). Do not resubmit identical v1. |
 | `phase2_budgetfit_v2/` | **Phase 2** | Budget-Fit | Scored **0.12** (below v1 0.13). Do not resubmit. |
+| `phase2_ameya_budgetfit_v1/` | **Phase 2** | Budget-Fit (Ameya arch 1) | Ameya primary. Scored **0.18** (ref 58757014). |
+| `phase2_ameya_staticgate_v1/` | **Phase 2** | Static-analysis gate (Ameya arch 2) | Compile/import gate after edits. Not submitted yet. |
+| `phase2_ameya_surgical_v1/` | **Phase 2** | Surgical minimal-diff (Ameya arch 3) | Tiny diffs; no `write_file`. Not submitted yet. |
 | `evidence/` | After scores | — | Kaggle screenshots only |
 | `HOW_TO_SUBMIT_BASELINE.md` | — | — | Zip + upload steps |
 | `HOW_TO_SUBMIT_LORA.md` | — | — | Large LoRA zip (≤3 GiB) submit path |
