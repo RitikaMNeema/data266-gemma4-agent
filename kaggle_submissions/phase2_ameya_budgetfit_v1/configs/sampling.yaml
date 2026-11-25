@@ -1,5 +1,4 @@
-# Deterministic but not over-constrained sampling.
-temperature: 0.08
+temperature: 0.2
 top_p: 0.95
 max_output_tokens: 8192
 thinking_config:
