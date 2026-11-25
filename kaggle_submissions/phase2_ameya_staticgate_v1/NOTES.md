@@ -1,4 +1,4 @@
-# phase2_ameya_staticgate_v1 (Ameya — Static-analysis gate)
+# phase2_ameya_staticgate_v1 (Ameya architecture 2 — Static-analysis gate)
 
 **Architecture type:** Static-analysis gate (distinct from Ritika Budget-Fit and Rajesh verify-loop).
 
