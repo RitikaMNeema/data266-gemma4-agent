@@ -26,11 +26,11 @@ Screenshots for course grading (G.2 / G.4).
 | `phase2_budgetfit_v10` | Budget-Fit, prompt rewrite | **0.17** (ref 58449389); rerun **0.13** (ref 58534768) |
 | `phase2_budgetfit_v11` | Budget-Fit, v10 + localization rules | **0.15** (ref 58495968) |
 | `phase2_budgetfit_v12` | Budget-Fit, v10 + broken-call recovery | **0.15** (ref 58597328) |
-| `phase2_ameya_budgetfit_v1` | Budget-Fit single agent (Ameya arch 1) | **0.17** (ref 58487702) |
-| `phase2_ameya_budgetfit_v2` | Budget-Fit + cookbooks / no write_file (Ameya arch 2) | **0.15** (ref 58536963) |
-| `phase2_ameya_budgetfit_v3` | Budget-Fit v10 recovery (Ameya arch 3) | **0.18** (ref 58757014) — Ameya best / current team high |
-| `phase2_ameya_staticgate_v1` | Static-analysis gate (Ameya) | not submitted yet (zip ready; waiting team pending clear) |
-| `phase2_ameya_surgical_v1` | Surgical minimal-diff (Ameya) | not submitted yet (submit after staticgate) |
+| `phase2_ameya_budgetfit_v1` | Budget-Fit precursor (Ameya) | **0.17** (ref 58487702) |
+| `phase2_ameya_budgetfit_v2` | Budget-Fit precursor no-lift (Ameya) | **0.15** (ref 58536963) |
+| `phase2_ameya_budgetfit_v3` | Budget-Fit single agent (Ameya arch 1 — primary) | **0.18** (ref 58757014) — Ameya arch 1 primary / current team high |
+| `phase2_ameya_staticgate_v1` | Static-analysis gate (Ameya arch 2) | not submitted yet (zip ready; waiting team pending clear) |
+| `phase2_ameya_surgical_v1` | Surgical minimal-diff (Ameya arch 3) | not submitted yet (submit after staticgate) |
 | `phase2_rajesh_verify_loop_v1` | Patch verification loop (Rajesh arch 2) | pending (ref 58849093, team B) |
 | `phase2_rajesh_critic_v1` | Post-edit critic (Rajesh arch 3) | not submitted (val18 6/17, 7 polluted patches) |
 
@@ -72,11 +72,11 @@ Updated Nov 22 (Ritika's submissions through budgetfit_v12; v10 0.17 selected fo
 | `phase2_budgetfit_v10 (rerun)` | Budget-Fit, identical files | Ritika | Ritika | Nov 19 | **0.13** (ref 58534768) | https://www.kaggle.com/code/ritikamukeshneema/group4-val32-budgetfit-v10 | latest |
 | `phase2_budgetfit_v12` | Budget-Fit, v10 + broken-call recovery | Ritika | Ritika | Nov 20 | **0.15** (ref 58597328) | https://www.kaggle.com/code/ritikamukeshneema/group4-val32-budgetfit-v12 | latest |
 | `phase2_budgetfit_v9 (rerun)` | Budget-Fit, identical files | Ritika | Ritika | Nov 23 | pending (ref 58751212) | https://www.kaggle.com/code/ritikamukeshneema/group4-val32-budgetfit-v9 | latest |
-| `phase2_ameya_budgetfit_v1` | Budget-Fit single agent (Ameya arch 1) | Ameya | Ameya | Nov 18 | **0.17** (ref 58487702); local zip validation PASS | API direct submit (not group4 dry-run) | — |
-| `phase2_ameya_budgetfit_v2` | Budget-Fit + cookbooks / no write_file (Ameya arch 2) | Ameya | Ameya | Nov 19 | **0.15** (ref 58536963); local zip validation PASS | API direct submit (not group4 dry-run) | — |
-| `phase2_ameya_budgetfit_v3` | Budget-Fit v10 recovery (Ameya arch 3) | Ameya | Ameya | Nov 23 | **0.18** (ref 58757014); local zip validation PASS | API direct submit (not group4 dry-run) | — |
-| `phase2_ameya_staticgate_v1` | Static-analysis gate (Ameya) | Ameya | — | — | not submitted; local zip validation PASS; blocked by team pending 58849093 | — | — |
-| `phase2_ameya_surgical_v1` | Surgical minimal-diff (Ameya) | Ameya | — | — | not submitted; local zip validation PASS; queue after staticgate | — | — |
+| `phase2_ameya_budgetfit_v1` | Budget-Fit precursor (Ameya) | Ameya | Ameya | Nov 18 | **0.17** (ref 58487702); local zip validation PASS | API direct submit (not group4 dry-run) | — |
+| `phase2_ameya_budgetfit_v2` | Budget-Fit precursor no-lift (Ameya) | Ameya | Ameya | Nov 19 | **0.15** (ref 58536963); local zip validation PASS | API direct submit (not group4 dry-run) | — |
+| `phase2_ameya_budgetfit_v3` | Budget-Fit single agent (Ameya arch 1 — primary) | Ameya | Ameya | Nov 23 | **0.18** (ref 58757014); local zip validation PASS | API direct submit (not group4 dry-run) | — |
+| `phase2_ameya_staticgate_v1` | Static-analysis gate (Ameya arch 2) | Ameya | — | — | not submitted; local zip validation PASS; blocked by team pending 58849093 | — | — |
+| `phase2_ameya_surgical_v1` | Surgical minimal-diff (Ameya arch 3) | Ameya | — | — | not submitted; local zip validation PASS; queue after staticgate | — | — |
 | `phase2_rajesh_verify_loop_v1` | Patch verification loop (Rajesh arch 2) | Rajesh | Rajesh (team B) | Nov 24 | pending (ref 58849093); val18 8/17 | https://www.kaggle.com/code/rajeshparuchuri/group4-val18-rajesh-verify-loop-v1 | 3 |
 | `phase2_rajesh_critic_v1` | Post-edit critic (Rajesh arch 3) | Rajesh | — (dry-run only) | — | not submitted; val18 6/17, 7/17 patches ship scratch files | https://www.kaggle.com/code/rajeshparuchuri/group4-val18-rajesh-critic-v1 | latest |
 
