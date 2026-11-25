@@ -1,4 +1,4 @@
-# phase2_ameya_surgical_v1 (Ameya — Surgical minimal-diff)
+# phase2_ameya_surgical_v1 (Ameya architecture 3 — Surgical minimal-diff)
 
 **Architecture type:** Surgical minimal-diff (distinct from Ritika Budget-Fit and Rajesh critic).
 
