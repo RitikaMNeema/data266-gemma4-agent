@@ -1,17 +1,17 @@
-# phase2_ameya_budgetfit_v3 (Ameya arch 3)
+# phase2_ameya_budgetfit_v3 (Ameya architecture 1 — primary)
 
-**Status:** LB **0.18** (ref **58757014**, submitted 2026-11-23). **Ameya best; above prior team best 0.17.**
+**Status:** LB **0.18** (ref **58757014**, submitted 2026-11-23). **Ameya first / primary scored architecture.**
 
-## What changed
-Phase 3 recovery after v2 scored 0.15. Restored the proven Budget-Fit **v10** short prompt + knobs (8 min / 28 calls / 80 turns / 240s, temp 0.2, thinking 4096, `write_file` kept). Model unchanged: `gemma-4-31b-it-qat-w4a16-ct`. Single root agent only.
+## Architecture type
+Budget-Fit single agent (Ameya-owned package). Kept as architecture **#1** for course credit because it is the best measured result.
 
-## Why
-v2’s longer rewrite underperformed. Hypothesis: return to the clean v10 recipe recovers the 0.17 band and can beat noisy draws without multi-agent/LoRA.
+## What / why
+Restored the short Budget-Fit v10 prompt/knobs after Ameya v2 (cookbooks) scored 0.15. Hypothesis: clean pacing recovers/beats the 0.17 band.
 
 ## Result
 - **Kaggle LB: 0.18** (ref 58757014)
-- Local package/zip validation: **PASSED** (2026-11-24)
-- 5-task dry-run: **not run** (API direct submit)
+- Local package/zip validation: **PASSED**
+- Dry-run: not run (API submit)
 
 ## Dry-run
-Set Cell 1: `SUBMISSION = 'phase2_ameya_budgetfit_v3'`
+`SUBMISSION = 'phase2_ameya_budgetfit_v3'`
