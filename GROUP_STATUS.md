@@ -50,9 +50,7 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 | `phase2_budgetfit_v10/` | Budget-Fit, prompt rewrite | **0.17** | Ritika | Ritika | Nov 17 | ref 58449389; **ties team best**; val32 16/32 |
 | `phase2_budgetfit_v11/` | Budget-Fit, v10 + 4 localization rules | **0.15** | Ritika | Ritika | Nov 18 | ref 58495968; val32 15/32 (5 empty); below v10, do not build on |
 | `phase2_budgetfit_v13/` | Budget-Fit, v10 + sweep + compare-with-issue (Phase 3 candidate) | not submitted | Ritika | — | — | val32 14/32, 5 empty; rejected; see `merge_decision.md` |
-| `phase2_ameya_budgetfit_v1/` | Budget-Fit precursor (Ameya; later superseded by v3) | **0.17** | Ameya | Ameya | Nov 18 | ref **58487702**; local zip validation PASS |
-| `phase2_ameya_budgetfit_v2/` | Budget-Fit precursor no-lift (Ameya) | **0.15** | Ameya | Ameya | Nov 19 | ref **58536963**; no lift vs v1; do not resubmit |
-| `phase2_ameya_budgetfit_v3/` | Budget-Fit single agent (Ameya arch 1 — primary, 0.18) | **0.18** | Ameya | Ameya | Nov 23 | ref **58757014**; **current team high**; local zip validation PASS |
+| `phase2_ameya_budgetfit_v1/` | Budget-Fit single agent (Ameya arch 1 — primary) | **0.18** | Ameya | Ameya | Nov 23 | ref **58757014**; renamed from former v3 package; **current team high** |
 | `phase2_ameya_staticgate_v1/` | Static-analysis gate (Ameya arch 2) | not submitted | Ameya | — | — | zip ready; waiting team pending ref 58849093 |
 | `phase2_ameya_surgical_v1/` | Surgical minimal-diff (Ameya arch 3) | not submitted | Ameya | — | — | submit after staticgate (1/day) |
 | `phase2_rajesh_verify_loop_v1/` | Patch verification loop (Rajesh arch 2) | pending | Rajesh | Rajesh (team B) | Nov 24 | ref 58849093; val18 8/17 (ties v9), 0 polluted |
@@ -76,5 +74,5 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 ## Current focus
 
 1. Do **not** resubmit multagent / retrieval / prompting / fast_v2 / LoRA / budgetfit v1–v2 / Ameya v2  
-2. **Ameya arch 1 (primary) = `phase2_ameya_budgetfit_v3` @ 0.18** (ref 58757014). Arch 2=staticgate, arch 3=surgical (queued).** Prior best 0.17: Ritika budgetfit_v9/v10 and Ameya v1. Ameya v2 scored 0.15.  
+2. **Ameya arch 1 (primary) = `phase2_ameya_budgetfit_v1` @ 0.18** (ref 58757014; renamed from v3). Arch 2=`staticgate_v1`, arch 3=`surgical_v1` (queued).** Prior best 0.17: Ritika budgetfit_v9/v10 and Ameya v1. Ameya v2 scored 0.15.  
 3. Phase 3: Ameya evidence/eval rows logged; `agent/merged/` on main is still v10 (0.17) — team should decide whether to retarget merge to Ameya v3 before Phase 4
