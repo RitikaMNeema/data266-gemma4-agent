@@ -75,7 +75,7 @@ Do **not** copy `eval_8m_32.yaml` into `kaggle_submissions/phase2_*` as the defa
 | Submit | `phase2_multagent_v1/` Nov 6 (Sneha upload; owner Rajesh) |
 | Score | **0.08** vs fast_v3/v4 **0.13** |
 | Evidence | LB score **0.08** (ref in `experiment_log.csv` / Submissions page) |
-| Lesson | Multi / single-coder “LB-safe” package did not beat the then-best fast score **0.13**. Do not resubmit. The later team best is budgetfit_v9 at **0.17**. |
+| Lesson | Multi / single-coder “LB-safe” package did not beat the then-best fast score **0.13**. Do not resubmit. Budgetfit_v9 later reached **0.17**; the current team high is Ameya v3 at **0.18**. |
 
 ## Measured no-lift — LoRA phase2_lora_v1 (Nov 8–9)
 
@@ -85,7 +85,7 @@ Do **not** copy `eval_8m_32.yaml` into `kaggle_submissions/phase2_*` as the defa
 | Retry | Ref **58147267** — **0.10** (5m/30; no timeout) |
 | Versus | fast_v3 / fast_v4, the then-best LB score **0.13** |
 | Adapter | traj short LoRA (`main_lora`, r=16); real weights, not dummy |
-| Lesson | Budget fix avoided timeout, but adapter did **not** beat the short fast loop. Do not resubmit this LoRA. The later team best is budgetfit_v9 at **0.17**. |
+| Lesson | Budget fix avoided timeout, but adapter did **not** beat the short fast loop. Do not resubmit this LoRA. Budgetfit_v9 later reached **0.17**; the current team high is Ameya v3 at **0.18**. |
 
 ## Measured failure — pipeline_v2 shared scratch file (Ritika, Nov 13)
 
@@ -118,6 +118,17 @@ Do **not** copy `eval_8m_32.yaml` into `kaggle_submissions/phase2_*` as the defa
 | `pipeline_v3` | public prompt rules (edit deadline, no graph tools) | 7/17 | no gain |
 
 Lesson: thinking time must come with the matching time budget, and a 3-stage pipeline pays it three times. Budget alone does not lift our agents; Budget-Fit's gains come with its own prompt. **Correction to the "budget 8m" note above:** `phase2_budgetfit_v9` runs at 8 min / 28 calls and finished on the LB with **0.17**, so 8 minutes does not by itself exhaust the 12-hour limit.
+
+## Measured failure — adding steps to the 0.17 agent (Ritika, Nov 17–22)
+
+| Version | Added to v10 | val32 | Empty patches | LB |
+|---|---|---|---|---|
+| v10 (base) | — | 16/32 | 1 | 0.17 / 0.13 |
+| v11 | 4 localization rules (read top 3 files, run issue sample) | 15/32 | 5 | 0.15 |
+| v12 | broken-call recovery | 15/32 | 4 | 0.15 |
+| v13 | call-site sweep + compare output with the issue + unique scratch names | 14/32 | 5 | not submitted |
+
+Lesson: every added instruction raised empty patches. In v13's traces the model wrote repro scripts *before* its first edit even though the prompt placed the check after it (first edit at call 23 or 32, or never). A check step must be enforced by structure (a separate stage that runs after the edit), not by its position in the prompt.
 
 ## Plateau and LB noise (Ritika, Nov 13)
 

@@ -16,10 +16,10 @@ Live status only. Plan → [`PROJECT_PLAN.md`](PROJECT_PLAN.md) · Architectures
 |---|---|---|---|---|
 | G.1 | Competition understanding + setup | 5 | 🟡 | Re-check live Kaggle Overview/Rules |
 | G.2 | Data/env + baseline | 5 | 🟢 0.12 | Evidence screenshot ✅ |
-| G.3 | Experiments | 5 | 🟢 LB **0.17** | `budgetfit_v9` is team best; Naga smoke work is separate non-LB evidence |
-| G.4 | Kaggle tracking | 5 | 🟡 | Evidence for retrieval 0.12 if still missing |
+| G.3 | Experiments | 5 | 🟡 LB **0.18** (Ameya v3) | Ameya v1 0.17 / v2 0.15 / v3 **0.18**; prior Ritika best 0.17 |
+| G.4 | Kaggle tracking | 5 | 🟡 | Ameya evidence rows added; screenshot still TODO |
 | G.5 | Report + presentation | 5 | ⚪ | `reports/report.md` + slides |
-| G.6 | Ranking vs baseline | 10 | ⚪ | Final best vs 0.12 |
+| G.6 | Ranking vs baseline | 10 | ⚪ | Final best vs 0.12 (current high **0.18**) |
 | | **Total** | **35** | | |
 
 ---
@@ -46,7 +46,15 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 | `phase2_ritika_pipeline_v2/` | Pipeline, reproduce-first fixer | **0.01** | Ritika | Ritika | Nov 13 | ref 58288232; val18 8/17 but broken on LB (likely shared `/tmp/repro.py` across concurrent tasks); **do not resubmit v2/v3** |
 | `phase2_budgetfit_v1/` | Budget-Fit | **0.13** | Sneha | Sneha | Nov 13–14 | tied fast 0.13; no lift; do not resubmit identical v1 |
 | `phase2_budgetfit_v2/` | Budget-Fit | **0.12** | Sneha | Sneha | Nov 14–15 | prompt-only v2; below v1 0.13; do not resubmit |
-| `phase2_budgetfit_v9/` | Budget-Fit + batching rule | **0.17** | Ritika | Ritika | Nov 16 | ref 58405808; **team best**; v2 + one prompt bullet; val32 16/32 |
+| `phase2_budgetfit_v9/` | Budget-Fit + batching rule | **0.17** | Ritika | Ritika | Nov 16 | ref 58405808; prior team best; v2 + one prompt bullet; val32 16/32 |
+| `phase2_budgetfit_v10/` | Budget-Fit, prompt rewrite | **0.17** | Ritika | Ritika | Nov 17 | ref 58449389; tied prior team best; val32 16/32 |
+| `phase2_budgetfit_v11/` | Budget-Fit, v10 + 4 localization rules | **0.15** | Ritika | Ritika | Nov 18 | ref 58495968; val32 15/32 (5 empty); below v10, do not build on |
+| `phase2_budgetfit_v13/` | Budget-Fit, v10 + sweep + compare-with-issue (Phase 3 candidate) | not submitted | Ritika | — | — | val32 14/32, 5 empty; rejected; see `merge_decision.md` |
+| `phase2_ameya_budgetfit_v1/` | Budget-Fit single agent (Ameya arch 1) | **0.17** | Ameya | Ameya | Nov 18 | ref **58487702**; local zip validation PASS |
+| `phase2_ameya_budgetfit_v2/` | Budget-Fit + cookbooks / no write_file (Ameya arch 2) | **0.15** | Ameya | Ameya | Nov 19 | ref **58536963**; no lift vs v1; do not resubmit |
+| `phase2_ameya_budgetfit_v3/` | Budget-Fit v10 recovery (Ameya arch 3) | **0.18** | Ameya | Ameya | Nov 23 | ref **58757014**; **current team high**; local zip validation PASS |
+| `phase2_rajesh_verify_loop_v1/` | Patch verification loop (Rajesh arch 2) | pending | Rajesh | Rajesh (team B) | Nov 24 | ref 58849093; val18 8/17 (ties v9), 0 polluted |
+| `phase2_rajesh_critic_v1/` | Post-edit critic (Rajesh arch 3) | not submitted | Rajesh | — | — | val18 6/17, 7 polluted (scratch repro files); first run 0/17 = YAML bug, fixed b12f615 |
 
 ## Naga paired smoke evaluations (not leaderboard submissions)
 
@@ -79,8 +87,8 @@ Paired outcomes were 5 both-pass, 4 reference-only, 0 candidate-only, and 8 neit
 |---|---|---|---|
 | 0 Proposal | done | 🟢 | — |
 | 1 Baseline | Oct 26 – Nov 1 | 🟢 0.12 | — |
-| 2 Experiments | Nov 2 – Nov 15 | 🟢 best **0.17** (budgetfit_v9) | — |
-| 3 Merge | Nov 16 – Nov 25 | 🟢 | Naga Architecture 2 local evaluation and error interpretation complete; team final selection remains separate |
+| 2 Experiments | Nov 2 – Nov 15 | 🟢 best **0.17** (budgetfit_v9, v10) | — |
+| 3 Merge | Nov 16 – Nov 25 | 🟡 `agent/merged/` still v10 (0.17); Ameya v3 **0.18** logged | Naga Architecture 2 local evaluation complete; confirm Kaggle team and consider merge update |
 | 4 Final | Nov 26 – Dec 2 | ⚪ | final submit + report |
 | 5 Present | Early Dec | ⚪ | slides + peer review |
 
@@ -88,6 +96,7 @@ Paired outcomes were 5 both-pass, 4 reference-only, 0 candidate-only, and 8 neit
 
 ## Current focus
 
-1. Do **not** resubmit multagent / retrieval / prompting / fast_v2 / LoRA / budgetfit v1–v2  
-2. **Best now 0.17: `phase2_budgetfit_v9` (Ritika, Nov 16).** Earlier best 0.13 (fast_v3/v4, budgetfit_v1, pipeline_v1, pipeline_budget45); budgetfit_v2 scored 0.12  
-3. Naga: Architecture 1 and Architecture 2 implementation/evaluation are finalized locally. Architecture 2's six-batch `val18` result was negative (5/17 vs 9/17; p=0.125; 0 genuine retries), so do not claim a gain or propose an Architecture 2 leaderboard submission on this evidence. Complete documentation review and the team PR; keep local evaluation rates separate from the **0.17** `budgetfit_v9` leaderboard result.
+1. Do **not** resubmit multagent / retrieval / prompting / fast_v2 / LoRA / budgetfit v1–v2 / Ameya v2
+2. **Best LB now 0.18: `phase2_ameya_budgetfit_v3` (Ameya, Nov 23, ref 58757014).** Prior best 0.17: Ritika budgetfit_v9/v10 and Ameya v1. Ameya v2 scored 0.15.
+3. Phase 3: Ameya evidence/eval rows logged; `agent/merged/` on main is still v10 (0.17) — team should decide whether to retarget merge to Ameya v3 before Phase 4.
+4. Naga: Architecture 1 and Architecture 2 implementation/evaluation are finalized locally. Architecture 2's six-batch `val18` result was negative (5/17 vs 9/17; p=0.125; 0 genuine retries), so do not claim a gain or propose an Architecture 2 leaderboard submission on this evidence. Keep these local evaluation rates separate from the **0.18** Ameya v3 leaderboard result.
