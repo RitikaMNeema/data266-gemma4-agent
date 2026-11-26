@@ -23,4 +23,17 @@ Model, official tools, sampling, session time, tool-call budget, and turn budget
 
 This is a negative result: the deployed v2 package did not improve on the unchanged reference. The experiment validates execution and comparison of the architecture, but it does not establish whether the conditional retry mechanism would help when genuinely triggered. No leaderboard-performance claim is made.
 
+## Controlled retry-mechanism validation
+
+An isolated temporary Git fixture exercised the frozen prompt's snapshot/revert commands and the frozen telemetry detector without changing the architecture, evaluator, or historical evidence. The 10 existing architecture regressions and four controlled cases all passed: **14/14 tests, zero failures**.
+
+The controlled cases verified:
+
+- an issue-matching first-test failure followed `snapshot → first edit → failed first test → revert → revised edit → passed second test → one submission`;
+- a successful first test did not trigger a retry;
+- an unrelated failure did not trigger a retry; and
+- an attempted third edit/test made the protocol sequence invalid, enforcing the one-retry limit.
+
+The valid controlled sequence restored the target file byte-for-byte before the revised edit, preserved an unrelated working-tree change, and retained the first attempt as a patch. This is deterministic mechanism evidence only. Genuine retry activations remained **0** in the completed 17-task Kaggle evaluation, so real-model end-to-end retry behavior is still unverified. The unrelated-failure fixture also showed that `retry_eligible_observed` can be true from snapshot/edit/nonzero-marker evidence even when the failure is semantically unrelated and no retry occurs; that field is marker-based telemetry, not proof that a retry should have been taken.
+
 The six raw evidence ZIPs and generated aggregate artifacts are preserved outside Git. The strict aggregator and regression tests are under `naga_evaluation/`; evaluation notebooks are excluded under the team no-per-agent-notebook policy.
