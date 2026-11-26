@@ -172,7 +172,7 @@ Do not commit `.zip` files (`kaggle_submissions/*.zip` is gitignored).
 | 0 — Proposal | Done | Abstract |
 | 1 — Baseline | Oct 26 – Nov 1 | First Kaggle score (**0.12**) |
 | 2 — Experiments | Nov 2 – Nov 15 | Best **0.17** (budgetfit_v9, Nov 16); 0.13 for fast_v3/v4, budgetfit_v1, pipeline_v1; LoRA **0.10** (no lift) |
-| 3 — Merge | Nov 16 – Nov 25 | Best combo + failed approach |
+| 3 — Merge | Nov 16 – Nov 25 | Ameya v3 reached the current team-high **0.18**; `agent/merged/` remains v10 (0.17) pending team selection |
 | 4 — Final | Nov 26 – Dec 2 | Final submit + report |
 | 5 — Present | Early Dec | Slides + peer reviews |
 
@@ -186,7 +186,7 @@ Naga's two architectures have completed paired `smoke5` evaluation against uncha
 - Architecture 2 v1, `20261123T111228Z`: 1/4 versus 3/4, with complete evidence.
 - Architecture 2 v2, `20261123T185407Z`: 3/4 versus 2/4, with complete evidence. Its later strict offline six-batch `val18` aggregate contains exactly 17 valid tasks and 34 task-arm sessions across six complete batches with zero infrastructure errors. In that larger evaluation, unchanged `phase2_fast_v3` resolved **9/17 (52.9%)** and Revert-and-Retry v2 resolved **5/17 (29.4%)**; the exact two-sided paired sign-test p-value is **0.125**.
 
-Architecture 2 therefore produced a negative local result: it did not improve on `fast_v3`. No task generated the complete failure-triggered snapshot → failed first test → restore → revised edit/test sequence, so genuine retry activations were **0** and the mechanism's recovery benefit remains unobserved. The team baseline remains **0.12** and the team-best official leaderboard result remains **0.17** for `phase2_budgetfit_v9`; neither is directly comparable to the local smoke or `val18` rates. No Naga candidate was submitted to the leaderboard.
+Architecture 2 therefore produced a negative local result: it did not improve on `fast_v3`. No task generated the complete failure-triggered snapshot → failed first test → restore → revised edit/test sequence, so genuine retry activations were **0** and the mechanism's recovery benefit remains unobserved. The team baseline remains **0.12** and the current team-high official leaderboard result is **0.18** for `phase2_ameya_budgetfit_v3`; neither is directly comparable to the local smoke or `val18` rates. No Naga candidate was submitted to the leaderboard.
 
 ---
 
