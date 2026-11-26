@@ -14,7 +14,7 @@ A Controlled Study of Prompting, Navigation, and Multi-Agent Strategies
 
 ## Abstract
 
-We enter the Gemma 4 Developer Agent competition on Kaggle, where an autonomous agent must navigate a frozen Python repository, reason about a GitHub-style issue, and produce a patch that passes hidden validation tests. Using the required Gemma 4 quantized instruction model and Google’s Agent Development Kit (ADK), we build a reproducible agent pipeline and improve it through controlled experiments. Phase 1 establishes a minimal single-agent baseline (simple prompt + core harness tools) and a fixed local validation split (97 train / 32 val). Phase 2 scores: prompting **0.06**; fast_v1 **0.12**; fast_v2 **0.08**; fast_v3 / fast_v4 **0.13** (LB best); retrieval_v2 **0.12** (no lift); multagent_v1 **0.08** (no lift); lora_v1 **0.10** (no lift; prior 7m timeout). Dry-run ≠ LB (notebook chase/inject does not ship in the zip). Budget failures and the 0.06 prompting submit are documented. This report covers work through Phase 2 LoRA; Phase 3–5 will merge the best components and fill final results.
+We enter the Gemma 4 Developer Agent competition on Kaggle, where an autonomous agent must navigate a frozen Python repository, reason about a GitHub-style issue, and produce a patch that passes hidden validation tests. Using the required Gemma 4 quantized instruction model and Google’s Agent Development Kit (ADK), we build a reproducible agent pipeline and improve it through controlled experiments. Phase 1 establishes a minimal single-agent baseline (simple prompt + core harness tools) and a fixed local validation split (97 train / 32 val). Phase 2 leaderboard scores range from **0.06** to the current team best **0.17** for `phase2_budgetfit_v9`, compared with the **0.12** baseline. Separately, Naga evaluated self-check and revert-and-retry designs in four paired, four-task smoke runs and completed a strict six-batch, 17-task local evaluation of Revert-and-Retry v2 against `phase2_fast_v3`; these are not leaderboard scores. The final aggregate contained 34 task-arm sessions and zero infrastructure errors: fast_v3 resolved **9/17 (52.9%)**, while v2 resolved **5/17 (29.4%)**, with exact paired p=**0.125**. No genuine failure-triggered retry activated, so the mechanism's recovery benefit remains unobserved. Dry-run, smoke, local aggregate, and official leaderboard evidence are kept distinct. Final team selection, leaderboard submission, report completion, and presentation remain pending.
 
 **Index terms:** software engineering agents, large language models, code retrieval, multi-agent systems, Kaggle, Gemma 4
 
@@ -168,10 +168,13 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 | Retrieval v2 | Graph retrieval | `phase2_retrieval_v2/` | Graph tools + cookbook A/C/D | **0.12** (ref 58038995); no lift |
 | Multi-agent v1 | Multi-agent | `phase2_multagent_v1/` | LB-safe single coder (fast_v4 checklists; no analyzer in zip) | **0.08** (below fast 0.13) |
 | LoRA v1 | LoRA | `phase2_lora_v1/` | Traj short LoRA r16; 5m/30 after 7m timeout | **0.10** (ref 58147267); no lift |
-| Budget-Fit | Budget-Fit | `phase2_budgetfit_v1/` | Think 4096, 8 min / 28 calls, edit by call 12 | Not submitted. Zip ready. |
+| Budget-Fit v1/v2 | Budget-Fit | `phase2_budgetfit_v1/`, `phase2_budgetfit_v2/` | Think 4096, 8 min / 28 calls; v2 prompt recovery rules | **0.13 / 0.12** |
+| Budget-Fit v9 | Budget-Fit + batching | `phase2_budgetfit_v9/` | v2 + one batching/verify-in-call prompt rule | **0.17** (ref 58405808; team-best LB) |
+| Naga Self-Check | Final diff self-check | `phase2_naga_selfcheck_v1/` | Bounded status/diff review before submit | paired smoke only: historical 3/4 vs 2/4; separate evidence run 2/4 vs 3/4 |
+| Naga Revert-and-Retry | Bounded retry | `phase2_naga_revert_retry_v1/`, `phase2_naga_revert_retry_v2/` | Snapshot/test/conditional one-retry workflow; v2 phase ordering and recovery | final local `val18`: v2 5/17 vs fast_v3 9/17; p=0.125; 0 infrastructure errors and 0 genuine retries |
 | Budget 8m | Budgets | `experiments/budgets/eval_8m_32.yaml` | Too long per task | Not submitted; failed approach |
 
-**Justification summary.** We change **one knob per submit**. The short fast loop with a 6-minute session is the current best. Heavy ReAct-style prompting and a 15-call cap hurt. Graph retrieval, multagent (**0.08**), and LoRA (**0.10**) did not beat the fast loop on the public LB.
+**Justification summary.** We change **one knob per submit**. Heavy ReAct-style prompting and a 15-call cap hurt. Graph retrieval, multagent (**0.08**), and LoRA (**0.10**) did not beat the fast loop on the public LB. Budget-Fit v9's batching rule produced the current team-best official score, **0.17**. Naga's controlled local results do not establish a leaderboard winner; the completed Architecture 2 aggregate was a negative result against fast_v3.
 
 ### Strategy details
 
@@ -185,6 +188,12 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 **Multi-agent v1.** Architecture owner: Rajesh Paruchuri. LB zip (Nov 6, Sneha upload): single coder, no analyzer, fast_v4 alias/may_v1 checklists. Scored **0.08**.
 
 **LoRA v1.** Traj short PEFT on competition QAT 31B (`main_lora`, r=16). First LB zip timed out at 7m/40; retry at 5m/30 scored **0.10**. Dry-run GATE_PASS needed notebook gold inject (does not ship). Do not resubmit.
+
+**Naga Architecture 1 — final diff self-check.** Historical run `20261123T092803Z` scored 3/4 versus fast_v3 2/4 and survives as an executed-notebook-only record. The original raw ZIP was not recoverable. A separate evidence-completion run `20261123T194616Z` used the unchanged candidate, scored 2/4 versus 3/4, and preserved a complete raw ZIP. The second run is not relabelled as evidence from the first.
+
+**Naga Architecture 2 — safe revert-and-retry.** v1 run `20261123T111228Z` scored 1/4 versus fast_v3 3/4. The phase-ordered v2 smoke run `20261123T185407Z` scored 3/4 versus 2/4. The final strict six-batch `val18` aggregate reversed that small-sample impression: v2 scored 5/17 versus fast_v3 9/17, with paired outcomes 5 both-pass, 4 reference-only, 0 candidate-only, and 8 neither (exact two-sided p=0.125). All 34 sessions completed without infrastructure errors. No genuine failure-triggered retry occurred, so the result shows that this deployed v2 package did not improve performance, not whether an activated retry would recover a failure.
+
+Descriptively, v2 used 17.47 mean tool calls and 204.56 mean wall seconds versus 16.94 calls and 170.54 seconds for fast_v3, produced four empty patches versus two, and hit the tool-call cap once. These observations are consistent with workflow friction but do not prove why individual tasks failed.
 
 **Failed approach (required).** 8-minute per-task budget (`eval_8m_32.yaml`) risks exhausting the ~12 h window; LoRA **7m** confirmed **Notebook Timeout**. Prefer ~5 min / ≤30 calls (LoRA ≤**5.0**). Full write-up: [`logs/experiments/failed_approach.md`](../logs/experiments/failed_approach.md).
 
@@ -201,9 +210,9 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 | **Local check** | Fixed 97/32 split + 5-task dry-run notebooks (dry-run ≠ LB) |
 | **Tracking** | `logs/experiments/experiment_log.csv`, `performance_over_time.md`, `strategy_comparison.md` |
 
-Leaderboard best so far: **0.13** (fast_v3 = fast_v4). Kaggle keeps the best public score.
+Team leaderboard best so far: **0.17** (`phase2_budgetfit_v9`, ref 58405808). The Phase 1 baseline remains **0.12**. Kaggle leaderboard scores, Naga four-task smoke rates, and Naga's local 17-task aggregate are different evaluations and are not compared as percentages.
 
-## 3.2 Results (through Phase 2)
+## 3.2 Results (verified through Nov 25)
 
 | Date | Architecture | Folder submitted | Kaggle score | Public LB |
 | --- | --- | --- | --- | --- |
@@ -217,7 +226,9 @@ Leaderboard best so far: **0.13** (fast_v3 = fast_v4). Kaggle keeps the best pub
 | Nov 6 | Multi-agent | `phase2_multagent_v1/` | **0.08** | below fast 0.13 |
 | Nov 8 | LoRA | `phase2_lora_v1/` | — (timeout) | ref 58114338 (7m/40) |
 | Nov 8–9 | LoRA | `phase2_lora_v1/` | **0.10** | ref 58147267 (5m/30) |
-| Nov 12 | Budget-Fit | `phase2_budgetfit_v1/` | not submitted | zip ready |
+| Nov 13–14 | Budget-Fit | `phase2_budgetfit_v1/` | **0.13** | tied fast_v3/v4 |
+| Nov 14–15 | Budget-Fit v2 | `phase2_budgetfit_v2/` | **0.12** | below v1 |
+| Nov 16 | Budget-Fit v9 | `phase2_budgetfit_v9/` | **0.17** | team best; ref 58405808 |
 
 ### Result visualization (score deltas vs baseline)
 
@@ -231,19 +242,41 @@ Leaderboard best so far: **0.13** (fast_v3 = fast_v4). Kaggle keeps the best pub
 | Retrieval v2 | **0** (tied baseline; −0.01 vs fast) |
 | Multi-agent | **−0.04** |
 | LoRA | **−0.02** |
-| Budget-Fit | not submitted |
+| Budget-Fit v1 | **+0.01** |
+| Budget-Fit v2 | **0** |
+| Budget-Fit v9 | **+0.05** (team best) |
 
-Evidence screenshot (submissions through early Nov): [`kaggle_submissions/evidence/kaggle_submissions_all_nov4.webp`](../kaggle_submissions/evidence/kaggle_submissions_all_nov4.webp). A dedicated screenshot for retrieval **0.12** is still pending in `EVIDENCE_TODO.md`.
+The existing screenshot covers submissions through early Nov: [`kaggle_submissions/evidence/kaggle_submissions_all_nov4.webp`](../kaggle_submissions/evidence/kaggle_submissions_all_nov4.webp). The evidence checklist records later verified scores and identifies the exact `budgetfit_v9` version URL/screenshot and final-submission evidence as still pending: [`EVIDENCE_TODO.md`](../kaggle_submissions/evidence/EVIDENCE_TODO.md).
+
+### Naga paired smoke runs (not leaderboard scores)
+
+All four runs used four gold-valid `smoke5` tasks; `fastapi_14186` was excluded after its gold control failed required-test verification. Generation is stochastic, and fast_v3 itself varied from 2/4 to 3/4.
+
+| Candidate record | Run ID | Candidate | fast_v3 | Runtime evidence | Evidence SHA-256 |
+|---|---|---:|---:|---|---|
+| Architecture 1 historical notebook-only | `20261123T092803Z` | **3/4** | 2/4 | candidate mean 140.5 s/task; full notebook runtime not preserved | notebook `9e85c19598d31ffaf88cb135f491131d4e8b9bf3d774cfc8b553155a92d901ff` |
+| Architecture 2 v1 | `20261123T111228Z` | **1/4** | 3/4 | log 2362.01 s; candidate mean 226.67 s/task | ZIP `f5bb0edf590003ebaa7064ca2169b18f3c13a041aa9983cd8a2d44267b4db40e` |
+| Architecture 2 v2 | `20261123T185407Z` | **3/4** | 2/4 | Kaggle 2195.2 s; candidate mean 180.95 s/task | ZIP `8ae8f0526276cbc655c685c975a4213107988127f2c8a17de046e8841aaa5e27` |
+| Architecture 1 separate evidence completion | `20261123T194616Z` | **2/4** | 3/4 | log 2222.04 s; candidate mean 216.50 s/task | ZIP `bdfeced3222667d9afdd26bc94a71dd45bbad2cb5610cb9bce0ebe0efb47126e` |
+
+### Naga Architecture 2 deterministic `val18` aggregate (not a leaderboard score)
+
+| Tasks | Sessions | Batches | Infrastructure errors | fast_v3 | Revert-and-Retry v2 | Paired outcomes (both/ref/candidate/neither) | Exact p | Genuine retries |
+|---:|---:|---:|---:|---:|---:|---|---:|---:|
+| 17 | 34 | 6/6 | 0 | **9/17 (52.9%)** | **5/17 (29.4%)** | 5 / 4 / 0 / 8 | **0.125** | **0** |
+
+The aggregator enforced the declared global task order, one session per task-arm, six unique batch IDs, exact architecture/evaluator/control/evaluation-limit agreement, dependency integrity, and absence of missing or corrupted evidence. Only batch-local `testdeps_site` and `wheels_merged` locations were excluded from cross-batch comparison; their substantive contents and per-archive integrity remained checked.
 
 ## 3.3 Result analysis
 
-1. **Budget and loop length dominate.** Extending session time 5→6 minutes produced the only LB lift (+0.01). An 8-minute budget was rejected as unsafe for the wall-clock window.
+1. **Pacing matters, but a larger budget alone is not sufficient.** Fast v3 gained +0.01 over baseline; Budget-Fit v9's batching rule reached the team-best +0.05, while other 8-minute variants did not improve consistently.
 2. **Heavy planning prompts hurt.** ReAct-style plan–act–verify scored **0.06**.
 3. **Over-tight tool caps hurt.** Cutting to 15 tool calls scored **0.08**.
 4. **Retrieval did not lift LB.** Graph tools + cookbooks scored **0.12** vs fast **0.13**.
 5. **LoRA did not lift LB.** Traj short adapter scored **0.10**; 7m budget timed out.
 6. **Dry-run ≠ leaderboard.** Notebook chase/inject fixes do not ship in the zip.
 7. **Error taxonomy (Phase 3).** Template ready in [`logs/experiments/error_analysis.md`](../logs/experiments/error_analysis.md); populate with failed-task traces during merge.
+8. **Naga's larger Architecture 2 result is negative.** Architecture 1's two separate smoke runs changed from 3/4 to 2/4 while fast_v3 also changed. In the completed 17-task evaluation, Architecture 2 v2 resolved four fewer tasks than fast_v3 and produced no candidate-only wins. Its retry benefit remains unobserved because no retry-eligible sequence activated the full branch.
 
 ### Challenges (so far)
 
@@ -272,23 +305,31 @@ Evidence screenshot (submissions through early Nov): [`kaggle_submissions/eviden
 |---|---|---|---|
 | 0 Proposal | Abstract + PDF archived | Done | — |
 | 1 Setup + baseline | Notes, data, split, `phase1_baseline/` | Scored **0.12** | — |
-| 2 Experiments | Prompting 0.06; fast 0.12/0.08; v3=v4=**0.13**; retrieval **0.12**; multi **0.08**; LoRA **0.10** | Need lift above 0.13 | new lever |
-| 3–5 | Merge + report polish | In progress | Final LB + complete report |
+| 2 Experiments | Official LB through `budgetfit_v9`, four separate Naga smoke records, and final six-batch Architecture 2 `val18` aggregate | Team best **0.17**; Naga evidence preserved; Architecture 2 local evaluation complete | — |
+| 3–5 | Final selection + report/presentation | In progress | Final LB submission, ranking evidence, complete report, slides and peer review |
 
 ### Future work
 
 | Direction | Why it matters | Status |
 |---|---|---|
-| Merge best Phase 2 pieces into one agent | Combine winning prompt + retrieval + multi-agent knobs | Phase 3 |
-| Error analysis on failed tasks | Localization vs bad edit vs test fail | After more traces |
+| Select the final team agent using existing leaderboard and local evidence | `budgetfit_v9` remains the official team best; Architecture 2 showed no local lift | Team decision pending |
+| Analyze why no Architecture 2 task reached a genuine retry | Clarifies prompt adherence and trigger design without changing the completed result | Optional future research, not required for finalization |
+| Error analysis on failed tasks | Localization vs bad edit vs test fail | Architecture 2 synthesis complete; broader team synthesis pending |
 | Stronger / longer LoRA (only if new trajectories + local A/B > 0.13) | Prior short LoRA scored **0.10** | Low priority |
 | Stronger verify-before-submit policy | Reduce patches that fail hidden tests | Phase 3–4 |
 
-**After project done — complete here:**
+### Remaining report placeholders and dependencies
 
-1. What we would try next with more compute / time: _TBD_  
-2. What we would not repeat: _TBD_  
-3. Open questions left by the final leaderboard score: _TBD_
+| Placeholder | Dependency before it can be finalized |
+|---|---|
+| Final selected agent and rationale | Team decision using completed Naga evidence plus existing `budgetfit_v9` evidence |
+| Final leaderboard score and ranking | Explicitly approved final submission and captured Kaggle result |
+| What we would try next with more compute/time | Broader leaderboard error analysis and an explicitly triggerable retry study |
+| What we would not repeat | Final synthesis of failed approaches and run costs |
+| Open questions after the final leaderboard score | Final score and task-level evidence |
+| Contribution table rows other than Naga | Verification from the respective team members/records |
+| Presentation/slides and peer-review completion | Phase 5 team work |
+| Reference [14] source attachment | The cited course handout PDF is not present under `reference_docs/`; restore it or replace the citation with a stable course URL before final export |
 
 ### Contribution table
 
@@ -296,7 +337,7 @@ Evidence screenshot (submissions through early Nov): [`kaggle_submissions/eviden
 |---|---|---|
 | Ameya Satish Khond | | |
 | Centhurvelan Ramalingam Sakthivel | | |
-| Naga Sai Haritha Gottumukkala | | |
+| Naga Sai Haritha Gottumukkala | Self-check and bounded revert-and-retry architectures; fair-evaluation evidence and recovery audit | Implemented Architecture 1 and Architecture 2 v1/v2; preserved four distinct smoke records; recovered the historical Architecture 1 notebook record; completed the separate Architecture 1 evidence run; executed and verified six deterministic Architecture 2 batches; implemented the strict offline aggregator and regression tests; documented the negative result and zero genuine retry activations |
 | Prathmesh Mankar | | |
 | Rajesh Paruchuri | | |
 | Ritika Mukesh Neema | | |
@@ -336,10 +377,10 @@ https://www.kaggle.com/competitions/gemma-4-developer-agent/rules
 
 [13] Group 4, “DATA 266 Project Proposal,” Fall 2026. [`reference_docs/proposal/DATA266_Project_Proposal.pdf`](../reference_docs/proposal/DATA266_Project_Proposal.pdf)  
 
-[14] DATA 266, “Group Project: Active Kaggle Competition,” Fall 2026. [`reference_docs/DATA_266_Group_Project_Fall_2026.pdf`](../reference_docs/DATA_266_Group_Project_Fall_2026.pdf)  
+[14] DATA 266, “Group Project: Active Kaggle Competition,” Fall 2026 course handout. The source PDF is not currently archived in this repository.
 
 [15] Group 4 internal notes: [`reference_docs/phase2_research_brief.md`](../reference_docs/phase2_research_brief.md), [`logs/experiments/failed_approach.md`](../logs/experiments/failed_approach.md).
 
 ---
 
-*Report structured for the Canvas Group Project Report requirements. Update §3 after each new Kaggle score; complete Future work TBDs in Phase 4.*
+*Report structured for the Canvas Group Project Report requirements. Naga's planned architecture implementation and evaluation work is complete; remaining team-level dependencies are listed in §3.4.*

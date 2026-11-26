@@ -32,7 +32,7 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 
 ## Phase 2 — Experiments (G.3 + G.4) · Nov 2 – Nov 15 · LOCAL DONE
 
-**Goal:** Beat LB best (**0.13**) with one change per daily submit.
+**Goal:** Beat the original LB best (**0.13**) with one change per daily submit. The verified team best is now **0.17** (`phase2_budgetfit_v9`, ref 58405808).
 
 | # | Architecture | Folder / files | Local status |
 | --- | --- | --- | --- |
@@ -45,8 +45,9 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 | 2.3 | **Graph retrieval** — cookbook gates + think 256 | `kaggle_submissions/phase2_retrieval_v2/` | **0.12** (ref 58038995). Do not resubmit |
 | 2.4 | **Multi-agent** — LB-safe single coder | `kaggle_submissions/phase2_multagent_v1/` | Scored **0.08**. Do not resubmit |
 | 2.5 | **LoRA** — traj short PEFT `main_lora` r16 | `kaggle_submissions/phase2_lora_v1/` | **0.10** (ref 58147267). Do not resubmit |
-| 2.6 | **Budget-Fit** — think 4096, 8 min / 28 calls, edit by call 12 | `kaggle_submissions/phase2_budgetfit_v1/` | Zip ready. Not submitted |
-| 2.7 | **Course hygiene** — score log, screenshots, member architectures | `logs/experiments/`, README, `evidence/EVIDENCE_TODO.md` | Through LoRA logged |
+| 2.6 | **Budget-Fit** — think 4096, 8 min / 28 calls, edit by call 12 | `kaggle_submissions/phase2_budgetfit_v1/` → `phase2_budgetfit_v9/` | v1 **0.13**, v2 **0.12**, v9 **0.17** team best |
+| 2.7 | **Course hygiene** — score log, screenshots, member architectures | `logs/experiments/`, README, `evidence/EVIDENCE_TODO.md` | Scores logged; later exact version/screenshot evidence still pending |
+| 2.8 | **Naga architecture evidence** — self-check and bounded revert/retry | `phase2_naga_selfcheck_v1/`, `phase2_naga_revert_retry_v1/`, `phase2_naga_revert_retry_v2/`, `naga_evaluation/` | Four paired smoke records preserved; strict six-batch Architecture 2 `val18` complete: 17 tasks/34 sessions, 0 infrastructure errors, fast_v3 9/17 vs v2 5/17, exact paired p=0.125, 0 genuine retry activations; no LB submission |
 
 Notebook / version URLs → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kaggle_submissions/evidence/EVIDENCE_TODO.md) only.
 
@@ -56,7 +57,7 @@ Notebook / version URLs → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kag
 - Change five things in one submit  
 - Require full 21 GB snapshots unless building a local pass/fail harness  
 
-**Exit:** prompting 0.06; fast_v1 0.12; fast_v2 0.08; fast_v3/v4 **0.13**; retrieval_v2 **0.12**; multagent_v1 **0.08**; lora_v1 **0.10**. Leaderboard best **0.13**.
+**Exit:** prompting 0.06; fast_v1 0.12; fast_v2 0.08; fast_v3/v4 **0.13**; retrieval_v2 **0.12**; multagent_v1 **0.08**; lora_v1 **0.10**; Budget-Fit v9 **0.17**. Leaderboard best **0.17**. Naga smoke and deterministic `val18` scores are separate non-LB evidence; Architecture 2's completed `val18` evaluation was negative (5/17 vs fast_v3 9/17).
 
 ---
 
