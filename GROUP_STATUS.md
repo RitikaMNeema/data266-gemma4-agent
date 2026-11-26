@@ -53,7 +53,7 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 | `phase2_ameya_budgetfit_v1/` | Budget-Fit single agent (Ameya arch 1) | **0.17** | Ameya | Ameya | Nov 18 | ref **58487702**; local zip validation PASS |
 | `phase2_ameya_budgetfit_v2/` | Budget-Fit + cookbooks / no write_file (Ameya arch 2) | **0.15** | Ameya | Ameya | Nov 19 | ref **58536963**; no lift vs v1; do not resubmit |
 | `phase2_ameya_budgetfit_v3/` | Budget-Fit v10 recovery (Ameya arch 3) | **0.18** | Ameya | Ameya | Nov 23 | ref **58757014**; **current team high**; local zip validation PASS |
-| `phase2_rajesh_verify_loop_v1/` | Patch verification loop (Rajesh arch 2) | pending | Rajesh | Rajesh (team B) | Nov 24 | ref 58849093; val18 8/17 (ties v9), 0 polluted |
+| `phase2_rajesh_verify_loop_v1/` | Patch verification loop (Rajesh arch 2) | **0.15** | Rajesh | Rajesh (team B) | Nov 24 | ref 58849093; val18 8/17 (ties v9), 0 polluted; below v9 0.17 / team B best 0.18; do not resubmit |
 | `phase2_rajesh_critic_v1/` | Post-edit critic (Rajesh arch 3) | not submitted | Rajesh | — | — | val18 6/17, 7 polluted (scratch repro files); first run 0/17 = YAML bug, fixed b12f615 |
 
 ---

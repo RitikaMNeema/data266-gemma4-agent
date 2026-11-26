@@ -1,6 +1,6 @@
 # Phase 2 — verify_loop_v1 (Rajesh, architecture 2)
 
-**Status:** val18 dry-run **8/17** (ties v9 8/17), 1 empty, 0 polluted patches, 18.9 calls / 269 s per task. Submitted Nov 24 from team B (ref 58849093), LB pending.
+**Status:** val18 dry-run **8/17** (ties v9 8/17), 1 empty, 0 polluted patches, 18.9 calls / 269 s per task. Submitted Nov 24 from team B (ref 58849093), LB **0.15**.
 
 Parent: `phase2_budgetfit_v9` (LB 0.17, team best). `eval_config.yaml` and `configs/sampling.yaml` are byte-identical to v9; tools are the same.
 
@@ -29,6 +29,6 @@ Note: the notebook runs tasks one at a time, so it cannot catch shared-file bugs
 | Run | Result |
 |---|---|
 | val18 dry-run (Kaggle L4 x4, notebook `rajeshparuchuri/group4-val18-rajesh-verify-loop-v1` v3) | **8/17**; pass: fastapi 9425, 13537, 14303, 14372, 14430, 14492, rich 3718, 3882 |
-| LB | pending (ref 58849093) |
+| LB | **0.15** (ref 58849093, team B, Nov 24) — below v9 0.17; same-files reruns vary ±0.04 (v10: 0.17 → 0.13) |
 
 The inline check worked: no scratch files in any patch. It did not raise the pass count over v9: the remaining failures are still "right file, wrong fix" (8) plus one empty patch (fastapi_11194, 28 calls without an edit).
