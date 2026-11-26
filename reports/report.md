@@ -14,7 +14,7 @@ A Controlled Study of Prompting, Navigation, and Multi-Agent Strategies
 
 ## Abstract
 
-We enter the Gemma 4 Developer Agent competition on Kaggle, where an autonomous agent must navigate a frozen Python repository, reason about a GitHub-style issue, and produce a patch that passes hidden validation tests. Using the required Gemma 4 quantized instruction model and Google’s Agent Development Kit (ADK), we build a reproducible agent pipeline and improve it through controlled experiments. Phase 1 establishes a minimal single-agent baseline (simple prompt + core harness tools) and a fixed local validation split (97 train / 32 val). Phase 2 leaderboard scores range from **0.06** to the current team best **0.17** for `phase2_budgetfit_v9`, compared with the **0.12** baseline. Separately, Naga evaluated self-check and revert-and-retry designs in four paired, four-task smoke runs and completed a strict six-batch, 17-task local evaluation of Revert-and-Retry v2 against `phase2_fast_v3`; these are not leaderboard scores. The final aggregate contained 34 task-arm sessions and zero infrastructure errors: fast_v3 resolved **9/17 (52.9%)**, while v2 resolved **5/17 (29.4%)**, with exact paired p=**0.125**. No genuine failure-triggered retry activated, so the mechanism's recovery benefit remains unobserved. Dry-run, smoke, local aggregate, and official leaderboard evidence are kept distinct. Final team selection, leaderboard submission, report completion, and presentation remain pending.
+We enter the Gemma 4 Developer Agent competition on Kaggle, where an autonomous agent must navigate a frozen Python repository, reason about a GitHub-style issue, and produce a patch that passes hidden validation tests. Using the required Gemma 4 quantized instruction model and Google’s Agent Development Kit (ADK), we build a reproducible agent pipeline and improve it through controlled experiments. Phase 1 establishes a minimal single-agent baseline (simple prompt + core harness tools) and a fixed local validation split (97 train / 32 val). Official leaderboard scores range from **0.06** to the current team high **0.18** for `phase2_ameya_budgetfit_v3`, compared with the **0.12** baseline. Separately, Naga evaluated self-check and revert-and-retry designs in four paired, four-task smoke runs and completed a strict six-batch, 17-task local evaluation of Revert-and-Retry v2 against `phase2_fast_v3`; these are not leaderboard scores. The final aggregate contained 34 task-arm sessions and zero infrastructure errors: fast_v3 resolved **9/17 (52.9%)**, while v2 resolved **5/17 (29.4%)**, with exact paired p=**0.125**. No genuine failure-triggered retry activated, so the mechanism's recovery benefit remains unobserved. Dry-run, smoke, local aggregate, and official leaderboard evidence are kept distinct. Final team selection, leaderboard submission, report completion, and presentation remain pending.
 
 **Index terms:** software engineering agents, large language models, code retrieval, multi-agent systems, Kaggle, Gemma 4
 
@@ -169,12 +169,13 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 | Multi-agent v1 | Multi-agent | `phase2_multagent_v1/` | LB-safe single coder (fast_v4 checklists; no analyzer in zip) | **0.08** (below fast 0.13) |
 | LoRA v1 | LoRA | `phase2_lora_v1/` | Traj short LoRA r16; 5m/30 after 7m timeout | **0.10** (ref 58147267); no lift |
 | Budget-Fit v1/v2 | Budget-Fit | `phase2_budgetfit_v1/`, `phase2_budgetfit_v2/` | Think 4096, 8 min / 28 calls; v2 prompt recovery rules | **0.13 / 0.12** |
-| Budget-Fit v9 | Budget-Fit + batching | `phase2_budgetfit_v9/` | v2 + one batching/verify-in-call prompt rule | **0.17** (ref 58405808; team-best LB) |
+| Budget-Fit v9 | Budget-Fit + batching | `phase2_budgetfit_v9/` | v2 + one batching/verify-in-call prompt rule | **0.17** (ref 58405808; prior team best) |
+| Ameya Budget-Fit v1/v2/v3 | Budget-Fit variants | `phase2_ameya_budgetfit_v1/` → `v3/` | Independent v1; v2 cookbooks/no `write_file`; v3 restored the short v10 recipe | **0.17 / 0.15 / 0.18**; v3 is current team high (ref 58757014) |
 | Naga Self-Check | Final diff self-check | `phase2_naga_selfcheck_v1/` | Bounded status/diff review before submit | paired smoke only: historical 3/4 vs 2/4; separate evidence run 2/4 vs 3/4 |
 | Naga Revert-and-Retry | Bounded retry | `phase2_naga_revert_retry_v1/`, `phase2_naga_revert_retry_v2/` | Snapshot/test/conditional one-retry workflow; v2 phase ordering and recovery | final local `val18`: v2 5/17 vs fast_v3 9/17; p=0.125; 0 infrastructure errors and 0 genuine retries |
 | Budget 8m | Budgets | `experiments/budgets/eval_8m_32.yaml` | Too long per task | Not submitted; failed approach |
 
-**Justification summary.** We change **one knob per submit**. Heavy ReAct-style prompting and a 15-call cap hurt. Graph retrieval, multagent (**0.08**), and LoRA (**0.10**) did not beat the fast loop on the public LB. Budget-Fit v9's batching rule produced the current team-best official score, **0.17**. Naga's controlled local results do not establish a leaderboard winner; the completed Architecture 2 aggregate was a negative result against fast_v3.
+**Justification summary.** We change **one knob per submit**. Heavy ReAct-style prompting and a 15-call cap hurt. Graph retrieval, multagent (**0.08**), and LoRA (**0.10**) did not beat the fast loop on the public LB. Budget-Fit v9's batching rule reached **0.17**; Ameya v3 later produced the current team-high official score, **0.18**. Naga's controlled local results do not establish a leaderboard winner; the completed Architecture 2 aggregate was a negative result against fast_v3.
 
 ### Strategy details
 
@@ -210,7 +211,7 @@ Descriptively, v2 used 17.47 mean tool calls and 204.56 mean wall seconds versus
 | **Local check** | Fixed 97/32 split + 5-task dry-run notebooks (dry-run ≠ LB) |
 | **Tracking** | `logs/experiments/experiment_log.csv`, `performance_over_time.md`, `strategy_comparison.md` |
 
-Team leaderboard best so far: **0.17** (`phase2_budgetfit_v9`, ref 58405808). The Phase 1 baseline remains **0.12**. Kaggle leaderboard scores, Naga four-task smoke rates, and Naga's local 17-task aggregate are different evaluations and are not compared as percentages.
+Team leaderboard high so far: **0.18** (`phase2_ameya_budgetfit_v3`, ref 58757014). The Phase 1 baseline remains **0.12**. Kaggle leaderboard scores, Naga four-task smoke rates, and Naga's local 17-task aggregate are different evaluations and are not compared as percentages.
 
 ## 3.2 Results (verified through Nov 25)
 
@@ -228,7 +229,13 @@ Team leaderboard best so far: **0.17** (`phase2_budgetfit_v9`, ref 58405808). Th
 | Nov 8–9 | LoRA | `phase2_lora_v1/` | **0.10** | ref 58147267 (5m/30) |
 | Nov 13–14 | Budget-Fit | `phase2_budgetfit_v1/` | **0.13** | tied fast_v3/v4 |
 | Nov 14–15 | Budget-Fit v2 | `phase2_budgetfit_v2/` | **0.12** | below v1 |
-| Nov 16 | Budget-Fit v9 | `phase2_budgetfit_v9/` | **0.17** | team best; ref 58405808 |
+| Nov 16 | Budget-Fit v9 | `phase2_budgetfit_v9/` | **0.17** | prior team best; ref 58405808 |
+| Nov 17 | Budget-Fit v10 | `phase2_budgetfit_v10/` | **0.17** | ref 58449389; identical rerun later scored 0.13 |
+| Nov 18 | Budget-Fit v11 | `phase2_budgetfit_v11/` | **0.15** | ref 58495968 |
+| Nov 18 | Ameya Budget-Fit v1 | `phase2_ameya_budgetfit_v1/` | **0.17** | ref 58487702 |
+| Nov 19 | Ameya Budget-Fit v2 | `phase2_ameya_budgetfit_v2/` | **0.15** | ref 58536963; no lift |
+| Nov 20 | Budget-Fit v12 | `phase2_budgetfit_v12/` | **0.15** | ref 58597328 |
+| Nov 23 | Ameya Budget-Fit v3 | `phase2_ameya_budgetfit_v3/` | **0.18** | current team high; ref 58757014 |
 
 ### Result visualization (score deltas vs baseline)
 
@@ -244,9 +251,10 @@ Team leaderboard best so far: **0.17** (`phase2_budgetfit_v9`, ref 58405808). Th
 | LoRA | **−0.02** |
 | Budget-Fit v1 | **+0.01** |
 | Budget-Fit v2 | **0** |
-| Budget-Fit v9 | **+0.05** (team best) |
+| Budget-Fit v9 | **+0.05** (prior team best) |
+| Ameya Budget-Fit v3 | **+0.06** (current team high) |
 
-The existing screenshot covers submissions through early Nov: [`kaggle_submissions/evidence/kaggle_submissions_all_nov4.webp`](../kaggle_submissions/evidence/kaggle_submissions_all_nov4.webp). The evidence checklist records later verified scores and identifies the exact `budgetfit_v9` version URL/screenshot and final-submission evidence as still pending: [`EVIDENCE_TODO.md`](../kaggle_submissions/evidence/EVIDENCE_TODO.md).
+The existing screenshots cover submissions through Nov 22: [`kaggle_submissions/evidence/kaggle_submissions_all_nov4.webp`](../kaggle_submissions/evidence/kaggle_submissions_all_nov4.webp) and [`kaggle_submissions/evidence/kaggle_submissions_nov22.png`](../kaggle_submissions/evidence/kaggle_submissions_nov22.png). The evidence checklist records later verified scores and identifies the Ameya screenshot and final-submission evidence as still pending: [`EVIDENCE_TODO.md`](../kaggle_submissions/evidence/EVIDENCE_TODO.md).
 
 ### Naga paired smoke runs (not leaderboard scores)
 
@@ -269,7 +277,7 @@ The aggregator enforced the declared global task order, one session per task-arm
 
 ## 3.3 Result analysis
 
-1. **Pacing matters, but a larger budget alone is not sufficient.** Fast v3 gained +0.01 over baseline; Budget-Fit v9's batching rule reached the team-best +0.05, while other 8-minute variants did not improve consistently.
+1. **Pacing matters, but a larger budget alone is not sufficient.** Fast v3 gained +0.01 over baseline; Budget-Fit v9's batching rule reached +0.05 and Ameya v3 reached the current team-high +0.06, while other 8-minute variants did not improve consistently.
 2. **Heavy planning prompts hurt.** ReAct-style plan–act–verify scored **0.06**.
 3. **Over-tight tool caps hurt.** Cutting to 15 tool calls scored **0.08**.
 4. **Retrieval did not lift LB.** Graph tools + cookbooks scored **0.12** vs fast **0.13**.
@@ -305,14 +313,14 @@ The aggregator enforced the declared global task order, one session per task-arm
 |---|---|---|---|
 | 0 Proposal | Abstract + PDF archived | Done | — |
 | 1 Setup + baseline | Notes, data, split, `phase1_baseline/` | Scored **0.12** | — |
-| 2 Experiments | Official LB through `budgetfit_v9`, four separate Naga smoke records, and final six-batch Architecture 2 `val18` aggregate | Team best **0.17**; Naga evidence preserved; Architecture 2 local evaluation complete | — |
-| 3–5 | Final selection + report/presentation | In progress | Final LB submission, ranking evidence, complete report, slides and peer review |
+| 2 Experiments | Official LB through `budgetfit_v9`, four separate Naga smoke records, and final six-batch Architecture 2 `val18` aggregate | Phase 2 best **0.17**; Naga evidence preserved; Architecture 2 local evaluation complete | — |
+| 3–5 | Ameya v3 reached the current team high **0.18**; final selection + report/presentation | In progress | Final LB submission, ranking evidence, complete report, slides and peer review |
 
 ### Future work
 
 | Direction | Why it matters | Status |
 |---|---|---|
-| Select the final team agent using existing leaderboard and local evidence | `budgetfit_v9` remains the official team best; Architecture 2 showed no local lift | Team decision pending |
+| Select the final team agent using existing leaderboard and local evidence | Ameya v3 is the current official team high at 0.18; Architecture 2 showed no local lift | Team decision pending |
 | Analyze why no Architecture 2 task reached a genuine retry | Clarifies prompt adherence and trigger design without changing the completed result | Optional future research, not required for finalization |
 | Error analysis on failed tasks | Localization vs bad edit vs test fail | Architecture 2 synthesis complete; broader team synthesis pending |
 | Stronger / longer LoRA (only if new trajectories + local A/B > 0.13) | Prior short LoRA scored **0.10** | Low priority |
@@ -322,7 +330,7 @@ The aggregator enforced the declared global task order, one session per task-arm
 
 | Placeholder | Dependency before it can be finalized |
 |---|---|
-| Final selected agent and rationale | Team decision using completed Naga evidence plus existing `budgetfit_v9` evidence |
+| Final selected agent and rationale | Team decision using completed Naga evidence plus the current Ameya v3 0.18 and prior Budget-Fit evidence |
 | Final leaderboard score and ranking | Explicitly approved final submission and captured Kaggle result |
 | What we would try next with more compute/time | Broader leaderboard error analysis and an explicitly triggerable retry study |
 | What we would not repeat | Final synthesis of failed approaches and run costs |
