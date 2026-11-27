@@ -52,7 +52,7 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 | 2.10 | **Parallel locator ensemble** (Ritika arch 3) | `kaggle_submissions/phase2_ritika_ensemble_v1/` | **0.10** |
 | 2.11 | Verify loop / critic / static check / diff-guard (Tejas, Rajesh, Prathamesh); final_reproducible (Ameya) | team branches, not yet merged | No dry-run or LB result yet |
 | 2.7 | **Course hygiene** — score log, screenshots, member architectures | `logs/experiments/`, README, `evidence/EVIDENCE_TODO.md` | Logged through budgetfit_v12; screenshot Nov 22 |
-| 2.12 | **Naga architecture evidence** — self-check and bounded revert/retry | `phase2_naga_selfcheck_v1/`, `phase2_naga_revert_retry_v1/`, `phase2_naga_revert_retry_v2/`, `experiments/naga_evaluation/` | Four paired smoke records preserved; strict six-batch Architecture 2 `val18` complete: 17 tasks/34 sessions, 0 infrastructure errors, fast_v3 9/17 vs v2 5/17, exact paired p=0.125, 0 genuine retry activations; no LB submission |
+| 2.12 | **Naga architectures** — self-check and bounded revert/retry | `kaggle_submissions/phase2_naga_*/`, `experiments/naga_evaluation/` | Complete; evidence tracked in `EVIDENCE_TODO.md` |
 
 Notebook / version URLs → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kaggle_submissions/evidence/EVIDENCE_TODO.md) only.
 
@@ -62,7 +62,7 @@ Notebook / version URLs → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kag
 - Change five things in one submit  
 - Require full 21 GB snapshots unless building a local pass/fail harness  
 
-**Exit:** prompting 0.06; fast_v1 0.12; fast_v2 0.08; fast_v3/v4 **0.13**; retrieval_v2 **0.12**; multagent_v1 **0.08**; lora_v1 **0.10**; names_first 0.12; pipeline 0.13; ensemble 0.10; budgetfit v1 0.13 / v2 0.12 / **v9 0.17 / v10 0.17**. Phase 2 leaderboard best **0.17** (+0.05 vs baseline 0.12). Naga smoke and deterministic `val18` scores are separate non-LB evidence; Architecture 2's completed `val18` evaluation was negative (5/17 vs fast_v3 9/17).
+**Exit:** prompting 0.06; fast_v1 0.12; fast_v2 0.08; fast_v3/v4 **0.13**; retrieval_v2 **0.12**; multagent_v1 **0.08**; lora_v1 **0.10**; names_first 0.12; pipeline 0.13; ensemble 0.10; budgetfit v1 0.13 / v2 0.12 / **v9 0.17 / v10 0.17**. Phase 2 leaderboard best **0.17** (+0.05 vs baseline 0.12).
 
 ---
 
