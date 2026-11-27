@@ -56,7 +56,7 @@ from pathlib import Path
 # Constants
 # ---------------------------------------------------------------------------
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = Path(__file__).resolve().parents[2]
 REFERENCE = "phase2_fast_v3"
 CANDIDATE = "phase2_naga_selfcheck_v1"
 ARMS = (REFERENCE, CANDIDATE)
@@ -71,8 +71,7 @@ EXPECTED_PYTHON = (3, 13)
 CANONICAL_NOTEBOOK = REPO_ROOT / "notebooks" / "group4_kaggle_5task_dryrun.ipynb"
 VAL18_DOC = REPO_ROOT / "logs" / "experiments" / "val18_task_set.md"
 SPLIT_FILE = REPO_ROOT / "data" / "splits" / "local_split.json"
-WHEEL_MANIFEST = REPO_ROOT / "naga_evaluation" / "dependency_bundle" / "manifest.json"
-BATCH_SPEC_FILE = REPO_ROOT / "naga_evaluation" / "val18_batches_v1.json"
+WHEEL_MANIFEST = REPO_ROOT / "experiments" / "naga_evaluation" / "dependency_bundle" / "manifest.json"
 
 DEFAULT_OUTPUT_ROOT = Path("/kaggle/working/naga_fair_eval")
 KAGGLE_INPUT = Path("/kaggle/input")
@@ -441,46 +440,6 @@ def resolve_task_set(name: str) -> list[str]:
     if outside:
         raise EvalError(f"{name} has tasks outside the repository val split: {outside}")
     return ids
-
-
-def load_batch_spec() -> dict:
-    spec = json.loads(need(BATCH_SPEC_FILE, f"Missing {BATCH_SPEC_FILE}").read_text(encoding="utf-8"))
-    if spec.get("schema_version") != 1:
-        raise EvalError("Unsupported val18 batch specification")
-    batches = spec.get("batches", [])
-    if [len(batch.get("tasks", [])) for batch in batches] != [3, 3, 3, 3, 3, 2]:
-        raise EvalError("val18 batch sizes must be exactly 3,3,3,3,3,2")
-    records = [record for batch in batches for record in batch["tasks"]]
-    valid_ids = spec.get("expected_valid_task_ids", [])
-    if [record.get("task_identifier") for record in records] != valid_ids:
-        raise EvalError("Batch task order does not match expected valid task order")
-    if [record.get("global_valid_index") for record in records] != list(range(17)):
-        raise EvalError("Batch global valid indices must be exactly 0..16")
-    if len(set(valid_ids)) != 17:
-        raise EvalError("Batch specification must contain 17 unique valid tasks")
-    for record in records:
-        expected = REFERENCE if record["global_valid_index"] % 2 == 0 else CANDIDATE
-        if record.get("first_arm") != expected:
-            raise EvalError(f"Wrong first arm for {record['task_identifier']}: {record.get('first_arm')}")
-    return spec
-
-
-def resolve_batch(batch_id: str, task_ids: list[str], valid_ids: list[str]) -> tuple[dict, list[dict]]:
-    if task_ids != val18_ids():
-        raise EvalError("Deterministic batches are defined only for the canonical val18 task list")
-    spec = load_batch_spec()
-    if spec["reference"] != REFERENCE or spec["candidate"] != CANDIDATE:
-        raise EvalError("Batch specification architecture names do not match the selected comparison")
-    if spec["expected_valid_task_ids"] != valid_ids:
-        raise EvalError("Verified controls do not match the canonical 17-task batch denominator")
-    canonical_positions = {task_id: index for index, task_id in enumerate(task_ids)}
-    for record in (item for batch in spec["batches"] for item in batch["tasks"]):
-        if canonical_positions[record["task_identifier"]] != record["canonical_val18_index"]:
-            raise EvalError(f"Canonical val18 index mismatch for {record['task_identifier']}")
-    matches = [batch for batch in spec["batches"] if batch["batch_id"] == batch_id]
-    if len(matches) != 1:
-        raise EvalError(f"Unknown or duplicate batch ID {batch_id!r}")
-    return spec, matches[0]["tasks"]
 
 
 # ---------------------------------------------------------------------------
@@ -1297,8 +1256,6 @@ def stage_order_check(args) -> None:
 def stage_compare(args) -> None:
     require_python()
     set_env()
-    if args.task_set != "val18":
-        raise EvalError("The batched evaluator supports only --task-set val18")
     stage_order_check(args)
     task_ids = resolve_task_set(args.task_set)
     data_dir = find_data_dir()
@@ -1309,11 +1266,9 @@ def stage_compare(args) -> None:
     controls = json.loads(need(controls_path, f"Run `controls --task-set {args.task_set}` first.").read_text())
     if controls["task_ids"] != task_ids:
         raise EvalError("Controls were run on a different task list")
-    full_valid_ids = [t for t in task_ids if t in set(controls["valid_task_ids"])]
-    if not full_valid_ids:
+    valid_ids = [t for t in task_ids if t in set(controls["valid_task_ids"])]
+    if not valid_ids:
         raise EvalError("No gold-valid tasks in the controls; nothing to compare")
-    batch_spec, batch_records = resolve_batch(args.batch_id, task_ids, full_valid_ids)
-    valid_ids = [record["task_identifier"] for record in batch_records]
 
     run_id = utc_stamp()
     run_dir = args.output_root / "runs" / args.task_set / run_id
@@ -1322,8 +1277,6 @@ def stage_compare(args) -> None:
     _RUN_STATE.update({
         "state": "preparing",
         "task_set": args.task_set,
-        "evaluation_kind": batch_spec["evaluation_kind"],
-        "batch_id": args.batch_id,
         "candidate": CANDIDATE,
         "reference": REFERENCE,
     })
@@ -1374,10 +1327,6 @@ def stage_compare(args) -> None:
 
     manifest = {
         "run_id": run_id, "task_set": args.task_set, "task_ids": task_ids, "scored_task_ids": valid_ids,
-        "evaluation_kind": batch_spec["evaluation_kind"],
-        "batch_id": args.batch_id, "batch_records": batch_records,
-        "expected_full_valid_task_ids": full_valid_ids,
-        "batch_spec_file": str(BATCH_SPEC_FILE), "batch_spec_sha256": sha256_file(BATCH_SPEC_FILE),
         "controls_file": str(controls_path), "controls_sha256": sha256_file(Path(controls_path)),
         "model": DECLARED_MODEL, "model_path": str(model_path), "gpus": gpus, "python": sys.version,
         "eval_limits": limits_cfg, "packages": package_report, "test_deps": deps,
@@ -1429,19 +1378,12 @@ def stage_compare(args) -> None:
             fresh_tasks[arm] = {t.instance_id: t for t in load_tasks(data_dir / "tasks.jsonl")}
 
         max_calls = int(limits_cfg.get("max_tool_calls", 30))
-        for record in batch_records:
-            task_id = record["task_identifier"]
-            index = record["global_valid_index"]
+        for index, task_id in enumerate(valid_ids):
             order = ARMS if index % 2 == 0 else tuple(reversed(ARMS))
-            if order[0] != record["first_arm"]:
-                raise EvalError(f"Execution order mismatch for {task_id}")
             for position, arm in enumerate(order):
-                begin_task_arm(arm, task_id, index, position, len(full_valid_ids))
-                row = run_one(arm, task_id, index, len(full_valid_ids), position, evaluators[arm],
+                begin_task_arm(arm, task_id, index, position, len(valid_ids))
+                row = run_one(arm, task_id, index, len(valid_ids), position, evaluators[arm],
                               fresh_tasks[arm][task_id], run_dir / arm, harness_dirs[arm], max_calls)
-                row["batch_id"] = args.batch_id
-                row["global_valid_index"] = index
-                row["canonical_val18_index"] = record["canonical_val18_index"]
                 rows.append(row)
                 persist_completed_row(run_dir, rows, row)
     finally:
@@ -1454,47 +1396,7 @@ def stage_compare(args) -> None:
             print(f"WARNING: vLLM stop failed: {exc}")
             emit_progress("model_server_stop_failed", error=f"{type(exc).__name__}: {exc}")
 
-    expected_order = [
-        (record["task_identifier"], arm)
-        for record in batch_records
-        for arm in ((REFERENCE, CANDIDATE) if record["global_valid_index"] % 2 == 0
-                    else (CANDIDATE, REFERENCE))
-    ]
-    observed_order = [(row["task_identifier"], row["architecture"]) for row in rows]
-    complete = (
-        observed_order == expected_order
-        and len(rows) == 2 * len(batch_records)
-        and not any(row["infrastructure_error"] for row in rows)
-    )
-    # Preserve the exact typed canonical rows for strict offline aggregation.
-    # CSV remains the human-readable record; this JSON prevents type inference
-    # from changing booleans, nulls, lists, or numeric values after download.
-    write_json(run_dir / "batch_rows.json", rows)
-    write_json(run_dir / "batch_completion.json", {
-        "schema_version": 1,
-        "evaluation_kind": batch_spec["evaluation_kind"],
-        "batch_id": args.batch_id,
-        "expected_order": expected_order,
-        "observed_order": observed_order,
-        "expected_sessions": 2 * len(batch_records),
-        "observed_sessions": len(rows),
-        "infrastructure_error_sessions": sum(bool(row["infrastructure_error"]) for row in rows),
-        "complete": complete,
-    })
-    if not complete:
-        raise EvalError(f"{args.batch_id} is infrastructure-incomplete; refusing final batch summary")
     summarize(run_dir, rows, controls, valid_ids)
-    summary_path = run_dir / "summary.json"
-    summary = json.loads(summary_path.read_text(encoding="utf-8"))
-    summary.update({
-        "evaluation_kind": batch_spec["evaluation_kind"],
-        "result_scope": "single_deterministic_batch_not_complete_val18",
-        "batch_id": args.batch_id,
-        "batch_records": batch_records,
-        "expected_full_valid_tasks": len(full_valid_ids),
-        "expected_full_sessions": 2 * len(full_valid_ids),
-    })
-    write_json(summary_path, summary)
     (args.output_root / "runs" / args.task_set / "LATEST").write_text(run_id + "\n", encoding="utf-8")
     _RUN_STATE["state"] = "complete"
     _RUN_STATE["active"] = None
@@ -1760,7 +1662,6 @@ def main(argv=None) -> int:
     controls.add_argument("--task-set", choices=sorted(TASK_SETS), required=True)
     compare = sub.add_parser("compare", help="paired A/B run on gold-valid tasks")
     compare.add_argument("--task-set", choices=sorted(TASK_SETS), required=True)
-    compare.add_argument("--batch-id", choices=[f"batch_{index:02d}" for index in range(1, 7)], required=True)
     compare.add_argument("--candidate", choices=SUPPORTED_CANDIDATES,
                          default="phase2_naga_selfcheck_v1")
     compare.add_argument("--controls", type=Path, default=None, help="controls.json (default: latest)")

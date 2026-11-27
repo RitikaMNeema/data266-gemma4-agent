@@ -1,5 +1,15 @@
 # Naga fair evaluation: `phase2_fast_v3` vs a selected Naga architecture
 
+> **Location (Nov 26):** moved from the repo root `naga_evaluation/` to `experiments/naga_evaluation/` to keep the project layout (experiment code lives under `experiments/`). Only path lines changed (repo root is now `parents[2]`; folder joins now `"experiments" / "naga_evaluation"`). The Kaggle evidence runs used the files at commit `0f557a2` (root path). Evaluator hashes before → after the path change:
+>
+> | File | SHA-256 used in the evidence runs (`0f557a2`) | SHA-256 now |
+> |---|---|---|
+> | `fair_eval.py` | `f4fd6ea61cc3be3a3887d8a548f07ea957e07cf8b0a1b9f8e659654b98759459` | `d8d3b40b8b207d16adc725abc8ce60a5ea4ace335cdceb93d75810435f6ee7f9` |
+> | `fair_eval_observable_v1.py` | `c3b459fe13b5dfc4f0acaf7645aebb330ef9324787a99dbca828166421f728eb` | `9a1f62b23182eabb6bfad8838cda5af82b1878ac490b3bfcbc1ce3d43100a926` |
+>
+> To reproduce an evidence run byte-for-byte, check out `0f557a2`. The tests pin the new hashes and pass 42/42.
+
+
 `fair_eval.py` runs a paired A/B comparison of the reference (`phase2_fast_v3`, LB 0.13) and a selected Naga architecture on Kaggle. `fair_eval_observable_v1.py` and `fair_eval_batched_v1.py` add the frozen observability and deterministic-batch support used for the final Architecture 2 v2 evaluation. Select the candidate with `--candidate`. The workflow reuses the team's canonical dry-run setup (`notebooks/group4_kaggle_5task_dryrun.ipynb`) **without** its gold-patch AUTO-APPLY block.
 
 **Status:** Architecture 1 completed two separate smoke comparisons: the historical notebook-only run scored 3/4 versus 2/4, while a later complete-evidence run scored 2/4 versus 3/4. Architecture 2 v1 and v2 completed smoke comparisons, and v2 completed a strict six-batch `val18` evaluation: fast_v3 9/17 versus v2 5/17, exact paired p=0.125, zero infrastructure errors, and zero genuine retry activations. These are local evaluations, not leaderboard submissions.
@@ -62,7 +72,7 @@ Repository dataset contents (keep the paths; no `.git`, no credentials, no zips)
 kaggle_submissions/phase2_fast_v3/
 kaggle_submissions/phase2_naga_selfcheck_v1/
 kaggle_submissions/phase2_naga_revert_retry_v1/
-naga_evaluation/
+experiments/naga_evaluation/
 notebooks/group4_kaggle_5task_dryrun.ipynb   # read for the 5 task IDs and the 4 embedded wheels only
 logs/experiments/val18_task_set.md
 data/splits/local_split.json
@@ -124,7 +134,7 @@ The final Architecture 2 evaluation uses `val18_batches_v1.json` to declare six 
 The regression suite is:
 
 ```bash
-python -m unittest discover -s naga_evaluation -p 'test_*.py'
+python -m unittest discover -s experiments/naga_evaluation -p 'test_*.py'
 ```
 
 The final local run passed 42/42 tests and generated an aggregate for 17 tasks, 34 sessions, and six complete batches with zero infrastructure errors. Raw ZIPs, extracted traces, control bundles, and aggregate outputs stay outside Git. Per-agent evaluation notebooks also stay outside Git under the team policy.
