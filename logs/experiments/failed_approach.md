@@ -53,7 +53,7 @@ Do **not** copy `eval_8m_32.yaml` into `kaggle_submissions/phase2_*` as the defa
 | Submit | `phase2_retrieval_v2/` Nov 5–6 |
 | First attempt | Ref **58015858** — Notebook Threw Exception; **no score** |
 | Retry | Ref **58038995** — scored **0.12** |
-| Versus | fast_v3 / fast_v4 LB best **0.13** |
+| Versus | fast_v3 / fast_v4, the then-best LB score **0.13** |
 | What changed | Graph tools + cookbooks + HARD STOP; think 256 |
 | Lesson | Graph retrieval did **not** beat the short fast loop on public LB. Do not resubmit retrieval. Keep fast 0.13 as reference. |
 
@@ -75,7 +75,7 @@ Do **not** copy `eval_8m_32.yaml` into `kaggle_submissions/phase2_*` as the defa
 | Submit | `phase2_multagent_v1/` Nov 6 (Sneha upload; owner Rajesh) |
 | Score | **0.08** vs fast_v3/v4 **0.13** |
 | Evidence | LB score **0.08** (ref in `experiment_log.csv` / Submissions page) |
-| Lesson | Multi / single-coder “LB-safe” package did not beat fast. Keep **0.13** as team best. Do not resubmit. |
+| Lesson | Multi / single-coder “LB-safe” package did not beat the then-best fast score **0.13**. Do not resubmit. Budgetfit_v9 later reached **0.17**; the current team high is Ameya v3 at **0.18**. |
 
 ## Measured no-lift — LoRA phase2_lora_v1 (Nov 8–9)
 
@@ -83,9 +83,9 @@ Do **not** copy `eval_8m_32.yaml` into `kaggle_submissions/phase2_*` as the defa
 |---|---|
 | First attempt | Ref **58114338** — **Notebook Timeout** (7m/40) |
 | Retry | Ref **58147267** — **0.10** (5m/30; no timeout) |
-| Versus | fast_v3 / fast_v4 LB best **0.13** |
+| Versus | fast_v3 / fast_v4, the then-best LB score **0.13** |
 | Adapter | traj short LoRA (`main_lora`, r=16); real weights, not dummy |
-| Lesson | Budget fix avoided timeout, but adapter did **not** beat the short fast loop. Do not resubmit this LoRA. Keep **0.13**. |
+| Lesson | Budget fix avoided timeout, but adapter did **not** beat the short fast loop. Do not resubmit this LoRA. Budgetfit_v9 later reached **0.17**; the current team high is Ameya v3 at **0.18**. |
 
 ## Measured failure — pipeline_v2 shared scratch file (Ritika, Nov 13)
 
@@ -133,5 +133,15 @@ Lesson: every added instruction raised empty patches. In v13's traces the model 
 ## Plateau and LB noise (Ritika, Nov 13)
 
 Nine configurations across three architectures score 6–8/17 on val18, and the same tasks pass in almost all of them. The public LB is about 58 tasks (0.017 per task), and identical files vary by up to 6 tasks between runs, so single LB differences of ±0.03 cannot rank agents. Details: `val18_task_set.md`.
+
+## Naga Revert-and-Retry v2 — no lift and no genuine retry activation
+
+| Item | Result |
+|---|---|
+| Evaluation | Strict offline aggregate of six preserved deterministic `val18` batches |
+| Completeness | 17 tasks, 34 task-arm sessions, 6/6 batches, 0 infrastructure errors |
+| Outcome | v2 **5/17 (29.4%)** vs unchanged fast_v3 **9/17 (52.9%)**; exact paired p=0.125 |
+| Retry behavior | 0 retry-eligible failures, restores, revised second attempts, or genuine retry activations |
+| Lesson | The deployed prompt/package underperformed the reference. Because the defining branch never activated, do not claim that retry caused either recovery or harm; the evidence supports only that this v2 deployment produced no lift. Do not submit it to the leaderboard based on these results. |
 
 **G.3 note:** Failed/ineffective approaches documented: budget 8m, fast_v2, prompting, retrieval no-lift, multagent **0.08**, LoRA **0.10**, ensemble **0.10**, pipeline_v2 **0.01** (shared scratch file), larger budget on our own agents (local).
