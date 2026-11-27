@@ -30,22 +30,31 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 
 ---
 
-## Phase 2 — Experiments (G.3 + G.4) · Nov 2 – Nov 15 · LOCAL DONE
+## Phase 2 — Experiments (G.3 + G.4) · Nov 2 – Nov 15 · DONE
 
-**Goal:** Beat LB best (**0.13**) with one change per daily submit.
+**Goal:** Beat LB best (**0.13**) with one change per daily submit. **Reached 0.17** (budgetfit_v9 / v10, Ritika).
 
-| # | Work | Folder / files | Local status | Exit criteria |
-|---|---|---|---|---|
-| 2.1 | **Prompting** — plan–act–verify | `kaggle_submissions/phase2_prompting_v1/` | Scored **0.06** | Do not resubmit |
-| 2.1b | **Fast agent** — one search, one edit, one test, thinking 512 | `kaggle_submissions/phase2_fast_v1/` | Scored **0.12** | Tied baseline; do not resubmit |
-| 2.1c | **Fast v2** — same agent, tool calls 30→15 | `kaggle_submissions/phase2_fast_v2/` | Scored **0.08** | ref 57823607. Do not resubmit. |
-| 2.1d | **Fast v3** — session 5→6 min | `kaggle_submissions/phase2_fast_v3/` | Scored **0.13** | ref 57859685; do not re-upload |
-| 2.1e | **Fast v4** — drop write_file; alias/may_v1 prompt | `kaggle_submissions/phase2_fast_v4/` | Scored **0.13** | Tied v3; do not re-upload |
-| 2.2 | **Budgets** — ~5 min/task, ~24–28 tool calls; one knob per run | `experiments/budgets/` | Done | No full-run timeout; score logged |
-| 2.3 | **Retrieval** — cookbook gates + think 256 | `kaggle_submissions/phase2_retrieval_v2/` | **0.12** (ref 58038995) | No lift vs fast 0.13; do not resubmit |
-| 2.4 | **Multi-agent** — LB-safe single coder (fast_v4 checklists; no analyzer in zip) | `kaggle_submissions/phase2_multagent_v1/` | Scored **0.08** | Below fast 0.13; do not resubmit |
-| 2.5 | **LoRA** — traj short PEFT `main_lora` r16 | `kaggle_submissions/phase2_lora_v1/` | **0.10** (ref 58147267); prior timeout 58114338 | Below fast 0.13; do not resubmit |
-| 2.6 | **Course hygiene** — score log, screenshots, member architectures | `logs/experiments/`, README, `evidence/EVIDENCE_TODO.md` | Through LoRA logged | Combined screenshot ✅ |
+| # | Architecture | Folder / files | Local status |
+| --- | --- | --- | --- |
+| 2.1 | **Structured CoT** — plan–act–verify | `kaggle_submissions/phase2_prompting_v1/` | Scored **0.06**. Do not resubmit |
+| 2.1b | **Fast loop** — one search, one edit, one test, thinking 512 | `kaggle_submissions/phase2_fast_v1/` | Scored **0.12**. Tied baseline |
+| 2.1c | **Fast loop** — tool calls 30→15 | `kaggle_submissions/phase2_fast_v2/` | Scored **0.08**. Do not resubmit |
+| 2.1d | **Fast loop** — session 5→6 min | `kaggle_submissions/phase2_fast_v3/` | Scored **0.13**. Do not re-upload |
+| 2.1e | **Fast loop** — drop write_file; alias/may_v1 prompt | `kaggle_submissions/phase2_fast_v4/` | Scored **0.13**. Tied v3 |
+| 2.2 | **Budgets** — ~5 min/task, ~24–28 tool calls | `experiments/budgets/` | Done. Not a separate LB zip |
+| 2.3 | **Graph retrieval** — cookbook gates + think 256 | `kaggle_submissions/phase2_retrieval_v2/` | **0.12** (ref 58038995). Do not resubmit |
+| 2.4 | **Multi-agent** — LB-safe single coder | `kaggle_submissions/phase2_multagent_v1/` | Scored **0.08**. Do not resubmit |
+| 2.5 | **LoRA** — traj short PEFT `main_lora` r16 | `kaggle_submissions/phase2_lora_v1/` | **0.10** (ref 58147267). Do not resubmit |
+| 2.6 | **Budget-Fit** — think 4096, 8 min / 28 calls, edit by call 12 | `kaggle_submissions/phase2_budgetfit_v1/`, `v2` | v1 **0.13**, v2 **0.12** (Sneha) |
+| 2.6b | **Budget-Fit + batching / prompt rewrite** | `kaggle_submissions/phase2_budgetfit_v9/`, `v10`, `v11` | v9 **0.17**, v10 **0.17** (rerun 0.13), v11 **0.15**, v12 0.15 (Ritika) — prior LB best |
+| 2.8 | **Names-first single agent** (Ritika arch 1) | `kaggle_submissions/phase2_ritika_names_first_v1/` | **0.12** |
+| 2.9 | **Sequential pipeline** locator → fixer → reviewer (Ritika arch 2) | `kaggle_submissions/phase2_ritika_pipeline_v1/` (+ budget45, v2, v3, think2048, v2_big) | v1 **0.13**, budget45 **0.13**, v2 **0.01** (shared scratch file). Others val18 only |
+| 2.10 | **Parallel locator ensemble** (Ritika arch 3) | `kaggle_submissions/phase2_ritika_ensemble_v1/` | **0.10** |
+| 2.11 | Verify loop / critic / static check / diff-guard (Tejas, Rajesh, Prathamesh); final_reproducible (Ameya) | team branches, not yet merged | No dry-run or LB result yet |
+| 2.7 | **Course hygiene** — score log, screenshots, member architectures | `logs/experiments/`, README, `evidence/EVIDENCE_TODO.md` | Logged through budgetfit_v12; screenshot Nov 22 |
+| 2.12 | **Naga architecture evidence** — self-check and bounded revert/retry | `phase2_naga_selfcheck_v1/`, `phase2_naga_revert_retry_v1/`, `phase2_naga_revert_retry_v2/`, `experiments/naga_evaluation/` | Four paired smoke records preserved; strict six-batch Architecture 2 `val18` complete: 17 tasks/34 sessions, 0 infrastructure errors, fast_v3 9/17 vs v2 5/17, exact paired p=0.125, 0 genuine retry activations; no LB submission |
+
+Notebook / version URLs → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kaggle_submissions/evidence/EVIDENCE_TODO.md) only.
 
 ### What NOT to do in Phase 2
 
@@ -53,7 +62,7 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 - Change five things in one submit  
 - Require full 21 GB snapshots unless building a local pass/fail harness  
 
-**Exit:** prompting 0.06; fast_v1 0.12; fast_v2 0.08; fast_v3/v4 **0.13**; retrieval_v2 **0.12**; multagent_v1 **0.08**; lora_v1 **0.10**. Leaderboard best **0.13**.
+**Exit:** prompting 0.06; fast_v1 0.12; fast_v2 0.08; fast_v3/v4 **0.13**; retrieval_v2 **0.12**; multagent_v1 **0.08**; lora_v1 **0.10**; names_first 0.12; pipeline 0.13; ensemble 0.10; budgetfit v1 0.13 / v2 0.12 / **v9 0.17 / v10 0.17**. Phase 2 leaderboard best **0.17** (+0.05 vs baseline 0.12). Naga smoke and deterministic `val18` scores are separate non-LB evidence; Architecture 2's completed `val18` evaluation was negative (5/17 vs fast_v3 9/17).
 
 ---
 
@@ -61,10 +70,10 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 
 | Must do | Exit criteria |
 |---|---|
-| Pick best pieces from Phase 2 into one agent | Merged config under `agent/` (or updated baseline path) |
-| Error taxonomy (localization / bad edit / fail tests / timeout) | `logs/experiments/error_analysis.md` |
+| Pick best pieces from Phase 2 into one agent | ✅ `agent/merged/` = budgetfit_v10 (0.17). Decision + credits: `logs/experiments/merge_decision.md`. v13 merge candidate rejected (14/32, 5 empty) |
+| Error taxonomy (localization / bad edit / fail tests / timeout) | ✅ `logs/experiments/error_analysis.md` (v10, 32 tasks × 4 runs) |
 | **Write ≥1 failed approach** (required for full G.3) | `logs/experiments/failed_approach.md` ✅ |
-| Keep submitting; finalize Kaggle team by **Nov 25** | Evidence + team merger done |
+| Keep submitting; finalize Kaggle team by **Nov 25** | Evidence ✅ (screenshot Nov 22). **Kaggle Team tab: confirm all 6 members by Nov 25** |
 
 **Exit:** one candidate agent + failed-approach write-up + team locked on Kaggle.  
 After Kaggle scores: promote the best of prompting / retrieval / multi-agent into a merge candidate.
