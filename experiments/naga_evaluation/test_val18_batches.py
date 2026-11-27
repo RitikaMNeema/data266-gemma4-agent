@@ -15,14 +15,14 @@ from contextlib import redirect_stdout
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[1]
-EVALUATOR = ROOT / "naga_evaluation" / "fair_eval_batched_v1.py"
-AGGREGATOR = ROOT / "naga_evaluation" / "aggregate_val18_batches.py"
-SPEC = ROOT / "naga_evaluation" / "val18_batches_v1.json"
-FROZEN = ROOT / "naga_evaluation" / "fair_eval.py"
-OBSERVABLE = ROOT / "naga_evaluation" / "fair_eval_observable_v1.py"
-FROZEN_SHA256 = "f4fd6ea61cc3be3a3887d8a548f07ea957e07cf8b0a1b9f8e659654b98759459"
-OBSERVABLE_SHA256 = "c3b459fe13b5dfc4f0acaf7645aebb330ef9324787a99dbca828166421f728eb"
+ROOT = Path(__file__).resolve().parents[2]
+EVALUATOR = ROOT / "experiments" / "naga_evaluation" / "fair_eval_batched_v1.py"
+AGGREGATOR = ROOT / "experiments" / "naga_evaluation" / "aggregate_val18_batches.py"
+SPEC = ROOT / "experiments" / "naga_evaluation" / "val18_batches_v1.json"
+FROZEN = ROOT / "experiments" / "naga_evaluation" / "fair_eval.py"
+OBSERVABLE = ROOT / "experiments" / "naga_evaluation" / "fair_eval_observable_v1.py"
+FROZEN_SHA256 = "d8d3b40b8b207d16adc725abc8ce60a5ea4ace335cdceb93d75810435f6ee7f9"
+OBSERVABLE_SHA256 = "9a1f62b23182eabb6bfad8838cda5af82b1878ac490b3bfcbc1ce3d43100a926"
 PACKAGE_HASHES = {
     "phase2_fast_v3": {
         "agent.yaml": "c99e5076132fbb985fb05bbb2ec664ebc8356884ec68b61e9aa74bc2c09980a8",
