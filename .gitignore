@@ -243,3 +243,7 @@ kaggle_submissions/**/adapters/**/*.safetensors
 
 .tmp_adk/
 
+# Root dry-run dumps (e.g. LoRA notebook exports). NOT the submit agent.
+# Real LoRA agent: kaggle_submissions/phase2_lora_v1/
+/evidence/
+
