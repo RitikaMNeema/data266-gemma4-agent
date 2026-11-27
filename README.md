@@ -180,13 +180,7 @@ Live checklist: [`GROUP_STATUS.md`](GROUP_STATUS.md)
 
 ### Naga architecture evidence checkpoint (Nov 25)
 
-Naga's two architectures have completed paired `smoke5` evaluation against unchanged `phase2_fast_v3`; these are local/fair-evaluation results, **not leaderboard submissions**:
-
-- Architecture 1, `phase2_naga_selfcheck_v1`: historical notebook-only run `20261123T092803Z` scored 3/4 versus 2/4. A separate evidence-completion run `20261123T194616Z` scored 2/4 versus 3/4 and preserved the complete raw ZIP. The latter is reproducibility evidence for a new run, not recovered evidence from the historical run.
-- Architecture 2 v1, `20261123T111228Z`: 1/4 versus 3/4, with complete evidence.
-- Architecture 2 v2, `20261123T185407Z`: 3/4 versus 2/4, with complete evidence. Its later strict offline six-batch `val18` aggregate contains exactly 17 valid tasks and 34 task-arm sessions across six complete batches with zero infrastructure errors. In that larger evaluation, unchanged `phase2_fast_v3` resolved **9/17 (52.9%)** and Revert-and-Retry v2 resolved **5/17 (29.4%)**; the exact two-sided paired sign-test p-value is **0.125**.
-
-Architecture 2 therefore produced a negative local result: it did not improve on `fast_v3`. No task generated the complete failure-triggered snapshot → failed first test → restore → revised edit/test sequence, so genuine retry activations were **0** and the mechanism's recovery benefit remains unobserved. The team baseline remains **0.12** and the current team-high official leaderboard result is **0.18** for `phase2_ameya_budgetfit_v3`; neither is directly comparable to the local smoke or `val18` rates. No Naga candidate was submitted to the leaderboard.
+Naga's Self-Check and Revert-and-Retry architectures were evaluated against `phase2_fast_v3`. Revert-and-Retry v2 was a negative local result (5/17 versus 9/17; no genuine retry activation). Full run IDs and hashes are maintained in [`EVIDENCE_TODO.md`](kaggle_submissions/evidence/EVIDENCE_TODO.md); leaderboard submission `58966243` for Self-Check is pending with no score.
 
 ---
 
