@@ -5,20 +5,23 @@ This competition scores an **agent zip**, not a CSV.
 
 ## Which folder to use
 
-| Phase | Folder (ready to zip) | Status |
-|---|---|---|
-| **Phase 1** | `kaggle_submissions/phase1_baseline/` | Done — **0.12**. Do not resubmit. |
-| **Phase 2** | `kaggle_submissions/phase2_prompting_v1/` | Done — **0.06**. Do not resubmit. |
-| **Phase 2** | `kaggle_submissions/phase2_fast_v1/` | Done — **0.12**. Do not resubmit. |
-| **Phase 2** | `kaggle_submissions/phase2_fast_v2/` | Done — **0.08**. Do not resubmit. |
-| **Phase 2** | `kaggle_submissions/phase2_fast_v3/` | Done — **0.13**. Do not resubmit. |
-| **Phase 2** | `kaggle_submissions/phase2_fast_v4/` | Done — **0.13**. Do not resubmit. |
-| **Phase 2** | `kaggle_submissions/phase2_retrieval_v2/` | Done — **0.12** (ref 58038995). Do not resubmit. |
-| **Phase 2** | `kaggle_submissions/phase2_multagent_v1/` | Done — **0.08**. Do not resubmit. |
-| **Phase 2** | `kaggle_submissions/phase2_lora_v1/` | Done — **0.10** (ref 58147267). Do not resubmit. Large zip → [`HOW_TO_SUBMIT_LORA.md`](HOW_TO_SUBMIT_LORA.md). |
+| Phase | Architecture | Folder (ready to zip) | Status |
+| --- | --- | --- | --- |
+| **Phase 1** | Baseline | `kaggle_submissions/phase1_baseline/` | Done — **0.12**. Do not resubmit. |
+| **Phase 2** | Structured CoT | `kaggle_submissions/phase2_prompting_v1/` | Done — **0.06**. Do not resubmit. |
+| **Phase 2** | Fast loop | `kaggle_submissions/phase2_fast_v1/` | Done — **0.12**. Do not resubmit. |
+| **Phase 2** | Fast loop | `kaggle_submissions/phase2_fast_v2/` | Done — **0.08**. Do not resubmit. |
+| **Phase 2** | Fast loop | `kaggle_submissions/phase2_fast_v3/` | Done — **0.13**. Do not resubmit. |
+| **Phase 2** | Fast loop | `kaggle_submissions/phase2_fast_v4/` | Done — **0.13**. Do not resubmit. |
+| **Phase 2** | Graph retrieval | `kaggle_submissions/phase2_retrieval_v2/` | Done — **0.12** (ref 58038995). Do not resubmit. |
+| **Phase 2** | Multi-agent | `kaggle_submissions/phase2_multagent_v1/` | Done — **0.08**. Do not resubmit. |
+| **Phase 2** | LoRA | `kaggle_submissions/phase2_lora_v1/` | Done — **0.10** (ref 58147267). Do not resubmit. Large zip → [`HOW_TO_SUBMIT_LORA.md`](HOW_TO_SUBMIT_LORA.md). |
+| **Phase 2** | Budget-Fit | `kaggle_submissions/phase2_budgetfit_v1/` | Ready. Not submitted. Zip is `~/Downloads/submission.zip`. |
 | **Phase 2** | `kaggle_submissions/phase2_tejas_verify_loop_v1/` | Tejas arch 1 — capped edit→verify→retry. Local build; not submitted yet. |
 
 Each folder already has `agent.yaml` at its root (required by Kaggle).
+
+Notebook / version URLs → [`evidence/EVIDENCE_TODO.md`](evidence/EVIDENCE_TODO.md) only.
 
 ## Dry-run before you zip (notebook rule)
 
