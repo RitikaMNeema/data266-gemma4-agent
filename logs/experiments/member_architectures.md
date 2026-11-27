@@ -11,9 +11,9 @@ For scores → `GROUP_STATUS.md` | For evidence → `kaggle_submissions/evidence
 
 ---
 
-## Architectures — tried and open
+## Architectures — claimed
 
-> **Rule:** Pick an architecture type not yet taken. Add your row at the bottom.
+> **Rule:** Add a new row for a distinct architecture you own. Do not invent placeholder “open” rows.
 
 | Architecture type | Variants / folder | What was changed from baseline | Design decision — the core idea | Technical implementation details | Owner |
 |---|---|---|---|---|---|
@@ -31,14 +31,23 @@ For scores → `GROUP_STATUS.md` | For evidence → `kaggle_submissions/evidence
 | **Patch verification loop** (Prathamesh arch 1) | `phase2_prathamesh_verify_loop_v1` | budgetfit_v9 + explicit edit↔targeted-test loop (max 3 cycles) when failure matches the issue | Hypothesis: one-shot edits miss edge cases; re-running the failing node after each edit converts near-misses without blowing the 28-call budget | Single `LlmAgent`; TDD loop gated (ignore fixture/pre-existing fails); 8 min / 28 / think 4096 | Prathamesh |
 | **Diff-guard sequential** (Prathamesh arch 3) | `phase2_prathamesh_diffguard_v1` | SequentialAgent: coder (edit, no submit) → guard (purge scratch/tests, ≤1 correction, submit) | Hypothesis: scratch pollution (seen on v9 val32) zeros otherwise-good patches; a dedicated hygiene stage raises clean library-only submits | `agent_class: SequentialAgent`; 2× `LlmAgent` via `config_path`; `output_key: fix_summary`; Budget-Fit 8m/28/think 4096 | Prathamesh |
 | *(your architecture)* | *(your folder)* | | | | |
+| **Budget-Fit + batching** (Ritika) | `phase2_budgetfit_v9` (**0.17**); `phase2_budgetfit_v10` (**0.17**, prompt rewrite); `phase2_budgetfit_v11` (**0.15**) | budgetfit_v2 + one prompt rule: chain related shell steps in one `run_command`, verify an edit in the same call | Hypothesis: with 28 calls, each call should do more work. val32 16/32 (v2 15/32). **LB 0.17.** | Prompt-only change; same 8 min / 28 calls / think 4096 as Budget-Fit | Ritika |
+| **Final diff Self-Check** (Naga arch 1) | `phase2_naga_selfcheck_v1`; historical smoke `20261123T092803Z`: **3/4** vs fast_v3 2/4; separate evidence run `20261123T194616Z`: **2/4** vs 3/4; no LB submit | fast_v3 + mandatory bounded `git status` / `git diff --check` / diff review before submit | Hypothesis: a final review catches invalid or polluted patches without consuming the budget of a full retry. The two stochastic four-task runs differed, so they establish execution and evidence completeness, not a general performance gain. | One `LlmAgent`; same model, 6 min / 30 calls / think 512 as fast_v3; self-check observed 4/4 in each run. Historical evidence is notebook-only; the later run has a complete, separately labelled ZIP. | Naga |
+| **Safe Revert-and-Retry** (Naga arch 2) | v1 smoke `20261123T111228Z`: **1/4** vs fast_v3 3/4; v2 smoke `20261123T185407Z`: **3/4** vs 2/4; final v2 six-batch `val18`: **5/17** vs fast_v3 **9/17**, exact paired p=0.125, 0 infrastructure errors; complete evidence; no LB submit | fast_v3 + snapshot/test/revert/retry protocol; v2 adds phase ordering, malformed-call recovery, bounded exploration, real test-status propagation, and observational sequence telemetry | Hypothesis: one bounded second attempt can recover from an issue-matching test failure without accumulating the failed first patch. The completed deterministic evaluation was negative: v2 did not improve on fast_v3. | Same model and 6 min / 30 calls / 40 turns as fast_v3. Genuine failure-triggered retry activations were 0 in the smoke and final `val18` evaluation, so the mechanism's recovery benefit remains unobserved even though the deployed package was fully evaluated. | Naga |
+| **Patch verification loop** (Rajesh arch 2) | `phase2_rajesh_verify_loop_v1` (val18 **8/17**, ties v9; LB pending ref 58849093) | budgetfit_v9 + one prompt change: reproduce the issue with an **inline** check (`python3 - <<'PY'`, no file), then loop edit → `py_compile` + recheck, max 3 rounds | Hypothesis: the largest val18 failure group is right file, wrong/incomplete fix (7/17); an issue-derived check as the stop condition catches it. Inline check avoids pipeline_v2's shared `/tmp/repro.py` LB failure (0.01) | v9 tools, budget (8 min / 28 calls / 80 turns) and sampling (think 4096) unchanged; v9's ≤2 verify calls replaced by ≤3 edit→check rounds | Rajesh |
+| **Post-edit critic** (Rajesh arch 3) | `phase2_rajesh_critic_v1` (val18 **6/17**, 7 polluted; not submitted) | budgetfit_v9 coder + read-only `patch_reviewer_agent` via `agent_tool`, called once after the edit; returns `VERDICT: APPROVE` or ≤3 FIX items | Hypothesis: an independent reviewer that sees only issue + diff catches incomplete multi-file fixes and spec mismatches better than self-review. Differs from multagent_v1 (analyzer *before* edit) and pipeline_v1 (fixed stage that edits + submits) | Reviewer: `run_command`, `read_file`, ≤3 calls, think 1024, writes no files; checks diff, `py_compile` + import, `git grep` other call sites. Reviewer reads the issue from session state (`{problem_description?}`), since agent_tool sub-agents see no history; skips review after call 20 / ~6 min | Rajesh |
+| **Ameya Budget-Fit single agent** (Ameya arch 1) | `phase2_ameya_budgetfit_v1` (**0.17**, ref 58487702) | Independent Budget-Fit single-agent package; 8m/28; think 4096; temp 0.08 | Hypothesis: reproduce Budget-Fit strength under Ameya-owned folder for Phase 3. **LB 0.17.** | Single `LlmAgent`; official tools; local zip validation PASS; dry-run not run | Ameya |
+| **Ameya Budget-Fit + cookbooks** (Ameya arch 2) | `phase2_ameya_budgetfit_v2` (**0.15**, ref 58536963) | Removed `write_file`; names-first + FastAPI cookbooks + verify loop | Hypothesis: cookbooks/anti-scratch lift above 0.17. **LB 0.15 — no lift** (similar to Ritika v11). | 8m/28/60 turns; temp 0.12; do not resubmit | Ameya |
+| **Ameya Budget-Fit v10 recovery** (Ameya arch 3) | `phase2_ameya_budgetfit_v3` (**0.18**, ref 58757014) | Restored short Budget-Fit v10 prompt/knobs after v2 miss | Hypothesis: clean v10 recipe recovers/beats 0.17 band without multi-agent. **LB 0.18 — Ameya best / team high.** | 8m/28/80 turns; temp 0.2; think 4096; local zip validation PASS | Ameya |
+| **Patch verification loop** (Tejas arch 1) | `phase2_tejas_verify_loop_v1` | Kept fast_v4 tools/budget/alias checklists; replaced optional one-shot pytest with capped edit→verify→retry loop | Hypothesis: one-shot edits miss edge cases; forcing a focused verify after every edit (named pytest node or `/tmp` repro) and allowing ≤2 retries tightens the fix without burning budget on planning | Prompt-enforced verify after each `edit_file`; import smoke + `timeout 45` named pytest or `timeout 30` `/tmp/repro_verify.py`; max 2 retries (3 edits); stop loop by call 24; submit by 28; think 512; **6 min / 30 calls**; no `write_file` / no graph tools / no LoRA | Tejas |
 
 ---
 
 ## How to add your architecture
 
-1. Pick an **open** row above — or propose a new type not listed
+1. Propose a new type not already listed (or a clearly distinct variant you own)
 2. Create folder: `kaggle_submissions/phase2_<yourname>_v1/`
 3. Copy nearest existing agent as base (e.g. `phase2_fast_v4/`)
 4. Make your design change — document **what** and **why** in `NOTES.md` inside your folder
-5. Replace the open row (or add a new row) in the table above with your details
+5. Add a new row in the table above with your details
 6. Run dry-run → submit → record score in `GROUP_STATUS.md`
