@@ -4,21 +4,25 @@
 
 > **IMPORTANT — team:** Download the Kaggle **dataset** for local work. Full size is **~20–21 GB** (includes `snapshots/`). Team standard: selective **~880 MB** in `data/raw/` (skip `snapshots/`). See [README §2.4](../README.md#24-competition-data--required-team).
 
-| Folder | Phase | What it is |
-|---|---|---|
-| `phase1_baseline/` | **Phase 1** | Minimal baseline. Scored **0.12**. |
-| `phase2_prompting_v1/` | **Phase 2** | Plan–act–verify. Scored **0.06**. Do not resubmit. |
-| `phase2_fast_v1/` | **Phase 2** | Fast single agent. Scored **0.12** (tied). Do not resubmit. |
-| `phase2_fast_v2/` | **Phase 2** | 15-call cap. Scored **0.08**. Do not resubmit. |
-| `phase2_fast_v3/` | **Phase 2** | Submitted Oct 31. 6 min session. Ref 57859685. Do not re-upload. |
-| `phase2_fast_v4/` | **Phase 2** | Scored **0.13** (tied v3). Do not resubmit. |
-| `phase2_retrieval_v2/` | **Phase 2** | Graph + cookbooks. Scored **0.12** (ref 58038995). Do not resubmit. |
-| `phase2_multagent_v1/` | **Phase 2** | Scored **0.08** (Nov 6 submit). Below fast **0.13**. Do not resubmit. |
-| `phase2_lora_v1/` | **Phase 2** | Scored **0.10** (ref 58147267; prior timeout 58114338). Below fast **0.13**. Do not resubmit. |
-| `phase2_tejas_verify_loop_v1/` | **Phase 2** | Tejas arch 1 — capped edit→verify→retry on fast_v4 base. Local build; not submitted yet. |
-| `evidence/` | After scores | Kaggle screenshots only |
-| `HOW_TO_SUBMIT_BASELINE.md` | — | Zip + upload steps |
-| `HOW_TO_SUBMIT_LORA.md` | — | Large LoRA zip (≤3 GiB) submit path |
+| Folder | Phase | Architecture | What it is |
+|---|---|---|---|
+| `phase1_baseline/` | **Phase 1** | Baseline | Minimal baseline. Scored **0.12**. |
+| `phase2_prompting_v1/` | **Phase 2** | Structured CoT | Plan–act–verify. Scored **0.06**. Do not resubmit. |
+| `phase2_fast_v1/` | **Phase 2** | Fast loop | Fast single agent. Scored **0.12** (tied). Do not resubmit. |
+| `phase2_fast_v2/` | **Phase 2** | Fast loop | 15-call cap. Scored **0.08**. Do not resubmit. |
+| `phase2_fast_v3/` | **Phase 2** | Fast loop | Submitted Oct 31. 6 min session. Ref 57859685. Do not re-upload. |
+| `phase2_fast_v4/` | **Phase 2** | Fast loop | Scored **0.13** (tied v3). Do not resubmit. |
+| `phase2_retrieval_v2/` | **Phase 2** | Graph retrieval | Graph + cookbooks. Scored **0.12** (ref 58038995). Do not resubmit. |
+| `phase2_multagent_v1/` | **Phase 2** | Multi-agent | Scored **0.08** (Nov 6 submit). Below fast **0.13**. Do not resubmit. |
+| `phase2_lora_v1/` | **Phase 2** | LoRA | Scored **0.10** (ref 58147267; prior timeout 58114338). Below fast **0.13**. Do not resubmit. |
+| `phase2_budgetfit_v1/` | **Phase 2** | Budget-Fit | Scored **0.13** (tied fast). Do not resubmit identical v1. |
+| `phase2_budgetfit_v2/` | **Phase 2** | Budget-Fit | Scored **0.12** (below v1 0.13). Do not resubmit. |
+| `phase2_tejas_verify_loop_v1/` | **Phase 2** | Patch verification loop (Tejas arch 1) — capped edit→verify→retry on fast_v4 base. Local build; not submitted yet. |
+| `evidence/` | After scores | — | Kaggle screenshots only |
+| `HOW_TO_SUBMIT_BASELINE.md` | — | — | Zip + upload steps |
+| `HOW_TO_SUBMIT_LORA.md` | — | — | Large LoRA zip (≤3 GiB) submit path |
+
+Notebook / version URLs → [`evidence/EVIDENCE_TODO.md`](evidence/EVIDENCE_TODO.md) only.
 
 ## Notebooks (team rule — read before you push)
 
