@@ -17,10 +17,10 @@ from pathlib import Path
 from unittest import mock
 
 
-ROOT = Path(__file__).resolve().parents[1]
-FROZEN = ROOT / "naga_evaluation" / "fair_eval.py"
-OBSERVABLE = ROOT / "naga_evaluation" / "fair_eval_observable_v1.py"
-FROZEN_SHA256 = "f4fd6ea61cc3be3a3887d8a548f07ea957e07cf8b0a1b9f8e659654b98759459"
+ROOT = Path(__file__).resolve().parents[2]
+FROZEN = ROOT / "experiments" / "naga_evaluation" / "fair_eval.py"
+OBSERVABLE = ROOT / "experiments" / "naga_evaluation" / "fair_eval_observable_v1.py"
+FROZEN_SHA256 = "d8d3b40b8b207d16adc725abc8ce60a5ea4ace335cdceb93d75810435f6ee7f9"
 PACKAGE_HASHES = {
     "phase2_fast_v3": {
         "agent.yaml": "c99e5076132fbb985fb05bbb2ec664ebc8356884ec68b61e9aa74bc2c09980a8",
