@@ -1,6 +1,6 @@
 # Naga fair-evaluation dependency bundle
 
-> **Superseded — not used by `naga_evaluation/fair_eval.py`.** The evaluation now reuses the
+> **Superseded — not used by `experiments/naga_evaluation/fair_eval.py`.** The evaluation now reuses the
 > 4 test-helper wheels embedded in `notebooks/group4_kaggle_5task_dryrun.ipynb` (verified
 > against the SHA-256 values in `manifest.json` below) plus Starlette 0.x / AnyIO 4.x from the
 > competition wheels, and injects nothing else. Only `manifest.json` is still read, for those
@@ -19,7 +19,7 @@ access under CPython 3.13 and `verified_inventory.json` reports
 To build it later in an Internet-enabled environment:
 
 ```bash
-PYTHON_BIN=python3.13 bash naga_evaluation/dependency_bundle/download_bundle.sh
+PYTHON_BIN=python3.13 bash experiments/naga_evaluation/dependency_bundle/download_bundle.sh
 ```
 
 The script downloads binary wheels without installing them, validates every

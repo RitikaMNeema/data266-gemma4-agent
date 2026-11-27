@@ -52,7 +52,7 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 | 2.10 | **Parallel locator ensemble** (Ritika arch 3) | `kaggle_submissions/phase2_ritika_ensemble_v1/` | **0.10** |
 | 2.11 | Verify loop / critic / static check / diff-guard (Tejas, Rajesh, Prathamesh); final_reproducible (Ameya) | team branches, not yet merged | No dry-run or LB result yet |
 | 2.7 | **Course hygiene** — score log, screenshots, member architectures | `logs/experiments/`, README, `evidence/EVIDENCE_TODO.md` | Logged through budgetfit_v12; screenshot Nov 22 |
-| 2.12 | **Naga architecture evidence** — self-check and bounded revert/retry | `phase2_naga_selfcheck_v1/`, `phase2_naga_revert_retry_v1/`, `phase2_naga_revert_retry_v2/`, `naga_evaluation/` | Four paired smoke records preserved; strict six-batch Architecture 2 `val18` complete: 17 tasks/34 sessions, 0 infrastructure errors, fast_v3 9/17 vs v2 5/17, exact paired p=0.125, 0 genuine retry activations; no LB submission |
+| 2.12 | **Naga architecture evidence** — self-check and bounded revert/retry | `phase2_naga_selfcheck_v1/`, `phase2_naga_revert_retry_v1/`, `phase2_naga_revert_retry_v2/`, `experiments/naga_evaluation/` | Four paired smoke records preserved; strict six-batch Architecture 2 `val18` complete: 17 tasks/34 sessions, 0 infrastructure errors, fast_v3 9/17 vs v2 5/17, exact paired p=0.125, 0 genuine retry activations; no LB submission |
 
 Notebook / version URLs → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kaggle_submissions/evidence/EVIDENCE_TODO.md) only.
 

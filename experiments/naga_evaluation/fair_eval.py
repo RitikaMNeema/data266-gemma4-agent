@@ -56,7 +56,7 @@ from pathlib import Path
 # Constants
 # ---------------------------------------------------------------------------
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = Path(__file__).resolve().parents[2]
 REFERENCE = "phase2_fast_v3"
 CANDIDATE = "phase2_naga_selfcheck_v1"
 ARMS = (REFERENCE, CANDIDATE)
@@ -71,7 +71,7 @@ EXPECTED_PYTHON = (3, 13)
 CANONICAL_NOTEBOOK = REPO_ROOT / "notebooks" / "group4_kaggle_5task_dryrun.ipynb"
 VAL18_DOC = REPO_ROOT / "logs" / "experiments" / "val18_task_set.md"
 SPLIT_FILE = REPO_ROOT / "data" / "splits" / "local_split.json"
-WHEEL_MANIFEST = REPO_ROOT / "naga_evaluation" / "dependency_bundle" / "manifest.json"
+WHEEL_MANIFEST = REPO_ROOT / "experiments" / "naga_evaluation" / "dependency_bundle" / "manifest.json"
 
 DEFAULT_OUTPUT_ROOT = Path("/kaggle/working/naga_fair_eval")
 KAGGLE_INPUT = Path("/kaggle/input")
