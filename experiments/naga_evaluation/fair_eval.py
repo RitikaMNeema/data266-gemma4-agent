@@ -56,7 +56,7 @@ from pathlib import Path
 # Constants
 # ---------------------------------------------------------------------------
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = Path(__file__).resolve().parents[2]
 REFERENCE = "phase2_fast_v3"
 CANDIDATE = "phase2_naga_selfcheck_v1"
 ARMS = (REFERENCE, CANDIDATE)
@@ -71,7 +71,7 @@ EXPECTED_PYTHON = (3, 13)
 CANONICAL_NOTEBOOK = REPO_ROOT / "notebooks" / "group4_kaggle_5task_dryrun.ipynb"
 VAL18_DOC = REPO_ROOT / "logs" / "experiments" / "val18_task_set.md"
 SPLIT_FILE = REPO_ROOT / "data" / "splits" / "local_split.json"
-WHEEL_MANIFEST = REPO_ROOT / "naga_evaluation" / "dependency_bundle" / "manifest.json"
+WHEEL_MANIFEST = REPO_ROOT / "experiments" / "naga_evaluation" / "dependency_bundle" / "manifest.json"
 
 DEFAULT_OUTPUT_ROOT = Path("/kaggle/working/naga_fair_eval")
 KAGGLE_INPUT = Path("/kaggle/input")
@@ -122,14 +122,6 @@ class EvalError(SystemExit):
     """Stops a stage with a readable message."""
 
 
-# Observability is deliberately process-local and evaluation-neutral.  These
-# records never feed the harness, task objects, model, scoring, or control
-# selection.
-_TELEMETRY_RUN_DIR: Path | None = None
-_ACTIVE_SESSION: dict = {}
-_RUN_STATE: dict = {}
-
-
 def select_candidate(name: str) -> None:
     """Select one declared Naga package before package checks or model execution."""
     global CANDIDATE, ARMS
@@ -137,155 +129,6 @@ def select_candidate(name: str) -> None:
         raise EvalError(f"Unsupported candidate {name!r}; choose one of {SUPPORTED_CANDIDATES}")
     CANDIDATE = name
     ARMS = (REFERENCE, CANDIDATE)
-
-
-def configure_unbuffered_output() -> None:
-    """Make progress visible promptly when this script is run under nbconvert."""
-    for stream in (sys.stdout, sys.stderr):
-        reconfigure = getattr(stream, "reconfigure", None)
-        if reconfigure is None:
-            continue
-        try:
-            reconfigure(line_buffering=True, write_through=True)
-        except (OSError, ValueError):
-            pass
-
-
-def _telemetry_warning(message: str) -> None:
-    """Report telemetry trouble without allowing it to affect evaluation."""
-    try:
-        print(f"OBSERVABILITY WARNING: {message}", file=sys.stderr, flush=True)
-    except Exception:
-        pass
-
-
-def _write_progress_line(path: Path, record: dict) -> None:
-    """Append and flush one JSONL record. Kept separate for failure injection tests."""
-    with path.open("a", encoding="utf-8", buffering=1) as stream:
-        stream.write(json.dumps(record, sort_keys=True, default=str) + "\n")
-        stream.flush()
-
-
-def configure_telemetry(run_dir: Path) -> None:
-    """Select the run directory for best-effort progress and atomic state records."""
-    global _TELEMETRY_RUN_DIR, _RUN_STATE
-    _TELEMETRY_RUN_DIR = Path(run_dir)
-    _RUN_STATE = {
-        "schema_version": 1,
-        "run_id": _TELEMETRY_RUN_DIR.name,
-        "state": "initializing",
-        "active": None,
-        "completed": [],
-        "last_event": None,
-    }
-    emit_progress("telemetry_configured")
-
-
-def emit_progress(event: str, **fields) -> dict:
-    """Best-effort observational event; failures are warned about and swallowed."""
-    record = {
-        "schema_version": 1,
-        "event": event,
-        "utc": datetime.now(timezone.utc).isoformat(),
-        "monotonic_seconds": round(time.monotonic(), 6),
-        "pid": os.getpid(),
-        **_ACTIVE_SESSION,
-        **fields,
-    }
-    run_dir = _TELEMETRY_RUN_DIR
-    if run_dir is None:
-        return record
-    try:
-        run_dir.mkdir(parents=True, exist_ok=True)
-        _write_progress_line(run_dir / "progress.jsonl", record)
-    except Exception as exc:
-        _telemetry_warning(f"progress.jsonl write failed for {event}: {type(exc).__name__}: {exc}")
-    try:
-        _RUN_STATE["last_event"] = record
-        write_json(run_dir / "run_state.json", _RUN_STATE)
-    except Exception as exc:
-        _telemetry_warning(f"run_state.json update failed for {event}: {type(exc).__name__}: {exc}")
-    return record
-
-
-def set_active_session(arm: str | None = None, task_id: str | None = None,
-                       task_index: int | None = None, order_position: int | None = None) -> None:
-    """Set the single sequential task/arm context used only to label telemetry."""
-    global _ACTIVE_SESSION
-    _ACTIVE_SESSION = {
-        key: value for key, value in {
-            "architecture": arm, "task_identifier": task_id,
-            "task_index": task_index, "order_position": order_position,
-        }.items() if value is not None
-    }
-    if _RUN_STATE:
-        _RUN_STATE["active"] = dict(_ACTIVE_SESSION) or None
-
-
-def mark_completed(row: dict) -> None:
-    """Update observational run state after canonical incremental evidence is durable."""
-    if not _RUN_STATE:
-        return
-    _RUN_STATE["completed"].append({
-        "task_identifier": row["task_identifier"],
-        "architecture": row["architecture"],
-        "status": row["status"],
-        "resolved": row["resolved"],
-    })
-    _RUN_STATE["active"] = None
-    _RUN_STATE["state"] = "running"
-
-
-def begin_task_arm(arm: str, task_id: str, task_index: int,
-                   order_position: int, total_tasks: int) -> None:
-    set_active_session(arm, task_id, task_index, order_position)
-    if _RUN_STATE:
-        _RUN_STATE["state"] = "running"
-    emit_progress("task_arm_started", total_tasks=total_tasks)
-
-
-def persist_completed_row(run_dir: Path, rows: list[dict], row: dict) -> None:
-    """Persist required incremental evidence, then mark the arm-task complete."""
-    try:
-        write_csv(run_dir / "results_incremental.csv", rows)
-        write_incremental_manifest(run_dir, rows)
-    except BaseException as exc:
-        emit_progress("incremental_evidence_write_failed",
-                      error=f"{type(exc).__name__}: {exc}")
-        raise
-    mark_completed(row)
-    emit_progress("task_arm_completed", status=row["status"],
-                  resolved=row["resolved"], completed_count=len(rows))
-    set_active_session()
-
-
-def file_record(path: Path, root: Path) -> dict:
-    return {
-        "path": str(path.relative_to(root)),
-        "bytes": path.stat().st_size,
-        "sha256": sha256_file(path),
-    }
-
-
-def write_incremental_manifest(run_dir: Path, rows: list[dict]) -> None:
-    """Required evidence index for every completed task/arm."""
-    csv_path = run_dir / "results_incremental.csv"
-    task_manifests = sorted(run_dir.rglob("*.artifact_manifest.json"))
-    write_json(run_dir / "incremental_manifest.json", {
-        "schema_version": 1,
-        "completed_count": len(rows),
-        "completed": [
-            {
-                "task_identifier": row["task_identifier"],
-                "architecture": row["architecture"],
-                "status": row["status"],
-                "resolved": row["resolved"],
-            }
-            for row in rows
-        ],
-        "results_incremental": file_record(csv_path, run_dir),
-        "task_artifact_manifests": [file_record(path, run_dir) for path in task_manifests],
-    })
 
 
 # ---------------------------------------------------------------------------
@@ -814,7 +657,6 @@ def install_dependency_hook(testdeps_site: Path) -> None:
     original = SubprocessManager.start
 
     def inject(venv_dir: Path) -> None:
-        emit_progress("sandbox_dependency_injection_started", venv=str(venv_dir))
         sites = list(Path(venv_dir).glob("lib/python*/site-packages"))
         if not sites:
             raise RuntimeError(f"No site-packages in sandbox venv {venv_dir}")
@@ -831,21 +673,11 @@ def install_dependency_hook(testdeps_site: Path) -> None:
                     shutil.copytree(item, dest)
                 else:
                     shutil.copy2(item, dest)
-        emit_progress("sandbox_dependency_injection_completed", venv=str(venv_dir),
-                      site_count=len(sites))
 
     def start_with_test_deps(self):
-        emit_progress("sandbox_start_entered")
-        try:
-            sandbox_id = original(self)
-            emit_progress("sandbox_start_returned", sandbox_id=sandbox_id)
-            inject(self._sandboxes[sandbox_id]["venv"])
-            emit_progress("sandbox_ready", sandbox_id=sandbox_id)
-            return sandbox_id
-        except BaseException as exc:
-            emit_progress("sandbox_start_or_injection_failed",
-                          error=f"{type(exc).__name__}: {exc}")
-            raise
+        sandbox_id = original(self)
+        inject(self._sandboxes[sandbox_id]["venv"])
+        return sandbox_id
 
     start_with_test_deps._naga_dependency_only = True
     SubprocessManager.start = start_with_test_deps
@@ -1273,14 +1105,6 @@ def stage_compare(args) -> None:
     run_id = utc_stamp()
     run_dir = args.output_root / "runs" / args.task_set / run_id
     run_dir.mkdir(parents=True)
-    configure_telemetry(run_dir)
-    _RUN_STATE.update({
-        "state": "preparing",
-        "task_set": args.task_set,
-        "candidate": CANDIDATE,
-        "reference": REFERENCE,
-    })
-    emit_progress("comparison_preparation_started", task_count=len(valid_ids))
     work = args.output_root / "shared"
     deps = prepare_test_deps(work, data_dir)
     if deps["selected_wheels"] != controls["test_deps"]["selected_wheels"]:
@@ -1348,9 +1172,7 @@ def stage_compare(args) -> None:
 
     rows: list[dict] = []
     try:
-        emit_progress("model_server_start_entered")
         server.start()
-        emit_progress("model_server_ready")
         models = server.create_model_registry(
             aliases=[DECLARED_MODEL], model_prefix="openai/", api_key=os.environ["LOCAL_API_KEY"])
         limits, constraints = build_submission_limits()
@@ -1381,26 +1203,19 @@ def stage_compare(args) -> None:
         for index, task_id in enumerate(valid_ids):
             order = ARMS if index % 2 == 0 else tuple(reversed(ARMS))
             for position, arm in enumerate(order):
-                begin_task_arm(arm, task_id, index, position, len(valid_ids))
                 row = run_one(arm, task_id, index, len(valid_ids), position, evaluators[arm],
                               fresh_tasks[arm][task_id], run_dir / arm, harness_dirs[arm], max_calls)
                 rows.append(row)
-                persist_completed_row(run_dir, rows, row)
+                write_csv(run_dir / "results_incremental.csv", rows)
     finally:
         try:
-            emit_progress("model_server_stop_entered")
             server.stop()
             print("vLLM stopped.")
-            emit_progress("model_server_stop_returned")
         except Exception as exc:
             print(f"WARNING: vLLM stop failed: {exc}")
-            emit_progress("model_server_stop_failed", error=f"{type(exc).__name__}: {exc}")
 
     summarize(run_dir, rows, controls, valid_ids)
     (args.output_root / "runs" / args.task_set / "LATEST").write_text(run_id + "\n", encoding="utf-8")
-    _RUN_STATE["state"] = "complete"
-    _RUN_STATE["active"] = None
-    emit_progress("comparison_completed", completed_count=len(rows))
 
 
 def run_one(arm, task_id, index, total, position, evaluator, task, out_dir, harness_dir, max_calls) -> dict:
@@ -1411,10 +1226,8 @@ def run_one(arm, task_id, index, total, position, evaluator, task, out_dir, harn
     resolved, exit_code, tool_calls, duration, timed_out = False, None, None, None, None
     infrastructure_error = False
     result_dump = None
-    emit_progress("evaluate_task_entered")
     try:
         result = asyncio.run(evaluator.evaluate_task(task=task, task_index=index + 1, total_tasks=total))
-        emit_progress("evaluate_task_returned")
         patch = result.agent_patch or ""
         test_output = getattr(result, "test_output", "") or ""
         error = str(getattr(result, "error", "") or "")
@@ -1430,7 +1243,6 @@ def run_one(arm, task_id, index, total, position, evaluator, task, out_dir, harn
         infrastructure_error = True
         error = f"{type(exc).__name__}: {exc}"
         trace = traceback.format_exc()
-        emit_progress("evaluate_task_raised", error=error)
     elapsed = time.monotonic() - started
 
     new_files = sorted(p for p in harness_dir.rglob("*") if p.is_file() and p not in before)
@@ -1459,6 +1271,17 @@ def run_one(arm, task_id, index, total, position, evaluator, task, out_dir, harn
         )}
 
     files = changed_files(patch)
+    stem = out_dir / task_id
+    Path(f"{stem}.raw.patch").write_text(patch, encoding="utf-8")
+    Path(f"{stem}.test.log").write_text(test_output, encoding="utf-8")
+    write_json(Path(f"{stem}.result.json"), {
+        "result_attributes": result_dump, "error": error,
+        "harness_files_written": [str(p.relative_to(harness_dir)) for p in new_files],
+    })
+    write_json(Path(f"{stem}.tool_records.json"), calls)
+    if trace:
+        Path(f"{stem}.infrastructure.log").write_text(trace, encoding="utf-8")
+
     row = {
         "task_identifier": task_id, "architecture": arm, "task_index": index, "order_position": position,
         "status": "infrastructure_error" if infrastructure_error else ("resolved" if resolved else "failed"),
@@ -1478,47 +1301,8 @@ def run_one(arm, task_id, index, total, position, evaluator, task, out_dir, harn
         "infrastructure_error": infrastructure_error, "error": error or None,
         **retry_behavior,
     }
-    stem = out_dir / task_id
-    artifact_paths = [
-        Path(f"{stem}.raw.patch"),
-        Path(f"{stem}.test.log"),
-        Path(f"{stem}.result.json"),
-        Path(f"{stem}.tool_records.json"),
-    ]
-    try:
-        emit_progress("task_artifact_write_started")
-        artifact_paths[0].write_text(patch, encoding="utf-8")
-        artifact_paths[1].write_text(test_output, encoding="utf-8")
-        write_json(artifact_paths[2], {
-            "result_attributes": result_dump, "error": error,
-            "harness_files_written": [str(p.relative_to(harness_dir)) for p in new_files],
-        })
-        write_json(artifact_paths[3], calls)
-        if trace:
-            infrastructure_path = Path(f"{stem}.infrastructure.log")
-            infrastructure_path.write_text(trace, encoding="utf-8")
-            artifact_paths.append(infrastructure_path)
-        evidence_paths = artifact_paths + [path for path in new_files if path.exists()]
-        artifact_manifest = Path(f"{stem}.artifact_manifest.json")
-        write_json(artifact_manifest, {
-            "schema_version": 1,
-            "task_identifier": task_id,
-            "architecture": arm,
-            "status": row["status"],
-            "resolved": row["resolved"],
-            "artifacts": [
-                file_record(path, out_dir.parent) for path in evidence_paths
-            ],
-        })
-        emit_progress("task_artifact_write_completed",
-                      artifact_manifest=str(artifact_manifest.relative_to(out_dir.parent)),
-                      artifact_count=len(evidence_paths))
-    except BaseException as exc:
-        emit_progress("canonical_evidence_write_failed",
-                      error=f"{type(exc).__name__}: {exc}")
-        raise
     print(f"{arm} {task_id}: {row['status']} patch={row['patch_bytes']}B tools={tool_calls} "
-          f"self_check={self_check} wall={elapsed:.0f}s", flush=True)
+          f"self_check={self_check} wall={elapsed:.0f}s")
     return row
 
 
@@ -1649,7 +1433,6 @@ def stage_check(args) -> None:
 # ---------------------------------------------------------------------------
 
 def main(argv=None) -> int:
-    configure_unbuffered_output()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--output-root", type=Path, default=DEFAULT_OUTPUT_ROOT)
     sub = parser.add_subparsers(dest="stage", required=True)

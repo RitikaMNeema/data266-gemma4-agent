@@ -12,8 +12,8 @@ import unittest
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[1]
-EVAL_PATH = ROOT / "naga_evaluation" / "fair_eval.py"
+ROOT = Path(__file__).resolve().parents[2]
+EVAL_PATH = ROOT / "experiments" / "naga_evaluation" / "fair_eval.py"
 SPEC = importlib.util.spec_from_file_location("naga_fair_eval", EVAL_PATH)
 assert SPEC and SPEC.loader
 FAIR_EVAL = importlib.util.module_from_spec(SPEC)
