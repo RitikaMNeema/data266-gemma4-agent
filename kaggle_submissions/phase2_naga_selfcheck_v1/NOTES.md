@@ -59,7 +59,7 @@ There is no revert-and-retry behaviour (that is Architecture 2).
 
 ## Evaluation
 
-Paired A/B against unmodified `phase2_fast_v3` with `naga_evaluation/fair_eval.py`. See `naga_evaluation/README.md` for the protocol, contamination safeguards, and Kaggle steps. Stages: `smoke5` → `val18` → `val32`, each started by hand.
+Paired A/B against unmodified `phase2_fast_v3` with `experiments/naga_evaluation/fair_eval.py`. See `experiments/naga_evaluation/README.md` for the protocol, contamination safeguards, and Kaggle steps. Stages: `smoke5` → `val18` → `val32`, each started by hand.
 
 ## Current testing status
 
