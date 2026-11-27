@@ -22,7 +22,7 @@ Model, tools, sampling, and evaluation limits are identical. The substantive cha
 
 ## Observability
 
-`naga_evaluation/fair_eval.py` records whether the first marked test failed, whether a verified restore occurred, whether a second attempt occurred, and whether the observed sequence obeyed the one-retry protocol. These fields depend on tool records exposed by the harness; unavailable records remain unknown rather than inferred.
+`experiments/naga_evaluation/fair_eval.py` records whether the first marked test failed, whether a verified restore occurred, whether a second attempt occurred, and whether the observed sequence obeyed the one-retry protocol. These fields depend on tool records exposed by the harness; unavailable records remain unknown rather than inferred.
 
 ## Testing status
 
