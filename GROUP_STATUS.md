@@ -55,29 +55,11 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 | `phase2_ameya_budgetfit_v3/` | Budget-Fit v10 resubmit (files identical to `phase2_budgetfit_v10`) | **0.18** | Ritika (v10); packaged by Ameya | Ameya (team B) | Nov 23 | ref **58757014**; **team B best / Group 4 high**; a fourth draw of the v10 agent; local zip validation PASS |
 | `phase2_rajesh_verify_loop_v1/` | Patch verification loop (Rajesh arch 2) | pending | Rajesh | Rajesh (team B) | Nov 24 | ref 58849093; val18 8/17 (ties v9), 0 polluted |
 | `phase2_rajesh_critic_v1/` | Post-edit critic (Rajesh arch 3) | not submitted | Rajesh | — | — | val18 6/17, 7 polluted (scratch repro files); first run 0/17 = YAML bug, fixed b12f615 |
+| `phase2_naga_selfcheck_v1/` | Final diff self-check (Naga arch 1) | **0.13** | Naga | Naga (team A) | Nov 26 | ref 58966243; score recorded by merged PR #27; local smoke evidence remains separate |
 
-## Naga paired smoke evaluations (not leaderboard submissions)
+## Naga local evaluation summary
 
-These four rows are separate stochastic `smoke5` comparisons against `phase2_fast_v3`. They are not Kaggle leaderboard scores and are not directly comparable with the official 0.12 baseline or the 0.17 `budgetfit_v9` result.
-
-| Date | Candidate | Run ID | Candidate | fast_v3 | Runtime evidence | Preserved evidence |
-|---|---|---|---:|---:|---|---|
-| Nov 23 | `phase2_naga_selfcheck_v1` historical | `20261123T092803Z` | **3/4** | 2/4 | candidate mean 140.5 s/task; full notebook runtime not preserved | executed notebook only, SHA-256 `9e85c19598d31ffaf88cb135f491131d4e8b9bf3d774cfc8b553155a92d901ff`; original raw ZIP unavailable |
-| Nov 23 | `phase2_naga_revert_retry_v1` | `20261123T111228Z` | **1/4** | 3/4 | notebook log 2362.01 s; candidate mean 226.67 s/task | complete ZIP SHA-256 `f5bb0edf590003ebaa7064ca2169b18f3c13a041aa9983cd8a2d44267b4db40e` |
-| Nov 23 | `phase2_naga_revert_retry_v2` | `20261123T185407Z` | **3/4** | 2/4 | Kaggle 2195.2 s; candidate mean 180.95 s/task | complete ZIP SHA-256 `8ae8f0526276cbc655c685c975a4213107988127f2c8a17de046e8841aaa5e27` |
-| Nov 23 | `phase2_naga_selfcheck_v1` evidence completion | `20261123T194616Z` | **2/4** | 3/4 | notebook log 2222.04 s; candidate mean 216.50 s/task | separate complete ZIP SHA-256 `bdfeced3222667d9afdd26bc94a71dd45bbad2cb5610cb9bce0ebe0efb47126e` |
-
-All four runs used four gold-valid tasks; `fastapi_14186` was excluded after its gold control failed required-test verification. These separate stochastic runs are retained as distinct evidence and are not pooled.
-
-## Naga Architecture 2 deterministic `val18` evaluation (not a leaderboard submission)
-
-The strict offline aggregator accepted six independently preserved batches only after validating their manifests, dependencies, controls, evaluator and architecture hashes, task order, and session completeness.
-
-| Tasks | Task-arm sessions | Complete batches | Infrastructure errors | fast_v3 | Revert-and-Retry v2 | Exact paired p-value | Genuine retry activations |
-|---:|---:|---:|---:|---:|---:|---:|---:|
-| 17 | 34 | 6/6 | 0 | **9/17 (52.9%)** | **5/17 (29.4%)** | **0.125** | **0** |
-
-Paired outcomes were 5 both-pass, 4 reference-only, 0 candidate-only, and 8 neither. Architecture 2 did not improve on the reference. Because no task completed the defining failure-triggered revert-and-retry sequence, the run evaluates the v2 prompt/package as deployed but does not demonstrate that retry can recover a failed first attempt. No Naga candidate has been submitted to the competition leaderboard.
+Four paired smoke runs and the six-batch Revert-and-Retry v2 evaluation are preserved in `EVIDENCE_TODO.md`. The final local result was negative: v2 scored 5/17 versus `fast_v3` 9/17 (p=0.125), with zero genuine retry activations. These are not leaderboard scores.
 
 ---
 
@@ -110,4 +92,4 @@ Each team has its own daily submission, so Group 4 has **2 submits per day** unt
 1. Do **not** resubmit multagent / retrieval / prompting / fast_v2 / LoRA / budgetfit v1–v2 / Ameya v2  
 2. **Group 4 best 0.18** (team B, `phase2_ameya_budgetfit_v3`, files identical to Ritika's `phase2_budgetfit_v10`). **Team A best 0.17** (`budgetfit_v9` / `v10`). The v10 agent has scored 0.17, 0.13 and 0.18: its level is about 0.16; single draws vary ±0.03.  
 3. `agent/merged/` = v10, which is the same agent as Ameya v3, so no merge change is needed. Each team: select its 2 best submissions before Dec 2.  
-4. Naga: Architecture 1 and Architecture 2 implementation/evaluation are finalized locally. Architecture 2's six-batch `val18` result was negative (5/17 vs 9/17; p=0.125; 0 genuine retries), so do not claim a gain or propose an Architecture 2 leaderboard submission on this evidence. Keep these local evaluation rates separate from the **0.18** Ameya v3 leaderboard result.
+4. Naga Self-Check submission `58966243` scored **0.13**, as recorded by merged PR #27; keep this official leaderboard result separate from local Naga smoke and `val18` results.
