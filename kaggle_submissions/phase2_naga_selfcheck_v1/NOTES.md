@@ -8,7 +8,7 @@
 
 **Parent:** `phase2_fast_v3` (LB **0.13**, ref 57859685)
 
-**Status:** Implemented and evaluated in two separate Kaggle smoke comparisons on 2026-11-23. Leaderboard submission ref 58966243 is pending with no score.
+**Status:** Implemented and evaluated in two separate Kaggle smoke comparisons on 2026-11-23. Leaderboard submission ref 58966243 scored **0.13**, as recorded by merged PR #27.
 
 ## Hypothesis
 
@@ -29,7 +29,7 @@ Paired A/B against unmodified `phase2_fast_v3` with `experiments/naga_evaluation
 - Historical A/B run `20261123T092803Z`: baseline 2/4 (50%); Self-Check 3/4 (75%). Mean tool calls 17.25 vs 12.50; mean wall time 236.50 s vs 140.47 s; empty patches 2 vs 0. Self-check was observed on 4/4 candidate tasks and 0/4 baseline tasks. The executed notebook is preserved with SHA-256 `9e85c19598d31ffaf88cb135f491131d4e8b9bf3d774cfc8b553155a92d901ff`; the original raw ZIP was not recovered.
 - Separate evidence-completion run `20261123T194616Z`: baseline 3/4 (75%); unchanged Self-Check 2/4 (50%). Candidate mean wall time was 216.50 s/task and self-check was observed on 4/4 candidate tasks. Its complete evidence ZIP has SHA-256 `bdfeced3222667d9afdd26bc94a71dd45bbad2cb5610cb9bce0ebe0efb47126e`.
 - The second run is not substituted for or merged with the historical run. Their differing outcomes are evidence of small-sample stochastic variability, not a general performance gain.
-- Kaggle leaderboard: submission ref 58966243 is `pending`; no public or private score is available.
+- Kaggle leaderboard: submission ref 58966243 scored **0.13**, as recorded by merged PR #27. This official result is separate from the paired smoke evaluations above.
 
 Implementation and the planned smoke evaluation are complete. No performance-improvement claim is made.
 
