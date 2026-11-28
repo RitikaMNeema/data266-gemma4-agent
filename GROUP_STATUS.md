@@ -55,7 +55,7 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 | `phase2_ameya_budgetfit_v3/` | Budget-Fit v10 resubmit (files identical to `phase2_budgetfit_v10`) | **0.18** | Ritika (v10); packaged by Ameya | Ameya (team B) | Nov 23 | ref **58757014**; **team B best / Group 4 high**; a fourth draw of the v10 agent; local zip validation PASS |
 | `phase2_rajesh_verify_loop_v1/` | Patch verification loop (Rajesh arch 2) | pending | Rajesh | Rajesh (team B) | Nov 24 | ref 58849093; val18 8/17 (ties v9), 0 polluted |
 | `phase2_rajesh_critic_v1/` | Post-edit critic (Rajesh arch 3) | not submitted | Rajesh | — | — | val18 6/17, 7 polluted (scratch repro files); first run 0/17 = YAML bug, fixed b12f615 |
-| `phase2_naga_selfcheck_v1/` | Final diff self-check (Naga arch 1) | pending | Naga | Naga (team A) | Nov 26 | ref 58966243; no score yet; local smoke evidence only |
+| `phase2_naga_selfcheck_v1/` | Final diff self-check (Naga arch 1) | **0.13** | Naga | Naga (team A) | Nov 26 | ref 58966243; score recorded by merged PR #27; local smoke evidence remains separate |
 
 ## Naga local evaluation summary
 
@@ -81,8 +81,8 @@ Each team has its own daily submission, so Group 4 has **2 submits per day** unt
 | 0 Proposal | done | 🟢 | — |
 | 1 Baseline | Oct 26 – Nov 1 | 🟢 0.12 | — |
 | 2 Experiments | Nov 2 – Nov 15 | 🟢 best **0.17** (budgetfit_v9, v10) | — |
-| 3 Merge | Nov 16 – Nov 25 | 🟢 `agent/merged/` = v10 (= Ameya v3 files, 0.17 / 0.18); error analysis done | Two Kaggle teams by design (see below) |
-| 4 Final | Nov 26 – Dec 2 | ⚪ | final submit + report |
+| 3 Merge | Nov 16 – Nov 25 | ✅ Done. `agent/merged/` = v10 (= Ameya v3 files, 0.17 / 0.18); all 8 members' architectures on `main`; merge decision updated Nov 27 | — |
+| 4 Final | Nov 26 – Dec 2 | 🟡 in progress | report (`reports/report.md`); each team picks 2 final submissions by Dec 2 |
 | 5 Present | Early Dec | ⚪ | slides + peer review |
 
 ---
@@ -92,4 +92,4 @@ Each team has its own daily submission, so Group 4 has **2 submits per day** unt
 1. Do **not** resubmit multagent / retrieval / prompting / fast_v2 / LoRA / budgetfit v1–v2 / Ameya v2  
 2. **Group 4 best 0.18** (team B, `phase2_ameya_budgetfit_v3`, files identical to Ritika's `phase2_budgetfit_v10`). **Team A best 0.17** (`budgetfit_v9` / `v10`). The v10 agent has scored 0.17, 0.13 and 0.18: its level is about 0.16; single draws vary ±0.03.  
 3. `agent/merged/` = v10, which is the same agent as Ameya v3, so no merge change is needed. Each team: select its 2 best submissions before Dec 2.  
-4. Naga Self-Check submission `58966243` is pending; do not treat local Naga results as leaderboard scores.
+4. Naga Self-Check submission `58966243` scored **0.13**, as recorded by merged PR #27; keep this official leaderboard result separate from local Naga smoke and `val18` results.
