@@ -1,4 +1,4 @@
-# phase2_ameya_surgical_v1 (Ameya architecture 3 — Surgical minimal-diff)
+# phase2_ameya_surgical_v5 (Ameya architecture 3 — Surgical minimal-diff)
 
 **Architecture type:** Surgical minimal-diff (distinct from Ritika Budget-Fit and Rajesh critic).
 
@@ -14,4 +14,4 @@ Model `gemma-4-31b-it-qat-w4a16-ct`; 8 min / 28 calls / 80 turns / 240s; think 4
 - Dry-run: not run
 
 ## Dry-run
-`SUBMISSION = 'phase2_ameya_surgical_v1'`
+`SUBMISSION = 'phase2_ameya_surgical_v5'`

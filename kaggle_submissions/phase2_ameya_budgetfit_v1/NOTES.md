@@ -1,17 +1,17 @@
-# phase2_ameya_budgetfit_v1 (Ameya architecture 1 — primary)
+# phase2_ameya_budgetfit_v1 (Ameya arch 1)
 
-**Status:** LB **0.18** (ref **58757014**, submitted 2026-11-23).
+**Status:** LB **0.17** (ref **58487702**, submitted 2026-11-18).
 
-## Naming note
-This folder is the former `phase2_ameya_budgetfit_v3` / `final_reproducible_v3` package, **renamed to v1** so Ameya’s three course architectures are:
-1. `phase2_ameya_budgetfit_v1` (this — 0.18)
-2. `phase2_ameya_staticgate_v1`
-3. `phase2_ameya_surgical_v1`
+## What changed
+Single-agent Budget-Fit style package (`final_reproducible_v1`): permitted model `gemma-4-31b-it-qat-w4a16-ct`, official tools, focused repair prompt, budget 8 min / 28 calls (timeout 300s, 50 turns), sampling near-deterministic (`temperature` 0.08, thinking 4096).
 
-Earlier precursor submits (old folders v1@0.17, v2@0.15) remain in the experiment log as history only.
+## Why
+Reproduce a strong Budget-Fit single-agent baseline independently under Ameya-owned folder naming for Phase 3 credit (no overwrite of team `phase2_budgetfit_*`).
 
-## Architecture
-Budget-Fit single agent; model `gemma-4-31b-it-qat-w4a16-ct`; 8 min / 28 calls / 80 turns / 240s; think 4096.
+## Result
+- **Kaggle LB: 0.17** (ref 58487702)
+- Local package/zip validation: **PASSED** (2026-11-24)
+- 5-task dry-run (`group4_kaggle_5task_dryrun.ipynb`): **not run** (API direct submit)
 
 ## Dry-run
-`SUBMISSION = 'phase2_ameya_budgetfit_v1'`
+Set Cell 1: `SUBMISSION = 'phase2_ameya_budgetfit_v1'`
