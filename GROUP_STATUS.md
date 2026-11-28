@@ -99,8 +99,8 @@ Each team has its own daily submission, so Group 4 has **2 submits per day** unt
 | 0 Proposal | done | 🟢 | — |
 | 1 Baseline | Oct 26 – Nov 1 | 🟢 0.12 | — |
 | 2 Experiments | Nov 2 – Nov 15 | 🟢 best **0.17** (budgetfit_v9, v10) | — |
-| 3 Merge | Nov 16 – Nov 25 | 🟢 `agent/merged/` = v10 (= Ameya v3 files, 0.17 / 0.18); error analysis done | Naga Architecture 2 local evaluation complete; two Kaggle teams by design (see below) |
-| 4 Final | Nov 26 – Dec 2 | ⚪ | final submit + report |
+| 3 Merge | Nov 16 – Nov 25 | ✅ Done. `agent/merged/` = v10 (= Ameya v3 files, 0.17 / 0.18); all 8 members' architectures on `main`; merge decision updated Nov 27 | — |
+| 4 Final | Nov 26 – Dec 2 | 🟡 in progress | report (`reports/report.md`); each team picks 2 final submissions by Dec 2 |
 | 5 Present | Early Dec | ⚪ | slides + peer review |
 
 ---
