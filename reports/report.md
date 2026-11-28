@@ -14,7 +14,7 @@ A Controlled Study of Prompting, Navigation, and Multi-Agent Strategies
 
 ## Abstract
 
-We enter the Gemma 4 Developer Agent competition on Kaggle, where an autonomous agent must navigate a frozen Python repository, reason about a GitHub-style issue, and produce a patch that passes hidden validation tests. Using the required Gemma 4 quantized instruction model and Google’s Agent Development Kit (ADK), we build a reproducible agent pipeline and improve it through controlled experiments. Phase 1 establishes a minimal single-agent baseline (simple prompt + core harness tools) and a fixed local validation split (97 train / 32 val). Phase 2 scores: prompting **0.06**; fast_v1 **0.12**; fast_v2 **0.08**; fast_v3 / fast_v4 **0.13** (LB best); retrieval_v2 **0.12** (no lift); multagent_v1 **0.08** (no lift); lora_v1 **0.10** (no lift; prior 7m timeout). Dry-run ≠ LB (notebook chase/inject does not ship in the zip). Budget failures and the 0.06 prompting submit are documented. This report covers work through Phase 2 LoRA; Phase 3–5 will merge the best components and fill final results.
+We enter the Gemma 4 Developer Agent competition on Kaggle, where an autonomous agent must navigate a frozen Python repository, reason about a GitHub-style issue, and produce a patch that passes hidden validation tests. Using the required Gemma 4 quantized instruction model and Google’s Agent Development Kit (ADK), we build a reproducible agent pipeline and improve it through controlled experiments. Phase 1 establishes a minimal single-agent baseline (simple prompt + core harness tools) and a fixed local validation split (97 train / 32 val). Phase 2 scores: prompting **0.06**; fast_v1 **0.12**; fast_v2 **0.08**; fast_v3 / fast_v4 **0.13** (LB best); retrieval_v2 **0.12** (no lift); multagent_v1 **0.08** (no lift); lora_v1 **0.10** (no lift; prior 7m timeout). Dry-run ≠ LB (notebook chase/inject does not ship in the zip). Budget failures and the 0.06 prompting submit are documented. Phase 3 (Ameya's architectures): Budget-Fit single agent **0.18** (ref 58757014; current best); static-analysis gate **0.15** (ref 58963575; below Budget-Fit). This report covers work through Phase 2 LoRA and the first two Phase 3 submissions; Phase 3–5 will merge the best components and fill final results.
 
 **Index terms:** software engineering agents, large language models, code retrieval, multi-agent systems, Kaggle, Gemma 4
 
@@ -169,6 +169,9 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 | Multi-agent v1 | Multi-agent | `phase2_multagent_v1/` | LB-safe single coder (fast_v4 checklists; no analyzer in zip) | **0.08** (below fast 0.13) |
 | LoRA v1 | LoRA | `phase2_lora_v1/` | Traj short LoRA r16; 5m/30 after 7m timeout | **0.10** (ref 58147267); no lift |
 | Budget-Fit | Budget-Fit | `phase2_budgetfit_v1/` | Think 4096, 8 min / 28 calls, edit by call 12 | Not submitted. Zip ready. |
+| Ameya Budget-Fit (arch 1) | Budget-Fit | `phase2_ameya_budgetfit_v1/` | Think 4096; 8 min / 28 calls / 80 turns; 240 s timeout; batched shell steps | **0.18** (ref 58757014); current best |
+| Ameya static-analysis gate (arch 2) | Static gate | `phase2_ameya_staticgate_v1/` | `py_compile`/import check after every edit before submit | **0.15** (ref 58963575); below arch 1 |
+| Ameya surgical minimal-diff (arch 3) | Surgical | `phase2_ameya_surgical_v1/` | Tiny `edit_file` patches; diff-size check | Not submitted yet |
 | Budget 8m | Budgets | `experiments/budgets/eval_8m_32.yaml` | Too long per task | Not submitted; failed approach |
 
 **Justification summary.** We change **one knob per submit**. The short fast loop with a 6-minute session is the current best. Heavy ReAct-style prompting and a 15-call cap hurt. Graph retrieval, multagent (**0.08**), and LoRA (**0.10**) did not beat the fast loop on the public LB.
@@ -188,6 +191,8 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 
 **Failed approach (required).** 8-minute per-task budget (`eval_8m_32.yaml`) risks exhausting the ~12 h window; LoRA **7m** confirmed **Notebook Timeout**. Prefer ~5 min / ≤30 calls (LoRA ≤**5.0**). Full write-up: [`logs/experiments/failed_approach.md`](../logs/experiments/failed_approach.md).
 
+**Ameya Phase 3 architectures.** Three single-agent variants on the same Gemma 4 model, each submitted separately (1 Kaggle submit per day). *Budget-Fit (arch 1)* keeps the 8-minute / 28-call budget with a short prompt and batched shell steps; it scored **0.18** (ref 58757014) and is our primary. *Static-analysis gate (arch 2)* adds a `py_compile`/import check after every edit; it scored **0.15** (ref 58963575), so the extra gate did not help. *Surgical minimal-diff (arch 3)* restricts edits to tiny patches with a diff-size check; it is prepared but not yet submitted.
+
 ---
 
 # 3. Evaluation, Result Analysis, and Visualization
@@ -201,9 +206,9 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 | **Local check** | Fixed 97/32 split + 5-task dry-run notebooks (dry-run ≠ LB) |
 | **Tracking** | `logs/experiments/experiment_log.csv`, `performance_over_time.md`, `strategy_comparison.md` |
 
-Leaderboard best so far: **0.13** (fast_v3 = fast_v4). Kaggle keeps the best public score.
+Leaderboard best so far: **0.18** (Ameya Budget-Fit, `phase2_ameya_budgetfit_v1`, Nov 23). The Phase 2 best was **0.13** (fast_v3 = fast_v4). Kaggle keeps the best public score.
 
-## 3.2 Results (through Phase 2)
+## 3.2 Results (through Phase 2 and early Phase 3)
 
 | Date | Architecture | Folder submitted | Kaggle score | Public LB |
 | --- | --- | --- | --- | --- |
@@ -218,6 +223,8 @@ Leaderboard best so far: **0.13** (fast_v3 = fast_v4). Kaggle keeps the best pub
 | Nov 8 | LoRA | `phase2_lora_v1/` | — (timeout) | ref 58114338 (7m/40) |
 | Nov 8–9 | LoRA | `phase2_lora_v1/` | **0.10** | ref 58147267 (5m/30) |
 | Nov 12 | Budget-Fit | `phase2_budgetfit_v1/` | not submitted | zip ready |
+| Nov 23 | Budget-Fit (Ameya arch 1) | `phase2_ameya_budgetfit_v1/` | **0.18** | new best; ref 58757014 |
+| Nov 26 | Static-analysis gate (Ameya arch 2) | `phase2_ameya_staticgate_v1/` | **0.15** | ref 58963575; below arch 1 |
 
 ### Result visualization (score deltas vs baseline)
 
@@ -232,6 +239,8 @@ Leaderboard best so far: **0.13** (fast_v3 = fast_v4). Kaggle keeps the best pub
 | Multi-agent | **−0.04** |
 | LoRA | **−0.02** |
 | Budget-Fit | not submitted |
+| Ameya Budget-Fit (arch 1) | **+0.06** (current best) |
+| Ameya static-analysis gate (arch 2) | **+0.03** |
 
 Evidence screenshot (submissions through early Nov): [`kaggle_submissions/evidence/kaggle_submissions_all_nov4.webp`](../kaggle_submissions/evidence/kaggle_submissions_all_nov4.webp). A dedicated screenshot for retrieval **0.12** is still pending in `EVIDENCE_TODO.md`.
 
@@ -244,6 +253,7 @@ Evidence screenshot (submissions through early Nov): [`kaggle_submissions/eviden
 5. **LoRA did not lift LB.** Traj short adapter scored **0.10**; 7m budget timed out.
 6. **Dry-run ≠ leaderboard.** Notebook chase/inject fixes do not ship in the zip.
 7. **Error taxonomy (Phase 3).** Template ready in [`logs/experiments/error_analysis.md`](../logs/experiments/error_analysis.md); populate with failed-task traces during merge.
+8. **Budget-Fit reached 0.18 (Phase 3).** Ameya's Budget-Fit, with batched shell steps and a 240 s timeout, is the first score above the Phase 2 best (0.13). Adding a static compile/import gate on top dropped the score to **0.15**. A likely reason is that the extra verification calls use budget without improving the patch; this is a hypothesis we have not yet tested on traces.
 
 ### Challenges (so far)
 
@@ -266,13 +276,14 @@ Evidence screenshot (submissions through early Nov): [`kaggle_submissions/eviden
 
 ## 3.4 Status, future work, and contributions
 
-### Status through Phase 2
+### Status through Phase 2 and early Phase 3
 
 | Phase | Local work | Status | Pending |
 |---|---|---|---|
 | 0 Proposal | Abstract + PDF archived | Done | — |
 | 1 Setup + baseline | Notes, data, split, `phase1_baseline/` | Scored **0.12** | — |
 | 2 Experiments | Prompting 0.06; fast 0.12/0.08; v3=v4=**0.13**; retrieval **0.12**; multi **0.08**; LoRA **0.10** | Need lift above 0.13 | new lever |
+| 3 Ameya architectures | Budget-Fit **0.18** (arch 1); static gate **0.15** (arch 2); surgical prepared (arch 3) | In progress | Submit arch 3; merge best pieces |
 | 3–5 | Merge + report polish | In progress | Final LB + complete report |
 
 ### Future work
@@ -294,7 +305,7 @@ Evidence screenshot (submissions through early Nov): [`kaggle_submissions/eviden
 
 | Member | Responsibilities | Work completed |
 |---|---|---|
-| Ameya Satish Khond | | |
+| Ameya Satish Khond | Kaggle packaging and validation; Phase 3 architecture design (Budget-Fit, static-analysis gate, surgical minimal-diff); experiment logging and evidence documentation; Git branch and PR | Built reproducible `submission.zip` packages (`agent.yaml` at archive root) and `scripts/validate_submission_package.py`; wrote build and validate notebooks; iterated Budget-Fit precursors (0.17, 0.15) before the 0.18 version; submitted Budget-Fit **0.18** (ref 58757014) and static-analysis gate **0.15** (ref 58963575); prepared surgical arch 3 (not yet submitted); logged all scores in `GROUP_STATUS.md`, `experiment_log.csv`, evidence and architecture docs; opened [PR #18](https://github.com/RitikaMNeema/data266-gemma4-agent/pull/18) from `ameya-phase3-architectures` |
 | Centhurvelan Ramalingam Sakthivel | | |
 | Naga Sai Haritha Gottumukkala | | |
 | Prathmesh Mankar | | |
