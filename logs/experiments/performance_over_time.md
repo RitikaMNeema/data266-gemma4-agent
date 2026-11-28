@@ -4,6 +4,7 @@ Newest first.
 
 | Date | Folder submitted | Architecture | Kaggle score | Notes |
 | --- | --- | --- | --- | --- |
+| Nov 26 | `phase2_ameya_staticgate_v1/` | Static-analysis gate (Ameya arch 2) | **0.15** | Ref 58963575. Below arch 1 (0.18). |
 | Nov 23 | `phase2_ameya_budgetfit_v1/` | Budget-Fit (Ameya arch 1; renamed from v3) | **0.18** | Ref 58757014. **New LB high.** |
 | Nov 19 | retired Ameya Budget-Fit cookbooks | Budget-Fit precursor no-lift | **0.15** | Ref 58536963. Package retired. |
 | Nov 18 | retired Ameya Budget-Fit precursor | Budget-Fit precursor | **0.17** | Ref 58487702. Package retired; primary arch is v1@0.18. |
