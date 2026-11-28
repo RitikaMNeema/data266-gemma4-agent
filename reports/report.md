@@ -305,7 +305,7 @@ Evidence screenshot (submissions through early Nov): [`kaggle_submissions/eviden
 
 | Member | Responsibilities | Work completed |
 |---|---|---|
-| Ameya Satish Khond | Kaggle packaging and validation; Phase 3 architecture design (Budget-Fit, static-analysis gate, surgical minimal-diff); experiment logging and evidence documentation; Git branch and PR | Built reproducible `submission.zip` packages (`agent.yaml` at archive root) and `scripts/validate_submission_package.py`; wrote build and validate notebooks; iterated Budget-Fit precursors (0.17, 0.15) before the 0.18 version; submitted Budget-Fit **0.18** (ref 58757014) and static-analysis gate **0.15** (ref 58963575); prepared surgical arch 3 (not yet submitted); logged all scores in `GROUP_STATUS.md`, `experiment_log.csv`, evidence and architecture docs; opened [PR #18](https://github.com/RitikaMNeema/data266-gemma4-agent/pull/18) from `ameya-phase3-architectures` |
+| Ameya Satish Khond | Kaggle packaging and validation; Phase 3 architecture design (Budget-Fit, static-analysis gate, surgical minimal-diff); experiment logging and evidence documentation; Git branch and PR | Built reproducible `submission.zip` packages (`agent.yaml` at archive root) and `scripts/validate_submission_package.py`; wrote build and validate notebooks; submitted Budget-Fit **0.18** (ref 58757014) and static-analysis gate **0.15** (ref 58963575); prepared surgical arch 3 (not yet submitted); logged all scores in `GROUP_STATUS.md`, `experiment_log.csv`, evidence and architecture docs; opened [PR #18](https://github.com/RitikaMNeema/data266-gemma4-agent/pull/18) from `ameya-phase3-architectures` |
 | Centhurvelan Ramalingam Sakthivel | | |
 | Naga Sai Haritha Gottumukkala | | |
 | Prathmesh Mankar | | |
