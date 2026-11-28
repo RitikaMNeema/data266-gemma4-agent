@@ -42,12 +42,6 @@ Proof of team membership: the Team tab of each team (screenshot to add). Team A 
 | `phase2_rajesh_verify_loop_v1` | Patch verification loop (Rajesh arch 2) | pending (ref 58849093, team B) |
 | `phase2_rajesh_critic_v1` | Post-edit critic (Rajesh arch 3) | not submitted (val18 6/17, 7 polluted patches) |
 
-### Rendered evidence table (GitHub, Nov 28)
-
-Screenshot of `EVIDENCE_TODO.md` as rendered on `main`, showing the Ameya Budget-Fit v1/v2/v3 rows and the Rajesh rows. This is a GitHub render of the checklist, **not** a Kaggle leaderboard screenshot, so the Ameya leaderboard screenshot is still pending.
-
-![EVIDENCE_TODO rendered on main](github_evidence_todo_render_nov28.jpg)
-
 ### Submissions screenshot
 
 All scored LB submits (proof for table above):
