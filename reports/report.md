@@ -14,7 +14,7 @@ A Controlled Study of Prompting, Navigation, and Multi-Agent Strategies
 
 ## Abstract
 
-We enter the Gemma 4 Developer Agent competition on Kaggle, where an autonomous agent must navigate a frozen Python repository, reason about a GitHub-style issue, and produce a patch that passes hidden validation tests. Using the required Gemma 4 quantized instruction model and Google’s Agent Development Kit (ADK), we build a reproducible agent pipeline and improve it through controlled experiments. Phase 1 establishes a minimal single-agent baseline (simple prompt + core harness tools) and a fixed local validation split (97 train / 32 val). Official leaderboard scores range from **0.06** to the current team high **0.18** for `phase2_ameya_budgetfit_v3`, compared with the **0.12** baseline. Separately, Naga evaluated self-check and revert-and-retry designs in four paired, four-task smoke runs and completed a strict six-batch, 17-task local evaluation of Revert-and-Retry v2 against `phase2_fast_v3`; these are not leaderboard scores. The final aggregate contained 34 task-arm sessions and zero infrastructure errors: fast_v3 resolved **9/17 (52.9%)**, while v2 resolved **5/17 (29.4%)**, with exact paired p=**0.125**. No genuine failure-triggered retry activated, so the mechanism's recovery benefit remains unobserved. Dry-run, smoke, local aggregate, and official leaderboard evidence are kept distinct. Final team selection, leaderboard submission, report completion, and presentation remain pending.
+We enter the Gemma 4 Developer Agent competition on Kaggle, where an autonomous agent must navigate a frozen Python repository, reason about a GitHub-style issue, and produce a patch that passes hidden validation tests. Using the required Gemma 4 quantized instruction model and Google’s Agent Development Kit (ADK), we build a reproducible agent pipeline and improve it through controlled experiments. Phase 1 establishes a minimal single-agent baseline (simple prompt + core harness tools) and a fixed local validation split (97 train / 32 val). Official leaderboard scores range from **0.06** to the current team high **0.18** for `phase2_ameya_budgetfit_v3`, compared with the **0.12** baseline. Naga's local Revert-and-Retry evaluation was negative (5/17 versus `fast_v3` 9/17) and produced no genuine retry activation. Dry-run, local, and official leaderboard evidence are kept distinct. Final team selection, leaderboard submission, report completion, and presentation remain pending.
 
 **Index terms:** software engineering agents, large language models, code retrieval, multi-agent systems, Kaggle, Gemma 4
 
@@ -171,7 +171,7 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 | Budget-Fit v1/v2 | Budget-Fit | `phase2_budgetfit_v1/`, `phase2_budgetfit_v2/` | Think 4096, 8 min / 28 calls; v2 prompt recovery rules | **0.13 / 0.12** |
 | Budget-Fit v9 | Budget-Fit + batching | `phase2_budgetfit_v9/` | v2 + one batching/verify-in-call prompt rule | **0.17** (ref 58405808; prior team best) |
 | Ameya Budget-Fit v1/v2/v3 | Budget-Fit variants | `phase2_ameya_budgetfit_v1/` → `v3/` | Independent v1; v2 cookbooks/no `write_file`; v3 restored the short v10 recipe | **0.17 / 0.15 / 0.18**; v3 is current team high (ref 58757014) |
-| Naga Self-Check | Final diff self-check | `phase2_naga_selfcheck_v1/` | Bounded status/diff review before submit | paired smoke only: historical 3/4 vs 2/4; separate evidence run 2/4 vs 3/4 |
+| Naga Self-Check | Final diff self-check | `phase2_naga_selfcheck_v1/` | Bounded status/diff review before submit | two paired smoke runs; LB **0.13** (ref 58966243; merged PR #27) |
 | Naga Revert-and-Retry | Bounded retry | `phase2_naga_revert_retry_v1/`, `phase2_naga_revert_retry_v2/` | Snapshot/test/conditional one-retry workflow; v2 phase ordering and recovery | final local `val18`: v2 5/17 vs fast_v3 9/17; p=0.125; 0 infrastructure errors and 0 genuine retries |
 | Budget 8m | Budgets | `experiments/budgets/eval_8m_32.yaml` | Too long per task | Not submitted; failed approach |
 
@@ -190,13 +190,7 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 
 **LoRA v1.** Traj short PEFT on competition QAT 31B (`main_lora`, r=16). First LB zip timed out at 7m/40; retry at 5m/30 scored **0.10**. Dry-run GATE_PASS needed notebook gold inject (does not ship). Do not resubmit.
 
-**Naga Architecture 1 — final diff self-check.** Historical run `20261123T092803Z` scored 3/4 versus fast_v3 2/4 and survives as an executed-notebook-only record. The original raw ZIP was not recoverable. A separate evidence-completion run `20261123T194616Z` used the unchanged candidate, scored 2/4 versus 3/4, and preserved a complete raw ZIP. The second run is not relabelled as evidence from the first.
-
-**Naga Architecture 2 — safe revert-and-retry.** v1 run `20261123T111228Z` scored 1/4 versus fast_v3 3/4. The phase-ordered v2 smoke run `20261123T185407Z` scored 3/4 versus 2/4. The final strict six-batch `val18` aggregate reversed that small-sample impression: v2 scored 5/17 versus fast_v3 9/17, with paired outcomes 5 both-pass, 4 reference-only, 0 candidate-only, and 8 neither (exact two-sided p=0.125). All 34 sessions completed without infrastructure errors. No genuine failure-triggered retry occurred, so the result shows that this deployed v2 package did not improve performance, not whether an activated retry would recover a failure.
-
-**Controlled retry validation.** An isolated temporary Git fixture exercised the frozen snapshot/revert commands and telemetry detector. The 10 existing architecture regressions plus four controlled cases passed (**14/14, zero failures**). The positive fixture followed `snapshot → first edit → issue-matching test failure → revert → revised edit → second test passed → one submission`; the revert restored the target before revision while preserving an unrelated change. Separate fixtures confirmed no retry after a successful first test or an unrelated failure, and rejected a third edit/test as a protocol violation. This is deterministic mechanism evidence, not a genuine Kaggle model-run activation. The unrelated-failure case also exposed that the marker-based `retry_eligible_observed` flag can be true even when no semantic retry is appropriate, so it must not be interpreted as proof that retry should have occurred.
-
-Descriptively, v2 used 17.47 mean tool calls and 204.56 mean wall seconds versus 16.94 calls and 170.54 seconds for fast_v3, produced four empty patches versus two, and hit the tool-call cap once. These observations are consistent with workflow friction but do not prove why individual tasks failed.
+**Naga architectures.** Self-Check adds a bounded final diff review; its two small smoke runs varied and do not establish a gain. Revert-and-Retry snapshots one file before editing and conditionally restores it for one revised attempt. Its final local `val18` result was negative: v2 scored 5/17 versus `fast_v3` 9/17 (p=0.125), with no genuine retry activation. Detailed run IDs and hashes are maintained in `EVIDENCE_TODO.md`. Self-Check leaderboard ref 58966243 scored **0.13**, as recorded by merged PR #27; this official score remains separate from the local evaluations.
 
 **Failed approach (required).** 8-minute per-task budget (`eval_8m_32.yaml`) risks exhausting the ~12 h window; LoRA **7m** confirmed **Notebook Timeout**. Prefer ~5 min / ≤30 calls (LoRA ≤**5.0**). Full write-up: [`logs/experiments/failed_approach.md`](../logs/experiments/failed_approach.md).
 
@@ -238,6 +232,7 @@ Team leaderboard high so far: **0.18** (`phase2_ameya_budgetfit_v3`, ref 5875701
 | Nov 19 | Ameya Budget-Fit v2 | `phase2_ameya_budgetfit_v2/` | **0.15** | ref 58536963; no lift |
 | Nov 20 | Budget-Fit v12 | `phase2_budgetfit_v12/` | **0.15** | ref 58597328 |
 | Nov 23 | Ameya Budget-Fit v3 | `phase2_ameya_budgetfit_v3/` | **0.18** | current team high; ref 58757014 |
+| Nov 26 | Naga Self-Check | `phase2_naga_selfcheck_v1/` | **0.13** | ref 58966243; score recorded by merged PR #27 |
 
 ### Result visualization (score deltas vs baseline)
 
@@ -256,26 +251,9 @@ Team leaderboard high so far: **0.18** (`phase2_ameya_budgetfit_v3`, ref 5875701
 | Budget-Fit v9 | **+0.05** (prior team best) |
 | Ameya Budget-Fit v3 | **+0.06** (current team high) |
 
-The existing screenshots cover submissions through Nov 22: [`kaggle_submissions/evidence/kaggle_submissions_all_nov4.webp`](../kaggle_submissions/evidence/kaggle_submissions_all_nov4.webp) and [`kaggle_submissions/evidence/kaggle_submissions_nov22.png`](../kaggle_submissions/evidence/kaggle_submissions_nov22.png). The evidence checklist records later verified scores and identifies the Ameya screenshot and final-submission evidence as still pending: [`EVIDENCE_TODO.md`](../kaggle_submissions/evidence/EVIDENCE_TODO.md).
+The existing screenshots cover submissions through Nov 22: [`kaggle_submissions/evidence/kaggle_submissions_all_nov4.webp`](../kaggle_submissions/evidence/kaggle_submissions_all_nov4.webp) and [`kaggle_submissions/evidence/kaggle_submissions_nov22.png`](../kaggle_submissions/evidence/kaggle_submissions_nov22.png). Later verified submissions and remaining screenshot evidence are tracked in [`EVIDENCE_TODO.md`](../kaggle_submissions/evidence/EVIDENCE_TODO.md).
 
-### Naga paired smoke runs (not leaderboard scores)
-
-All four runs used four gold-valid `smoke5` tasks; `fastapi_14186` was excluded after its gold control failed required-test verification. Generation is stochastic, and fast_v3 itself varied from 2/4 to 3/4.
-
-| Candidate record | Run ID | Candidate | fast_v3 | Runtime evidence | Evidence SHA-256 |
-|---|---|---:|---:|---|---|
-| Architecture 1 historical notebook-only | `20261123T092803Z` | **3/4** | 2/4 | candidate mean 140.5 s/task; full notebook runtime not preserved | notebook `9e85c19598d31ffaf88cb135f491131d4e8b9bf3d774cfc8b553155a92d901ff` |
-| Architecture 2 v1 | `20261123T111228Z` | **1/4** | 3/4 | log 2362.01 s; candidate mean 226.67 s/task | ZIP `f5bb0edf590003ebaa7064ca2169b18f3c13a041aa9983cd8a2d44267b4db40e` |
-| Architecture 2 v2 | `20261123T185407Z` | **3/4** | 2/4 | Kaggle 2195.2 s; candidate mean 180.95 s/task | ZIP `8ae8f0526276cbc655c685c975a4213107988127f2c8a17de046e8841aaa5e27` |
-| Architecture 1 separate evidence completion | `20261123T194616Z` | **2/4** | 3/4 | log 2222.04 s; candidate mean 216.50 s/task | ZIP `bdfeced3222667d9afdd26bc94a71dd45bbad2cb5610cb9bce0ebe0efb47126e` |
-
-### Naga Architecture 2 deterministic `val18` aggregate (not a leaderboard score)
-
-| Tasks | Sessions | Batches | Infrastructure errors | fast_v3 | Revert-and-Retry v2 | Paired outcomes (both/ref/candidate/neither) | Exact p | Genuine retries |
-|---:|---:|---:|---:|---:|---:|---|---:|---:|
-| 17 | 34 | 6/6 | 0 | **9/17 (52.9%)** | **5/17 (29.4%)** | 5 / 4 / 0 / 8 | **0.125** | **0** |
-
-The aggregator enforced the declared global task order, one session per task-arm, six unique batch IDs, exact architecture/evaluator/control/evaluation-limit agreement, dependency integrity, and absence of missing or corrupted evidence. Only batch-local `testdeps_site` and `wheels_merged` locations were excluded from cross-batch comparison; their substantive contents and per-archive integrity remained checked.
+Naga's local smoke and aggregate evidence is recorded in [`EVIDENCE_TODO.md`](../kaggle_submissions/evidence/EVIDENCE_TODO.md), separate from leaderboard results.
 
 ## 3.3 Result analysis
 
@@ -286,7 +264,7 @@ The aggregator enforced the declared global task order, one session per task-arm
 5. **LoRA did not lift LB.** Traj short adapter scored **0.10**; 7m budget timed out.
 6. **Dry-run ≠ leaderboard.** Notebook chase/inject fixes do not ship in the zip.
 7. **Error taxonomy (Phase 3).** Template ready in [`logs/experiments/error_analysis.md`](../logs/experiments/error_analysis.md); populate with failed-task traces during merge.
-8. **Naga's larger Architecture 2 result is negative.** Architecture 1's two separate smoke runs changed from 3/4 to 2/4 while fast_v3 also changed. In the completed 17-task evaluation, Architecture 2 v2 resolved four fewer tasks than fast_v3 and produced no candidate-only wins. Its retry benefit remains unobserved because no retry-eligible sequence activated the full branch.
+8. **Naga's Architecture 2 result is negative.** Revert-and-Retry v2 resolved 5/17 versus `fast_v3` 9/17, and the defining retry branch never activated.
 
 ### Challenges (so far)
 
@@ -323,8 +301,7 @@ The aggregator enforced the declared global task order, one session per task-arm
 | Direction | Why it matters | Status |
 |---|---|---|
 | Select the final team agent using existing leaderboard and local evidence | Ameya v3 is the current official team high at 0.18; Architecture 2 showed no local lift | Team decision pending |
-| Analyze why no Architecture 2 task reached a genuine retry | Clarifies prompt adherence and trigger design without changing the completed result | Optional future research, not required for finalization |
-| Error analysis on failed tasks | Localization vs bad edit vs test fail | Architecture 2 synthesis complete; broader team synthesis pending |
+| Error analysis on failed tasks | Localization vs bad edit vs test fail | Broader team synthesis pending |
 | Stronger / longer LoRA (only if new trajectories + local A/B > 0.13) | Prior short LoRA scored **0.10** | Low priority |
 | Stronger verify-before-submit policy | Reduce patches that fail hidden tests | Phase 3–4 |
 
@@ -332,7 +309,7 @@ The aggregator enforced the declared global task order, one session per task-arm
 
 | Placeholder | Dependency before it can be finalized |
 |---|---|
-| Final selected agent and rationale | Team decision using completed Naga evidence plus the current Ameya v3 0.18 and prior Budget-Fit evidence |
+| Final selected agent and rationale | Team decision using the current Ameya v3 0.18 and prior experiment evidence |
 | Final leaderboard score and ranking | Explicitly approved final submission and captured Kaggle result |
 | What we would try next with more compute/time | Broader leaderboard error analysis and an explicitly triggerable retry study |
 | What we would not repeat | Final synthesis of failed approaches and run costs |
@@ -347,7 +324,7 @@ The aggregator enforced the declared global task order, one session per task-arm
 |---|---|---|
 | Ameya Satish Khond | | |
 | Centhurvelan Ramalingam Sakthivel | | |
-| Naga Sai Haritha Gottumukkala | Self-check and bounded revert-and-retry architectures; fair-evaluation evidence and recovery audit | Implemented Architecture 1 and Architecture 2 v1/v2; preserved four distinct smoke records; recovered the historical Architecture 1 notebook record; completed the separate Architecture 1 evidence run; executed and verified six deterministic Architecture 2 batches; implemented the strict offline aggregator and regression tests; documented the negative result and zero genuine retry activations |
+| Naga Sai Haritha Gottumukkala | Self-check and bounded revert-and-retry architectures | Implemented both architectures, paired evaluation tools, strict batch aggregation, and evidence for the negative local result |
 | Prathmesh Mankar | | |
 | Rajesh Paruchuri | | |
 | Ritika Mukesh Neema | | |
