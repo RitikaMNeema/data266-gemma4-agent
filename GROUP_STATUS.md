@@ -51,7 +51,7 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 | `phase2_budgetfit_v11/` | Budget-Fit, v10 + 4 localization rules | **0.15** | Ritika | Ritika | Nov 18 | ref 58495968; val32 15/32 (5 empty); below v10, do not build on |
 | `phase2_budgetfit_v13/` | Budget-Fit, v10 + sweep + compare-with-issue (Phase 3 candidate) | not submitted | Ritika | — | — | val32 14/32, 5 empty; rejected; see `merge_decision.md` |
 | `phase2_ameya_budgetfit_v1/` | Budget-Fit single agent (Ameya arch 1 — primary) | **0.18** | Ameya | Ameya | Nov 23 | ref **58757014**; renamed from former v3 package; **current team high** |
-| `phase2_ameya_staticgate_v1/` | Static-analysis gate (Ameya arch 2) | not submitted | Ameya | — | — | zip ready; waiting team pending ref 58849093 |
+| `phase2_ameya_staticgate_v1/` | Static-analysis gate (Ameya arch 2) | **0.15** | Ameya | Ameya | Nov 26 | ref **58963575**; below arch 1 (0.18) |
 | `phase2_ameya_surgical_v1/` | Surgical minimal-diff (Ameya arch 3) | not submitted | Ameya | — | — | submit after staticgate (1/day) |
 | `phase2_rajesh_verify_loop_v1/` | Patch verification loop (Rajesh arch 2) | pending | Rajesh | Rajesh (team B) | Nov 24 | ref 58849093; val18 8/17 (ties v9), 0 polluted |
 | `phase2_rajesh_critic_v1/` | Post-edit critic (Rajesh arch 3) | not submitted | Rajesh | — | — | val18 6/17, 7 polluted (scratch repro files); first run 0/17 = YAML bug, fixed b12f615 |

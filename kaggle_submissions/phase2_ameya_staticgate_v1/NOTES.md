@@ -9,8 +9,9 @@ After every edit, require `py_compile` (+ import when possible) before further e
 Model `gemma-4-31b-it-qat-w4a16-ct`; 8 min / 28 calls / 80 turns / 240s; think 4096.
 
 ## Result
+- Kaggle LB 0.15 (ref 58963575). Static gate did not lift above the 0.18 primary.
 - Local package/zip validation: run at submit time
-- Kaggle LB: **not submitted yet** — blocked 2026-11-25 by team pending submit ref 58849093 (Rajesh). Zip built & validated; submit next when slot free.
+- Kaggle LB: **0.15** (ref 58963575, submitted 2026-11-26, scored 2026-11-27). Below arch 1 (0.18).
 - Dry-run: not run
 
 ## Dry-run
