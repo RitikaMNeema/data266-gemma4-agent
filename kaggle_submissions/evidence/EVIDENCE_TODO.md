@@ -39,7 +39,7 @@ Proof of team membership: the Team tab of each team (screenshot to add). Team A 
 | `phase2_ameya_budgetfit_v3` | Budget-Fit v10 resubmit (files = `phase2_budgetfit_v10`) | **0.18** (ref 58757014) — **team B**; Group 4 high |
 | `phase2_rajesh_verify_loop_v1` | Patch verification loop (Rajesh arch 2) | pending (ref 58849093, team B) |
 | `phase2_rajesh_critic_v1` | Post-edit critic (Rajesh arch 3) | not submitted (val18 6/17, 7 polluted patches) |
-| `phase2_naga_selfcheck_v1` | Final diff self-check (Naga arch 1) | pending (ref 58966243, team A); no score yet |
+| `phase2_naga_selfcheck_v1` | Final diff self-check (Naga arch 1) | **0.13** (ref 58966243, team A); score recorded by merged PR #27 |
 
 ### Submissions screenshot
 
@@ -84,7 +84,7 @@ Updated Nov 22 (Ritika's submissions through budgetfit_v12; v10 0.17 selected fo
 | `phase2_ameya_budgetfit_v3` | Budget-Fit v10 resubmit (files = `phase2_budgetfit_v10`) | Ritika (v10); packaged by Ameya | Ameya (team B) | Nov 23 | **0.18** (ref 58757014); local zip validation PASS | API direct submit (not group4 dry-run) | — |
 | `phase2_rajesh_verify_loop_v1` | Patch verification loop (Rajesh arch 2) | Rajesh | Rajesh (team B) | Nov 24 | pending (ref 58849093); val18 8/17 | https://www.kaggle.com/code/rajeshparuchuri/group4-val18-rajesh-verify-loop-v1 | 3 |
 | `phase2_rajesh_critic_v1` | Post-edit critic (Rajesh arch 3) | Rajesh | — (dry-run only) | — | not submitted; val18 6/17, 7/17 patches ship scratch files | https://www.kaggle.com/code/rajeshparuchuri/group4-val18-rajesh-critic-v1 | latest |
-| `phase2_naga_selfcheck_v1` | Final diff self-check (Naga arch 1) | Naga | Naga (team A) | Nov 26 | pending (ref 58966243); no score yet | API submission record | — |
+| `phase2_naga_selfcheck_v1` | Final diff self-check (Naga arch 1) | Naga | Naga (team A) | Nov 26 | **0.13** (ref 58966243); score recorded by merged PR #27 | API submission record | — |
 
 Ameya note: dry-run path for course template is `notebooks/group4_kaggle_5task_dryrun.ipynb` with `SUBMISSION='phase2_ameya_budgetfit_v*'`. LB submits above were packaged via API; 5-task dry-run **not run**. Screenshot of Ameya LB rows: add under `kaggle_submissions/evidence/` when available (do not invent image files).
 
@@ -106,7 +106,7 @@ All four comparisons used `smoke5` with four gold-valid tasks; `fastapi_14186` w
 | Architecture 2 v2, `phase2_naga_revert_retry_v2` | `20261123T185407Z` | **3/4** | 2/4 | Kaggle 2195.2 s; candidate mean 180.95 s/task | complete ZIP SHA-256 `8ae8f0526276cbc655c685c975a4213107988127f2c8a17de046e8841aaa5e27` |
 | Architecture 1 separate evidence-completion run, unchanged candidate | `20261123T194616Z` | **2/4** | 3/4 | log 2222.04 s; candidate mean 216.50 s/task | complete ZIP SHA-256 `bdfeced3222667d9afdd26bc94a71dd45bbad2cb5610cb9bce0ebe0efb47126e` |
 
-These four stochastic smoke runs remain separate records. The Architecture 1 evidence-completion run is not a replacement for the historical notebook-only run. Self-Check was later submitted as ref 58966243 and remains pending; the smoke rates are not leaderboard scores.
+These four stochastic smoke runs remain separate records. The Architecture 1 evidence-completion run is not a replacement for the historical notebook-only run. Self-Check was later submitted as ref 58966243 and scored **0.13**, as recorded by merged PR #27; the smoke rates are not leaderboard scores.
 
 ## Naga Architecture 2 final six-batch `val18` evidence — not a leaderboard submission
 
