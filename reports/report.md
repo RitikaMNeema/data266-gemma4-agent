@@ -170,6 +170,11 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 | LoRA v1 | LoRA | `phase2_lora_v1/` | Traj short LoRA r16; 5m/30 after 7m timeout | **0.10** (ref 58147267); no lift |
 | Budget-Fit v1/v2 | Budget-Fit | `phase2_budgetfit_v1/`, `phase2_budgetfit_v2/` | Think 4096, 8 min / 28 calls; v2 prompt recovery rules | **0.13 / 0.12** |
 | Budget-Fit v9 | Budget-Fit + batching | `phase2_budgetfit_v9/` | v2 + one batching/verify-in-call prompt rule | **0.17** (ref 58405808; prior team best) |
+| Budget-Fit v10 | Budget-Fit, prompt rewrite | `phase2_budgetfit_v10/` | v9 prompt rewritten: one budget plan, source-only search, no backslash heredocs | **0.17** (ref 58449389); rerun 0.13; same files 0.18 as Ameya v3. **Merged agent** |
+| Budget-Fit v11 / v12 / v13 | Budget-Fit + added steps | `phase2_budgetfit_v11/`, `v13/` | v10 + localization rules / broken-call recovery / call-site sweep + compare-with-issue | **0.15 / 0.15** / not submitted (val32 15, 15, 14 of 32) |
+| Names-first | Single agent (Ritika arch 1) | `phase2_ritika_names_first_v1/` | fast_v3 + `git grep "(def\|class) NAME"` before keyword search | **0.12** (ref 57992173) |
+| Sequential pipeline | `SequentialAgent` (Ritika arch 2) | `phase2_ritika_pipeline_v1/` (+ budget45, v2, v3) | Locator → fixer → reviewer, separate prompts and tools | **0.13** (ref 58212197); budget45 **0.13**; v2 **0.01** |
+| Parallel ensemble | `ParallelAgent` → fixer (Ritika arch 3) | `phase2_ritika_ensemble_v1/` | Three read-only locators (names, grep, graph) vote; one fixer | **0.10** (ref 58246143) |
 | Ameya Budget-Fit v1/v2/v3 | Budget-Fit variants | `phase2_ameya_budgetfit_v1/` → `v3/` | Independent v1; v2 cookbooks/no `write_file`; v3 restored the short v10 recipe | **0.17 / 0.15 / 0.18**; v3 is current team high (ref 58757014) |
 | Naga Self-Check | Final diff self-check | `phase2_naga_selfcheck_v1/` | Bounded status/diff review before submit | paired smoke only: historical 3/4 vs 2/4; separate evidence run 2/4 vs 3/4 |
 | Naga Revert-and-Retry | Bounded retry | `phase2_naga_revert_retry_v1/`, `phase2_naga_revert_retry_v2/` | Snapshot/test/conditional one-retry workflow; v2 phase ordering and recovery | final local `val18`: v2 5/17 vs fast_v3 9/17; p=0.125; 0 infrastructure errors and 0 genuine retries |
@@ -190,6 +195,14 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 
 **LoRA v1.** Traj short PEFT on competition QAT 31B (`main_lora`, r=16). First LB zip timed out at 7m/40; retry at 5m/30 scored **0.10**. Dry-run GATE_PASS needed notebook gold inject (does not ship). Do not resubmit.
 
+**Ritika Architecture 1 — names-first single agent.** One `LlmAgent` (fast_v3 budget, 6 min / 30 calls, thinking 512). The prompt searches for the code names the issue mentions (`git grep -n -E "(def|class) NAME\b"`) before falling back to keyword grep. Chosen from an offline localization study on 124 public tasks: names-first found the right file at top-1 in 41.9% of tasks, keyword grep 31.5%, embeddings 27.4%. LB **0.12**: better localization alone did not lift the score.
+
+**Ritika Architecture 2 — sequential pipeline.** A `SequentialAgent` with three `LlmAgent` stages that pass results through session state (`output_key`): a read-only **locator** (search tools only, writes `{location}`), a **fixer** (edits, cannot submit, writes `{fix_summary}`), and a **reviewer** (reads both, checks the diff, removes scratch files, submits). Each stage sees only the tools its role needs, so no stage can skip ahead. LB **0.13** (ref 58212197), tied with fast_v3/v4. Variants: a 4.5-minute budget (**0.13**, no change), thinking 2048 (val18 8/17 but 7 empty patches), and a reproduce-first fixer (**0.01**, see failed approaches).
+
+**Ritika Architecture 3 — parallel localization ensemble.** A `SequentialAgent` whose first stage is a `ParallelAgent` of three read-only locators (names-first, keyword grep, graph tools), each writing its own report; a fixer then picks the file the reports agree on, edits and submits. Motivated by the localization study: each method found files the others missed. LB **0.10**. The `ParallelAgent` crashed on one of five dry-run tasks, and capping the locators to avoid it overspent the budget (dry run 2/5).
+
+**Budget-Fit v9 → v10 (Ritika).** Starting from Sneha's Budget-Fit v2 (0.12), v9 added one prompt rule (chain related shell steps in one `run_command`, check an edit in the same call) and scored **0.17**. Traces later showed the rule barely changed behaviour (1.19 → 1.25 shell steps per call), so the jump is best read as a good draw of a solid base. v10 rewrote the prompt around one budget plan (find the code in about 8 calls, first edit by call 12, check and submit by call 20) and also scored **0.17**. It is the merged agent (§3.3).
+
 **Naga Architecture 1 — final diff self-check.** Historical run `20261123T092803Z` scored 3/4 versus fast_v3 2/4 and survives as an executed-notebook-only record. The original raw ZIP was not recoverable. A separate evidence-completion run `20261123T194616Z` used the unchanged candidate, scored 2/4 versus 3/4, and preserved a complete raw ZIP. The second run is not relabelled as evidence from the first.
 
 **Naga Architecture 2 — safe revert-and-retry.** v1 run `20261123T111228Z` scored 1/4 versus fast_v3 3/4. The phase-ordered v2 smoke run `20261123T185407Z` scored 3/4 versus 2/4. The final strict six-batch `val18` aggregate reversed that small-sample impression: v2 scored 5/17 versus fast_v3 9/17, with paired outcomes 5 both-pass, 4 reference-only, 0 candidate-only, and 8 neither (exact two-sided p=0.125). All 34 sessions completed without infrastructure errors. No genuine failure-triggered retry occurred, so the result shows that this deployed v2 package did not improve performance, not whether an activated retry would recover a failure.
@@ -198,7 +211,12 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 
 Descriptively, v2 used 17.47 mean tool calls and 204.56 mean wall seconds versus 16.94 calls and 170.54 seconds for fast_v3, produced four empty patches versus two, and hit the tool-call cap once. These observations are consistent with workflow friction but do not prove why individual tasks failed.
 
-**Failed approach (required).** 8-minute per-task budget (`eval_8m_32.yaml`) risks exhausting the ~12 h window; LoRA **7m** confirmed **Notebook Timeout**. Prefer ~5 min / ≤30 calls (LoRA ≤**5.0**). Full write-up: [`logs/experiments/failed_approach.md`](../logs/experiments/failed_approach.md).
+**Failed approaches (required).** Full write-up: [`logs/experiments/failed_approach.md`](../logs/experiments/failed_approach.md).
+- **LoRA at 7 minutes:** Notebook Timeout (adapters slow inference); at 5 minutes it scored **0.10**.
+- **Reproduce-first pipeline (`pipeline_v2`):** **0.01** on the LB after 8/17 locally. Every task wrote and ran the same `/tmp/repro.py`; the likely cause is tasks running concurrently in the scorer and reading each other's script. Lesson: never use a fixed scratch path, and test with tasks in parallel.
+- **More thinking at a fixed time limit:** thinking 2048 at 6 minutes produced 7 empty patches on val18; the larger Budget-Fit budget on a 3-stage pipeline averaged 371 s per task and passed fewer tasks (7/17).
+- **Adding steps to the best agent:** v11, v12 and v13 each lowered the local score and raised empty patches (5, 4 and 5 versus 1). Traces show the model pulls any "check" step in front of its first edit, even when the prompt places it after.
+- **Correction:** the earlier note that an 8-minute budget exhausts the 12 h window did not hold: Budget-Fit runs at 8 minutes (most tasks finish in 2–5) and produced the team's best scores.
 
 ---
 
@@ -211,6 +229,8 @@ Descriptively, v2 used 17.47 mean tool calls and 204.56 mean wall seconds versus
 | **Official metric** | % of issues resolved (PASS/FAIL after patch apply + hidden pytest) |
 | **Official scoring** | Kaggle scores the uploaded agent **zip** |
 | **Local check** | Fixed 97/32 split + 5-task dry-run notebooks (dry-run ≠ LB) |
+| **Local test sets** | **val18**: 18 held-out val tasks (12 FastAPI, 6 Rich), one correct-fix control per task, scored on the 17 whose control passes. **val32**: all 32 val tasks. Both use the official harness `Evaluator`, the same budget and GPU as Kaggle, and run tasks one at a time |
+| **Run-to-run noise** | The public LB has about 58 tasks (≈0.017 per task). Identical v10 files scored 0.17, 0.13 and 0.18; identical v9 files 0.17 and 0.15 |
 | **Tracking** | `logs/experiments/experiment_log.csv`, `performance_over_time.md`, `strategy_comparison.md` |
 
 Team leaderboard high so far: **0.18** (`phase2_ameya_budgetfit_v3`, ref 58757014). The Phase 1 baseline remains **0.12**. Kaggle leaderboard scores, Naga four-task smoke rates, and Naga's local 17-task aggregate are different evaluations and are not compared as percentages.
@@ -225,10 +245,15 @@ Team leaderboard high so far: **0.18** (`phase2_ameya_budgetfit_v3`, ref 5875701
 | Oct 30 | Fast loop | `phase2_fast_v2/` | **0.08** | did not replace 0.12 (ref 57823607) |
 | Oct 31 | Fast loop | `phase2_fast_v3/` | **0.13** | new best (ref 57859685; scored Nov 2) |
 | Nov 2 | Fast loop | `phase2_fast_v4/` | **0.13** | tied v3 (scored Nov 3) |
+| Nov 4 | Names-first (Ritika arch 1) | `phase2_ritika_names_first_v1/` | **0.12** | ref 57992173 |
 | Nov 5–6 | Graph retrieval | `phase2_retrieval_v2/` | **0.12** | ref 58038995 |
 | Nov 6 | Multi-agent | `phase2_multagent_v1/` | **0.08** | below fast 0.13 |
 | Nov 8 | LoRA | `phase2_lora_v1/` | — (timeout) | ref 58114338 (7m/40) |
 | Nov 8–9 | LoRA | `phase2_lora_v1/` | **0.10** | ref 58147267 (5m/30) |
+| Nov 10 | Sequential pipeline (Ritika arch 2) | `phase2_ritika_pipeline_v1/` | **0.13** | ref 58212197; tied fast best |
+| Nov 11 | Parallel ensemble (Ritika arch 3) | `phase2_ritika_ensemble_v1/` | **0.10** | ref 58246143 |
+| Nov 12 | Pipeline, 4.5 min / 26 calls | `phase2_ritika_pipeline_budget45/` | **0.13** | ref 58261221; no change vs 6 min |
+| Nov 13 | Pipeline, reproduce-first fixer | `phase2_ritika_pipeline_v2/` | **0.01** | ref 58288232; shared scratch file (failed approach) |
 | Nov 13–14 | Budget-Fit | `phase2_budgetfit_v1/` | **0.13** | tied fast_v3/v4 |
 | Nov 14–15 | Budget-Fit v2 | `phase2_budgetfit_v2/` | **0.12** | below v1 |
 | Nov 16 | Budget-Fit v9 | `phase2_budgetfit_v9/` | **0.17** | prior team best; ref 58405808 |
@@ -236,8 +261,10 @@ Team leaderboard high so far: **0.18** (`phase2_ameya_budgetfit_v3`, ref 5875701
 | Nov 18 | Budget-Fit v11 | `phase2_budgetfit_v11/` | **0.15** | ref 58495968 |
 | Nov 18 | Ameya Budget-Fit v1 | `phase2_ameya_budgetfit_v1/` | **0.17** | ref 58487702 |
 | Nov 19 | Ameya Budget-Fit v2 | `phase2_ameya_budgetfit_v2/` | **0.15** | ref 58536963; no lift |
+| Nov 19 | Budget-Fit v10 rerun | `phase2_budgetfit_v10/` | **0.13** | ref 58534768; identical files to the 0.17 run |
 | Nov 20 | Budget-Fit v12 | `phase2_budgetfit_v12/` | **0.15** | ref 58597328 |
-| Nov 23 | Ameya Budget-Fit v3 | `phase2_ameya_budgetfit_v3/` | **0.18** | current team high; ref 58757014 |
+| Nov 23 | Ameya Budget-Fit v3 | `phase2_ameya_budgetfit_v3/` | **0.18** | current team high; ref 58757014 (team B); files identical to v10 |
+| Nov 23 | Budget-Fit v9 rerun | `phase2_budgetfit_v9/` | **0.15** | ref 58751212; identical files to the 0.17 run |
 
 ### Result visualization (score deltas vs baseline)
 
@@ -254,6 +281,11 @@ Team leaderboard high so far: **0.18** (`phase2_ameya_budgetfit_v3`, ref 5875701
 | Budget-Fit v1 | **+0.01** |
 | Budget-Fit v2 | **0** |
 | Budget-Fit v9 | **+0.05** (prior team best) |
+| Budget-Fit v10 | **+0.05** (rerun +0.01) |
+| Names-first (Ritika arch 1) | **0** |
+| Sequential pipeline (Ritika arch 2) | **+0.01** |
+| Parallel ensemble (Ritika arch 3) | **−0.02** |
+| Pipeline v2 (reproduce-first) | **−0.11** |
 | Ameya Budget-Fit v3 | **+0.06** (current team high) |
 
 The existing screenshots cover submissions through Nov 22: [`kaggle_submissions/evidence/kaggle_submissions_all_nov4.webp`](../kaggle_submissions/evidence/kaggle_submissions_all_nov4.webp) and [`kaggle_submissions/evidence/kaggle_submissions_nov22.png`](../kaggle_submissions/evidence/kaggle_submissions_nov22.png). The evidence checklist records later verified scores and identifies the Ameya screenshot and final-submission evidence as still pending: [`EVIDENCE_TODO.md`](../kaggle_submissions/evidence/EVIDENCE_TODO.md).
@@ -285,8 +317,34 @@ The aggregator enforced the declared global task order, one session per task-arm
 4. **Retrieval did not lift LB.** Graph tools + cookbooks scored **0.12** vs fast **0.13**.
 5. **LoRA did not lift LB.** Traj short adapter scored **0.10**; 7m budget timed out.
 6. **Dry-run ≠ leaderboard.** Notebook chase/inject fixes do not ship in the zip.
-7. **Error taxonomy (Phase 3).** Template ready in [`logs/experiments/error_analysis.md`](../logs/experiments/error_analysis.md); populate with failed-task traces during merge.
+7. **Error taxonomy (Phase 3).** See *Error analysis* below and [`logs/experiments/error_analysis.md`](../logs/experiments/error_analysis.md).
 8. **Naga's larger Architecture 2 result is negative.** Architecture 1's two separate smoke runs changed from 3/4 to 2/4 while fast_v3 also changed. In the completed 17-task evaluation, Architecture 2 v2 resolved four fewer tasks than fast_v3 and produced no candidate-only wins. Its retry benefit remains unobserved because no retry-eligible sequence activated the full branch.
+
+### Error analysis of the best agent (v10, 32 val tasks × 4 runs) — Ritika
+
+v10 passed 16/32 val tasks. Each failure was classified by comparing the files the agent edited with the files in the reference fix:
+
+| Outcome | Tasks |
+|---|---|
+| Passed | 16 |
+| **Missed files** (edited some of the right files, not all) | **6** |
+| **Right file, wrong fix** | **6** |
+| Wrong file | 3 |
+| Empty patch | 1 |
+
+| | Passed tasks | Failed tasks |
+|---|---|---|
+| Mean files in the reference fix | 1.1 | 2.6 |
+| Mean changed lines in the reference fix | 5.9 | 58.6 |
+
+Across four runs on the same 32 tasks (v10, v10 with 32 calls, v10 at temperature 0, v12), **12 tasks passed every time, 15 never, and 5 only sometimes**. Every score difference between these configurations, and between identical LB reruns, comes from those five. Findings:
+1. The agent reliably solves small single-file fixes and almost nothing larger. Finding the file is mostly solved (3/32 wrong file); the failures are incomplete multi-file edits and wrong fixes.
+2. Budget and sampling knobs (32 calls, temperature 0) stayed inside run-to-run variation.
+3. Nine pipeline and names-first configurations on val18 all landed at 6–8/17, passing the same tasks: a plateau that prompts and structure did not move.
+
+### Final agent selection (merge decision) — Ritika
+
+`agent/merged/` is **byte-identical to `phase2_budgetfit_v10`**: a single `LlmAgent` with the Budget-Fit budget (8 min / 28 calls / 80 turns / 240 s commands, thinking 4096) and the v10 prompt. Every candidate was compared on LB and local evidence ([`merge_decision.md`](../logs/experiments/merge_decision.md)). The only score above 0.17 (Ameya v3, 0.18) used v10's files unchanged; every architecture that changed v10's behaviour (extra localization rules, broken-call recovery, call-site sweep, verify loop, critic, self-check, revert-and-retry) scored the same or lower. Its pieces came from the public Budget-Fit agent (Apache 2.0, brought in by Sneha), Sneha's edit-recovery rules, and Ritika's batching rule and prompt rewrite.
 
 ### Challenges (so far)
 
@@ -306,6 +364,10 @@ The aggregator enforced the declared global task order, one session per task-arm
 3. Retrieval here means **graph/embedding tools**, not Wikipedia-style RAG.  
 4. Multi-agent (analyzer + coder) is a Phase 2 track, not a Phase 1 requirement.  
 5. Course credit needs **Kaggle uploads + documented scores**, not only local folders.
+6. **One leaderboard run cannot rank agents** whose difference is under about ±3 tasks: identical files moved between 0.13 and 0.18. Repeated draws and paired local tests are needed.
+7. **Simple beat structured.** Single-agent Budget-Fit beat the sequential pipeline, the parallel ensemble and the analyzer + coder design; extra stages cost time and thinking per stage.
+8. **Anything that delays the first edit becomes an empty patch**, whatever its intent (more thinking, more search, check-first steps).
+9. **Test the way the scorer runs.** A design that wrote a shared scratch file passed locally and scored 0.01 on Kaggle.
 
 ## 3.4 Status, future work, and contributions
 
@@ -325,14 +387,13 @@ The aggregator enforced the declared global task order, one session per task-arm
 | Select the final team agent using existing leaderboard and local evidence | Ameya v3 is the current official team high at 0.18; Architecture 2 showed no local lift | Team decision pending |
 | Analyze why no Architecture 2 task reached a genuine retry | Clarifies prompt adherence and trigger design without changing the completed result | Optional future research, not required for finalization |
 | Error analysis on failed tasks | Localization vs bad edit vs test fail | Architecture 2 synthesis complete; broader team synthesis pending |
-| Stronger / longer LoRA (only if new trajectories + local A/B > 0.13) | Prior short LoRA scored **0.10** | Low priority |
+| LoRA v2 on our own passing runs | The remaining failures are wrong fixes, which prompts did not move; v1 (0.10) trained on another agent's runs, the first 512 tokens only, with loss on every token | Prepared (PR #17): 50 passing trajectories / 946 steps, per-step samples, chat template, assistant-only loss; A/B on 16 unseen tasks. Not trained (GPU quota) |
 | Stronger verify-before-submit policy | Reduce patches that fail hidden tests | Phase 3–4 |
 
 ### Remaining report placeholders and dependencies
 
 | Placeholder | Dependency before it can be finalized |
 |---|---|
-| Final selected agent and rationale | Team decision using completed Naga evidence plus the current Ameya v3 0.18 and prior Budget-Fit evidence |
 | Final leaderboard score and ranking | Explicitly approved final submission and captured Kaggle result |
 | What we would try next with more compute/time | Broader leaderboard error analysis and an explicitly triggerable retry study |
 | What we would not repeat | Final synthesis of failed approaches and run costs |
@@ -350,7 +411,7 @@ The aggregator enforced the declared global task order, one session per task-arm
 | Naga Sai Haritha Gottumukkala | Self-check and bounded revert-and-retry architectures; fair-evaluation evidence and recovery audit | Implemented Architecture 1 and Architecture 2 v1/v2; preserved four distinct smoke records; recovered the historical Architecture 1 notebook record; completed the separate Architecture 1 evidence run; executed and verified six deterministic Architecture 2 batches; implemented the strict offline aggregator and regression tests; documented the negative result and zero genuine retry activations |
 | Prathmesh Mankar | | |
 | Rajesh Paruchuri | | |
-| Ritika Mukesh Neema | | |
+| Ritika Mukesh Neema | Three architectures (names-first single agent, sequential pipeline, parallel ensemble); Budget-Fit v9–v13; local evaluation sets; error analysis; merge decision; LoRA v2 preparation; Kaggle team A leader | 11 LB submissions incl. **0.17** (v9, v10, team A best); v10 is the merged agent and the files behind team B's 0.18; val18 and val32 test sets with per-task controls; error analysis (32 tasks × 4 runs); found the shared-scratch-file failure (0.01); shared dry-run notebook fixes (input-path fallback, `summary.json`, `src/` layout, adapter loading); evidence, status and score tracking |
 | Sneha Singh | | |
 | Tejas Nandkishor Sawant | | |
 
