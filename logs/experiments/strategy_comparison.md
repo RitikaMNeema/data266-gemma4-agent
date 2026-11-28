@@ -27,7 +27,7 @@ Side-by-side vs baseline. Chronological scores → `performance_over_time.md`. R
 | Budget 8m | Budgets | `experiments/budgets/eval_8m_32.yaml` | Too long per task | not submitted | see `failed_approach.md` |
 
 | Ameya Budget-Fit v1 (primary) | Single agent | `phase2_ameya_budgetfit_v1/` | Renamed from former v3; Budget-Fit prompt | **0.18** | **+0.06 vs baseline; team high** |
-| Ameya staticgate | Static-analysis gate | `phase2_ameya_staticgate_v1/` | Compile/import gate after edits | not submitted | — |
+| Ameya staticgate | Static-analysis gate | `phase2_ameya_staticgate_v1/` | Compile/import gate after edits | **0.15** (ref 58963575) | −0.03 vs arch 1 |
 | Ameya surgical | Surgical minimal-diff | `phase2_ameya_surgical_v1/` | Tiny diffs; no write_file | not submitted | — |
 
 **G.3:** ≥2 strategies compared — prompting (0.06) vs fast_v3 (0.13) already covers this. Best so far: **budgetfit_v9 0.17** (+0.05 vs baseline). Architecture (single / sequential / parallel) did not separate on the LB: all land 0.10–0.13; local val18 6–8/17 for 9 configs (`val18_task_set.md`). LoRA **0.10** is a measured no-lift (see `failed_approach.md`).
