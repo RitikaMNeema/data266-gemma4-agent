@@ -1,4 +1,4 @@
-# phase2_ameya_staticgate_v1 (Ameya architecture 2 — Static-analysis gate)
+# phase2_ameya_staticgate_v4 (Ameya architecture 2 — Static-analysis gate)
 
 **Architecture type:** Static-analysis gate (distinct from Ritika Budget-Fit and Rajesh verify-loop).
 
@@ -15,4 +15,4 @@ Model `gemma-4-31b-it-qat-w4a16-ct`; 8 min / 28 calls / 80 turns / 240s; think 4
 - Dry-run: not run
 
 ## Dry-run
-`SUBMISSION = 'phase2_ameya_staticgate_v1'`
+`SUBMISSION = 'phase2_ameya_staticgate_v4'`
