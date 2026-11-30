@@ -146,6 +146,8 @@ Nine configurations across three architectures score 6–8/17 on val18, and the 
 | Retry behavior | 0 retry-eligible failures, restores, revised second attempts, or genuine retry activations |
 | Lesson | The deployed prompt/package underperformed the reference. Because the defining branch never activated, do not claim that retry caused either recovery or harm; the evidence supports only that this v2 deployment produced no lift. Do not submit it to the leaderboard based on these results. |
 
+The frozen v2 package was later submitted on Nov 28 and scored **0.13** (ref 59032229). That official draw tied Self-Check and fast_v3 but remained below the 0.17 merge seats; it does not overturn the paired local negative result or demonstrate the retry mechanism, which never genuinely activated in the controlled evaluation.
+
 ## Measured no-lift — Ameya Budget-Fit v2 cookbooks (Nov 19)
 
 | Item | Detail |
@@ -194,4 +196,5 @@ Nine configurations across three architectures score 6–8/17 on val18, and the 
 | Lesson | A timeout scores zero, so check worst-case total time (tasks x per-task cap) against 12 h before submitting. Run the dry-run first. |
 | Status | Do not resubmit as-is. Proposed fix, not applied: lower `max_time_minutes` to 5.5 (about 11 h at 120 tasks). |
 
-**G.3 note:** Failed/ineffective approaches documented: budget 8m, fast_v2 **0.08**, prompting **0.06**, retrieval **0.12**, multagent **0.08**, LoRA **0.10**, ensemble **0.10**, pipeline_v2 **0.01**, v11–v13 empty-patch regressions, Ameya v2/staticgate **0.15**, Rajesh verify **0.15**, Naga self-check **0.13**, Naga revert-retry local negative, Tejas loop refiner **no score** (12 h notebook timeout). Group 4 public best remains Ameya v3 **0.18** (= v10 files); merge = **v10**.
+**G.3 note:** Failed/ineffective approaches documented: budget 8m, fast_v2 **0.08**, prompting **0.06**, retrieval **0.12**, multagent **0.08**, LoRA **0.10**, ensemble **0.10**, pipeline_v2 **0.01**, v11–v13 empty-patch regressions, Ameya v2/staticgate **0.15**, Rajesh verify **0.15**, Naga self-check **0.13**, Naga revert-retry (local negative; later LB **0.13**, ref 59032229), Tejas loop refiner **no score** (12 h notebook timeout). Group 4 public best remains Ameya v3 **0.18** (= v10 files); merge = **v10**.
+
