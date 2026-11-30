@@ -32,9 +32,10 @@ Side-by-side vs baseline. Chronological scores → `performance_over_time.md`. R
 | Ameya surgical | Surgical minimal-diff | `phase2_ameya_surgical_v5/` | Tiny diffs; no write_file | not submitted | — |
 | Rajesh verify loop | Patch verification | `phase2_rajesh_verify_loop_v1/` | Inline reproduce + edit/recheck | **0.15** (ref 58849093) | +0.03; below v10 |
 | Naga self-check | Final diff review | `phase2_naga_selfcheck_v1/` | Bounded status/diff before submit | **0.13** (ref 58966243) | +0.01; no lift vs v10 |
-| Naga revert-retry v2 | Bounded retry | `phase2_naga_revert_retry_v2/` | Snapshot / restore / one retry | not submitted (val18 **5/17** vs fast_v3 **9/17**) | local negative |
+| Naga revert-retry v2 | Bounded retry | `phase2_naga_revert_retry_v2/` | Snapshot / restore / one retry | **0.13** (ref 59032229); val18 **5/17** vs fast_v3 **9/17** | +0.01 vs baseline; local negative, no genuine retry activation |
 | Prathamesh verify / static / diffguard | Verify / static / SequentialAgent | `phase2_prathamesh_*` | Budget-Fit v9 + loop / compile gate / coder→guard | verify_loop **0.13** (ref 58636107) | +0.01 vs baseline; below v10 |
-| Tejas verify loop | Patch verification | `phase2_tejas_verify_loop_v1/` | fast_v4 + capped edit→verify→retry | not submitted | on `main`; no LB |
+| Tejas verify loop | Patch verification | `phase2_tejas_verify_loop_v1/` | fast_v4 + capped edit→verify→retry | **0.10** (ref 58326657) | −0.02 vs baseline |
+| Tejas loop refiner | Asymmetric LoopAgent | `phase2_tejas_loop_refiner_v1/` | fast_solver → LoopAgent auditor | no score (Notebook Timeout, ref 59032526) | do not resubmit as-is |
 | Deadline loop (Centhur) | Fast loop seat | `phase2_centhurvelan_deadline_loop_v1/` | same files as fast_v4; renamed agent | submitted — score pending (Kaggle ref 59168189) | owner Centhur; no Kaggle access — team submitted on his behalf; zip `centhur_deadline_loop_v1_submission.zip` |
 | Adaptive routing (Centhur) | Budget-Fit + routing prompt | `phase2_centhurvelan_adaptive_v1/` | classify issue type, then per-type plan | submitted — score pending | team submitted on his behalf |
 
