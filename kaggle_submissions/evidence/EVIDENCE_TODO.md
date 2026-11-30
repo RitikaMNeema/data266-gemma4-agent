@@ -45,6 +45,7 @@ Course work is **one Group 4**. Kaggle caps teams at **5**, so we use two Kaggle
 | `phase2_prathamesh_static_v1` / `diffguard_v1` | Static / diff-guard (Prathamesh) | not submitted (on `main`) |
 | `phase2_tejas_verify_loop_v1` | Patch verification loop (Tejas) | **0.10** (ref 58326657) |
 | `phase2_lora_v2` | LoRA v2 (Phase 4) | not submitted (PR #17; A/B local in progress) |
+| `phase2_centhurvelan_deadline_loop_v1` | Deadline loop v1  | submitted — score pending (Kaggle ref 59168189) |
 
 ### Submissions screenshot
 
@@ -99,6 +100,7 @@ Updated Nov 22 (Ritika's submissions through budgetfit_v12; v10 0.17 selected fo
 | `phase2_tejas_verify_loop_v1` | Patch verification (Tejas arch 1) | Tejas | Tejas | Nov 13 | **0.10** (ref 58326657) | — | — |
 | `phase2_tejas_loop_refiner_v1` | Asymmetric LoopAgent (Tejas arch 2) | Tejas | Tejas | Nov 27 | no score: Notebook Timeout (ref 59032526) | — | — |
 | `phase2_lora_v2` | LoRA v2 (Budget-Fit v10 base) | Ritika | — | — | not submitted; Phase 4 A/B in progress (PR #17) | — | — |
+| `phase2_centhurvelan_deadline_loop_v1` | Deadline loop v1 | Centhur | Sneha | Nov 30 | Centhur had no Kaggle submit access; team submitted zip on his behalf — score pending (Kaggle ref 59168189);   | API submission record | — |
 
 Note: dry-runs use `notebooks/group4_kaggle_5task_dryrun.ipynb` with only Cell 1 changed (`SUBMISSION=...`). LB submits were packaged via API. Dry-run scores are 5-task local tests, not LB.
 
