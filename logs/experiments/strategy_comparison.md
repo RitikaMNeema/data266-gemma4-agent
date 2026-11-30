@@ -36,7 +36,5 @@ Side-by-side vs baseline. Chronological scores → `performance_over_time.md`. R
 | Prathamesh verify / static / diffguard | Verify / static / SequentialAgent | `phase2_prathamesh_*` | Budget-Fit v9 + loop / compile gate / coder→guard | verify_loop **0.13** (ref 58636107) | +0.01 vs baseline; below v10 |
 | Tejas verify loop | Patch verification | `phase2_tejas_verify_loop_v1/` | fast_v4 + capped edit→verify→retry | **0.10** (ref 58326657) | −0.02 vs baseline |
 | Tejas loop refiner | Asymmetric LoopAgent | `phase2_tejas_loop_refiner_v1/` | fast_solver → LoopAgent auditor | no score (Notebook Timeout, ref 59032526) | do not resubmit as-is |
-| Deadline loop (Centhur) | Fast loop seat | `phase2_centhurvelan_deadline_loop_v1/` | same files as fast_v4; renamed agent | submitted — score pending (Kaggle ref 59168189) | owner Centhur; no Kaggle access — team submitted on his behalf; zip `centhur_deadline_loop_v1_submission.zip` |
-| Adaptive routing (Centhur) | Budget-Fit + routing prompt | `phase2_centhurvelan_adaptive_v1/` | classify issue type, then per-type plan | submitted — score pending | team submitted on his behalf |
 
 **G.3:** ≥2 strategies compared. Group 4 public best **0.18** (Ameya v3 = v10 files). Preferred merge/seats: **budgetfit_v10 / v9 at 0.17**. Architecture (single / sequential / parallel) did not separate on LB beyond Budget-Fit noise. LoRA **0.10** is a measured no-lift (`failed_approach.md`). Merge decision: `merge_decision.md`.
