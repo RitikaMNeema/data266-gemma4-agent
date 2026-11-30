@@ -144,4 +144,15 @@ Nine configurations across three architectures score 6–8/17 on val18, and the 
 | Retry behavior | 0 retry-eligible failures, restores, revised second attempts, or genuine retry activations |
 | Lesson | The deployed prompt/package underperformed the reference. Because the defining branch never activated, do not claim that retry caused either recovery or harm; the evidence supports only that this v2 deployment produced no lift. Do not submit it to the leaderboard based on these results. |
 
-**G.3 note:** Failed/ineffective approaches documented: budget 8m, fast_v2, prompting, retrieval no-lift, multagent **0.08**, LoRA **0.10**, ensemble **0.10**, pipeline_v2 **0.01** (shared scratch file), larger budget on our own agents (local).
+## Measured failure — loop refiner notebook timeout (Tejas, Nov 27)
+
+| Item | Detail |
+|---|---|
+| Submit | `phase2_tejas_loop_refiner_v1/` Nov 27 (ref 59032526) |
+| Score | **None.** Kaggle status COMPLETE with error "Notebook Timeout": the submission notebook exceeded the allowed runtime |
+| What changed | SequentialAgent: `fast_solver` (think 2048, no submit) then `LoopAgent` (max 2) with `auditor_completer` (think 4096, sibling sweep, inline spec check, `submit_patch`); 8 min / 28 calls / 80 turns per task |
+| Likely cause (not confirmed; no per-task logs) | Competition limit is 12 h for all tasks including setup. The hidden set is reported at about 120 tasks, so 8 min x 120 = 16 h worst case. Two agent passes and the larger thinking budget probably raised per-task time. Ameya's identical budget finished. |
+| Lesson | A timeout scores zero, so check worst-case total time (tasks x per-task cap) against 12 h before submitting. Run the dry-run first. |
+| Status | Do not resubmit as-is. Proposed fix, not applied: lower `max_time_minutes` to 5.5 (about 11 h at 120 tasks). |
+
+**G.3 note:** Failed/ineffective approaches documented: budget 8m, fast_v2, prompting, retrieval no-lift, multagent **0.08**, LoRA **0.10**, ensemble **0.10**, pipeline_v2 **0.01** (shared scratch file), loop refiner **no score** (12 h notebook timeout), larger budget on our own agents (local).
