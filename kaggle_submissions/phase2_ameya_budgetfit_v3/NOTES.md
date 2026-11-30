@@ -1,6 +1,6 @@
 # phase2_ameya_budgetfit_v3 (Ameya arch 3)
 
-**Status:** LB **0.18** (ref **58757014**, submitted 2026-11-23). **Ameya best; above prior team best 0.17.**
+**Status:** LB **0.18** (ref **58757014**, submitted 2026-11-23). **Group 4 public best.** Files = Ritika `budgetfit_v10` (redraw, not a new architecture).
 
 ## What changed
 Phase 3 recovery after v2 scored 0.15. Restored the proven Budget-Fit **v10** short prompt + knobs (8 min / 28 calls / 80 turns / 240s, temp 0.2, thinking 4096, `write_file` kept). Model unchanged: `gemma-4-31b-it-qat-w4a16-ct`. Single root agent only.

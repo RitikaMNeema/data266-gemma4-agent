@@ -4,13 +4,19 @@ Newest first.
 
 | Date | Folder submitted | Architecture | Kaggle score | Notes |
 | --- | --- | --- | --- | --- |
-| Nov 26 | `phase2_ameya_staticgate_v4/` | Static-analysis gate (Ameya arch 2) | **0.15** | Ref 58963575. Below arch 1 (0.18). |
-| Nov 23 | `phase2_ameya_budgetfit_v1/` | Budget-Fit (Ameya arch 1; renamed from v3) | **0.18** | Ref 58757014. **New LB high.** |
-| Nov 19 | retired Ameya Budget-Fit cookbooks | Budget-Fit precursor no-lift | **0.15** | Ref 58536963. Package retired. |
-| Nov 18 | retired Ameya Budget-Fit precursor | Budget-Fit precursor | **0.17** | Ref 58487702. Package retired; primary arch is v1@0.18. |
+| Nov 26 | `phase2_naga_selfcheck_v1/` | Final diff self-check (Naga) | **0.13** | Ref 58966243 (PR #27). |
+| Nov 26 | `phase2_ameya_staticgate_v4/` | Static-analysis gate (Ameya) | **0.15** | Ref 58963575. Below v3 (0.18). |
+| Nov 24 | `phase2_rajesh_verify_loop_v1/` | Patch verification loop (Rajesh) | **0.15** | Ref 58849093; val18 8/17; below v10. |
+| Nov 23 | `phase2_budgetfit_v9/` (rerun) | Budget-Fit + batching (identical files) | **0.15** | Ref 58751212. Identical to the 0.17 draw. |
+| Nov 23 | `phase2_ameya_budgetfit_v3/` | Budget-Fit v10 resubmit (Ameya) | **0.18** | Ref 58757014. **Group 4 public best** (same files as Ritika v10). |
+| Nov 20 | `phase2_budgetfit_v12/` | Budget-Fit, v10 + broken-call recovery (Ritika) | **0.15** | Ref 58597328. Folder not retained on `main`. Below v10. |
+| Nov 19 | `phase2_ameya_budgetfit_v2/` | Budget-Fit + cookbooks (Ameya) | **0.15** | Ref 58536963. No lift. |
+| Nov 19 | `phase2_budgetfit_v10/` (rerun) | Budget-Fit, identical files | **0.13** | Ref 58534768. Identical to the 0.17 draw. |
+| Nov 18 | `phase2_ameya_budgetfit_v1/` | Budget-Fit (Ameya) | **0.17** | Ref 58487702. |
 | Nov 18 | `phase2_budgetfit_v11/` | Budget-Fit, v10 + 4 localization rules (Ritika) | **0.15** | Ref 58495968. val32 15/32 with 5 empty patches. Below v10. |
 | Nov 17 | `phase2_budgetfit_v10/` | Budget-Fit, prompt rewrite (Ritika) | **0.17** | Ref 58449389. Ties v9. val32 16/32. |
-| Nov 16 | `phase2_budgetfit_v9/` | Budget-Fit + batching rule (Ritika) | **0.17** | Ref 58405808. **New LB best.** budgetfit_v2 + one prompt rule; val32 16/32. |
+| Nov 16 | `phase2_budgetfit_v9/` | Budget-Fit + batching rule (Ritika) | **0.17** | Ref 58405808. First Group 4 **0.17**; val32 16/32. |
+| Nov 30 | `phase2_centhurvelan_deadline_loop_v1/` | Deadline loop (Centhur) | submitted — score pending (Kaggle ref 59168189) | Seat package = fast_v4 files; owner Centhur; no Kaggle access — team submitted on his behalf; zip `centhur_deadline_loop_v1_submission.zip`. Expected ~0.13. |
 | Nov 14–15 | `phase2_budgetfit_v2/` | Budget-Fit | **0.12** | Prompt-only delta; below v1/fast **0.13**. Do not resubmit. |
 | Nov 13–14 | `phase2_budgetfit_v1/` | Budget-Fit | **0.13** | Tied fast_v3/v4. Public ~0.17 not reproduced this draw. Do not resubmit identical v1. |
 | Nov 13 | `phase2_ritika_pipeline_v2/` | Pipeline, reproduce-first fixer | **0.01** | Ref 58288232. val18 8/17 but broken on LB (likely shared `/tmp/repro.py` across concurrent tasks). Do not resubmit v2/v3. |
@@ -33,3 +39,5 @@ Newest first.
 | Oct 27 | `phase1_baseline/` | Baseline | 0.12 | Phase 1 baseline (ref 57713680). First LB score. |
 
 Zip each folder locally before upload — see `kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`. Large LoRA zip → `HOW_TO_SUBMIT_LORA.md`.
+
+**Current Group 4:** public best **0.18** (Ameya v3 = v10 files); merge / preferred seats **v10 + v9 at 0.17**. One course team; Kaggle A/B = 4+4 platform split only.

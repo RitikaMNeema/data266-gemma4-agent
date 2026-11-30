@@ -29,8 +29,9 @@ Team folders: `kaggle_submissions/phase1_baseline/`, `kaggle_submissions/phase2_
 - Public set: 129 tasks (FastAPI, Requests, Rich, HTTPX)
 - Sandbox offline; GPU notebooks subject to weekly accelerator quota
 
-## Baseline (done)
+## Baseline (done) + current Group 4
 Minimal agent (`phase1_baseline/`) scored **0.12** (Oct 27).  
+**Current:** public best **0.18** (Ameya v3 = v10 files); merge / preferred seats **v10 + v9 at 0.17**. One course team; Kaggle A/B = equal 4+4 for the 5-member platform cap only.  
 Live scores / agents → `GROUP_STATUS.md` · evidence → `kaggle_submissions/evidence/EVIDENCE_TODO.md` · architectures → `logs/experiments/member_architectures.md`
 
 ## Hard lessons (from our runs)

@@ -1,6 +1,6 @@
-# Phase 2 — Strategy comparison (G.3)
+# Phase 2–3 — Strategy comparison (G.3)
 
-Side-by-side vs baseline. Chronological scores → `performance_over_time.md`. Run log → `experiment_log.csv`.
+Side-by-side vs baseline. Chronological scores → `performance_over_time.md`. Run log → `experiment_log.csv`. One Group 4 course team (Kaggle A/B = platform cap only).
 
 | Strategy | Architecture | Folder | What changed | Kaggle / status | vs baseline |
 | --- | --- | --- | --- | --- | --- |
@@ -15,8 +15,8 @@ Side-by-side vs baseline. Chronological scores → `performance_over_time.md`. R
 | LoRA | LoRA | `phase2_lora_v1/` | Traj short PEFT `main_lora` r16; 5m/30 after 7m timeout | **0.10** (ref 58147267) | −0.03 vs fast |
 | Budget-Fit | Budget-Fit | `phase2_budgetfit_v1/` | Public pacing: think 4096, 8 min / 28 calls, edit by call 12 | **0.13** | 0 (tied fast) |
 | Budget-Fit v2 | Budget-Fit | `phase2_budgetfit_v2/` | Same knobs as v1; prompt: edit recovery + verify ≤2 + git diff→submit | **0.12** | −0.01 vs v1 |
-| Budget-Fit v9 | Budget-Fit | `phase2_budgetfit_v9/` | v2 + batching rule: chain shell steps in one `run_command`, check edit in the same call | **0.17** (ref 58405808) | **+0.05** — team best (Ritika) |
-| Budget-Fit v10 | Budget-Fit | `phase2_budgetfit_v10/` | Prompt rewrite of v9: one budget plan, title-only issue search, no backslash heredocs | **0.17** (ref 58449389) | **+0.05** — ties v9 (Ritika) |
+| Budget-Fit v9 | Budget-Fit | `phase2_budgetfit_v9/` | v2 + batching rule: chain shell steps in one `run_command`, check edit in the same call | **0.17** (ref 58405808) | **+0.05** — Group 4 seat (Ritika) |
+| Budget-Fit v10 | Budget-Fit | `phase2_budgetfit_v10/` | Prompt rewrite of v9: one budget plan, title-only issue search, no backslash heredocs | **0.17** (ref 58449389) | **+0.05** — merge base; ties v9 |
 | Budget-Fit v11 | Budget-Fit | `phase2_budgetfit_v11/` | v10 + 4 localization rules (read top 3 files, run issue sample) | **0.15** (ref 58495968) | +0.03; below v10 (more empty patches) |
 | Names-first | Single agent (Ritika arch 1) | `phase2_ritika_names_first_v1/` | fast_v3 + names-first localization (`git grep "(def\|class) NAME"` before keywords) | **0.12** (ref 57992173) | 0 |
 | Pipeline | SequentialAgent (Ritika arch 2) | `phase2_ritika_pipeline_v1/` | locator → fixer → reviewer, separate prompts and tools; 6m/30 | **0.13** (ref 58212197) | +0.01 (tied fast) |
@@ -25,9 +25,16 @@ Side-by-side vs baseline. Chronological scores → `performance_over_time.md`. R
 | Ensemble | ParallelAgent → fixer (Ritika arch 3) | `phase2_ritika_ensemble_v1/` | 3 parallel locators (names / grep / graph) vote; one fixer | **0.10** (ref 58246143) | −0.02 |
 | Pipeline think2048 / v2_big / v3, names_first_big | SequentialAgent / single | `phase2_ritika_*` | more thinking; Budget-Fit budget on our agents; public prompt rules | not submitted (val18 6–8/17) | see `val18_task_set.md` |
 | Budget 8m | Budgets | `experiments/budgets/eval_8m_32.yaml` | Too long per task | not submitted | see `failed_approach.md` |
-
-| Ameya Budget-Fit v1 (primary) | Single agent | `phase2_ameya_budgetfit_v1/` | Renamed from former v3; Budget-Fit prompt | **0.18** | **+0.06 vs baseline; team high** |
-| Ameya staticgate | Static-analysis gate | `phase2_ameya_staticgate_v4/` | Compile/import gate after edits | **0.15** (ref 58963575) | −0.03 vs arch 1 |
+| Ameya Budget-Fit v1 | Single agent | `phase2_ameya_budgetfit_v1/` | Budget-Fit package | **0.17** (ref 58487702) | +0.05 |
+| Ameya Budget-Fit v2 | Single agent | `phase2_ameya_budgetfit_v2/` | Cookbooks / no `write_file` | **0.15** (ref 58536963) | +0.03; no lift |
+| Ameya Budget-Fit v3 | Single agent | `phase2_ameya_budgetfit_v3/` | Files = Ritika `budgetfit_v10` | **0.18** (ref 58757014) | **+0.06 — Group 4 public best** (v10 redraw) |
+| Ameya staticgate | Static-analysis gate | `phase2_ameya_staticgate_v4/` | Compile/import gate after edits | **0.15** (ref 58963575) | −0.03 vs v3 |
 | Ameya surgical | Surgical minimal-diff | `phase2_ameya_surgical_v5/` | Tiny diffs; no write_file | not submitted | — |
+| Rajesh verify loop | Patch verification | `phase2_rajesh_verify_loop_v1/` | Inline reproduce + edit/recheck | **0.15** (ref 58849093) | +0.03; below v10 |
+| Naga self-check | Final diff review | `phase2_naga_selfcheck_v1/` | Bounded status/diff before submit | **0.13** (ref 58966243) | +0.01; no lift vs v10 |
+| Naga revert-retry v2 | Bounded retry | `phase2_naga_revert_retry_v2/` | Snapshot / restore / one retry | not submitted (val18 **5/17** vs fast_v3 **9/17**) | local negative |
+| Prathamesh verify / static / diffguard | Verify / static / SequentialAgent | `phase2_prathamesh_*` | Budget-Fit v9 + loop / compile gate / coder→guard | verify_loop **0.13** (ref 58636107) | +0.01 vs baseline; below v10 |
+| Tejas verify loop | Patch verification | `phase2_tejas_verify_loop_v1/` | fast_v4 + capped edit→verify→retry | not submitted | on `main`; no LB |
+| Deadline loop (Centhur) | Fast loop seat | `phase2_centhurvelan_deadline_loop_v1/` | same files as fast_v4; renamed agent | submitted — score pending (Kaggle ref 59168189) | owner Centhur; no Kaggle access — team submitted on his behalf; zip `centhur_deadline_loop_v1_submission.zip` |
 
-**G.3:** ≥2 strategies compared — prompting (0.06) vs fast_v3 (0.13) already covers this. Best so far: **budgetfit_v9 0.17** (+0.05 vs baseline). Architecture (single / sequential / parallel) did not separate on the LB: all land 0.10–0.13; local val18 6–8/17 for 9 configs (`val18_task_set.md`). LoRA **0.10** is a measured no-lift (see `failed_approach.md`).
+**G.3:** ≥2 strategies compared. Group 4 public best **0.18** (Ameya v3 = v10 files). Preferred merge/seats: **budgetfit_v10 / v9 at 0.17**. Architecture (single / sequential / parallel) did not separate on LB beyond Budget-Fit noise. LoRA **0.10** is a measured no-lift (`failed_approach.md`). Merge decision: `merge_decision.md`.
