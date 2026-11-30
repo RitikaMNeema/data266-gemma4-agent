@@ -67,7 +67,12 @@ Four paired smoke runs and the six-batch Revert-and-Retry v2 evaluation are pres
 
 ## Kaggle accounts (platform only)
 
-**Course team = one Group 4.** Kaggle’s **5-member cap** means submits may use more than one Kaggle account; that is an account split, not two course teams. Repo, report, merge, and architectures are shared.
+**Course team = one Group 4** (8 members). Kaggle caps a competition team at **5**, so we split **equally into two Kaggle teams (4 + 4)** — platform logistics only, not two course teams. Repo, report, merge, and architectures stay shared. See [README §0.1](README.md#01-kaggle-submit-team).
+
+| Kaggle team | Members |
+|---|---|
+| **Data266-group4-A** | Ritika, Sneha, Naga Sai Haritha, Centhurvelan |
+| **Data266-group4-B** | Ameya, Prathmesh, Rajesh, Tejas |
 
 **Group 4 public best:** **0.18** (`phase2_ameya_budgetfit_v3` = v10 files). **Merge / preferred seats:** `budgetfit_v10` + `budgetfit_v9` (both **0.17**).
 
