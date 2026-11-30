@@ -1,4 +1,4 @@
-name: final_reproducible_v3_developer_agent
+name: phase2_centhurvelan_adaptive_v1_agent
 model: gemma-4-31b-it-qat-w4a16-ct
 instruction: !include prompts/system.md
 tools:
