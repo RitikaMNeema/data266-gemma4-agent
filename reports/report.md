@@ -228,6 +228,7 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 | **Official scoring** | Kaggle scores the uploaded agent **zip** |
 | **Local check** | Fixed 97/32 split + 5-task dry-run notebooks (dry-run ≠ LB) |
 | **Local test sets** | **val18**: 18 held-out val tasks (12 FastAPI, 6 Rich), one correct-fix control per task, scored on the 17 whose control passes. **val32**: all 32 val tasks. Both use the official harness `Evaluator`, the same budget and GPU as Kaggle, and run tasks one at a time |
+| **Kaggle entries** | Group 4 is **one course team** (8 members). Kaggle caps a competition team at 5 members, so submissions were made from two Kaggle entries, `Data266-group4-A` and `Data266-group4-B`. This is platform logistics only: all results in this report are Group 4's, and the group's best score is the best across both entries |
 | **Run-to-run noise** | The public LB has about 58 tasks (≈0.017 per task). Identical v10 files scored 0.17, 0.13 and 0.18; identical v9 files 0.17 and 0.15 |
 | **Tracking** | `logs/experiments/experiment_log.csv`, `performance_over_time.md`, `strategy_comparison.md` |
 
