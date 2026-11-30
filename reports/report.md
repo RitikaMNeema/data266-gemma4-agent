@@ -160,15 +160,15 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 
 | Strategy | Architecture | Submit folder | What changed vs baseline | Result |
 | --- | --- | --- | --- | --- |
-| Prompting v1 | Structured CoT | `phase2_prompting_v1/` | Plan–act–verify prompt; ~5 min / ~28 calls | **0.06** — do not resubmit |
-| Fast v1 | Fast loop | `phase2_fast_v1/` | Short loop, one targeted test, thinking 512 | **0.12** (tied baseline) |
-| Fast v2 | Fast loop | `phase2_fast_v2/` | Tool calls 30→**15**; submit by call 12 | **0.08** — do not resubmit |
-| Fast v3 | Fast loop | `phase2_fast_v3/` | Session 5→**6** min | **0.13** (ref 57859685) |
-| Fast v4 | Fast loop | `phase2_fast_v4/` | No `write_file`; alias/may_v1 prompt | **0.13** (tied v3) |
-| Retrieval v2 | Graph retrieval | `phase2_retrieval_v2/` | Graph tools + cookbook A/C/D | **0.12** (ref 58038995); no lift |
-| Multi-agent v1 | Multi-agent | `phase2_multagent_v1/` | LB-safe single coder (fast_v4 checklists; no analyzer in zip) | **0.08** (below fast 0.13) |
-| LoRA v1 | LoRA | `phase2_lora_v1/` | Traj short LoRA r16; 5m/30 after 7m timeout | **0.10** (ref 58147267); no lift |
-| Budget-Fit v1/v2 | Budget-Fit | `phase2_budgetfit_v1/`, `phase2_budgetfit_v2/` | Think 4096, 8 min / 28 calls; v2 prompt recovery rules | **0.13 / 0.12** |
+| Prompting v1 (Sneha) | Structured CoT | `phase2_prompting_v1/` | Plan–act–verify prompt; ~5 min / ~28 calls | **0.06** — do not resubmit |
+| Fast v1 (Sneha) | Fast loop | `phase2_fast_v1/` | Short loop, one targeted test, thinking 512 | **0.12** (tied baseline) |
+| Fast v2 (Sneha) | Fast loop | `phase2_fast_v2/` | Tool calls 30→**15**; submit by call 12 | **0.08** — do not resubmit |
+| Fast v3 (Sneha) | Fast loop | `phase2_fast_v3/` | Session 5→**6** min | **0.13** (ref 57859685) |
+| Fast v4 (Sneha) | Fast loop | `phase2_fast_v4/` | No `write_file`; alias/may_v1 prompt | **0.13** (tied v3) |
+| Retrieval v2 (Sneha) | Graph retrieval | `phase2_retrieval_v2/` | Graph tools + cookbook A/C/D | **0.12** (ref 58038995); no lift |
+| Multi-agent v1 (Rajesh; Sneha upload) | Multi-agent | `phase2_multagent_v1/` | LB-safe single coder (fast_v4 checklists; no analyzer in zip) | **0.08** (below fast 0.13) |
+| LoRA v1 (Sneha) | LoRA | `phase2_lora_v1/` | Traj short LoRA r16; 5m/30 after 7m timeout | **0.10** (ref 58147267); no lift |
+| Budget-Fit v1/v2 (Sneha) | Budget-Fit | `phase2_budgetfit_v1/`, `phase2_budgetfit_v2/` | Think 4096, 8 min / 28 calls; v2 prompt recovery rules | **0.13 / 0.12** |
 | Budget-Fit v9 | Budget-Fit + batching | `phase2_budgetfit_v9/` | v2 + one batching/verify-in-call prompt rule | **0.17** (ref 58405808; Group 4 seat) |
 | Budget-Fit v10 | Budget-Fit, prompt rewrite | `phase2_budgetfit_v10/` | v9 rewritten: one budget plan, source-only search, no backslash heredocs | **0.17** (ref 58449389); rerun 0.13; same files 0.18 as Ameya v3. **Merged agent** (`agent/merged/`) |
 | Budget-Fit v11 / v12 / v13 | Budget-Fit + added steps | `phase2_budgetfit_v11/`, `v13/` | v10 + localization / broken-call recovery / call-site sweep | **0.15 / 0.15** / not submitted (val32 15, 15, 14 of 32) |
@@ -184,22 +184,23 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 | Tejas verify loop | Patch verification | `phase2_tejas_verify_loop_v1/` | fast_v4 + capped edit→verify→retry | on `main`; not LB submitted |
 | Naga Self-Check | Final diff self-check | `phase2_naga_selfcheck_v1/` | Bounded status/diff review before submit | two paired smoke runs; LB **0.13** (ref 58966243; merged PR #27) |
 | Naga Revert-and-Retry | Bounded retry | `phase2_naga_revert_retry_v1/`, `phase2_naga_revert_retry_v2/` | Snapshot/test/conditional one-retry workflow; v2 phase ordering and recovery | final local `val18`: v2 5/17 vs fast_v3 9/17; p=0.125; 0 infrastructure errors and 0 genuine retries |
-| Budget 8m | Budgets | `experiments/budgets/eval_8m_32.yaml` | Too long per task | Not submitted; failed approach |
+| Budget 8m (Sneha) | Budgets | `experiments/budgets/eval_8m_32.yaml` | Too long per task | Not submitted; failed approach |
 
 **Justification summary.** We change **one knob per submit**. Heavy ReAct-style prompting and a 15-call cap hurt. Graph retrieval, multagent (**0.08**), and LoRA (**0.10**) did not beat the fast loop on the public LB. Budget-Fit v9/v10 reached **0.17**; Ameya v3 (same files as v10) drew **0.18** — Group 4 public best / redraw noise. Merge stays **v10**. Naga Architecture 2 local aggregate was negative vs fast_v3.
 
 ### Strategy details
 
-**Prompting v1.** Plan before every call, reproduce the bug, avoid `tests/`. Scored **0.06** (negative result).
+**Prompting v1 (Sneha).** Plan before every call, reproduce the bug, avoid `tests/`. Scored **0.06** (negative result).
 
-**Fast v1–v4.** Six tools; short localize → edit → verify → submit loop. v1 tied baseline (**0.12**). v2’s 15-call cap scored **0.08**. v3’s 6-minute session scored **0.13**. v4 dropped `write_file` and tied **0.13**.
+**Fast v1–v4 (Sneha).** Six tools; short localize → edit → verify → submit loop. v1 tied baseline (**0.12**). v2’s 15-call cap scored **0.08**. v3’s 6-minute session scored **0.13**. v4 dropped `write_file` and tied **0.13**.
 
+**Retrieval v2 (Sneha).** Code-graph lookup + cookbooks (not document RAG). LB **0.12**; no lift vs fast **0.13**.
 
-**Retrieval v2.** Code-graph lookup + cookbooks (not document RAG). LB **0.12**; no lift vs fast **0.13**.
+**Multi-agent v1 (Rajesh; Sneha upload).** Architecture owner: Rajesh Paruchuri. LB zip (Nov 6, Sneha upload): single coder, no analyzer, fast_v4 alias/may_v1 checklists. Scored **0.08**.
 
-**Multi-agent v1.** Architecture owner: Rajesh Paruchuri. LB zip (Nov 6, Sneha upload): single coder, no analyzer, fast_v4 alias/may_v1 checklists. Scored **0.08**.
+**LoRA v1 (Sneha).** Traj short PEFT on competition QAT 31B (`main_lora`, r=16). First LB zip timed out at 7m/40; retry at 5m/30 scored **0.10**. Dry-run GATE_PASS needed notebook gold inject (does not ship). Do not resubmit.
 
-**LoRA v1.** Traj short PEFT on competition QAT 31B (`main_lora`, r=16). First LB zip timed out at 7m/40; retry at 5m/30 scored **0.10**. Dry-run GATE_PASS needed notebook gold inject (does not ship). Do not resubmit.
+**Budget-Fit v1/v2 (Sneha).** Brought the public Budget-Fit recipe (Apache 2.0) into the repo: thinking 4096, 8 min / 28 calls / 80 turns, issue text as hidden-test spec, edit-by-call-12 pacing, graph tools listed but prompt-banned. v1 scored **0.13** (tied fast; no lift vs public ~0.17 draws). v2 was prompt-only (edit recovery / verify cap) and scored **0.12**. This base is what Ritika’s v9/v10 and the merged agent build on.
 
 **Ritika Architecture 1 — names-first single agent.** One `LlmAgent` (fast_v3 budget, 6 min / 30 calls, thinking 512). The prompt searches for the code names the issue mentions (`git grep -n -E "(def|class) NAME\b"`) before falling back to keyword grep. Chosen from an offline localization study on 124 public tasks: names-first found the right file at top-1 in 41.9% of tasks, keyword grep 31.5%, embeddings 27.4%. LB **0.12**: better localization alone did not lift the score.
 
@@ -241,32 +242,32 @@ Group 4 public best: **0.18** (`phase2_ameya_budgetfit_v3`, ref 58757014; = v10)
 
 | Date | Architecture | Folder submitted | Kaggle score | Public LB |
 | --- | --- | --- | --- | --- |
-| Oct 27 | Baseline | `phase1_baseline/` | **0.12** | first score |
-| Oct 28 | Structured CoT | `phase2_prompting_v1/` | **0.06** | did not replace 0.12 |
-| Oct 29–30 | Fast loop | `phase2_fast_v1/` | **0.12** | tied (ref 57789284) |
-| Oct 30 | Fast loop | `phase2_fast_v2/` | **0.08** | did not replace 0.12 (ref 57823607) |
-| Oct 31 | Fast loop | `phase2_fast_v3/` | **0.13** | new best (ref 57859685; scored Nov 2) |
-| Nov 2 | Fast loop | `phase2_fast_v4/` | **0.13** | tied v3 (scored Nov 3) |
+| Oct 27 | Baseline (Sneha) | `phase1_baseline/` | **0.12** | first score |
+| Oct 28 | Structured CoT (Sneha) | `phase2_prompting_v1/` | **0.06** | did not replace 0.12 |
+| Oct 29–30 | Fast loop v1 (Sneha) | `phase2_fast_v1/` | **0.12** | tied (ref 57789284) |
+| Oct 30 | Fast loop v2 (Sneha) | `phase2_fast_v2/` | **0.08** | did not replace 0.12 (ref 57823607) |
+| Oct 31 | Fast loop v3 (Sneha) | `phase2_fast_v3/` | **0.13** | new best (ref 57859685; scored Nov 2) |
+| Nov 2 | Fast loop v4 (Sneha) | `phase2_fast_v4/` | **0.13** | tied v3 (scored Nov 3) |
 | Nov 4 | Names-first (Ritika arch 1) | `phase2_ritika_names_first_v1/` | **0.12** | ref 57992173 |
-| Nov 5–6 | Graph retrieval | `phase2_retrieval_v2/` | **0.12** | ref 58038995 |
-| Nov 6 | Multi-agent | `phase2_multagent_v1/` | **0.08** | below fast 0.13 |
-| Nov 8 | LoRA | `phase2_lora_v1/` | — (timeout) | ref 58114338 (7m/40) |
-| Nov 8–9 | LoRA | `phase2_lora_v1/` | **0.10** | ref 58147267 (5m/30) |
+| Nov 5–6 | Graph retrieval (Sneha) | `phase2_retrieval_v2/` | **0.12** | ref 58038995 |
+| Nov 6 | Multi-agent (Rajesh; Sneha upload) | `phase2_multagent_v1/` | **0.08** | below fast 0.13 |
+| Nov 8 | LoRA (Sneha) | `phase2_lora_v1/` | — (timeout) | ref 58114338 (7m/40) |
+| Nov 8–9 | LoRA (Sneha) | `phase2_lora_v1/` | **0.10** | ref 58147267 (5m/30) |
 | Nov 10 | Sequential pipeline (Ritika arch 2) | `phase2_ritika_pipeline_v1/` | **0.13** | ref 58212197; tied fast best |
 | Nov 11 | Parallel ensemble (Ritika arch 3) | `phase2_ritika_ensemble_v1/` | **0.10** | ref 58246143 |
 | Nov 12 | Pipeline, 4.5 min / 26 calls | `phase2_ritika_pipeline_budget45/` | **0.13** | ref 58261221; no change vs 6 min |
 | Nov 13 | Pipeline, reproduce-first fixer | `phase2_ritika_pipeline_v2/` | **0.01** | ref 58288232; shared scratch file (failed approach) |
-| Nov 13–14 | Budget-Fit | `phase2_budgetfit_v1/` | **0.13** | tied fast_v3/v4 |
-| Nov 14–15 | Budget-Fit v2 | `phase2_budgetfit_v2/` | **0.12** | below v1 |
-| Nov 16 | Budget-Fit v9 | `phase2_budgetfit_v9/` | **0.17** | Group 4 seat; ref 58405808 |
-| Nov 17 | Budget-Fit v10 | `phase2_budgetfit_v10/` | **0.17** | ref 58449389; identical rerun later scored 0.13 |
-| Nov 18 | Budget-Fit v11 | `phase2_budgetfit_v11/` | **0.15** | ref 58495968 |
+| Nov 13–14 | Budget-Fit v1 (Sneha) | `phase2_budgetfit_v1/` | **0.13** | tied fast_v3/v4 |
+| Nov 14–15 | Budget-Fit v2 (Sneha) | `phase2_budgetfit_v2/` | **0.12** | below v1 |
+| Nov 16 | Budget-Fit v9 (Ritika) | `phase2_budgetfit_v9/` | **0.17** | Group 4 seat; ref 58405808 |
+| Nov 17 | Budget-Fit v10 (Ritika) | `phase2_budgetfit_v10/` | **0.17** | ref 58449389; identical rerun later scored 0.13 |
+| Nov 18 | Budget-Fit v11 (Ritika) | `phase2_budgetfit_v11/` | **0.15** | ref 58495968 |
 | Nov 18 | Ameya Budget-Fit v1 | `phase2_ameya_budgetfit_v1/` | **0.17** | ref 58487702 |
 | Nov 19 | Ameya Budget-Fit v2 | `phase2_ameya_budgetfit_v2/` | **0.15** | ref 58536963; no lift |
-| Nov 19 | Budget-Fit v10 rerun | `phase2_budgetfit_v10/` | **0.13** | ref 58534768; identical files to the 0.17 run |
-| Nov 20 | Budget-Fit v12 | `phase2_budgetfit_v12/` | **0.15** | ref 58597328 |
+| Nov 19 | Budget-Fit v10 rerun (Ritika) | `phase2_budgetfit_v10/` | **0.13** | ref 58534768; identical files to the 0.17 run |
+| Nov 20 | Budget-Fit v12 (Ritika) | `phase2_budgetfit_v12/` | **0.15** | ref 58597328 |
 | Nov 23 | Ameya Budget-Fit v3 | `phase2_ameya_budgetfit_v3/` | **0.18** | Group 4 public best (= v10); ref 58757014 |
-| Nov 23 | Budget-Fit v9 rerun | `phase2_budgetfit_v9/` | **0.15** | ref 58751212; identical files to the 0.17 run |
+| Nov 23 | Budget-Fit v9 rerun (Ritika) | `phase2_budgetfit_v9/` | **0.15** | ref 58751212; identical files to the 0.17 run |
 | Nov 24 | Rajesh verify loop | `phase2_rajesh_verify_loop_v1/` | **0.15** | ref 58849093; below v10 |
 | Nov 26 | Ameya static-analysis gate (v4) | `phase2_ameya_staticgate_v4/` | **0.15** | ref 58963575; below v3 |
 | Nov 26 | Naga Self-Check | `phase2_naga_selfcheck_v1/` | **0.13** | ref 58966243; score recorded by merged PR #27 |
@@ -275,17 +276,17 @@ Group 4 public best: **0.18** (`phase2_ameya_budgetfit_v3`, ref 58757014; = v10)
 
 | Architecture | vs baseline 0.12 |
 |---|---|
-| Prompting v1 | **−0.06** |
-| Fast v1 | **0** |
-| Fast v2 | **−0.04** |
-| Fast v3 | **+0.01** |
-| Fast v4 | **+0.01** (tied v3) |
-| Retrieval v2 | **0** (tied baseline; −0.01 vs fast) |
-| Multi-agent | **−0.04** |
-| LoRA | **−0.02** |
-| Budget-Fit v1 | **+0.01** |
-| Budget-Fit v2 | **0** |
-| Budget-Fit v9 / v10 | **+0.05** (preferred seats / merge) |
+| Prompting v1 (Sneha) | **−0.06** |
+| Fast v1 (Sneha) | **0** |
+| Fast v2 (Sneha) | **−0.04** |
+| Fast v3 (Sneha) | **+0.01** |
+| Fast v4 (Sneha) | **+0.01** (tied v3) |
+| Retrieval v2 (Sneha) | **0** (tied baseline; −0.01 vs fast) |
+| Multi-agent (Rajesh; Sneha upload) | **−0.04** |
+| LoRA (Sneha) | **−0.02** |
+| Budget-Fit v1 (Sneha) | **+0.01** |
+| Budget-Fit v2 (Sneha) | **0** |
+| Budget-Fit v9 / v10 (Ritika) | **+0.05** (preferred seats / merge) |
 | Names-first (Ritika arch 1) | **0** |
 | Sequential pipeline (Ritika arch 2) | **+0.01** |
 | Parallel ensemble (Ritika arch 3) | **−0.02** |
