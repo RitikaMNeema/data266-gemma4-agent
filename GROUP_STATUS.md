@@ -59,6 +59,7 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 | `phase2_rajesh_verify_loop_v1/` | Patch verification loop (Rajesh arch 2) | **0.15** | Rajesh | Rajesh | Nov 24 | ref 58849093; val18 8/17 (ties v9), 0 polluted; below v10 |
 | `phase2_rajesh_critic_v1/` | Post-edit critic (Rajesh arch 3) | not submitted | Rajesh | — | — | val18 6/17, 7 polluted (scratch repro files); first run 0/17 = YAML bug, fixed b12f615 |
 | `phase2_naga_selfcheck_v1/` | Final diff self-check (Naga arch 1) | **0.13** | Naga | Naga | Nov 26 | ref 58966243; score recorded by merged PR #27; local smoke evidence remains separate |
+| `phase2_naga_revert_retry_v2/` | Bounded safe revert-and-retry (Naga arch 2) | **0.13** | Naga | Naga | Nov 28 | ref 59032229; official LB result; local `val18` remained negative and separate |
 | `phase2_prathamesh_verify_loop_v1/` | Patch verification loop (Prathamesh arch 1) | not submitted | Prathmesh | — | — | on `main` (PR #23); no dry-run/LB recorded |
 | `phase2_prathamesh_static_v1/` | Static analysis pass (Prathamesh arch 2) | not submitted | Prathmesh | — | — | on `main`; no dry-run/LB recorded |
 | `phase2_prathamesh_diffguard_v1/` | Diff-guard sequential (Prathamesh arch 3) | not submitted | Prathmesh | — | — | on `main`; no dry-run/LB recorded |
@@ -67,7 +68,7 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 
 ## Naga local evaluation summary
 
-Four paired smoke runs and the six-batch Revert-and-Retry v2 evaluation are preserved in `EVIDENCE_TODO.md`. The final local result was negative: v2 scored 5/17 versus `fast_v3` 9/17 (p=0.125), with zero genuine retry activations. These are not leaderboard scores.
+Four paired smoke runs and the six-batch Revert-and-Retry v2 evaluation are preserved in `EVIDENCE_TODO.md`. The final local result was negative: v2 scored 5/17 versus `fast_v3` 9/17 (p=0.125), with zero genuine retry activations. These are local results, separate from the later official Revert-and-Retry v2 LB score of **0.13** (ref 59032229).
 
 ---
 
@@ -89,7 +90,7 @@ Four paired smoke runs and the six-batch Revert-and-Retry v2 evaluation are pres
 1. Do **not** resubmit multagent / retrieval / prompting / fast_v2 / LoRA / budgetfit v1–v2 / Ameya v2  
 2. **Group 4 best 0.18** (`phase2_ameya_budgetfit_v3` = Ritika `budgetfit_v10` files). Preferred seats **v9/v10 at 0.17**. v10 draws 0.17 / 0.13 / 0.18 ≈ noise ±0.03  
 3. `agent/merged/` = v10 (= Ameya v3 files). Select ≤2 final submissions before Dec 2  
-4. Naga Self-Check `58966243` scored **0.13** (PR #27); keep LB separate from local smoke / `val18`  
+4. Naga Self-Check `58966243` and Revert-and-Retry v2 `59032229` each scored **0.13**; keep LB separate from local smoke / `val18`
 5. Rajesh verify_loop **0.15** (ref 58849093) — below v10; do not merge extras that only tie locally
 
 ---
