@@ -1,8 +1,8 @@
 # Phase 2 — verify_loop_v1 (Rajesh, architecture 2)
 
-**Status:** val18 dry-run **8/17** (ties v9 8/17), 1 empty, 0 polluted patches, 18.9 calls / 269 s per task. Submitted Nov 24 from team B (ref 58849093), LB pending.
+**Status:** val18 dry-run **8/17** (ties v9 8/17), 1 empty, 0 polluted patches, 18.9 calls / 269 s per task. Submitted Nov 24 (ref 58849093), LB pending.
 
-Parent: `phase2_budgetfit_v9` (LB 0.17, team best). `eval_config.yaml` and `configs/sampling.yaml` are byte-identical to v9; tools are the same.
+Parent: `phase2_budgetfit_v9` (LB 0.17, Group 4 seat). `eval_config.yaml` and `configs/sampling.yaml` are byte-identical to v9; tools are the same.
 
 ## One change: verification loop (prompt step 3)
 v9 allows at most 2 verify calls and then submits. Here the agent reproduces the issue with an **inline** check and loops until it passes:

@@ -10,7 +10,7 @@ Autonomous software-engineering agent on **Gemma 4** (Google ADK). Given a GitHu
 | **Metric** | % of issues resolved (PASS / FAIL after hidden pytest) |
 | **Model** | `gemma-4-31b-it-qat-w4a16-ct` (required) |
 | **Submit artifact** | Zip of an agent folder (`agent.yaml` at zip root) — **not** a CSV |
-| **Budget** | ~12 hours total · **1 Kaggle submit / day** |
+| **Budget** | ~12 hours total · **1 Kaggle submit / day** per account · **one Group 4 course team** |
 | **Public data** | 129 tasks (FastAPI, Requests, Rich, HTTPX) |
 | **Course** | 35 marks (G.1–G.6) · baseline by **Nov 1** · final by **Dec 2** |
 
@@ -171,9 +171,9 @@ Do not commit `.zip` files (`kaggle_submissions/*.zip` is gitignored).
 |---|---|---|
 | 0 — Proposal | Done | Abstract |
 | 1 — Baseline | Oct 26 – Nov 1 | First Kaggle score (**0.12**) |
-| 2 — Experiments | Nov 2 – Nov 15 | Best **0.17** (budgetfit_v9, Nov 16); 0.13 for fast_v3/v4, budgetfit_v1, pipeline_v1; LoRA **0.10** (no lift) |
-| 3 — Merge | Nov 16 – Nov 25 | Ameya v3 reached the current team-high **0.18**; `agent/merged/` remains v10 (0.17) pending team selection |
-| 4 — Final | Nov 26 – Dec 2 | Final submit + report |
+| 2 — Experiments | Nov 2 – Nov 15 | Budget-Fit v9/v10 **0.17**; fast/pipeline **0.13**; LoRA **0.10** |
+| 3 — Merge | Nov 16 – Nov 25 | Done. Group 4 best **0.18** (Ameya v3 = v10 files). `agent/merged/` = **v10**. See `merge_decision.md` |
+| 4 — Final | Nov 26 – Dec 2 | ≤2 final picks + report |
 | 5 — Present | Early Dec | Slides + peer reviews |
 
 Live checklist: [`GROUP_STATUS.md`](GROUP_STATUS.md)

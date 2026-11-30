@@ -3,7 +3,7 @@
 > **LoRA v2 (prepared Nov 22, not trained yet):** our own passing runs as data, one sample per agent step, chat template, assistant-only loss, on the v10 (0.17) agent. Runbook and gate: `kaggle_submissions/phase2_lora_v2/NOTES.md`. Data: `lora_v2_sft.jsonl` (built by `build_sft_from_traces.py`). Notebook: `notebooks/group4_lora_v2_train.ipynb`.
 
 **LB:** ref **58114338** Notebook Timeout (7m/40) → ref **58147267** **0.10** (5m/30).  
-Below team best **0.13** (fast_v3/v4). **Do not resubmit.**
+Below Group 4 best (**0.18** / seats **0.17**). LB **0.10** vs early fast **0.13**. **Do not resubmit.**
 
 Adapter weights are **gitignored** (`*.safetensors`). Config + docs live in:
 - `kaggle_submissions/phase2_lora_v1/` (agent + `eval_config` 5.0/30)
