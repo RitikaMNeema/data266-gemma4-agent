@@ -12,7 +12,7 @@
 | **Base** | same files as `phase2_fast_v4` (LB **0.13**) |
 
 ## What this is
-Seat submit package for Centhur. Light single-agent loop (no LoRA). Zip validated locally (PASSED).
+Seat submit package for Centhur. Light single-agent loop (no LoRA). Zip validated locally (PASSED). Submitted on Kaggle Nov 30; score pending.
 
 ## Build zip (do not commit `*.zip`)
 ```bash
