@@ -128,7 +128,9 @@ Path: [`data/splits/local_split.json`](../data/splits/local_split.json)
 - ~12 h total compute → about **5–6 min/task**; **1 Kaggle submit / day**.
 - Tools limited to the harness + declared AgentTools; sandbox is offline.
 
-**Design rules (fixed architecture).** Diagram: [`reference_docs/architecture.svg`](../reference_docs/architecture.svg).
+**Design rules (fixed architecture).**
+
+![Gemma 4 Developer Agent — competition workflow](architecture_diagram.webp)
 
 | Rule | Detail |
 |---|---|
