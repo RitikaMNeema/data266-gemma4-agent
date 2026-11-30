@@ -71,17 +71,6 @@ Four paired smoke runs and the six-batch Revert-and-Retry v2 evaluation are pres
 
 ---
 
-## Kaggle accounts (platform only)
-
-**Course team = one Group 4** (8 members). Kaggle caps a competition team at **5**, so we split **equally into two Kaggle teams (4 + 4)** — platform logistics only, not two course teams. Repo, report, merge, and architectures stay shared. See [README §0.1](README.md#01-kaggle-submit-team).
-
-| Kaggle team | Members |
-|---|---|
-| **Data266-group4-A** | Ritika, Sneha, Naga Sai Haritha, Centhurvelan |
-| **Data266-group4-B** | Ameya, Prathmesh, Rajesh, Tejas |
-
-**Group 4 public best:** **0.18** (`phase2_ameya_budgetfit_v3` = v10 files). **Merge / preferred seats:** `budgetfit_v10` + `budgetfit_v9` (both **0.17**).
-
 ## Phase status
 
 | Phase | Window | Status | Pending |
@@ -102,3 +91,16 @@ Four paired smoke runs and the six-batch Revert-and-Retry v2 evaluation are pres
 3. `agent/merged/` = v10 (= Ameya v3 files). Select ≤2 final submissions before Dec 2  
 4. Naga Self-Check `58966243` scored **0.13** (PR #27); keep LB separate from local smoke / `val18`  
 5. Rajesh verify_loop **0.15** (ref 58849093) — below v10; do not merge extras that only tie locally
+
+---
+
+## Kaggle accounts (platform only)
+
+**Course team = one Group 4** (8 members). Kaggle caps a competition team at **5**, so we split **equally into two Kaggle teams (4 + 4)** — platform logistics only, not two course teams. Repo, report, merge, and architectures stay shared. See [README §0.1](README.md#01-kaggle-submit-team).
+
+| Kaggle team | Members |
+|---|---|
+| **Data266-group4-A** | Ritika, Sneha, Naga Sai Haritha, Centhurvelan |
+| **Data266-group4-B** | Ameya, Prathmesh, Rajesh, Tejas |
+
+**Group 4 public best:** **0.18** (`phase2_ameya_budgetfit_v3` = v10 files). **Merge / preferred seats:** `budgetfit_v10` + `budgetfit_v9` (both **0.17**).
