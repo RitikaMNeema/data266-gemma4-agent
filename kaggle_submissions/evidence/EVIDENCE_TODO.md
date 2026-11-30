@@ -43,7 +43,7 @@ Course work is **one Group 4**. Kaggle caps teams at **5**, so we use two Kaggle
 | `phase2_naga_revert_retry_v2` | Bounded safe revert-and-retry (Naga arch 2) | **0.13** (ref 59032229); local `val18` negative and separate |
 | `phase2_prathamesh_verify_loop_v1` | Verify loop (Prathamesh) | **0.13** (ref **58636107**, Nov 20) |
 | `phase2_prathamesh_static_v1` / `diffguard_v1` | Static / diff-guard (Prathamesh) | not submitted (on `main`) |
-| `phase2_prathamesh_lean_v1` | Lean Schema Budget-Fit (Prathamesh arch 4) | not submitted (on `main`, PR #41) |
+| `phase2_prathamesh_lean_v1` | Lean Schema Budget-Fit (Prathamesh arch 4) | **0.17** (ref **59115368**, Nov 29) |
 | `phase2_tejas_verify_loop_v1` | Patch verification loop (Tejas) | **0.10** (ref 58326657) |
 | `phase2_lora_v2` | LoRA v2 (Phase 4) | not submitted (PR #17; A/B local in progress) |
 | `phase2_centhurvelan_deadline_loop_v1` | Deadline loop v1  | submitted — score pending (Kaggle ref 59168189) |
@@ -99,7 +99,7 @@ Updated Nov 22 (Ritika's submissions through budgetfit_v12; v10 0.17 selected fo
 | `phase2_prathamesh_verify_loop_v1` | Patch verification (Prathamesh arch 1) | Prathmesh | Prathmesh | Nov 20 | **0.13** (ref **58636107**) | below v10 | — |
 | `phase2_prathamesh_static_v1` | Static analysis (Prathamesh arch 2) | Prathmesh | — | — | not submitted; on `main` | — | — |
 | `phase2_prathamesh_diffguard_v1` | Diff-guard (Prathamesh arch 3) | Prathmesh | — | — | not submitted; on `main` | — | — |
-| `phase2_prathamesh_lean_v1` | Lean Schema Budget-Fit (Prathamesh arch 4) | Prathmesh | — | — | not submitted; on `main` (PR #41); zip-ready | — | — |
+| `phase2_prathamesh_lean_v1` | Lean Schema Budget-Fit (Prathamesh arch 4) | Prathmesh | Prathmesh | Nov 29 | **0.17** | **59115368** | ties v9/v10; on `main` (PR #41) |
 | `phase2_tejas_verify_loop_v1` | Patch verification (Tejas arch 1) | Tejas | Tejas | Nov 13 | **0.10** (ref 58326657) | — | — |
 | `phase2_tejas_loop_refiner_v1` | Asymmetric LoopAgent (Tejas arch 2) | Tejas | Tejas | Nov 27 | no score: Notebook Timeout (ref 59032526) | — | — |
 | `phase2_lora_v2` | LoRA v2 (Budget-Fit v10 base) | Ritika | — | — | not submitted; Phase 4 A/B in progress (PR #17) | — | — |
