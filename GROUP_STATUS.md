@@ -2,7 +2,7 @@
 
 **Repo:** https://github.com/RitikaMNeema/data266-gemma4-agent  
 **Competition:** [Gemma 4 Developer Agent](https://www.kaggle.com/competitions/gemma-4-developer-agent)  
-**Deadlines:** course baseline Nov 1 · Kaggle final Dec 2, 2026 · **Last updated:** 2026-11-25 (PST)
+**Deadlines:** course baseline Nov 1 · Kaggle final Dec 2, 2026 · **Last updated:** 2026-11-29 (PST)
 
 Live status only. Plan → [`PROJECT_PLAN.md`](PROJECT_PLAN.md) · Architectures (2–3 each) → [`logs/experiments/member_architectures.md`](logs/experiments/member_architectures.md) · Experiments → [`logs/experiments/experiment_log.csv`](logs/experiments/experiment_log.csv) · Evidence → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kaggle_submissions/evidence/EVIDENCE_TODO.md)
 
@@ -57,6 +57,8 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 | `phase2_ameya_surgical_v5/` | Surgical minimal-diff (Ameya) | not submitted | Ameya | — | — | submit when a daily slot is free; folder renamed from `surgical_v1` |
 | `phase2_rajesh_verify_loop_v1/` | Patch verification loop (Rajesh arch 2) | pending | Rajesh | Rajesh (team B) | Nov 24 | ref 58849093; val18 8/17 (ties v9), 0 polluted |
 | `phase2_rajesh_critic_v1/` | Post-edit critic (Rajesh arch 3) | not submitted | Rajesh | — | — | val18 6/17, 7 polluted (scratch repro files); first run 0/17 = YAML bug, fixed b12f615 |
+| `phase2_tejas_verify_loop_v1/` | Patch verification loop (Tejas arch 1) | **0.10** | Tejas | Tejas | Nov 13 | ref 58326657; logged Nov 29 (was missing); do not resubmit |
+| `phase2_tejas_loop_refiner_v1/` | Asymmetric LoopAgent refine-and-complete (Tejas arch 2) | **no score: Notebook Timeout** | Tejas | Tejas | Nov 27 | ref 59032526; exceeded 12 h runtime (8 min/task x ~120 tasks); no dry-run before submit; do not resubmit as-is |
 | `phase2_naga_selfcheck_v1/` | Final diff self-check (Naga arch 1) | **0.13** | Naga | Naga (team A) | Nov 26 | ref 58966243; score recorded by merged PR #27; local smoke evidence remains separate |
 
 ## Naga local evaluation summary
