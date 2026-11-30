@@ -21,3 +21,6 @@ No mypy/pyright dependency (offline wheels may omit them). Stdlib `py_compile` +
 1. Dry-run: `SUBMISSION = 'phase2_prathamesh_static_v1'`
 2. Zip folder → `submission.zip` (not CSV)
 3. Upload (1/day); log score in `GROUP_STATUS.md` + `experiment_log.csv`
+
+## Owner / credit
+**Prathmesh Mankar** ([prathmesh0550](https://github.com/prathmesh0550)). On `main` (PR #23 / #35).
