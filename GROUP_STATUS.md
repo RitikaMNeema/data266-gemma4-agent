@@ -94,4 +94,4 @@ Four paired smoke runs and the six-batch Revert-and-Retry v2 evaluation are pres
 1. Do **not** resubmit multagent / retrieval / prompting / fast_v2 / LoRA / budgetfit v1–v2 / Ameya v2  
 2. **Group 4 best 0.18** (`phase2_ameya_budgetfit_v3` = Ritika `budgetfit_v10` files). Preferred seats **v9/v10 at 0.17**. v10 draws 0.17 / 0.13 / 0.18 ≈ noise ±0.03  
 3. `agent/merged/` = v10 (= Ameya v3 files). Select ≤2 final submissions before Dec 2  
-4. Naga Self-Check `58966243` scored **0.13** (PR #27); keep LB separate from local smoke / `val18`
+
