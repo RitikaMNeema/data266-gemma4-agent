@@ -15,22 +15,22 @@ Roles rotate. Phases = timeline. One notebook: `notebooks/group4_gemma4_agent.ip
 
 ---
 
-## Phase 1 — Setup + baseline (G.1 + G.2) · Oct 26 – Nov 1 · LOCAL DONE
+## Phase 1 — Setup + baseline (G.1 + G.2) · Oct 26 – Nov 1 · ✅ DONE
 
 | Must do | Status |
 |---|---|
-| Competition notes | Done |
-| Data (selective, no snapshots) + 97/32 split | Done |
-| Minimal baseline agent + `kaggle_submissions/phase1_baseline/` | Done |
-| **Zip folder → Kaggle upload + log score** | **Done — 0.12 (Oct 27)** |
+| Competition notes | ✅ Done |
+| Data (selective, no snapshots) + 97/32 split | ✅ Done |
+| Minimal baseline agent + `kaggle_submissions/phase1_baseline/` | ✅ Done |
+| **Zip folder → Kaggle upload + log score** | ✅ **Done — 0.12 (Oct 27)** |
 
 Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md) · folder map: [`kaggle_submissions/README.md`](kaggle_submissions/README.md)
 
-**Exit:** first official baseline score on Kaggle (G.6 reference).
+**Exit:** ✅ first official baseline score on Kaggle (G.6 reference).
 
 ---
 
-## Phase 2 — Experiments (G.3 + G.4) · Nov 2 – Nov 15 · DONE
+## Phase 2 — Experiments (G.3 + G.4) · Nov 2 – Nov 15 · ✅ DONE
 
 **Goal:** Beat early LB **0.13** with one change per daily submit. Reached **0.17** (v9/v10); Group 4 high later **0.18** (Ameya v3 = v10 files).
 
@@ -63,37 +63,37 @@ Notebook / version URLs → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kag
 - Change five things in one submit  
 - Require full 21 GB snapshots unless building a local pass/fail harness  
 
-**Exit:** early best fast **0.13**; Budget-Fit **v9/v10 0.17**; Group 4 public high **0.18** (Ameya v3 = v10). Merge = **v10**. Details: `GROUP_STATUS.md` + `merge_decision.md`.
+**Exit:** ✅ early best fast **0.13**; Budget-Fit **v9/v10 0.17**; Group 4 public high **0.18** (Ameya v3 = v10). Merge = **v10**. Details: `GROUP_STATUS.md` + `merge_decision.md`.
 
 ---
 
-## Phase 3 — Merge + error analysis (G.3 + G.4) · Nov 16 – Nov 25
+## Phase 3 — Merge + error analysis (G.3 + G.4) · Nov 16 – Nov 25 · ✅ DONE
 
 | Must do | Exit criteria |
 |---|---|
 | Pick best pieces from Phase 2 into one agent | ✅ `agent/merged/` = budgetfit_v10 (0.17; same files scored 0.18 as Ameya v3). Decision: `logs/experiments/merge_decision.md` |
 | Error taxonomy (localization / bad edit / fail tests / timeout) | ✅ `logs/experiments/error_analysis.md` (v10, 32 tasks × 4 runs) |
-| **Write ≥1 failed approach** (required for full G.3) | `logs/experiments/failed_approach.md` ✅ |
+| **Write ≥1 failed approach** (required for full G.3) | ✅ `logs/experiments/failed_approach.md` |
 | Keep submitting; finalize Kaggle team by **Nov 25** | ✅ One Group 4 course team; Kaggle A/B equal **4+4** for 5-member cap (README §0.1). Best **0.18**. Evidence screenshot Nov 22 |
 
 **Exit:** ✅ `agent/merged/` = v10 + failed-approach write-up + one Group 4 course team. Do **not** re-promote prompting / retrieval / multi-agent / LoRA.
 
 ---
 
-## Phase 4 — Final package (G.5 + G.6) · Nov 26 – Dec 2
+## Phase 4 — Final package (G.5 + G.6) · Nov 26 – Dec 2 · 🟡 IN PROGRESS
 
 | Must do | Exit criteria |
 |---|---|
-| Final tune + submit before Dec 2 | Prefer v10 + v9 seats; optional `phase2_lora_v2/` only if local A/B beats v10 |
-| Record best score vs Phase 1 baseline | Evidence in `kaggle_submissions/evidence/` (best **0.18** vs baseline **0.12**) |
-| **Fill** [`reports/report.md`](reports/report.md) | Methods, results, contribution table, lessons |
-| Reproducibility (how to zip phase folders) | Documented in `kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md` / README |
+| Final tune + submit before Dec 2 | 🟡 Prefer v10 + v9 seats; optional `phase2_lora_v2/` only if local A/B beats v10 |
+| Record best score vs Phase 1 baseline | 🟡 Evidence in `kaggle_submissions/evidence/` (best **0.18** vs baseline **0.12**; refresh screenshot past Nov 22) |
+| **Fill** [`reports/report.md`](reports/report.md) | 🟡 Methods/results mostly in; Centhurvelan contribution row + final LB polish still open |
+| Reproducibility (how to zip phase folders) | ✅ Documented in `kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md` / README |
 
-**Exit:** final Kaggle result + completed report markdown (export PDF if course requires).
+**Exit:** final Kaggle seats (≤2) locked + completed report markdown (export PDF if course requires).
 
 ---
 
-## Phase 5 — Present + peer review (G.5) · Early Dec
+## Phase 5 — Present + peer review (G.5) · Early Dec · ⚪ NOT STARTED
 
 | Must do | Exit criteria |
 |---|---|
