@@ -46,12 +46,13 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 | 2.4 | **Multi-agent** — LB-safe single coder | `kaggle_submissions/phase2_multagent_v1/` | Scored **0.08**. Do not resubmit |
 | 2.5 | **LoRA** — traj short PEFT `main_lora` r16 | `kaggle_submissions/phase2_lora_v1/` | **0.10** (ref 58147267). Do not resubmit |
 | 2.6 | **Budget-Fit** — think 4096, 8 min / 28 calls, edit by call 12 | `kaggle_submissions/phase2_budgetfit_v1/`, `v2` | v1 **0.13**, v2 **0.12** (Sneha) |
-| 2.6b | **Budget-Fit + batching / prompt rewrite** | `kaggle_submissions/phase2_budgetfit_v9/`, `v10`, `v11` | v9 **0.17**, v10 **0.17** (rerun 0.13), v11 **0.15**, v12 0.15 (Ritika) — **LB best** |
+| 2.6b | **Budget-Fit + batching / prompt rewrite** | `kaggle_submissions/phase2_budgetfit_v9/`, `v10`, `v11` | v9 **0.17**, v10 **0.17** (rerun 0.13), v11 **0.15**, v12 0.15 (Ritika) — prior LB best |
 | 2.8 | **Names-first single agent** (Ritika arch 1) | `kaggle_submissions/phase2_ritika_names_first_v1/` | **0.12** |
 | 2.9 | **Sequential pipeline** locator → fixer → reviewer (Ritika arch 2) | `kaggle_submissions/phase2_ritika_pipeline_v1/` (+ budget45, v2, v3, think2048, v2_big) | v1 **0.13**, budget45 **0.13**, v2 **0.01** (shared scratch file). Others val18 only |
 | 2.10 | **Parallel locator ensemble** (Ritika arch 3) | `kaggle_submissions/phase2_ritika_ensemble_v1/` | **0.10** |
 | 2.11 | Verify loop / critic / static check / diff-guard (Tejas, Rajesh, Prathamesh); final_reproducible (Ameya) | team branches, not yet merged | No dry-run or LB result yet |
 | 2.7 | **Course hygiene** — score log, screenshots, member architectures | `logs/experiments/`, README, `evidence/EVIDENCE_TODO.md` | Logged through budgetfit_v12; screenshot Nov 22 |
+| 2.12 | **Naga architectures** — self-check and bounded revert/retry | `kaggle_submissions/phase2_naga_*/`, `experiments/naga_evaluation/` | Complete; evidence tracked in `EVIDENCE_TODO.md` |
 
 Notebook / version URLs → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kaggle_submissions/evidence/EVIDENCE_TODO.md) only.
 
@@ -61,7 +62,7 @@ Notebook / version URLs → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kag
 - Change five things in one submit  
 - Require full 21 GB snapshots unless building a local pass/fail harness  
 
-**Exit:** prompting 0.06; fast_v1 0.12; fast_v2 0.08; fast_v3/v4 **0.13**; retrieval_v2 **0.12**; multagent_v1 **0.08**; lora_v1 **0.10**; names_first 0.12; pipeline 0.13; ensemble 0.10; budgetfit v1 0.13 / v2 0.12 / **v9 0.17 / v10 0.17**. Leaderboard best **0.17** (+0.05 vs baseline 0.12).
+**Exit:** prompting 0.06; fast_v1 0.12; fast_v2 0.08; fast_v3/v4 **0.13**; retrieval_v2 **0.12**; multagent_v1 **0.08**; lora_v1 **0.10**; names_first 0.12; pipeline 0.13; ensemble 0.10; budgetfit v1 0.13 / v2 0.12 / **v9 0.17 / v10 0.17**. Phase 2 leaderboard best **0.17** (+0.05 vs baseline 0.12).
 
 ---
 
@@ -69,10 +70,10 @@ Notebook / version URLs → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kag
 
 | Must do | Exit criteria |
 |---|---|
-| Pick best pieces from Phase 2 into one agent | ✅ `agent/merged/` = budgetfit_v10 (0.17). Decision + credits: `logs/experiments/merge_decision.md`. v13 merge candidate rejected (14/32, 5 empty) |
+| Pick best pieces from Phase 2 into one agent | ✅ `agent/merged/` = budgetfit_v10 (0.17; same files scored 0.18 on team B). Decision updated Nov 27 with all 8 members' results: `logs/experiments/merge_decision.md` |
 | Error taxonomy (localization / bad edit / fail tests / timeout) | ✅ `logs/experiments/error_analysis.md` (v10, 32 tasks × 4 runs) |
 | **Write ≥1 failed approach** (required for full G.3) | `logs/experiments/failed_approach.md` ✅ |
-| Keep submitting; finalize Kaggle team by **Nov 25** | Evidence ✅ (screenshot Nov 22). **Kaggle Team tab: confirm all 6 members by Nov 25** |
+| Keep submitting; finalize Kaggle team by **Nov 25** | ✅ Two Kaggle teams (5-member cap): A 0.17, B 0.18. Evidence screenshot Nov 22 (team A) |
 
 **Exit:** one candidate agent + failed-approach write-up + team locked on Kaggle.  
 After Kaggle scores: promote the best of prompting / retrieval / multi-agent into a merge candidate.
