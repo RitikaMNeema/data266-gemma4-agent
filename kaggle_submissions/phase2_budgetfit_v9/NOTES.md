@@ -1,6 +1,6 @@
 # Phase 2 — budgetfit_v9 (Ritika)
 
-**Status:** **LB 0.17** (ref 58405808, submitted 2026-11-16 00:01 UTC by Ritika). Team best.
+**Status:** **LB 0.17** (ref 58405808, submitted 2026-11-16 00:01 UTC by Ritika). Group 4 preferred seat (with v10).
 
 Parent: `phase2_budgetfit_v2` (Sneha; LB 0.12, val32 15/32). `agent.yaml`, `eval_config.yaml` and `configs/sampling.yaml` are byte-identical to v2. Files recovered from the Kaggle notebook `ritikamukeshneema/group4-val32-budgetfit-v9` (Cell 1), which is the configuration that ran on val32.
 

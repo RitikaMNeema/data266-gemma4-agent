@@ -15,13 +15,18 @@
 | `phase2_retrieval_v2/` | **Phase 2** | Graph retrieval | Graph + cookbooks. Scored **0.12** (ref 58038995). Do not resubmit. |
 | `phase2_multagent_v1/` | **Phase 2** | Multi-agent | Scored **0.08** (Nov 6 submit). Below fast **0.13**. Do not resubmit. |
 | `phase2_lora_v1/` | **Phase 2** | LoRA | Scored **0.10** (ref 58147267; prior timeout 58114338). Below fast **0.13**. Do not resubmit. |
-| `phase2_budgetfit_v1/` | **Phase 2** | Budget-Fit | Scored **0.13** (tied fast). Do not resubmit identical v1. |
-| `phase2_budgetfit_v2/` | **Phase 2** | Budget-Fit | Scored **0.12** (below v1 0.13). Do not resubmit. |
-| `phase2_tejas_verify_loop_v1/` | **Phase 2** | Patch verification loop (Tejas arch 1) — capped edit→verify→retry on fast_v4 base. Scored **0.10** (ref 58326657). Do not resubmit. |
-| `phase2_tejas_loop_refiner_v1/` | **Phase 2** | Asymmetric LoopAgent (Tejas arch 2) | Notebook timeout, **no score** (ref 59032526). Do not resubmit as-is. |
-| `evidence/` | After scores | — | Kaggle screenshots only |
+| `phase2_budgetfit_v1/` | **Phase 2** | Budget-Fit | Scored **0.13**. Do not resubmit identical v1. |
+| `phase2_budgetfit_v2/` | **Phase 2** | Budget-Fit | Scored **0.12**. Do not resubmit. |
+| `phase2_budgetfit_v9/` / `v10/` | **Phase 2–3** | Budget-Fit | **0.17** — preferred seats; **v10 = merge** (`agent/merged/`) |
+| `phase2_ameya_budgetfit_v3/` | **Phase 2–3** | Budget-Fit (= v10 files) | **0.18** — Group 4 public best |
+| `phase2_lora_v2/` | **Phase 4** | LoRA | Own-traj adapter on v10 base (PR #17). Not LB submitted. |
+| `phase2_centhurvelan_deadline_loop_v1/` | **Phase 4** | Deadline loop (Centhur) | fast_v4 seat package; zip `centhur_deadline_loop_v1_submission.zip` (submitted — score pending (Kaggle ref 59168189)); owner Centhur; no Kaggle access — team submitted on his behalf |
+| `phase2_ameya_*` / `phase2_rajesh_*` / `phase2_prathamesh_*` / `phase2_tejas_*` / `phase2_naga_*` / `phase2_ritika_*` | **Phase 2–3** | Member variants | See `GROUP_STATUS.md` + `member_architectures.md` |
+| `evidence/` | After scores | — | Kaggle screenshots + checklist |
 | `HOW_TO_SUBMIT_BASELINE.md` | — | — | Zip + upload steps |
 | `HOW_TO_SUBMIT_LORA.md` | — | — | Large LoRA zip (≤3 GiB) submit path |
+
+**Group 4 = one course team.** Live scores → [`../GROUP_STATUS.md`](../GROUP_STATUS.md).
 
 Notebook / version URLs → [`evidence/EVIDENCE_TODO.md`](evidence/EVIDENCE_TODO.md) only.
 
