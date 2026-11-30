@@ -4,7 +4,7 @@ Screenshots for course grading (G.2 / G.4).
 
 ## Group 4 (one course team)
 
-Course work is **one Group 4**. Kaggle’s 5-member cap may require more than one Kaggle account for submits — that is platform logistics only, not separate course teams.
+Course work is **one Group 4**. Kaggle caps teams at **5**, so we use two Kaggle teams split equally (**4 + 4**, Data266-group4-A / B) — platform logistics only, not two course teams. See README §0.1.
 
 **Public best:** **0.18**. Submissions screenshot: `kaggle_submissions_nov22.png` (refresh as needed).
 
@@ -37,9 +37,12 @@ Course work is **one Group 4**. Kaggle’s 5-member cap may require more than on
 | `phase2_ameya_budgetfit_v3` | Budget-Fit v10 resubmit (files = `phase2_budgetfit_v10`) | **0.18** (ref 58757014) — Group 4 public best |
 | `phase2_ameya_staticgate_v4` | Static-analysis gate (Ameya) | **0.15** (ref 58963575) |
 | `phase2_ameya_surgical_v5` | Surgical minimal-diff (Ameya) | not submitted yet |
-| `phase2_rajesh_verify_loop_v1` | Patch verification loop (Rajesh arch 2) | pending (ref 58849093) |
+| `phase2_rajesh_verify_loop_v1` | Patch verification loop (Rajesh arch 2) | **0.15** (ref 58849093) |
 | `phase2_rajesh_critic_v1` | Post-edit critic (Rajesh arch 3) | not submitted (val18 6/17, 7 polluted patches) |
 | `phase2_naga_selfcheck_v1` | Final diff self-check (Naga arch 1) | **0.13** (ref 58966243); score recorded by merged PR #27 |
+| `phase2_prathamesh_*` | Verify / static / diff-guard (Prathamesh) | not submitted (on `main`) |
+| `phase2_tejas_verify_loop_v1` | Patch verification loop (Tejas) | not submitted (on `main`) |
+| `phase2_lora_v2` | LoRA v2 (Phase 4) | not submitted (PR #17; A/B local in progress) |
 
 ### Submissions screenshot
 
@@ -84,9 +87,14 @@ Updated Nov 22 (Ritika's submissions through budgetfit_v12; v10 0.17 selected fo
 | `phase2_ameya_budgetfit_v3` | Budget-Fit v10 resubmit | Ameya | Ameya | Nov 23 | **0.18** (ref 58757014); dry-run 2/5 | https://www.kaggle.com/code/ameya0/group4-kaggle-5task-dryrun/versions/3 | 3 |
 | `phase2_ameya_staticgate_v4` | Static gate | Ameya | Ameya | Nov 26 | **0.15** (ref 58963575); dry-run 3/5 | https://www.kaggle.com/code/ameya0/group4-kaggle-5task-dryrun/versions/5 | 5 |
 | `phase2_ameya_surgical_v5` | Surgical minimal-diff | Ameya | — | Nov 28 | not submitted; dry-run 2/5 | https://www.kaggle.com/code/ameya0/group4-kaggle-5task-dryrun/versions/4 | 4 |
-| `phase2_rajesh_verify_loop_v1` | Patch verification loop (Rajesh arch 2) | Rajesh | Rajesh | Nov 24 | pending (ref 58849093); val18 8/17 | https://www.kaggle.com/code/rajeshparuchuri/group4-val18-rajesh-verify-loop-v1 | 3 |
+| `phase2_rajesh_verify_loop_v1` | Patch verification loop (Rajesh arch 2) | Rajesh | Rajesh | Nov 24 | **0.15** (ref 58849093); val18 8/17 | https://www.kaggle.com/code/rajeshparuchuri/group4-val18-rajesh-verify-loop-v1 | 3 |
 | `phase2_rajesh_critic_v1` | Post-edit critic (Rajesh arch 3) | Rajesh | — (dry-run only) | — | not submitted; val18 6/17, 7/17 patches ship scratch files | https://www.kaggle.com/code/rajeshparuchuri/group4-val18-rajesh-critic-v1 | latest |
 | `phase2_naga_selfcheck_v1` | Final diff self-check (Naga arch 1) | Naga | Naga | Nov 26 | **0.13** (ref 58966243); score recorded by merged PR #27 | API submission record | — |
+| `phase2_prathamesh_verify_loop_v1` | Patch verification (Prathamesh arch 1) | Prathmesh | — | — | not submitted; on `main` | — | — |
+| `phase2_prathamesh_static_v1` | Static analysis (Prathamesh arch 2) | Prathmesh | — | — | not submitted; on `main` | — | — |
+| `phase2_prathamesh_diffguard_v1` | Diff-guard (Prathamesh arch 3) | Prathmesh | — | — | not submitted; on `main` | — | — |
+| `phase2_tejas_verify_loop_v1` | Patch verification (Tejas arch 1) | Tejas | — | — | not submitted; on `main` | — | — |
+| `phase2_lora_v2` | LoRA v2 (Budget-Fit v10 base) | Ritika | — | — | not submitted; Phase 4 A/B in progress (PR #17) | — | — |
 
 Ameya note: dry-runs use `notebooks/group4_kaggle_5task_dryrun.ipynb` with only Cell 1 changed (`SUBMISSION=...`). LB submits were packaged via API. Dry-run scores are 5-task local tests, not LB.
 

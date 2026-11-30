@@ -1,6 +1,6 @@
 # Phase 2 — names_first_v1 (Ritika, architecture 1)
 
-**Status:** submitted 2026-11-04 (ref 57992173), score pending. Dry run 4/5 — see `logs/experiments/experiment_log.csv` (`ritika_names_first_v1_dryrun`).
+**Status:** submitted 2026-11-04 (ref 57992173), LB **0.12**. Dry run 4/5 — see `logs/experiments/experiment_log.csv` (`ritika_names_first_v1_dryrun`).
 
 Parent: `phase2_fast_v3` (LB 0.13). Same eval budget (6 min / 30 calls), sampling (temp 0.2, thinking 512) and steps 3–6.
 

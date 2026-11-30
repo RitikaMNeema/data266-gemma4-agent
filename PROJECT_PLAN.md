@@ -51,7 +51,7 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 | 2.8 | **Names-first single agent** (Ritika arch 1) | `kaggle_submissions/phase2_ritika_names_first_v1/` | **0.12** |
 | 2.9 | **Sequential pipeline** locator → fixer → reviewer (Ritika arch 2) | `kaggle_submissions/phase2_ritika_pipeline_v1/` (+ budget45, v2, v3, think2048, v2_big) | v1 **0.13**, budget45 **0.13**, v2 **0.01** (shared scratch file). Others val18 only |
 | 2.10 | **Parallel locator ensemble** (Ritika arch 3) | `kaggle_submissions/phase2_ritika_ensemble_v1/` | **0.10** |
-| 2.11 | Verify loop / critic / static / diff-guard | `phase2_rajesh_*`, `phase2_prathamesh_*`, `phase2_tejas_*` | On `main`. Rajesh verify LB **0.15** (or pending); others local/val only — not merge winners |
+| 2.11 | Verify loop / critic / static / diff-guard | `phase2_rajesh_*`, `phase2_prathamesh_*`, `phase2_tejas_*` | On `main`. Rajesh verify LB **0.15** (ref 58849093); Prathamesh/Tejas folders not LB-scored — not merge winners |
 | 2.7 | **Course hygiene** — score log, screenshots, member architectures | `logs/experiments/`, README, `evidence/EVIDENCE_TODO.md` | Through Ameya/Naga/Rajesh; screenshot Nov 22 |
 | 2.12 | **Naga architectures** — self-check and bounded revert/retry | `kaggle_submissions/phase2_naga_*/`, `experiments/naga_evaluation/` | Self-check LB **0.13**; revert-retry local negative; evidence in `EVIDENCE_TODO.md` |
 
@@ -74,7 +74,7 @@ Notebook / version URLs → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kag
 | Pick best pieces from Phase 2 into one agent | ✅ `agent/merged/` = budgetfit_v10 (0.17; same files scored 0.18 as Ameya v3). Decision: `logs/experiments/merge_decision.md` |
 | Error taxonomy (localization / bad edit / fail tests / timeout) | ✅ `logs/experiments/error_analysis.md` (v10, 32 tasks × 4 runs) |
 | **Write ≥1 failed approach** (required for full G.3) | `logs/experiments/failed_approach.md` ✅ |
-| Keep submitting; finalize Kaggle team by **Nov 25** | ✅ One Group 4 course team (Kaggle 5-member cap may use multiple accounts). Best **0.18**. Evidence screenshot Nov 22 |
+| Keep submitting; finalize Kaggle team by **Nov 25** | ✅ One Group 4 course team; Kaggle A/B equal **4+4** for 5-member cap (README §0.1). Best **0.18**. Evidence screenshot Nov 22 |
 
 **Exit:** ✅ `agent/merged/` = v10 + failed-approach write-up + one Group 4 course team. Do **not** re-promote prompting / retrieval / multi-agent / LoRA.
 
@@ -84,8 +84,8 @@ Notebook / version URLs → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kag
 
 | Must do | Exit criteria |
 |---|---|
-| Final tune + submit before Dec 2 | Best folder zipped + uploaded; ≤2 final picks if allowed |
-| Record best score vs Phase 1 baseline | Evidence in `kaggle_submissions/evidence/` |
+| Final tune + submit before Dec 2 | Prefer v10 + v9 seats; optional `phase2_lora_v2/` only if local A/B beats v10 |
+| Record best score vs Phase 1 baseline | Evidence in `kaggle_submissions/evidence/` (best **0.18** vs baseline **0.12**) |
 | **Fill** [`reports/report.md`](reports/report.md) | Methods, results, contribution table, lessons |
 | Reproducibility (how to zip phase folders) | Documented in `kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md` / README |
 
