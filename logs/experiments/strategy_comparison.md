@@ -35,6 +35,6 @@ Side-by-side vs baseline. Chronological scores → `performance_over_time.md`. R
 | Naga revert-retry v2 | Bounded retry | `phase2_naga_revert_retry_v2/` | Snapshot / restore / one retry | not submitted (val18 **5/17** vs fast_v3 **9/17**) | local negative |
 | Prathamesh verify / static / diffguard | Verify / static / SequentialAgent | `phase2_prathamesh_*` | Budget-Fit v9 + loop / compile gate / coder→guard | not submitted | on `main`; no LB |
 | Tejas verify loop | Patch verification | `phase2_tejas_verify_loop_v1/` | fast_v4 + capped edit→verify→retry | not submitted | on `main`; no LB |
-| Deadline loop (Centhur) | Fast loop seat | `phase2_centhurvelan_deadline_loop_v1/` | same files as fast_v4; renamed agent | zip ready — LB pending | owner Centhur; packaged by Sneha; zip `centhur_deadline_loop_v1_submission.zip` |
+| Deadline loop (Centhur) | Fast loop seat | `phase2_centhurvelan_deadline_loop_v1/` | same files as fast_v4; renamed agent | submitted — score pending | owner Centhur; packaged by Sneha; zip `centhur_deadline_loop_v1_submission.zip` |
 
 **G.3:** ≥2 strategies compared. Group 4 public best **0.18** (Ameya v3 = v10 files). Preferred merge/seats: **budgetfit_v10 / v9 at 0.17**. Architecture (single / sequential / parallel) did not separate on LB beyond Budget-Fit noise. LoRA **0.10** is a measured no-lift (`failed_approach.md`). Merge decision: `merge_decision.md`.
