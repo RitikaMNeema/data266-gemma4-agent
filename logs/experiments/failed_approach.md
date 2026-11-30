@@ -123,7 +123,7 @@ Lesson: thinking time must come with the matching time budget, and a 3-stage pip
 
 | Version | Added to v10 | val32 | Empty patches | LB |
 |---|---|---|---|---|
-| v10 (base) | — | 16/32 | 1 | 0.17 / 0.13 |
+| v10 (base) | — | 16/32 | 1 | 0.17 / 0.13 / **0.18** (Ameya v3 redraw) |
 | v11 | 4 localization rules (read top 3 files, run issue sample) | 15/32 | 5 | 0.15 |
 | v12 | broken-call recovery | 15/32 | 4 | 0.15 |
 | v13 | call-site sweep + compare output with the issue + unique scratch names | 14/32 | 5 | not submitted |
