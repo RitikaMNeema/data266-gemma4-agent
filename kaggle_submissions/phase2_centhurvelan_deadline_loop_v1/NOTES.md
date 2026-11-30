@@ -1,0 +1,25 @@
+# Phase 2 — Centhus seat package: deadline_loop_v1
+
+## Tracking
+| | |
+|---|---|
+| **Architecture** | **deadline_loop_v1** |
+| **Owner** | Centhus (Centhurvelan Ramalingam Sakthivel) |
+| **Ran / packaged by** | Sneha |
+| **Folder** | `kaggle_submissions/phase2_centhurvelan_deadline_loop_v1/` |
+| **Zip** | `kaggle_submissions/centhur_deadline_loop_v1_submission.zip` |
+| **agent.yaml name** | `deadline_loop_v1_developer_agent` |
+| **Base** | same files as `phase2_fast_v4` (LB **0.13**) |
+
+## What this is
+Seat submit package for Centhus. Light single-agent loop (no LoRA). Zip validated locally (PASSED).
+
+## Build zip (do not commit `*.zip`)
+```bash
+python3 scripts/build_submission_zip.py \
+  --package-dir kaggle_submissions/phase2_centhurvelan_deadline_loop_v1 \
+  --out kaggle_submissions/centhur_deadline_loop_v1_submission.zip
+```
+
+## Honesty note
+Course report: this is a **fast_v4 seat package** for Centhus, not a separate novel architecture.
