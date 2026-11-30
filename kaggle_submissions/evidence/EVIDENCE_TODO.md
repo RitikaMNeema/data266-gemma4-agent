@@ -55,6 +55,10 @@ Updated Nov 22 (Ritika's submissions through budgetfit_v12; v10 0.17 selected fo
 
 <img src="kaggle_submissions_nov22.png" alt="Kaggle submissions Nov 22" width="720" />
 
+Updated Nov 30 (Kaggle submissions page, all teams' scored submits; Ameya's rows and the 0.18 public best visible):
+
+<img src="kaggle_submissions_nov30.jpg" alt="Kaggle submissions Nov 30" width="720" />
+
 ---
 
 ## All agents (build → run → score)
