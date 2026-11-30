@@ -55,7 +55,7 @@ Do **not** copy `eval_8m_32.yaml` into `kaggle_submissions/phase2_*` as the defa
 | Retry | Ref **58038995** — scored **0.12** |
 | Versus | fast_v3 / fast_v4, the then-best LB score **0.13** |
 | What changed | Graph tools + cookbooks + HARD STOP; think 256 |
-| Lesson | Graph retrieval did **not** beat the short fast loop on public LB. Do not resubmit retrieval. Keep fast 0.13 as reference. |
+| Lesson | Graph retrieval did **not** beat the short fast loop on public LB. Do not resubmit retrieval. (Then-best was fast **0.13**; later Budget-Fit reached **0.17 / 0.18**.) |
 
 ## Ineffective dry-run path — multagent notebook inject (Nov 6)
 
