@@ -172,11 +172,15 @@ Do not commit `.zip` files (`kaggle_submissions/*.zip` is gitignored).
 | 0 — Proposal | Done | Abstract |
 | 1 — Baseline | Oct 26 – Nov 1 | First Kaggle score (**0.12**) |
 | 2 — Experiments | Nov 2 – Nov 15 | Best **0.17** (budgetfit_v9, Nov 16); 0.13 for fast_v3/v4, budgetfit_v1, pipeline_v1; LoRA **0.10** (no lift) |
-| 3 — Merge | Nov 16 – Nov 25 | Best combo + failed approach |
+| 3 — Merge | Nov 16 – Nov 25 | Ameya v3 reached the current team-high **0.18**; `agent/merged/` remains v10 (0.17) pending team selection |
 | 4 — Final | Nov 26 – Dec 2 | Final submit + report |
 | 5 — Present | Early Dec | Slides + peer reviews |
 
 Live checklist: [`GROUP_STATUS.md`](GROUP_STATUS.md)
+
+### Naga architecture evidence checkpoint (Nov 25)
+
+Naga's Self-Check and Revert-and-Retry architectures were evaluated against `phase2_fast_v3`. Revert-and-Retry v2 was a negative local result (5/17 versus 9/17; no genuine retry activation). Full run IDs and hashes are maintained in [`EVIDENCE_TODO.md`](kaggle_submissions/evidence/EVIDENCE_TODO.md); Self-Check leaderboard submission `58966243` scored **0.13**, as recorded by merged PR #27. The official leaderboard result remains separate from the local evaluations.
 
 ---
 
