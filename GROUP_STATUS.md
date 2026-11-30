@@ -59,7 +59,7 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 | `phase2_rajesh_verify_loop_v1/` | Patch verification loop (Rajesh arch 2) | **0.15** | Rajesh | Rajesh | Nov 24 | ref 58849093; val18 8/17 (ties v9), 0 polluted; below v10 |
 | `phase2_rajesh_critic_v1/` | Post-edit critic (Rajesh arch 3) | not submitted | Rajesh | — | — | val18 6/17, 7 polluted (scratch repro files); first run 0/17 = YAML bug, fixed b12f615 |
 | `phase2_naga_selfcheck_v1/` | Final diff self-check (Naga arch 1) | **0.13** | Naga | Naga | Nov 26 | ref 58966243; score recorded by merged PR #27; local smoke evidence remains separate |
-| `phase2_prathamesh_verify_loop_v1/` | Patch verification loop (Prathamesh arch 1) | not submitted | Prathmesh | — | — | on `main` (PR #23); no dry-run/LB recorded |
+| `phase2_prathamesh_verify_loop_v1/` | Patch verification loop (Prathamesh arch 1) | **0.13** | Prathmesh | Prathmesh | Nov 20 | ref **58636107**; below v10; on `main` (PR #23) |
 | `phase2_prathamesh_static_v1/` | Static analysis pass (Prathamesh arch 2) | not submitted | Prathmesh | — | — | on `main`; no dry-run/LB recorded |
 | `phase2_prathamesh_diffguard_v1/` | Diff-guard sequential (Prathamesh arch 3) | not submitted | Prathmesh | — | — | on `main`; no dry-run/LB recorded |
 | `phase2_tejas_verify_loop_v1/` | Patch verification loop (Tejas arch 1) | not submitted | Tejas | — | — | on `main` (PR #25); no dry-run/LB recorded |
