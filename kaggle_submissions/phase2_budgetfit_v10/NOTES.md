@@ -1,6 +1,6 @@
 # Phase 2 — budgetfit_v10 (Ritika)
 
-**Status:** **LB 0.17** (ref 58449389, submitted 2026-11-17 00:17 UTC). Ties v9 for team best.
+**Status:** **LB 0.17** (ref 58449389, submitted 2026-11-17 00:17 UTC). Ties v9; **merge base** (`agent/merged/`). Same files scored **0.18** as Ameya v3.
 
 Parent: `phase2_budgetfit_v9` (LB 0.17). `agent.yaml`, `eval_config.yaml` and `configs/sampling.yaml` are byte-identical to v9 (8 min, 28 calls, 80 turns, 240 s commands, 8192 output, 4096 thinking). Files recovered from the Kaggle notebook `ritikamukeshneema/group4-val32-budgetfit-v10` (Cell 1); the submission description matches that notebook.
 
