@@ -75,7 +75,7 @@ Do **not** copy `eval_8m_32.yaml` into `kaggle_submissions/phase2_*` as the defa
 | Submit | `phase2_multagent_v1/` Nov 6 (Sneha upload; owner Rajesh) |
 | Score | **0.08** vs fast_v3/v4 **0.13** |
 | Evidence | LB score **0.08** (ref in `experiment_log.csv` / Submissions page) |
-| Lesson | Multi / single-coder “LB-safe” package did not beat the then-best fast score **0.13**. Do not resubmit. Budgetfit_v9 later reached **0.17**; the current team high is Ameya v3 at **0.18**. |
+| Lesson | Multi / single-coder “LB-safe” package did not beat the then-best fast score **0.13**. Do not resubmit. Budgetfit_v9 later reached **0.17**; Group 4 public best is Ameya v3 at **0.18**. |
 
 ## Measured no-lift — LoRA phase2_lora_v1 (Nov 8–9)
 
@@ -85,7 +85,7 @@ Do **not** copy `eval_8m_32.yaml` into `kaggle_submissions/phase2_*` as the defa
 | Retry | Ref **58147267** — **0.10** (5m/30; no timeout) |
 | Versus | fast_v3 / fast_v4, the then-best LB score **0.13** |
 | Adapter | traj short LoRA (`main_lora`, r=16); real weights, not dummy |
-| Lesson | Budget fix avoided timeout, but adapter did **not** beat the short fast loop. Do not resubmit this LoRA. Budgetfit_v9 later reached **0.17**; the current team high is Ameya v3 at **0.18**. |
+| Lesson | Budget fix avoided timeout, but adapter did **not** beat the short fast loop. Do not resubmit this LoRA. Budgetfit_v9 later reached **0.17**; Group 4 public best is Ameya v3 at **0.18**. |
 
 ## Measured failure — pipeline_v2 shared scratch file (Ritika, Nov 13)
 
