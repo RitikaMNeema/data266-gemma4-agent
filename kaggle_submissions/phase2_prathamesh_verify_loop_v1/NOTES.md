@@ -2,7 +2,7 @@
 
 **Architecture type:** Patch verification loop (open slot in `member_architectures.md`)  
 **Parent:** `phase2_budgetfit_v9` (Group 4 seat LB **0.17**)  
-**Status:** ready to dry-run / zip — not yet submitted
+**Status:** **LB 0.13** (ref **58636107**, submitted 2026-11-20 by Prathmesh Mankar). Below v10.
 
 ## Design decision (why)
 One-shot edit agents often leave edge cases red. Force an **edit → targeted test → re-edit** loop (max 3 cycles) so the patch is tightened against the failure signal before submit.

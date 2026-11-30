@@ -33,7 +33,7 @@ Keep `agent/merged/` as **unchanged v10**. Nothing that changed v10’s behaviou
 | rajesh_critic_v1 | Rajesh | — | val18 6/17, 7 scratch-file patches | Rejected |
 | naga_selfcheck_v1 | Naga (Haritha) | 0.13 | smoke 3/4 vs 2/4, then 2/4 vs 3/4 | Rejected |
 | naga_revert_retry_v2 | Naga (Haritha) | — | val18 5/17 vs fast_v3 9/17 (p=0.125), 0 retries | Rejected |
-| prathamesh_verify_loop / static / diffguard | Prathamesh | — | no dry-run or LB recorded | On `main` (PR #23); no evidence to choose |
+| prathamesh_verify_loop / static / diffguard | Prathamesh | verify_loop **0.13** (ref 58636107) | no dry-run recorded | On `main` (PR #23); LB below v10 — not merge winner |
 | tejas_verify_loop_v1 | Tejas | — | no dry-run or LB recorded | On `main` (PR #25); no evidence to choose |
 | tejas_loop_refiner_v1 (LoopAgent) | Tejas | — | not run | Not merged; no evidence |
 
