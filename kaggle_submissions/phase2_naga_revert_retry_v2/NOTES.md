@@ -1,9 +1,12 @@
 # Phase 2 — Naga Revert-and-Retry v2
 
 **Owner:** Naga Sai Haritha Gottumukkala
+**Course team:** DATA266 Group 4
+
+**Kaggle submission team:** Data266-group4-A
 **Architecture:** 2 — bounded safe restore-and-retry
 **Parent:** `phase2_fast_v3`
-**Status:** Implementation and planned smoke plus deterministic six-batch `val18` evaluation complete. Not submitted to the competition leaderboard.
+**Status:** Implementation, smoke, deterministic six-batch `val18`, and leaderboard submission complete. Official submission ref 59032229 scored **0.13**.
 
 ## Change from v1
 
@@ -21,7 +24,11 @@ Model, official tools, sampling, session time, tool-call budget, and turn budget
 - Telemetry: 0 retry-eligible failures, 0 restores, 0 revised second attempts, and therefore **0 genuine failure-triggered retry activations**. Snapshots were observed on 16/17 candidate sessions and first edits on 13/17, but those partial markers do not count as retries.
 - Descriptive diagnostics: v2 averaged 17.47 tool calls and 204.56 wall seconds versus 16.94 calls and 170.54 seconds for fast_v3; v2 produced 4 empty patches versus 2 and hit the tool-call cap once. These observations may help explain the deployment's inefficiency but do not establish causation.
 
-This is a negative result: the deployed v2 package did not improve on the unchanged reference. The experiment validates execution and comparison of the architecture, but it does not establish whether the conditional retry mechanism would help when genuinely triggered. No leaderboard-performance claim is made.
+This is a negative local result: the deployed v2 package did not improve on the unchanged reference. The experiment validates execution and comparison of the architecture, but it does not establish whether the conditional retry mechanism would help when genuinely triggered. No performance-improvement claim is made from either the local result or the later 0.13 leaderboard tie.
+
+## Official leaderboard result
+
+The frozen v2 package was submitted on the Kaggle API date 2026-11-28 as ref **59032229** and scored **0.13**. This official score ties Self-Check and `fast_v3` but remains below the 0.17 merge seats. It is not pooled with the local `val18` comparison and does not demonstrate that retry caused a recovery, because the controlled evaluation observed zero genuine retry activations. The authenticated API rows are preserved in `kaggle_submissions/evidence/naga_submissions_api_2026-11-29.csv`.
 
 ## Controlled retry-mechanism validation
 
