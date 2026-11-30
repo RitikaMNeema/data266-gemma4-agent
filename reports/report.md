@@ -361,7 +361,7 @@ Across four runs on the same 32 tasks (v10, v10 with 32 calls, v10 at temperatur
 
 | Challenge | Mitigation |
 |---|---|
-| ~12 h wall-clock across many tasks | Cap ~5 min/task; avoid 8-minute eval |
+| ~12 h wall-clock across many tasks | Measure time per task, not the cap: the 8-minute Budget-Fit agent fits because most tasks finish in 2–5 min (v10 mean 254 s locally). LoRA adapters are slower: v1 timed out at 7 min |
 | Truncated tool stdout | Prefer short pytest / `tail`; small `read_file` windows |
 | Localization under limited context | Fast loop first; graph/analyzer only after LB rises |
 | Large data footprint (~20–21 GB full) | Selective ~880 MB; skip `snapshots/` |
@@ -398,20 +398,38 @@ Across four runs on the same 32 tasks (v10, v10 with 32 calls, v10 at temperatur
 |---|---|---|
 | Select ≤2 final Kaggle seats | Merge = v10; public best 0.18 is v10 redraw; prefer v10 + v9 | Phase 4 in progress |
 | Error analysis on failed tasks | Localization vs bad edit vs test fail | Phase 2 taxonomy + failure write-ups (Sneha); Phase 3 best-agent: v10, 32×4 (Ritika) — `error_analysis.md` / `failed_approach.md` |
-| LoRA v2 on our own passing runs | Remaining failures are wrong fixes; v1 (0.10) was weak SFT | 50 traj / 946 steps (PR #17); smoke Nov 28; A/B on 16 tasks in progress |
+| LoRA v2 on our own passing runs | Remaining failures are wrong fixes; v1 (0.10) was weak SFT | Done: 50 trajectories / 946 steps, trained 118 steps (4.1 h). A/B on 16 unseen tasks: **6/16 vs 5/16** without it, 12% slower (315 vs 280 s). Below the submit gate (+2 tasks, ≤300 s); not submitted |
 | Stronger verify-before-submit policy | Reduce patches that fail hidden tests | Phase 3–4 |
+
+### What we would try next (more compute and time)
+
+| Next step | Evidence that motivates it |
+|---|---|
+| **Fine-tune on far more of our own passing runs.** Run the final agent several times on all 97 training tasks, keep only passing trajectories (rejection sampling), and train on hundreds of them instead of 50 | LoRA v2 on 50 passing trajectories from only 17 distinct tasks gained 1 task on 16 unseen ones (6/16 vs 5/16) and ran 12% slower; v1 on another agent's runs scored 0.10. The remaining failures are wrong fixes, which no prompt change moved |
+| **Enforce the check after the edit by structure**, as a separate stage that can only run tests and adjust the patch, instead of a prompt instruction | Prompts pulled checks in front of the first edit: v13's traces show repro scripts before any edit (first edit at call 23 or 32, or never), and every added step raised empty patches (1 → 4–5 of 32) |
+| **A deterministic call-site sweep for multi-file fixes**: after the first edit, a tool lists every other definition and call site of the changed name | 6 of v10's 16 val failures edited a right file but missed others; 29% of public reference fixes change 2+ files. The prompt-level sweep in v13 did not change behaviour (still one file on 4 of 6 multi-file tasks) |
+| **Local tests that behave like the scorer**: run tasks concurrently, and time a full ~120-task run before submitting | `pipeline_v2` passed 8/17 locally (tasks run one at a time) and scored **0.01** on Kaggle, most likely because concurrent tasks shared `/tmp/repro.py` |
+| **Measure the final agent's true level with repeated leaderboard runs** before comparing designs | Identical v10 files scored 0.17, 0.13 and 0.18; across 4 local runs 12 tasks always pass, 15 never, and only 5 change |
+
+### What we would not repeat
+
+| Approach | What happened |
+|---|---|
+| **Spending daily submissions on single knob changes** (4.5-min budget, 32 calls, temperature 0, more thinking at a fixed time limit) | All landed inside run-to-run noise (budget45 0.13; 32 calls and temperature 0 both 15/32 locally vs 16/32); thinking 2048 at 6 min left 7 of 17 tasks with no patch |
+| **Adding instructions or steps before the first edit** (v11 localization rules, v12 recovery, v13 checks, verify loops) | Each lowered the local score and raised empty patches; on the leaderboard they scored 0.10–0.15, never above the plain agent |
+| **Multi-stage agents under a 6–8 minute budget** | Analyzer + coder 0.08, sequential pipeline 0.13, parallel ensemble 0.10, LoopAgent refiner timed out: every stage repeats reading and thinking |
+| **A fixed scratch-file path** | `/tmp/repro.py` shared across concurrent tasks: 8/17 locally, **0.01** on Kaggle |
+| **Trusting a 5-task dry run or notebook-only fixes** | pipeline_v1 scored 5/5 on the dry run and 0.13 on the LB; early dry-run passes that relied on a notebook gold-patch injection did not ship in the zip |
+| **Short LoRA training on another agent's trajectories, with a longer time limit** | LoRA v1: 7-minute submission timed out; 5-minute retry scored 0.10 |
 
 ### Remaining report placeholders and dependencies
 
 | Placeholder | Dependency before it can be finalized |
 |---|---|
 | Final leaderboard score and ranking | Explicitly approved final submission and captured Kaggle result |
-| What we would try next with more compute/time | Broader leaderboard error analysis and an explicitly triggerable retry study |
-| What we would not repeat | Final synthesis of failed approaches and run costs |
 | Open questions after the final leaderboard score | Final score and task-level evidence |
 | Centhurvelan contribution row | deadline_loop_v1 + adaptive_v1 on `main` (scores pending); update again after LB scores |
 | Presentation/slides and peer-review completion | Phase 5 team work |
-| Reference [14] source attachment | The cited course handout PDF is not present under `reference_docs/`; restore it or replace the citation with a stable course URL before final export |
 
 ### Contribution table
 
@@ -459,7 +477,7 @@ https://www.kaggle.com/competitions/gemma-4-developer-agent/rules
 
 [13] Group 4, “DATA 266 Project Proposal,” Fall 2026. [`reference_docs/proposal/DATA266_Project_Proposal.pdf`](../reference_docs/proposal/DATA266_Project_Proposal.pdf)  
 
-[14] DATA 266, “Group Project: Active Kaggle Competition,” Fall 2026 course handout. The source PDF is not currently archived in this repository.
+[14] DATA 266, “Group Project: Active Kaggle Competition,” Fall 2026 course handout. [`reference_docs/DATA_266_Group_Project_Fall_2026.pdf`](../reference_docs/DATA_266_Group_Project_Fall_2026.pdf)
 
 [15] Group 4 internal notes: [`reference_docs/phase2_research_brief.md`](../reference_docs/phase2_research_brief.md), [`logs/experiments/failed_approach.md`](../logs/experiments/failed_approach.md).
 
