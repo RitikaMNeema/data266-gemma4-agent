@@ -33,7 +33,9 @@ Side-by-side vs baseline. Chronological scores → `performance_over_time.md`. R
 | Rajesh verify loop | Patch verification | `phase2_rajesh_verify_loop_v1/` | Inline reproduce + edit/recheck | **0.15** (ref 58849093) | +0.03; below v10 |
 | Naga self-check | Final diff review | `phase2_naga_selfcheck_v1/` | Bounded status/diff before submit | **0.13** (ref 58966243) | +0.01; no lift vs v10 |
 | Naga revert-retry v2 | Bounded retry | `phase2_naga_revert_retry_v2/` | Snapshot / restore / one retry | **0.13** (ref 59032229); val18 **5/17** vs fast_v3 **9/17** | +0.01 vs baseline; local negative, no genuine retry activation |
-| Prathamesh verify / static / diffguard | Verify / static / SequentialAgent | `phase2_prathamesh_*` | Budget-Fit v9 + loop / compile gate / coder→guard | not submitted | on `main`; no LB |
-| Tejas verify loop | Patch verification | `phase2_tejas_verify_loop_v1/` | fast_v4 + capped edit→verify→retry | not submitted | on `main`; no LB |
+| Prathamesh verify / static / diffguard | Verify / static / SequentialAgent | `phase2_prathamesh_*` | Budget-Fit v9 + loop / compile gate / coder→guard | verify_loop **0.13** (ref 58636107) | +0.01 vs baseline; below v10 |
+| Tejas verify loop | Patch verification | `phase2_tejas_verify_loop_v1/` | fast_v4 + capped edit→verify→retry | **0.10** (ref 58326657) | −0.02 vs baseline |
+| Tejas loop refiner | Asymmetric LoopAgent | `phase2_tejas_loop_refiner_v1/` | fast_solver → LoopAgent auditor | no score (Notebook Timeout, ref 59032526) | do not resubmit as-is |
+| Deadline loop (Centhur) | Fast loop seat | `phase2_centhurvelan_deadline_loop_v1/` | same files as fast_v4; renamed agent | submitted — score pending (Kaggle ref 59168189) | owner Centhur; no Kaggle access — team submitted on his behalf; zip `centhur_deadline_loop_v1_submission.zip` |
 
 **G.3:** ≥2 strategies compared. Group 4 public best **0.18** (Ameya v3 = v10 files). Preferred merge/seats: **budgetfit_v10 / v9 at 0.17**. Architecture (single / sequential / parallel) did not separate on LB beyond Budget-Fit noise. LoRA **0.10** is a measured no-lift (`failed_approach.md`). Merge decision: `merge_decision.md`.
