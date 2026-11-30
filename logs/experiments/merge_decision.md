@@ -3,7 +3,7 @@
 **Last updated:** 2026-11-27  
 **Merged agent:** `agent/merged/` — byte-identical to `kaggle_submissions/phase2_budgetfit_v10/` (single `LlmAgent`, Budget-Fit budget, v10 prompt).
 
-**Course team:** one **Group 4** (not Team A / Team B).  
+**Course team:** one **Group 4**. Kaggle A/B (4+4) is platform-only for the 5-member cap — see README §0.1 / `GROUP_STATUS.md`.  
 **Public best:** **0.18** (Ameya v3 = fourth v10 draw). **Selected seat family:** Budget-Fit v9/v10 at **0.17**. Baseline 0.12 → **+0.05 / +0.06**.
 
 ---
