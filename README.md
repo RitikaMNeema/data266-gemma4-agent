@@ -34,17 +34,26 @@ Member architecture table: [`logs/experiments/member_architectures.md`](logs/exp
 data266-gemma4-agent/
 ├── GROUP_STATUS.md              ← live scores (update after every Kaggle score)
 ├── PROJECT_PLAN.md
-├── agent/baseline/
-├── experiments/                 ← budgets/ only (not submit folders)
-├── notebooks/group4_gemma4_agent.ipynb
-├── notebooks/group4_kaggle_5task_dryrun.ipynb
-├── kaggle_submissions/          ← zip these folders for Kaggle
-│   ├── phase1_baseline/ … phase2_*/
-│   ├── evidence/
-│   └── HOW_TO_SUBMIT_BASELINE.md
-├── data/raw/                    ← LOCAL ONLY (gitignored)
-├── logs/experiments/            ← experiment_log.csv (source of truth for runs)
-└── reports/report.md
+├── README.md
+├── agent/
+│   ├── baseline/                ← Phase 1 mirror
+│   └── merged/                  ← Phase 3 merge (= budgetfit_v10; zip for final seat)
+├── experiments/                 ← extras only (budgets/, lora/, naga_evaluation/)
+├── notebooks/
+│   ├── group4_gemma4_agent.ipynb
+│   └── group4_kaggle_5task_dryrun.ipynb   ← canonical dry-run (Cell 1 only)
+├── kaggle_submissions/          ← zip these folders for Kaggle (never commit *.zip)
+│   ├── phase1_baseline/
+│   ├── phase2_*/                ← experiments + member architectures
+│   ├── evidence/                ← screenshots + EVIDENCE_TODO.md
+│   └── HOW_TO_SUBMIT_*.md
+├── data/
+│   ├── raw/                     ← LOCAL ONLY (~880 MB; gitignored)
+│   └── splits/local_split.json  ← 97/32 seed-42
+├── logs/experiments/            ← CSV + merge/error/failed/architectures docs
+├── reports/report.md            ← course report
+├── reference_docs/              ← notes, architecture.svg, proposal PDF
+└── scripts/                     ← zip / validate helpers
 ```
 
 Folder map: [`kaggle_submissions/README.md`](kaggle_submissions/README.md)
