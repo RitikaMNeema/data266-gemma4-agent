@@ -34,6 +34,7 @@ Side-by-side vs baseline. Chronological scores → `performance_over_time.md`. R
 | Naga self-check | Final diff review | `phase2_naga_selfcheck_v1/` | Bounded status/diff before submit | **0.13** (ref 58966243) | +0.01; no lift vs v10 |
 | Naga revert-retry v2 | Bounded retry | `phase2_naga_revert_retry_v2/` | Snapshot / restore / one retry | **0.13** (ref 59032229); val18 **5/17** vs fast_v3 **9/17** | +0.01 vs baseline; local negative, no genuine retry activation |
 | Prathamesh verify / static / diffguard | Verify / static / SequentialAgent | `phase2_prathamesh_*` | Budget-Fit v9 + loop / compile gate / coder→guard | verify_loop **0.13** (ref 58636107) | +0.01 vs baseline; below v10 |
+| Prathamesh lean schema | Lean schema (6 tools) | `phase2_prathamesh_lean_v1/` | budgetfit_v10 + drop graph tools from schema | not submitted | on `main` (PR #41); zip-ready |
 | Tejas verify loop | Patch verification | `phase2_tejas_verify_loop_v1/` | fast_v4 + capped edit→verify→retry | **0.10** (ref 58326657) | −0.02 vs baseline |
 | Tejas loop refiner | Asymmetric LoopAgent | `phase2_tejas_loop_refiner_v1/` | fast_solver → LoopAgent auditor | no score (Notebook Timeout, ref 59032526) | do not resubmit as-is |
 
