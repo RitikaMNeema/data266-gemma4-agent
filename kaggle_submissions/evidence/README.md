@@ -13,5 +13,8 @@ Do **not** embed this image in the repo README / `GROUP_STATUS` — link the pat
 | `EVIDENCE_TODO.md` | Calendars / `.gitkeep` |
 | per-agent `.png` (optional) | Committed `.zip` files |
 | `best_result.png` | |
+| small dry-run JSONs under `lora_v1/` (gates only) | Full agent copies / notebook dumps |
+
+**LoRA agent lives in** [`../phase2_lora_v1/`](../phase2_lora_v1/) — same as other Phase 2 submits. Do **not** put the agent under `evidence/` or a root `evidence/lora_v1/` dump folder.
 
 Submit by zipping a phase folder — see [`../HOW_TO_SUBMIT_BASELINE.md`](../HOW_TO_SUBMIT_BASELINE.md).
