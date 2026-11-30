@@ -64,7 +64,7 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 | `phase2_prathamesh_diffguard_v1/` | Diff-guard sequential (Prathamesh arch 3) | not submitted | Prathmesh | — | — | on `main`; no dry-run/LB recorded |
 | `phase2_tejas_verify_loop_v1/` | Patch verification loop (Tejas arch 1) | not submitted | Tejas | — | — | on `main` (PR #25); no dry-run/LB recorded |
 | `phase2_lora_v2/` | LoRA v2 (Budget-Fit v10 + own traj) | not submitted | Ritika | — | — | Phase 4 experiment (PR #17); adapter weights gitignored; A/B local in progress |
-| `phase2_centhurvelan_deadline_loop_v1/` | Deadline loop v1 (Centhur; fast_v4 seat) | submitted — score pending | Centhur | Sneha | Nov 30 | `centhur_deadline_loop_v1_submission.zip`; same files as fast_v4 (~0.13) |
+| `phase2_centhurvelan_deadline_loop_v1/` | Deadline loop v1 (Centhur; fast_v4 seat) | submitted — score pending | Centhur | Team (on his behalf) | Nov 30 | Centhur had no Kaggle submit access; team submitted zip on his behalf; `centhur_deadline_loop_v1_submission.zip`; same files as fast_v4 (~0.13) |
 
 ## Naga local evaluation summary
 
