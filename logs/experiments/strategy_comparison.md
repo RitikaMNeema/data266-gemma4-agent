@@ -33,7 +33,7 @@ Side-by-side vs baseline. Chronological scores → `performance_over_time.md`. R
 | Rajesh verify loop | Patch verification | `phase2_rajesh_verify_loop_v1/` | Inline reproduce + edit/recheck | **0.15** (ref 58849093) | +0.03; below v10 |
 | Naga self-check | Final diff review | `phase2_naga_selfcheck_v1/` | Bounded status/diff before submit | **0.13** (ref 58966243) | +0.01; no lift vs v10 |
 | Naga revert-retry v2 | Bounded retry | `phase2_naga_revert_retry_v2/` | Snapshot / restore / one retry | not submitted (val18 **5/17** vs fast_v3 **9/17**) | local negative |
-| Prathamesh verify / static / diffguard | Verify / static / SequentialAgent | `phase2_prathamesh_*` | Budget-Fit v9 + loop / compile gate / coder→guard | not submitted | on `main`; no LB |
+| Prathamesh verify / static / diffguard | Verify / static / SequentialAgent | `phase2_prathamesh_*` | Budget-Fit v9 + loop / compile gate / coder→guard | verify_loop **0.13** (ref 58636107) | +0.01 vs baseline; below v10 |
 | Tejas verify loop | Patch verification | `phase2_tejas_verify_loop_v1/` | fast_v4 + capped edit→verify→retry | not submitted | on `main`; no LB |
 
 **G.3:** ≥2 strategies compared. Group 4 public best **0.18** (Ameya v3 = v10 files). Preferred merge/seats: **budgetfit_v10 / v9 at 0.17**. Architecture (single / sequential / parallel) did not separate on LB beyond Budget-Fit noise. LoRA **0.10** is a measured no-lift (`failed_approach.md`). Merge decision: `merge_decision.md`.
