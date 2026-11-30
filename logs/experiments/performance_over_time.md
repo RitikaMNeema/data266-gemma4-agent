@@ -38,3 +38,5 @@ Newest first.
 | Oct 27 | `phase1_baseline/` | Baseline | 0.12 | Phase 1 baseline (ref 57713680). First LB score. |
 
 Zip each folder locally before upload — see `kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`. Large LoRA zip → `HOW_TO_SUBMIT_LORA.md`.
+
+**Current Group 4:** public best **0.18** (Ameya v3 = v10 files); merge / preferred seats **v10 + v9 at 0.17**. One course team; Kaggle A/B = 4+4 platform split only.

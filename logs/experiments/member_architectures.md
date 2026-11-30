@@ -43,6 +43,8 @@ For scores → `GROUP_STATUS.md` | For evidence → `kaggle_submissions/evidence
 
 ---
 
+**Coverage note:** claimed rows above cover Ameya, Naga, Prathmesh, Rajesh, Ritika, Sneha, Tejas. Centhurvelan has no architecture folder/row yet — add when claimed. Live scores → `GROUP_STATUS.md`. Merge = `budgetfit_v10` (public best **0.18** = v10 redraw).
+
 ## How to add your architecture
 
 1. Propose a new type not already listed (or a clearly distinct variant you own)
