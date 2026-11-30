@@ -10,7 +10,7 @@ Autonomous software-engineering agent on **Gemma 4** (Google ADK). Given a GitHu
 | **Metric** | % of issues resolved (PASS / FAIL after hidden pytest) |
 | **Model** | `gemma-4-31b-it-qat-w4a16-ct` (required) |
 | **Submit artifact** | Zip of an agent folder (`agent.yaml` at zip root) — **not** a CSV |
-| **Budget** | ~12 hours total · **1 Kaggle submit / day** per account · **one Group 4 course team** |
+| **Budget** | ~12 hours total · **1 Kaggle submit / day** per Kaggle account |
 | **Public data** | 129 tasks (FastAPI, Requests, Rich, HTTPX) |
 | **Course** | 35 marks (G.1–G.6) · baseline by **Nov 1** · final by **Dec 2** |
 
@@ -68,6 +68,19 @@ Local split: **97 train / 32 val**, seed 42 → [`data/splits/local_split.json`]
 **Limit:** 1 submit / day · artifact = **zip** (not CSV)  
 Competition: https://www.kaggle.com/competitions/gemma-4-developer-agent  
 Rules: https://www.kaggle.com/competitions/gemma-4-developer-agent/rules  
+
+### One course team, two Kaggle accounts (platform cap)
+
+**DATA 266 Group 4 is one course team** (8 members): shared repo, report, merge decision, and architectures.
+
+Kaggle allows **at most 5 members per competition team**, so we **cannot** put all 8 on one Kaggle team. We therefore use **two Kaggle teams, split equally (4 + 4)** — only to satisfy that platform limit:
+
+| Kaggle team | Members (4 each) |
+|---|---|
+| **Data266-group4-A** | Ritika Mukesh Neema, Sneha Singh, Naga Sai Haritha Gottumukkala, Centhurvelan Ramalingam Sakthivel |
+| **Data266-group4-B** | Ameya Satish Khond, Prathmesh Mankar, Rajesh Paruchuri, Tejas Nandkishor Sawant |
+
+This is **not** two course teams for grading. Scores below are Group 4 results; each Kaggle account still has its own 1 submit / day.
 
 Zip a folder under `kaggle_submissions/phase*/` with `agent.yaml` at archive root.  
 Step-by-step: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md)
