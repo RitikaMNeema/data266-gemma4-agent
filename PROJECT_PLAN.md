@@ -70,10 +70,10 @@ Notebook / version URLs → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kag
 
 | Must do | Exit criteria |
 |---|---|
-| Pick best pieces from Phase 2 into one agent | ✅ `agent/merged/` = budgetfit_v10 (0.17; same files scored 0.18 on team B). Decision updated Nov 27 with all 8 members' results: `logs/experiments/merge_decision.md` |
+| Pick best pieces from Phase 2 into one agent | ✅ `agent/merged/` = budgetfit_v10 (0.17; same files scored 0.18 as Ameya v3). Decision: `logs/experiments/merge_decision.md` |
 | Error taxonomy (localization / bad edit / fail tests / timeout) | ✅ `logs/experiments/error_analysis.md` (v10, 32 tasks × 4 runs) |
 | **Write ≥1 failed approach** (required for full G.3) | `logs/experiments/failed_approach.md` ✅ |
-| Keep submitting; finalize Kaggle team by **Nov 25** | ✅ Two Kaggle teams (5-member cap): A 0.17, B 0.18. Evidence screenshot Nov 22 (team A) |
+| Keep submitting; finalize Kaggle team by **Nov 25** | ✅ One Group 4 course team (Kaggle 5-member cap may use multiple accounts). Best **0.18**. Evidence screenshot Nov 22 |
 
 **Exit:** one candidate agent + failed-approach write-up + team locked on Kaggle.  
 After Kaggle scores: promote the best of prompting / retrieval / multi-agent into a merge candidate.
