@@ -58,6 +58,7 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 | `phase2_ameya_surgical_v5/` | Surgical minimal-diff (Ameya) | not submitted | Ameya | — | — | submit when a daily slot is free; folder renamed from `surgical_v1` |
 | `phase2_rajesh_verify_loop_v1/` | Patch verification loop (Rajesh arch 2) | **0.15** | Rajesh | Rajesh | Nov 24 | ref 58849093; val18 8/17 (ties v9), 0 polluted; below v10 |
 | `phase2_rajesh_critic_v1/` | Post-edit critic (Rajesh arch 3) | not submitted | Rajesh | — | — | val18 6/17, 7 polluted (scratch repro files); first run 0/17 = YAML bug, fixed b12f615 |
+| `phase2_rajesh_critic_v2/` | Post-edit critic v2 (Rajesh arch 3) | pending | Rajesh | Rajesh | Nov 30 | ref 59180216; val18 **9/17** (beats v9 8/17), 0 polluted; v1 + inline checks, scratch cleanup, reviewer ≤2 calls |
 | `phase2_naga_selfcheck_v1/` | Final diff self-check (Naga arch 1) | **0.13** | Naga | Naga | Nov 26 | ref 58966243; score recorded by merged PR #27; local smoke evidence remains separate |
 | `phase2_naga_revert_retry_v2/` | Bounded safe revert-and-retry (Naga arch 2) | **0.13** | Naga | Naga | Nov 28 | ref 59032229; official LB result; local `val18` remained negative and separate |
 | `phase2_prathamesh_verify_loop_v1/` | Patch verification loop (Prathamesh arch 1) | **0.13** | Prathmesh | Prathmesh | Nov 20 | ref **58636107**; below v10; on `main` (PR #23) |
