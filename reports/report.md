@@ -2,8 +2,7 @@
 A Controlled Study of Prompting, Navigation, and Multi-Agent Strategies
 
 **DATA 266 — Generative AI · Fall 2026 · San José State University**  
-**Group 4:** Ameya Satish Khond, 
-Centhurvelan Ramalingam Sakthivel, Naga Sai Haritha Gottumukkala, Prathmesh Mankar, Rajesh Paruchuri, Ritika Mukesh Neema, Sneha Singh, Tejas Nandkishor Sawant  
+**Group 4:** Ameya Satish Khond, Centhurvelan Ramalingam Sakthivel, Naga Sai Haritha Gottumukkala, Prathmesh Mankar, Rajesh Paruchuri, Ritika Mukesh Neema, Sneha Singh, Tejas Nandkishor Sawant  
 
 **Competition:** [Google — The Gemma 4 Developer Agent](https://www.kaggle.com/competitions/gemma-4-developer-agent)  
 **Repo:** [data266-gemma4-agent](https://github.com/RitikaMNeema/data266-gemma4-agent)  
@@ -408,7 +407,7 @@ Across four runs on the same 32 tasks (v10, v10 with 32 calls, v10 at temperatur
 | Member | Responsibilities | Work completed |
 |---|---|---|
 | Ameya Satish Khond | Kaggle packaging and validation; Phase 3 architecture design (Budget-Fit, static-analysis gate, surgical minimal-diff); experiment logging and evidence documentation; Git branch and PR | Built reproducible `submission.zip` packages (`agent.yaml` at archive root) and `scripts/validate_submission_package.py`; wrote build and validate notebooks; submitted Budget-Fit v3 **0.18** (ref 58757014) and static-analysis gate (`phase2_ameya_staticgate_v4`) **0.15** (ref 58963575); prepared surgical (`phase2_ameya_surgical_v5`, not yet submitted); logged all scores in `GROUP_STATUS.md`, `experiment_log.csv`, evidence and architecture docs; opened [PR #18](https://github.com/RitikaMNeema/data266-gemma4-agent/pull/18) from `ameya-phase3-architectures` |
-| Centhurvelan Ramalingam Sakthivel (Centhur) | Deadline loop seat package (`phase2_centhurvelan_deadline_loop_v1`) | Owner of **deadline_loop_v1** (fast_v4 seat package). Centhur had no Kaggle submit access; the **team submitted** `centhur_deadline_loop_v1_submission.zip` on his behalf (Nov 30); score pending (Kaggle ref 59168189) (expected ~0.13) |
+| Centhurvelan Ramalingam Sakthivel (Centhur) | Adaptive routing agent (`phase2_centhurvelan_adaptive_v1`); deadline loop seat package (`phase2_centhurvelan_deadline_loop_v1`) | Designed **adaptive_v1**: classifies each issue (simple / ambiguous / multi-file / documentation) and follows a per-type plan on the Budget-Fit budget; submitted to Kaggle by the team on his behalf (score pending). Owner of **deadline_loop_v1** (fast_v4 seat package, Kaggle ref 59168189) |
 | Naga Sai Haritha Gottumukkala | Self-check and bounded revert-and-retry architectures | Implemented both architectures, paired evaluation tools, strict batch aggregation, and evidence for the negative local result; Self-Check LB **0.13** (ref 58966243) |
 | Prathmesh Mankar | Three architectures: verify loop, static-analysis gate, diff-guard sequential | Added `phase2_prathamesh_verify_loop_v1`, `phase2_prathamesh_static_v1`, `phase2_prathamesh_diffguard_v1` on `main` (PR #23); verify_loop LB **0.13** (ref **58636107**, Nov 20) |
 | Rajesh Paruchuri | Multi-agent, patch verification loop, post-edit critic | Multi-agent LB **0.08**; verify_loop LB **0.15** (ref 58849093); critic val18 6/17 (not submitted); architectures + val18 notebooks on `main` |
