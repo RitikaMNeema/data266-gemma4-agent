@@ -181,7 +181,8 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 | Rajesh verify loop | Patch verification | `phase2_rajesh_verify_loop_v1/` | budgetfit_v9 + inline reproduce + edit/recheck (≤3) | **0.15** (ref 58849093); below v10 |
 | Rajesh post-edit critic | Critic via `agent_tool` | `phase2_rajesh_critic_v1/` | Read-only reviewer after edit | not submitted (val18 6/17, scratch pollution) |
 | Prathamesh verify / static / diffguard | Verify / static / SequentialAgent | `phase2_prathamesh_*` | Budget-Fit v9 + TDD loop / compile gate / coder→guard | verify_loop LB **0.13** (ref **58636107**, Nov 20, Prathmesh); static / diffguard on `main` (not LB submitted) |
-| Tejas verify loop | Patch verification | `phase2_tejas_verify_loop_v1/` | fast_v4 + capped edit→verify→retry | on `main`; not LB submitted |
+| Tejas verify loop | Patch verification | `phase2_tejas_verify_loop_v1/` | fast_v4 + capped edit→verify→retry | LB **0.10** (ref 58326657); do not resubmit |
+
 | Deadline loop (Centhur) | Fast loop seat | `phase2_centhurvelan_deadline_loop_v1/` | same files as fast_v4; agent `deadline_loop_v1_developer_agent` | submitted — score pending (Kaggle ref 59168189); owner Centhur; team submitted on his behalf (no Kaggle access) |
 | Naga Self-Check | Final diff self-check | `phase2_naga_selfcheck_v1/` | Bounded status/diff review before submit | two paired smoke runs; LB **0.13** (ref 58966243; merged PR #27) |
 | Naga Revert-and-Retry | Bounded retry | `phase2_naga_revert_retry_v1/`, `phase2_naga_revert_retry_v2/` | Snapshot/test/conditional one-retry workflow; v2 phase ordering and recovery | final local `val18`: v2 5/17 vs fast_v3 9/17; p=0.125; 0 infrastructure errors and 0 genuine retries; LB **0.13** (ref 59032229) |
@@ -405,7 +406,7 @@ Across four runs on the same 32 tasks (v10, v10 with 32 calls, v10 at temperatur
 | What we would try next with more compute/time | Broader leaderboard error analysis and an explicitly triggerable retry study |
 | What we would not repeat | Final synthesis of failed approaches and run costs |
 | Open questions after the final leaderboard score | Final score and task-level evidence |
-| Centhurvelan contribution row | Filled with deadline_loop_v1 seat package (Nov 30); adaptive still on his branch; update again after LB score |
+| Centhurvelan contribution row | deadline_loop_v1 + adaptive_v1 on `main` (scores pending); update again after LB scores |
 | Presentation/slides and peer-review completion | Phase 5 team work |
 | Reference [14] source attachment | The cited course handout PDF is not present under `reference_docs/`; restore it or replace the citation with a stable course URL before final export |
 
