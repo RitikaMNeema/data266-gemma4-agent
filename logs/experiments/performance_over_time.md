@@ -42,3 +42,4 @@ Zip each folder locally before upload — see `kaggle_submissions/HOW_TO_SUBMIT_
 
 **Current Group 4:** public best **0.18** (Ameya v3 = v10 files); merge / preferred seats **v10 + v9 at 0.17**. One course team; Kaggle A/B = 4+4 platform split only.
 | Nov 30 | `phase2_centhurvelan_deadline_loop_v1/` | Deadline loop (Centhur) | submitted — score pending (Kaggle ref 59168189) | Seat package = fast_v4 files; owner Centhur; no Kaggle access — team submitted on his behalf; zip `centhur_deadline_loop_v1_submission.zip`. Expected ~0.13. |
+| Dec 1 | `phase2_centhurvelan_adaptive_v1/` | Adaptive routing agent (Centhur) | submitted — score pending | Classify issue, then per-type plan; Budget-Fit budget; team submitted on his behalf |
