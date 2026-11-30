@@ -26,7 +26,7 @@ Protocol: every task gets a gold-patch control; tasks whose gold patch fails in 
 | pipeline_think2048 | group4-val18-pipeline-think2048 (kernel v3) | **8/17 = 47%** | 7 | 9 timeouts | thinking 2048; mean 19.1 calls, 311 s |
 | rajesh_verify_loop_v1 (LB **0.15**) | group4-val18-rajesh-verify-loop-v1 | **8/17 = 47%** | 1 | — | ties v9; 0 polluted; mean 18.9 calls, 269 s |
 | rajesh_critic_v1 (not submitted) | group4-val18-rajesh-critic-v1 | **6/17 = 35%** | 2 | — | 7/17 patches ship scratch repro files |
-| naga_revert_retry_v2 (not submitted) | six-batch aggregate (see `EVIDENCE_TODO.md`) | **5/17 = 29%** | — | — | vs fast_v3 **9/17**; p=0.125; 0 genuine retries |
+| naga_revert_retry_v2 (later LB **0.13**, ref 59032229) | six-batch aggregate (see `EVIDENCE_TODO.md`) | **5/17 = 29%** | — | — | vs fast_v3 **9/17**; p=0.125; 0 genuine retries; LB is separate |
 
 ## pipeline_v1 on val18 — where it loses (2026-11-11)
 
@@ -112,4 +112,4 @@ names_first_v1 prompt with the Budget-Fit budget. **6/17**, 2 empty, mean 278 s.
 
 ## Later Group 4 context (after this log)
 
-Budget-Fit **v9/v10** later reached LB **0.17** (merge = v10); identical v10 files also drew **0.18** as Ameya v3. Later val18-style checks: Rajesh verify **8/17** (LB 0.15), Rajesh critic **6/17**, Naga revert-retry v2 **5/17** vs fast_v3 **9/17**. Per-task v10 taxonomy → `error_analysis.md`. Live scores → `GROUP_STATUS.md`.
+Budget-Fit **v9/v10** later reached LB **0.17** (merge = v10); identical v10 files also drew **0.18** as Ameya v3. Later val18-style checks: Rajesh verify **8/17** (LB 0.15), Rajesh critic **6/17**, Naga revert-retry v2 **5/17** vs fast_v3 **9/17** (later LB 0.13, ref 59032229). Per-task v10 taxonomy → `error_analysis.md`. Live scores → `GROUP_STATUS.md`.
