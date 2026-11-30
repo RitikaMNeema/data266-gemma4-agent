@@ -202,7 +202,7 @@ Live checklist: [`GROUP_STATUS.md`](GROUP_STATUS.md)
 
 ### Naga architecture evidence checkpoint (Nov 25)
 
-Naga's Self-Check and Revert-and-Retry architectures were evaluated against `phase2_fast_v3`. Revert-and-Retry v2 was a negative local result (5/17 versus 9/17; no genuine retry activation). Full run IDs and hashes are maintained in [`EVIDENCE_TODO.md`](kaggle_submissions/evidence/EVIDENCE_TODO.md); Self-Check leaderboard submission `58966243` scored **0.13**, as recorded by merged PR #27. The official leaderboard result remains separate from the local evaluations.
+Naga's Self-Check and Revert-and-Retry architectures were evaluated against `phase2_fast_v3`. Revert-and-Retry v2 was a negative local result (5/17 versus 9/17; no genuine retry activation). Full run IDs and hashes are maintained in [`EVIDENCE_TODO.md`](kaggle_submissions/evidence/EVIDENCE_TODO.md). Self-Check submission `58966243` and Revert-and-Retry v2 submission `59032229` each scored **0.13** on the official leaderboard; those results remain separate from the local evaluations.
 
 ---
 

@@ -32,7 +32,7 @@ Keep `agent/merged/` as **unchanged v10**. Nothing that changed v10’s behaviou
 | rajesh_verify_loop_v1 | Rajesh | 0.15 | val18 8/17 (ties v10-family), 0 scratch | Ties locally, lower LB. Rejected |
 | rajesh_critic_v1 | Rajesh | — | val18 6/17, 7 scratch-file patches | Rejected |
 | naga_selfcheck_v1 | Naga (Haritha) | 0.13 | smoke 3/4 vs 2/4, then 2/4 vs 3/4 | Rejected |
-| naga_revert_retry_v2 | Naga (Haritha) | — | val18 5/17 vs fast_v3 9/17 (p=0.125), 0 retries | Rejected |
+| naga_revert_retry_v2 | Naga (Haritha) | 0.13 (ref 59032229) | val18 5/17 vs fast_v3 9/17 (p=0.125), 0 retries | Rejected; tied fast/Self-Check, below v10 |
 | prathamesh_verify_loop / static / diffguard | Prathamesh | — | no dry-run or LB recorded | On `main` (PR #23); no evidence to choose |
 | tejas_verify_loop_v1 | Tejas | — | no dry-run or LB recorded | On `main` (PR #25); no evidence to choose |
 | tejas_loop_refiner_v1 (LoopAgent) | Tejas | — | not run | Not merged; no evidence |
@@ -73,3 +73,4 @@ Select **v10** and **v9** (both **0.17**) unless a later candidate beats **16/32
 |---|---|
 | 2026-11-22 | Initial merge choice: v10 |
 | 2026-11-27 | All member folders on `main`. New LB: Rajesh verify **0.15**, Naga self-check **0.13**, Ameya v1–v3 **0.17 / 0.15 / 0.18**. No behaviour change beats v10 → merge unchanged |
+| 2026-11-28 | Naga revert-retry v2 scored **0.13** (ref 59032229). Local result remained negative with 0 genuine retries; merge unchanged |
