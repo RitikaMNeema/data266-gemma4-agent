@@ -20,7 +20,7 @@
 | `phase2_budgetfit_v9/` / `v10/` | **Phase 2–3** | Budget-Fit | **0.17** — preferred seats; **v10 = merge** (`agent/merged/`) |
 | `phase2_ameya_budgetfit_v3/` | **Phase 2–3** | Budget-Fit (= v10 files) | **0.18** — Group 4 public best |
 | `phase2_lora_v2/` | **Phase 4** | LoRA | Own-traj adapter on v10 base (PR #17). Not LB submitted. |
-| `phase2_centhurvelan_deadline_loop_v1/` | **Phase 4** | Deadline loop (Centhur) | fast_v4 seat package; zip `centhur_deadline_loop_v1_submission.zip` (LB pending); owner Centhur; packaged by Sneha |
+| `phase2_centhurvelan_deadline_loop_v1/` | **Phase 4** | Deadline loop (Centhur) | fast_v4 seat package; zip `centhur_deadline_loop_v1_submission.zip` (submitted — score pending); owner Centhur; no Kaggle access — team submitted on his behalf |
 | `phase2_ameya_*` / `phase2_rajesh_*` / `phase2_prathamesh_*` / `phase2_tejas_*` / `phase2_naga_*` / `phase2_ritika_*` | **Phase 2–3** | Member variants | See `GROUP_STATUS.md` + `member_architectures.md` |
 | `evidence/` | After scores | — | Kaggle screenshots + checklist |
 | `HOW_TO_SUBMIT_BASELINE.md` | — | — | Zip + upload steps |
