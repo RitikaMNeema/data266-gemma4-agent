@@ -50,7 +50,7 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 | 2.8 | **Names-first single agent** (Ritika arch 1) | `kaggle_submissions/phase2_ritika_names_first_v1/` | **0.12** |
 | 2.9 | **Sequential pipeline** locator → fixer → reviewer (Ritika arch 2) | `kaggle_submissions/phase2_ritika_pipeline_v1/` (+ budget45, v2, v3, think2048, v2_big) | v1 **0.13**, budget45 **0.13**, v2 **0.01** (shared scratch file). Others val18 only |
 | 2.10 | **Parallel locator ensemble** (Ritika arch 3) | `kaggle_submissions/phase2_ritika_ensemble_v1/` | **0.10** |
-| 2.11 | Verify loop / critic / static check / diff-guard (Tejas, Rajesh, Prathamesh); final_reproducible (Ameya) | team branches, not yet merged | No dry-run or LB result yet |
+| 2.11 | Verify loop / critic / static check / diff-guard (Tejas, Rajesh, Prathamesh); phase2_ameya_budgetfit_v1-v3 (Ameya) | team branches, not yet merged | No dry-run or LB result yet |
 | 2.7 | **Course hygiene** — score log, screenshots, member architectures | `logs/experiments/`, README, `evidence/EVIDENCE_TODO.md` | Logged through budgetfit_v12; screenshot Nov 22 |
 | 2.12 | **Naga architectures** — self-check and bounded revert/retry | `kaggle_submissions/phase2_naga_*/`, `experiments/naga_evaluation/` | Complete; evidence tracked in `EVIDENCE_TODO.md` |
 
