@@ -1,7 +1,7 @@
 # Phase 2 — tejas_verify_loop_v1 (Tejas, architecture 1)
 
-**Status:** local build only — not committed, not submitted.  
-**Parent:** `phase2_fast_v4` (LB best **0.13**).  
+**Status:** on `main` (PR #25) — not dry-run scored, not LB submitted.  
+**Parent:** `phase2_fast_v4` (LB **0.13**).  
 **Owner:** Tejas Nandkishor Sawant
 
 ## One change

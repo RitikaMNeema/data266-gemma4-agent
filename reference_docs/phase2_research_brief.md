@@ -45,6 +45,7 @@ Every member still needs 2–3 architectures. Rotate who owns each experiment; l
 - Classic doc RAG / diffusion / prompt-injection papers (Lab set) for this competition
 
 ## Where packages live now
-`phase2_prompting_v1/` (0.06) · `phase2_fast_v1`–`v4` (best **0.13**) · `phase2_retrieval_v2/` (**0.12**) · `phase2_multagent_v1/` (**0.08**) · `phase2_lora_v1/` (**0.10**, no lift; prior 7m timeout) · `phase2_budgetfit_v1/` (Budget-Fit, zip ready, not submitted).  
-Architecture claim board: `logs/experiments/member_architectures.md`.  
-Zip locally for Kaggle — see `kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md` (LoRA large zip → `HOW_TO_SUBMIT_LORA.md`).
+Early: prompting **0.06** · fast **0.13** · retrieval **0.12** · multagent **0.08** · LoRA **0.10**.  
+Budget-Fit: v1/v2 **0.13/0.12** · v9/v10 **0.17** (merge = v10) · Ameya v3 **0.18** (= v10 files).  
+Live status: `GROUP_STATUS.md` · merge: `logs/experiments/merge_decision.md` · architectures: `logs/experiments/member_architectures.md`.  
+Zip locally — `kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md` (LoRA → `HOW_TO_SUBMIT_LORA.md`).

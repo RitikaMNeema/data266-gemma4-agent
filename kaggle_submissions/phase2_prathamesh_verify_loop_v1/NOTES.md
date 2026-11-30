@@ -1,7 +1,7 @@
 # Phase 2 — prathamesh_verify_loop_v1 (Prathamesh arch 1)
 
 **Architecture type:** Patch verification loop (open slot in `member_architectures.md`)  
-**Parent:** `phase2_budgetfit_v9` (team best LB **0.17**)  
+**Parent:** `phase2_budgetfit_v9` (Group 4 seat LB **0.17**)  
 **Status:** ready to dry-run / zip — not yet submitted
 
 ## Design decision (why)
