@@ -21,3 +21,7 @@ Tasks that almost-pass will convert if the agent sees the failing assertion and 
 1. Dry-run: set `SUBMISSION = 'phase2_prathamesh_verify_loop_v1'` in `notebooks/group4_kaggle_5task_dryrun.ipynb`
 2. Zip folder root (must contain `agent.yaml`) → rename to `submission.zip`
 3. Upload to Kaggle (1 submit/day). This competition does **not** use `submission.csv`.
+
+## Owner / credit
+**Prathmesh Mankar** ([prathmesh0550](https://github.com/prathmesh0550)) — LB **0.13** (ref **58636107**, Nov 20).  
+For GitHub Contributors: set `git config user.email "prathamesh.0550@gmail.com"` (GitHub-linked). Do not use a `*.local` machine email.
