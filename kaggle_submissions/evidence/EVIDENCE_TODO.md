@@ -43,7 +43,7 @@ Course work is **one Group 4**. Kaggle caps teams at **5**, so we use two Kaggle
 | `phase2_prathamesh_*` | Verify / static / diff-guard (Prathamesh) | not submitted (on `main`) |
 | `phase2_tejas_verify_loop_v1` | Patch verification loop (Tejas) | not submitted (on `main`) |
 | `phase2_lora_v2` | LoRA v2 (Phase 4) | not submitted (PR #17; A/B local in progress) |
-| `phase2_centhurvelan_deadline_loop_v1` | Deadline loop v1 (Centhur; fast_v4 seat package) | zip ready — LB pending (`centhur_deadline_loop_v1_submission.zip`) |
+| `phase2_centhurvelan_deadline_loop_v1` | Deadline loop v1 | zip ready — LB pending (`centhur_deadline_loop_v1_submission.zip`) |
 
 ### Submissions screenshot
 
