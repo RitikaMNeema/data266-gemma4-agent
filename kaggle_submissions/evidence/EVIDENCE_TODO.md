@@ -40,6 +40,7 @@ Course work is **one Group 4**. Kaggle caps teams at **5**, so we use two Kaggle
 | `phase2_rajesh_verify_loop_v1` | Patch verification loop (Rajesh arch 2) | **0.15** (ref 58849093) |
 | `phase2_rajesh_critic_v1` | Post-edit critic (Rajesh arch 3) | not submitted (val18 6/17, 7 polluted patches) |
 | `phase2_naga_selfcheck_v1` | Final diff self-check (Naga arch 1) | **0.13** (ref 58966243); score recorded by merged PR #27 |
+| `phase2_naga_revert_retry_v2` | Bounded safe revert-and-retry (Naga arch 2) | **0.13** (ref 59032229); local `val18` negative and separate |
 | `phase2_prathamesh_*` | Verify / static / diff-guard (Prathamesh) | not submitted (on `main`) |
 | `phase2_tejas_verify_loop_v1` | Patch verification loop (Tejas) | not submitted (on `main`) |
 | `phase2_lora_v2` | LoRA v2 (Phase 4) | not submitted (PR #17; A/B local in progress) |
@@ -89,7 +90,8 @@ Updated Nov 22 (Ritika's submissions through budgetfit_v12; v10 0.17 selected fo
 | `phase2_ameya_surgical_v5` | Surgical minimal-diff | Ameya | — | Nov 28 | not submitted; dry-run 2/5 | https://www.kaggle.com/code/ameya0/group4-kaggle-5task-dryrun/versions/4 | 4 |
 | `phase2_rajesh_verify_loop_v1` | Patch verification loop (Rajesh arch 2) | Rajesh | Rajesh | Nov 24 | **0.15** (ref 58849093); val18 8/17 | https://www.kaggle.com/code/rajeshparuchuri/group4-val18-rajesh-verify-loop-v1 | 3 |
 | `phase2_rajesh_critic_v1` | Post-edit critic (Rajesh arch 3) | Rajesh | — (dry-run only) | — | not submitted; val18 6/17, 7/17 patches ship scratch files | https://www.kaggle.com/code/rajeshparuchuri/group4-val18-rajesh-critic-v1 | latest |
-| `phase2_naga_selfcheck_v1` | Final diff self-check (Naga arch 1) | Naga | Naga | Nov 26 | **0.13** (ref 58966243); score recorded by merged PR #27 | API submission record | — |
+| `phase2_naga_selfcheck_v1` | Final diff self-check (Naga arch 1) | Naga | Naga (Data266-group4-A) | Nov 26 | **0.13** (ref 58966243); score recorded by merged PR #27 | [`naga_submissions_api_2026-11-29.csv`](naga_submissions_api_2026-11-29.csv) | — |
+| `phase2_naga_revert_retry_v2` | Bounded safe revert-and-retry (Naga arch 2) | Naga | Naga (Data266-group4-A) | Nov 28 | **0.13** (ref 59032229); local `val18` result remains separate | [`naga_submissions_api_2026-11-29.csv`](naga_submissions_api_2026-11-29.csv) | — |
 | `phase2_prathamesh_verify_loop_v1` | Patch verification (Prathamesh arch 1) | Prathmesh | — | — | not submitted; on `main` | — | — |
 | `phase2_prathamesh_static_v1` | Static analysis (Prathamesh arch 2) | Prathmesh | — | — | not submitted; on `main` | — | — |
 | `phase2_prathamesh_diffguard_v1` | Diff-guard (Prathamesh arch 3) | Prathmesh | — | — | not submitted; on `main` | — | — |
@@ -103,5 +105,6 @@ For Ritika's rows, "latest" = the notebook's most recent saved run, which is the
 
 Day-by-day history → `logs/experiments/experiment_log.csv` · `logs/experiments/performance_over_time.md`
 
----
+Authenticated Kaggle API evidence for Naga's two official submissions was exported on 2026-11-29 from account `gnagasaiharitha` with `kaggle competitions submissions gemma-4-developer-agent --csv`. The exact two API rows are preserved in [`naga_submissions_api_2026-11-29.csv`](naga_submissions_api_2026-11-29.csv); no screenshot was synthesized.
 
+---

@@ -4,6 +4,7 @@ Newest first.
 
 | Date | Folder submitted | Architecture | Kaggle score | Notes |
 | --- | --- | --- | --- | --- |
+| Nov 28 | `phase2_naga_revert_retry_v2/` | Bounded safe revert-and-retry (Naga) | **0.13** | Ref 59032229; local val18 negative and separate. |
 | Nov 26 | `phase2_naga_selfcheck_v1/` | Final diff self-check (Naga) | **0.13** | Ref 58966243 (PR #27). |
 | Nov 26 | `phase2_ameya_staticgate_v4/` | Static-analysis gate (Ameya) | **0.15** | Ref 58963575. Below v3 (0.18). |
 | Nov 24 | `phase2_rajesh_verify_loop_v1/` | Patch verification loop (Rajesh) | **0.15** | Ref 58849093; val18 8/17; below v10. |

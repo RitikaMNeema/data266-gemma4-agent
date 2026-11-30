@@ -53,7 +53,7 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 | 2.10 | **Parallel locator ensemble** (Ritika arch 3) | `kaggle_submissions/phase2_ritika_ensemble_v1/` | **0.10** |
 | 2.11 | Verify loop / critic / static / diff-guard | `phase2_rajesh_*`, `phase2_prathamesh_*`, `phase2_tejas_*` | On `main`. Rajesh verify LB **0.15** (ref 58849093); Prathamesh/Tejas folders not LB-scored — not merge winners |
 | 2.7 | **Course hygiene** — score log, screenshots, member architectures | `logs/experiments/`, README, `evidence/EVIDENCE_TODO.md` | Through Ameya/Naga/Rajesh; screenshot Nov 22 |
-| 2.12 | **Naga architectures** — self-check and bounded revert/retry | `kaggle_submissions/phase2_naga_*/`, `experiments/naga_evaluation/` | Self-check LB **0.13**; revert-retry local negative; evidence in `EVIDENCE_TODO.md` |
+| 2.12 | **Naga architectures** — self-check and bounded revert/retry | `kaggle_submissions/phase2_naga_*/`, `experiments/naga_evaluation/` | Both LB **0.13** (refs 58966243 / 59032229); revert-retry local `val18` negative; evidence in `EVIDENCE_TODO.md` |
 
 Notebook / version URLs → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kaggle_submissions/evidence/EVIDENCE_TODO.md) only.
 
