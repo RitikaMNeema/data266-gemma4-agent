@@ -43,6 +43,7 @@ Course work is **one Group 4**. Kaggle caps teams at **5**, so we use two Kaggle
 | `phase2_prathamesh_*` | Verify / static / diff-guard (Prathamesh) | not submitted (on `main`) |
 | `phase2_tejas_verify_loop_v1` | Patch verification loop (Tejas) | not submitted (on `main`) |
 | `phase2_lora_v2` | LoRA v2 (Phase 4) | not submitted (PR #17; A/B local in progress) |
+| `phase2_centhurvelan_deadline_loop_v1` | Deadline loop v1 (Centhus; fast_v4 seat package) | zip ready — LB pending (`centhur_deadline_loop_v1_submission.zip`) |
 
 ### Submissions screenshot
 
@@ -95,6 +96,7 @@ Updated Nov 22 (Ritika's submissions through budgetfit_v12; v10 0.17 selected fo
 | `phase2_prathamesh_diffguard_v1` | Diff-guard (Prathamesh arch 3) | Prathmesh | — | — | not submitted; on `main` | — | — |
 | `phase2_tejas_verify_loop_v1` | Patch verification (Tejas arch 1) | Tejas | — | — | not submitted; on `main` | — | — |
 | `phase2_lora_v2` | LoRA v2 (Budget-Fit v10 base) | Ritika | — | — | not submitted; Phase 4 A/B in progress (PR #17) | — | — |
+| `phase2_centhurvelan_deadline_loop_v1` | Deadline loop v1 (fast_v4 seat package) | Centhus | Sneha | Nov 30 | zip ready — LB pending; local zip `kaggle_submissions/centhur_deadline_loop_v1_submission.zip` | — | — |
 
 Ameya note: dry-runs use `notebooks/group4_kaggle_5task_dryrun.ipynb` with only Cell 1 changed (`SUBMISSION=...`). LB submits were packaged via API. Dry-run scores are 5-task local tests, not LB.
 
