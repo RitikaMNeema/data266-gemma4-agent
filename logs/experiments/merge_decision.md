@@ -1,6 +1,6 @@
 # Phase 3 — Merge decision
 
-**Last updated:** 2026-11-27  
+**Last updated:** 2026-11-29  
 **Merged agent:** `agent/merged/` — byte-identical to `kaggle_submissions/phase2_budgetfit_v10/` (single `LlmAgent`, Budget-Fit budget, v10 prompt).
 
 **Course team:** one **Group 4**. Kaggle A/B (4+4) is platform-only for the 5-member cap — see README §0.1 / `GROUP_STATUS.md`.  
