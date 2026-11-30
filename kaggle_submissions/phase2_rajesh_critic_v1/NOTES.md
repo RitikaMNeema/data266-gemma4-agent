@@ -2,7 +2,7 @@
 
 **Status:** val18 dry-run **6/17**, not submitted (below v9 8/17, and 7/17 patches ship scratch files).
 
-Parent: `phase2_budgetfit_v9` (LB 0.17, team best). Coder `eval_config.yaml`, `configs/sampling.yaml` and tools are identical to v9.
+Parent: `phase2_budgetfit_v9` (LB 0.17, Group 4 seat). Coder `eval_config.yaml`, `configs/sampling.yaml` and tools are identical to v9.
 
 ## One change: post-edit critic
 ```

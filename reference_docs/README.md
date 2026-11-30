@@ -11,4 +11,5 @@ Course and competition reference materials (not code).
 | Course brief PDF | `DATA_266_Group_Project_Fall_2026.pdf` |
 | Proposal PDF | `proposal/DATA266_Project_Proposal.pdf` |
 
-**Submit artifacts** (Phase 1 / Phase 2 folders to zip): see [`../kaggle_submissions/README.md`](../kaggle_submissions/README.md).
+**Submit artifacts** (Phase 1 / Phase 2 folders to zip): see [`../kaggle_submissions/README.md`](../kaggle_submissions/README.md).  
+**Live scores / merge:** [`../GROUP_STATUS.md`](../GROUP_STATUS.md) · [`../logs/experiments/merge_decision.md`](../logs/experiments/merge_decision.md) (best **0.18**, seats **0.17**).

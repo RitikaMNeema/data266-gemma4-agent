@@ -2,7 +2,7 @@
 
 Copy a chosen yaml into a `kaggle_submissions/phase2_*/` folder as `eval_config.yaml`, then zip that folder for Kaggle. Change **one** knob per run.
 
-**Current best budget:** `eval_8m_28.yaml` = the Budget-Fit config (8 min / 28 calls / 80 turns / 240 s commands, with thinking 4096 and 8192 output tokens in `configs/sampling.yaml`). `phase2_budgetfit_v9` and `v10` scored **0.17** with it.
+**Current best budget:** `eval_8m_28.yaml` = the Budget-Fit config (8 min / 28 calls / 80 turns / 240 s commands, with thinking 4096 and 8192 output tokens in `configs/sampling.yaml`). `phase2_budgetfit_v9` / `v10` scored **0.17** with it; identical v10 files later drew **0.18** as Ameya v3. Merge = v10.
 
 ## Measured on LB
 
@@ -14,8 +14,9 @@ Copy a chosen yaml into a `kaggle_submissions/phase2_*/` folder as `eval_config.
 | **7** min / 40 calls | `phase2_lora_v1` first zip | **Notebook Timeout** (ref 58114338) — LoRA is slower than the base model |
 | **5.0** min / 30 calls | `phase2_lora_v1` retry | **0.10** (ref 58147267); no timeout, still below fast |
 | **8** min / 28 calls / 80 turns, think 4096 | `phase2_budgetfit_v1` / `v2` | **0.13** / **0.12** |
-| same | `phase2_budgetfit_v9` / `v10` (prompt changes only) | **0.17** / **0.17** (v10 rerun with identical files: **0.13**) |
+| same | `phase2_budgetfit_v9` / `v10` (prompt changes only) | **0.17** / **0.17** (v10 redraws: **0.13**, **0.18** as Ameya v3) |
 | same | `phase2_budgetfit_v11` / `v12` | **0.15** / **0.15** |
+| same | `phase2_ameya_staticgate_v4` / `phase2_rajesh_verify_loop_v1` | **0.15** / **0.15** — same budget, extra steps; no lift vs v10 |
 
 ## Measured locally (no LB submit)
 
@@ -30,14 +31,14 @@ Copy a chosen yaml into a `kaggle_submissions/phase2_*/` folder as `eval_config.
 ## Rule of thumb (revised Nov 22)
 - The 12-hour limit for about 120 tasks allows about **6 min on average**, not as a cap. The 8-minute cap works because most tasks finish in 2–5 minutes (v10 mean 254 s locally); only a few use the full 8.
 - Thinking budget and time limit go together: 4096 thinking needs about 8 min; at 6 min keep thinking at 512.
-- Calls, temperature and small time changes are inside run-to-run noise (identical files scored 0.17 and 0.13). Do not spend a daily submit on them. See `logs/experiments/error_analysis.md`.
-- LoRA adapters are slower than the base model: keep them at ≤ 5 min.
+- Calls, temperature and small time changes are inside run-to-run noise (identical v10 files scored 0.17 / 0.13 / 0.18). Do not spend a daily submit on them. See `logs/experiments/error_analysis.md`.
+- LoRA adapters are slower than the base model: v1 used ≤5 min; Phase 4 `phase2_lora_v2` uses 7 min on the v10 base (not LB submitted).
 
 ## Local variant files
 
 | Variant | max_time_minutes | max_tool_calls | Status |
 |---|---|---|---|
-| `eval_8m_28.yaml` | 8 | 28 | **Current best** (Budget-Fit, 0.17) |
+| `eval_8m_28.yaml` | 8 | 28 | **Current best** (Budget-Fit seats 0.17; same budget drew 0.18) |
 | (fast_v3/v4 in phase folders) | 6 | 30 | 0.13 with think 512 |
 | `eval_5m_24.yaml` | 5 | 24 | Not submitted |
 | `eval_4m_28.yaml` | 4 | 28 | Not submitted (4.5 min / 26 tested: 0.13) |
