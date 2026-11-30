@@ -1,5 +1,7 @@
 # Error analysis (Phase 3)
 
+**Owners:** Phase 2 taxonomy + failure classes — **Sneha**. Phase 3 per-task v10 analysis (32×4) — **Ritika**.
+
 Taxonomy for failed public tasks / traces:
 
 | Category | Meaning | Mitigation |
@@ -10,7 +12,7 @@ Taxonomy for failed public tasks / traces:
 | Timeout / budget | Hit eval_config or 12h | Tighter budgets; submit earlier |
 | Context truncation | Tool output clipped | `tail` / short reads |
 
-**Earlier Phase 2 notes:** LoRA 7m budget → wall-clock **Notebook Timeout**; dry-run GATE_PASS via notebook gold/AUTO-APPLY ≠ LB zip (same class of error as multagent inject).
+**Earlier Phase 2 notes (Sneha):** LoRA 7m budget → wall-clock **Notebook Timeout**; dry-run GATE_PASS via notebook gold/AUTO-APPLY ≠ LB zip (same class of error as multagent inject). CoT / 15-call / retrieval / LoRA no-lifts → `failed_approach.md`.
 
 **Current Group 4 context:** merge = `budgetfit_v10`. Same files later scored **0.18** as Ameya v3 (fourth draw: 0.17 / 0.13 / 0.18). Preferred seats v10/v9 at **0.17**. Extra gates / verify loops / static checks did not change the failure taxonomy below — see `failed_approach.md` + `merge_decision.md`.
 
