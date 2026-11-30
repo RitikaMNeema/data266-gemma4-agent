@@ -2,7 +2,7 @@
 
 Notebooks: `notebooks/group4_kaggle_5task_dryrun_pipeline_v1.ipynb`, `..._ensemble_v1.ipynb` · Kaggle: `ritikamukeshneema/group4-dryrun-pipeline-v1`, `...-ensemble-v1` (version 1) · GPU L4, internet off.
 
-Same 5 val tasks, controls and budget (6 min / 30 calls) as `dryrun_names_first_v1.md`, so the three compare directly. Controls passed in both runs (3 gold PASS, empty FAIL).
+Same 5 val tasks, controls and budget (6 min / 30 calls) as the names-first dry-run (arch 1 column below), so the three compare directly. Controls passed in both runs (3 gold PASS, empty FAIL). Historical snapshot only — later LB best is Budget-Fit **0.17 / 0.18** (see `GROUP_STATUS.md`).
 
 ## Results
 

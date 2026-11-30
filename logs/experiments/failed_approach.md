@@ -1,5 +1,7 @@
 # Failed / ineffective approach (G.3)
 
+**Owners:** Phase 2 measured failures (budget 8m, fast_v2, CoT, dry-run env, retrieval, LoRA; multagent upload) — **Sneha**. Ritika / Naga / Ameya / Rajesh sections are labeled in their headings.
+
 ## Approach
 Use a generous per-task budget: `max_time_minutes: 8`, high tool-call limits, and (in some public reports) thinking enabled without a tight eval cap.
 
@@ -16,7 +18,7 @@ Competition / forum evidence: ~12h across ~120 hidden tasks ⇒ ~5–6 min/task.
 ## Status
 Documented from research + public competitor notes **before** burning a Kaggle daily submit on it. If the team later confirms via one controlled submit, append the score here.
 
-## Measured failure — 15-call cap (fast_v2)
+## Measured failure — 15-call cap (fast_v2) (Sneha)
 
 | Item | Detail |
 |---|---|
@@ -25,7 +27,7 @@ Documented from research + public competitor notes **before** burning a Kaggle d
 | What changed | `max_tool_calls` 30 → 15, plus “submit by call 12” |
 | Lesson | Too few calls. The agent submitted before a real fix. Do not repeat. |
 
-## Measured failure — prompting v1 (do not repeat)
+## Measured failure — prompting v1 (Sneha; do not repeat)
 
 | Item | Detail |
 |---|---|
@@ -37,7 +39,7 @@ Documented from research + public competitor notes **before** burning a Kaggle d
 
 Do **not** copy `eval_8m_32.yaml` into `kaggle_submissions/phase2_*` as the default `eval_config.yaml` for a primary upload.
 
-## Measured false negative — dry-run Phase-2 env (fixed Nov 1)
+## Measured false negative — dry-run Phase-2 env (Sneha; fixed Nov 1)
 
 | Item | Detail |
 |---|---|
@@ -46,7 +48,7 @@ Do **not** copy `eval_8m_32.yaml` into `kaggle_submissions/phase2_*` as the defa
 | Fix | Notebook injects test deps + Starlette 0.52.1 into each sandbox venv (`group4_kaggle_5task_dryrun.ipynb`) |
 | Lesson | Do not trust dry-run FAIL labels until gold controls resolve. LB Docker already has a correct env. |
 
-## Measured no-lift — retrieval_v2 (Nov 5–6)
+## Measured no-lift — retrieval_v2 (Sneha, Nov 5–6)
 
 | Item | Detail |
 |---|---|
@@ -55,9 +57,9 @@ Do **not** copy `eval_8m_32.yaml` into `kaggle_submissions/phase2_*` as the defa
 | Retry | Ref **58038995** — scored **0.12** |
 | Versus | fast_v3 / fast_v4, the then-best LB score **0.13** |
 | What changed | Graph tools + cookbooks + HARD STOP; think 256 |
-| Lesson | Graph retrieval did **not** beat the short fast loop on public LB. Do not resubmit retrieval. Keep fast 0.13 as reference. |
+| Lesson | Graph retrieval did **not** beat the short fast loop on public LB. Do not resubmit retrieval. (Then-best was fast **0.13**; later Budget-Fit reached **0.17 / 0.18**.) |
 
-## Ineffective dry-run path — multagent notebook inject (Nov 6)
+## Ineffective dry-run path — multagent notebook inject (Sneha upload path, Nov 6)
 
 | Item | Detail |
 |---|---|
@@ -75,9 +77,9 @@ Do **not** copy `eval_8m_32.yaml` into `kaggle_submissions/phase2_*` as the defa
 | Submit | `phase2_multagent_v1/` Nov 6 (Sneha upload; owner Rajesh) |
 | Score | **0.08** vs fast_v3/v4 **0.13** |
 | Evidence | LB score **0.08** (ref in `experiment_log.csv` / Submissions page) |
-| Lesson | Multi / single-coder “LB-safe” package did not beat the then-best fast score **0.13**. Do not resubmit. Budgetfit_v9 later reached **0.17**; the current team high is Ameya v3 at **0.18**. |
+| Lesson | Multi / single-coder “LB-safe” package did not beat the then-best fast score **0.13**. Do not resubmit. Budgetfit_v9 later reached **0.17**; Group 4 public best is Ameya v3 at **0.18**. |
 
-## Measured no-lift — LoRA phase2_lora_v1 (Nov 8–9)
+## Measured no-lift — LoRA phase2_lora_v1 (Sneha, Nov 8–9)
 
 | Item | Detail |
 |---|---|
@@ -85,7 +87,7 @@ Do **not** copy `eval_8m_32.yaml` into `kaggle_submissions/phase2_*` as the defa
 | Retry | Ref **58147267** — **0.10** (5m/30; no timeout) |
 | Versus | fast_v3 / fast_v4, the then-best LB score **0.13** |
 | Adapter | traj short LoRA (`main_lora`, r=16); real weights, not dummy |
-| Lesson | Budget fix avoided timeout, but adapter did **not** beat the short fast loop. Do not resubmit this LoRA. Budgetfit_v9 later reached **0.17**; the current team high is Ameya v3 at **0.18**. |
+| Lesson | Budget fix avoided timeout, but adapter did **not** beat the short fast loop. Do not resubmit this LoRA. Budgetfit_v9 later reached **0.17**; Group 4 public best is Ameya v3 at **0.18**. |
 
 ## Measured failure — pipeline_v2 shared scratch file (Ritika, Nov 13)
 
@@ -123,7 +125,7 @@ Lesson: thinking time must come with the matching time budget, and a 3-stage pip
 
 | Version | Added to v10 | val32 | Empty patches | LB |
 |---|---|---|---|---|
-| v10 (base) | — | 16/32 | 1 | 0.17 / 0.13 |
+| v10 (base) | — | 16/32 | 1 | 0.17 / 0.13 / **0.18** (Ameya v3 redraw) |
 | v11 | 4 localization rules (read top 3 files, run issue sample) | 15/32 | 5 | 0.15 |
 | v12 | broken-call recovery | 15/32 | 4 | 0.15 |
 | v13 | call-site sweep + compare output with the issue + unique scratch names | 14/32 | 5 | not submitted |
@@ -144,4 +146,41 @@ Nine configurations across three architectures score 6–8/17 on val18, and the 
 | Retry behavior | 0 retry-eligible failures, restores, revised second attempts, or genuine retry activations |
 | Lesson | The deployed prompt/package underperformed the reference. Because the defining branch never activated, do not claim that retry caused either recovery or harm; the evidence supports only that this v2 deployment produced no lift. Do not submit it to the leaderboard based on these results. |
 
-**G.3 note:** Failed/ineffective approaches documented: budget 8m, fast_v2, prompting, retrieval no-lift, multagent **0.08**, LoRA **0.10**, ensemble **0.10**, pipeline_v2 **0.01** (shared scratch file), larger budget on our own agents (local).
+## Measured no-lift — Ameya Budget-Fit v2 cookbooks (Nov 19)
+
+| Item | Detail |
+|---|---|
+| Submit | `phase2_ameya_budgetfit_v2/` Nov 19 (ref 58536963) |
+| Score | **0.15** vs Ameya v1 **0.17** / Ritika v10 **0.17** |
+| What changed | Removed `write_file`; names-first + FastAPI cookbooks + verify loop |
+| Lesson | Extra cookbooks / anti-scratch rules did not lift above the Budget-Fit band. Same class of miss as Ritika v11. Do not resubmit. |
+
+## Measured no-lift — Ameya static-analysis gate v4 (Nov 26)
+
+| Item | Detail |
+|---|---|
+| Submit | `phase2_ameya_staticgate_v4/` Nov 26 (ref 58963575) |
+| Score | **0.15** vs Ameya v3 / v10-family **0.18** |
+| What changed | Require `py_compile`/import after every edit before submit |
+| Lesson | Extra verification calls used budget without improving the patch. Do not merge the gate into `agent/merged/`. |
+
+## Measured no-lift — Rajesh verify loop (Nov 24)
+
+| Item | Detail |
+|---|---|
+| Submit | `phase2_rajesh_verify_loop_v1/` Nov 24 (ref 58849093) |
+| Score | **0.15** vs Budget-Fit v9/v10 **0.17** |
+| Local | val18 **8/17** (ties v9), 0 polluted scratch |
+| What changed | budgetfit_v9 + inline reproduce check + edit/recheck ≤3 rounds |
+| Lesson | Ties the v10 family locally, lower on LB. Do not merge; keep v10/v9 seats. |
+
+## Measured no-lift — Naga Self-Check LB (Nov 26)
+
+| Item | Detail |
+|---|---|
+| Submit | `phase2_naga_selfcheck_v1/` Nov 26 (ref 58966243) |
+| Score | **0.13** vs merge seats **0.17** / public best **0.18** |
+| Local | paired smokes varied (3/4 then 2/4); keep separate from LB |
+| Lesson | Bounded final diff review did not beat Budget-Fit. Do not resubmit as a seat candidate. |
+
+**G.3 note:** Failed/ineffective approaches documented: budget 8m, fast_v2 **0.08**, prompting **0.06**, retrieval **0.12**, multagent **0.08**, LoRA **0.10**, ensemble **0.10**, pipeline_v2 **0.01**, v11–v13 empty-patch regressions, Ameya v2/staticgate **0.15**, Rajesh verify **0.15**, Naga self-check **0.13**, Naga revert-retry local negative. Group 4 public best remains Ameya v3 **0.18** (= v10 files); merge = **v10**.

@@ -1,7 +1,7 @@
 # phase2_lora_v1
 
 **LB result:** ref **58147267** → **0.10** (5m/30). Prior **58114338** Notebook Timeout (7m/40).  
-Below team best **0.13** (fast_v3/v4). **Do not resubmit** this adapter/budget package.
+Below Group 4 best (**0.18** / seats **0.17**). LB **0.10** vs early fast **0.13**. **Do not resubmit** this adapter/budget package.
 
 Dry-run: https://www.kaggle.com/code/snehasjsu/group4-lora-ab
 
