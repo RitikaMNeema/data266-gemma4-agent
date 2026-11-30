@@ -14,7 +14,7 @@ A Controlled Study of Prompting, Navigation, and Multi-Agent Strategies
 
 ## Abstract
 
-We enter the Gemma 4 Developer Agent competition on Kaggle, where an autonomous agent must navigate a frozen Python repository, reason about a GitHub-style issue, and produce a patch that passes hidden validation tests. Using the required Gemma 4 quantized instruction model and Google’s Agent Development Kit (ADK), we build a reproducible agent pipeline and improve it through controlled experiments. Phase 1 establishes a minimal single-agent baseline (simple prompt + core harness tools) and a fixed local validation split (97 train / 32 val). Official leaderboard scores range from **0.06** to the current team high **0.18** for `phase2_ameya_budgetfit_v3`, compared with the **0.12** baseline. Naga's local Revert-and-Retry evaluation was negative (5/17 versus `fast_v3` 9/17) and produced no genuine retry activation. Dry-run, local, and official leaderboard evidence are kept distinct. Final team selection, leaderboard submission, report completion, and presentation remain pending.
+We enter the Gemma 4 Developer Agent competition on Kaggle, where an autonomous agent must navigate a frozen Python repository, reason about a GitHub-style issue, and produce a patch that passes hidden validation tests. Using the required Gemma 4 quantized instruction model and Google’s Agent Development Kit (ADK), we build a reproducible agent pipeline and improve it through controlled experiments. Phase 1 establishes a minimal single-agent baseline (simple prompt + core harness tools) and a fixed local validation split (97 train / 32 val). Official leaderboard scores range from **0.06** to the current team high **0.18** for `phase2_ameya_budgetfit_v3`, compared with the **0.12** baseline. Ameya's static-analysis gate variant (`phase2_ameya_staticgate_v4`) scored **0.15** (ref 58963575), below v3. Naga's local Revert-and-Retry evaluation was negative (5/17 versus `fast_v3` 9/17) and produced no genuine retry activation. Dry-run, local, and official leaderboard evidence are kept distinct. Final team selection, leaderboard submission, report completion, and presentation remain pending.
 
 **Index terms:** software engineering agents, large language models, code retrieval, multi-agent systems, Kaggle, Gemma 4
 
@@ -171,6 +171,8 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 | Budget-Fit v1/v2 | Budget-Fit | `phase2_budgetfit_v1/`, `phase2_budgetfit_v2/` | Think 4096, 8 min / 28 calls; v2 prompt recovery rules | **0.13 / 0.12** |
 | Budget-Fit v9 | Budget-Fit + batching | `phase2_budgetfit_v9/` | v2 + one batching/verify-in-call prompt rule | **0.17** (ref 58405808; prior team best) |
 | Ameya Budget-Fit v1/v2/v3 | Budget-Fit variants | `phase2_ameya_budgetfit_v1/` → `v3/` | Independent v1; v2 cookbooks/no `write_file`; v3 restored the short v10 recipe | **0.17 / 0.15 / 0.18**; v3 is current team high (ref 58757014) |
+| Ameya static-analysis gate (v4) | Static gate | `phase2_ameya_staticgate_v4/` | `py_compile`/import check after every edit before submit | **0.15** (ref 58963575); below v3 |
+| Ameya surgical minimal-diff (v5) | Surgical | `phase2_ameya_surgical_v5/` | Tiny `edit_file` patches; diff-size check | Not submitted yet |
 | Naga Self-Check | Final diff self-check | `phase2_naga_selfcheck_v1/` | Bounded status/diff review before submit | two paired smoke runs; LB **0.13** (ref 58966243; merged PR #27) |
 | Naga Revert-and-Retry | Bounded retry | `phase2_naga_revert_retry_v1/`, `phase2_naga_revert_retry_v2/` | Snapshot/test/conditional one-retry workflow; v2 phase ordering and recovery | final local `val18`: v2 5/17 vs fast_v3 9/17; p=0.125; 0 infrastructure errors and 0 genuine retries |
 | Budget 8m | Budgets | `experiments/budgets/eval_8m_32.yaml` | Too long per task | Not submitted; failed approach |
@@ -193,6 +195,8 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 **Naga architectures.** Self-Check adds a bounded final diff review; its two small smoke runs varied and do not establish a gain. Revert-and-Retry snapshots one file before editing and conditionally restores it for one revised attempt. Its final local `val18` result was negative: v2 scored 5/17 versus `fast_v3` 9/17 (p=0.125), with no genuine retry activation. Detailed run IDs and hashes are maintained in `EVIDENCE_TODO.md`. Self-Check leaderboard ref 58966243 scored **0.13**, as recorded by merged PR #27; this official score remains separate from the local evaluations.
 
 **Failed approach (required).** 8-minute per-task budget (`eval_8m_32.yaml`) risks exhausting the ~12 h window; LoRA **7m** confirmed **Notebook Timeout**. Prefer ~5 min / ≤30 calls (LoRA ≤**5.0**). Full write-up: [`logs/experiments/failed_approach.md`](../logs/experiments/failed_approach.md).
+
+**Ameya Phase 3 packages.** Ameya's Budget-Fit folders on main are `phase2_ameya_budgetfit_v1` (0.17), `v2` (0.15), and `v3` (0.18, the same files as Ritika's v10). Two further packages were added on this branch, each submitted or prepared separately (1 Kaggle submit per day). *Static-analysis gate (`phase2_ameya_staticgate_v4`)* adds a `py_compile`/import check after every edit; it scored **0.15** (ref 58963575), so the extra gate did not help. *Surgical minimal-diff (`phase2_ameya_surgical_v5`)* restricts edits to tiny patches with a diff-size check; it is prepared but not yet submitted.
 
 ---
 
@@ -232,6 +236,7 @@ Team leaderboard high so far: **0.18** (`phase2_ameya_budgetfit_v3`, ref 5875701
 | Nov 19 | Ameya Budget-Fit v2 | `phase2_ameya_budgetfit_v2/` | **0.15** | ref 58536963; no lift |
 | Nov 20 | Budget-Fit v12 | `phase2_budgetfit_v12/` | **0.15** | ref 58597328 |
 | Nov 23 | Ameya Budget-Fit v3 | `phase2_ameya_budgetfit_v3/` | **0.18** | current team high; ref 58757014 |
+| Nov 26 | Ameya static-analysis gate (v4) | `phase2_ameya_staticgate_v4/` | **0.15** | ref 58963575; below v3 |
 | Nov 26 | Naga Self-Check | `phase2_naga_selfcheck_v1/` | **0.13** | ref 58966243; score recorded by merged PR #27 |
 
 ### Result visualization (score deltas vs baseline)
@@ -250,6 +255,7 @@ Team leaderboard high so far: **0.18** (`phase2_ameya_budgetfit_v3`, ref 5875701
 | Budget-Fit v2 | **0** |
 | Budget-Fit v9 | **+0.05** (prior team best) |
 | Ameya Budget-Fit v3 | **+0.06** (current team high) |
+| Ameya static-analysis gate (v4) | **+0.03** |
 
 The existing screenshots cover submissions through Nov 22: [`kaggle_submissions/evidence/kaggle_submissions_all_nov4.webp`](../kaggle_submissions/evidence/kaggle_submissions_all_nov4.webp) and [`kaggle_submissions/evidence/kaggle_submissions_nov22.png`](../kaggle_submissions/evidence/kaggle_submissions_nov22.png). Later verified submissions and remaining screenshot evidence are tracked in [`EVIDENCE_TODO.md`](../kaggle_submissions/evidence/EVIDENCE_TODO.md).
 
@@ -265,6 +271,7 @@ Naga's local smoke and aggregate evidence is recorded in [`EVIDENCE_TODO.md`](..
 6. **Dry-run ≠ leaderboard.** Notebook chase/inject fixes do not ship in the zip.
 7. **Error taxonomy (Phase 3).** Template ready in [`logs/experiments/error_analysis.md`](../logs/experiments/error_analysis.md); populate with failed-task traces during merge.
 8. **Naga's Architecture 2 result is negative.** Revert-and-Retry v2 resolved 5/17 versus `fast_v3` 9/17, and the defining retry branch never activated.
+9. **Static compile/import gate lowered the score (Phase 3).** Ameya's static gate (v4) scored **0.15** versus **0.18** for v3 (same budget). A likely reason is that the extra verification calls use budget without improving the patch; this is a hypothesis we have not tested on traces.
 
 ### Challenges (so far)
 
@@ -287,13 +294,14 @@ Naga's local smoke and aggregate evidence is recorded in [`EVIDENCE_TODO.md`](..
 
 ## 3.4 Status, future work, and contributions
 
-### Status through Phase 2
+### Status through Phase 2 and early Phase 3
 
 | Phase | Local work | Status | Pending |
 |---|---|---|---|
 | 0 Proposal | Abstract + PDF archived | Done | — |
 | 1 Setup + baseline | Notes, data, split, `phase1_baseline/` | Scored **0.12** | — |
 | 2 Experiments | Official LB through `budgetfit_v9`, four separate Naga smoke records, and final six-batch Architecture 2 `val18` aggregate | Phase 2 best **0.17**; Naga evidence preserved; Architecture 2 local evaluation complete | — |
+| 3 Ameya packages | v4 static gate scored **0.15**; surgical v5 prepared, not submitted | In progress | Submit v5 when a slot is free |
 | 3–5 | Ameya v3 reached the current team high **0.18**; final selection + report/presentation | In progress | Final LB submission, ranking evidence, complete report, slides and peer review |
 
 ### Future work
@@ -322,7 +330,7 @@ Naga's local smoke and aggregate evidence is recorded in [`EVIDENCE_TODO.md`](..
 
 | Member | Responsibilities | Work completed |
 |---|---|---|
-| Ameya Satish Khond | | |
+| Ameya Satish Khond | Kaggle packaging and validation; Phase 3 architecture design (Budget-Fit, static-analysis gate, surgical minimal-diff); experiment logging and evidence documentation; Git branch and PR | Built reproducible `submission.zip` packages (`agent.yaml` at archive root) and `scripts/validate_submission_package.py`; wrote build and validate notebooks; submitted Budget-Fit v3 **0.18** (ref 58757014) and static-analysis gate (`phase2_ameya_staticgate_v4`) **0.15** (ref 58963575); prepared surgical (`phase2_ameya_surgical_v5`, not yet submitted); logged all scores in `GROUP_STATUS.md`, `experiment_log.csv`, evidence and architecture docs; opened [PR #18](https://github.com/RitikaMNeema/data266-gemma4-agent/pull/18) from `ameya-phase3-architectures` |
 | Centhurvelan Ramalingam Sakthivel | | |
 | Naga Sai Haritha Gottumukkala | Self-check and bounded revert-and-retry architectures | Implemented both architectures, paired evaluation tools, strict batch aggregation, and evidence for the negative local result |
 | Prathmesh Mankar | | |
