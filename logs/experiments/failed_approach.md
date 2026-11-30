@@ -185,4 +185,16 @@ The frozen v2 package was later submitted on Nov 28 and scored **0.13** (ref 590
 | Local | paired smokes varied (3/4 then 2/4); keep separate from LB |
 | Lesson | Bounded final diff review did not beat Budget-Fit. Do not resubmit as a seat candidate. |
 
-**G.3 note:** Failed/ineffective approaches documented: budget 8m, fast_v2 **0.08**, prompting **0.06**, retrieval **0.12**, multagent **0.08**, LoRA **0.10**, ensemble **0.10**, pipeline_v2 **0.01**, v11–v13 empty-patch regressions, Ameya v2/staticgate **0.15**, Rajesh verify **0.15**, Naga self-check **0.13**, and Naga revert-retry (local negative; later LB **0.13**, ref 59032229). Group 4 public best remains Ameya v3 **0.18** (= v10 files); merge = **v10**.
+## Measured failure — loop refiner notebook timeout (Tejas, Nov 27)
+
+| Item | Detail |
+|---|---|
+| Submit | `phase2_tejas_loop_refiner_v1/` Nov 27 (ref 59032526) |
+| Score | **None.** Kaggle status COMPLETE with error "Notebook Timeout": the submission notebook exceeded the allowed runtime |
+| What changed | SequentialAgent: `fast_solver` (think 2048, no submit) then `LoopAgent` (max 2) with `auditor_completer` (think 4096, sibling sweep, inline spec check, `submit_patch`); 8 min / 28 calls / 80 turns per task |
+| Likely cause (not confirmed; no per-task logs) | Competition limit is 12 h for all tasks including setup. The hidden set is reported at about 120 tasks, so 8 min x 120 = 16 h worst case. Two agent passes and the larger thinking budget probably raised per-task time. Ameya's identical budget finished. |
+| Lesson | A timeout scores zero, so check worst-case total time (tasks x per-task cap) against 12 h before submitting. Run the dry-run first. |
+| Status | Do not resubmit as-is. Proposed fix, not applied: lower `max_time_minutes` to 5.5 (about 11 h at 120 tasks). |
+
+**G.3 note:** Failed/ineffective approaches documented: budget 8m, fast_v2 **0.08**, prompting **0.06**, retrieval **0.12**, multagent **0.08**, LoRA **0.10**, ensemble **0.10**, pipeline_v2 **0.01**, v11–v13 empty-patch regressions, Ameya v2/staticgate **0.15**, Rajesh verify **0.15**, Naga self-check **0.13**, Naga revert-retry (local negative; later LB **0.13**, ref 59032229), Tejas loop refiner **no score** (12 h notebook timeout). Group 4 public best remains Ameya v3 **0.18** (= v10 files); merge = **v10**.
+
