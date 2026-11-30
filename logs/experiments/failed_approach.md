@@ -1,5 +1,7 @@
 # Failed / ineffective approach (G.3)
 
+**Owners:** Phase 2 measured failures (budget 8m, fast_v2, CoT, dry-run env, retrieval, LoRA; multagent upload) — **Sneha**. Ritika / Naga / Ameya / Rajesh sections are labeled in their headings.
+
 ## Approach
 Use a generous per-task budget: `max_time_minutes: 8`, high tool-call limits, and (in some public reports) thinking enabled without a tight eval cap.
 
@@ -16,7 +18,7 @@ Competition / forum evidence: ~12h across ~120 hidden tasks ⇒ ~5–6 min/task.
 ## Status
 Documented from research + public competitor notes **before** burning a Kaggle daily submit on it. If the team later confirms via one controlled submit, append the score here.
 
-## Measured failure — 15-call cap (fast_v2)
+## Measured failure — 15-call cap (fast_v2) (Sneha)
 
 | Item | Detail |
 |---|---|
@@ -25,7 +27,7 @@ Documented from research + public competitor notes **before** burning a Kaggle d
 | What changed | `max_tool_calls` 30 → 15, plus “submit by call 12” |
 | Lesson | Too few calls. The agent submitted before a real fix. Do not repeat. |
 
-## Measured failure — prompting v1 (do not repeat)
+## Measured failure — prompting v1 (Sneha; do not repeat)
 
 | Item | Detail |
 |---|---|
@@ -37,7 +39,7 @@ Documented from research + public competitor notes **before** burning a Kaggle d
 
 Do **not** copy `eval_8m_32.yaml` into `kaggle_submissions/phase2_*` as the default `eval_config.yaml` for a primary upload.
 
-## Measured false negative — dry-run Phase-2 env (fixed Nov 1)
+## Measured false negative — dry-run Phase-2 env (Sneha; fixed Nov 1)
 
 | Item | Detail |
 |---|---|
@@ -46,7 +48,7 @@ Do **not** copy `eval_8m_32.yaml` into `kaggle_submissions/phase2_*` as the defa
 | Fix | Notebook injects test deps + Starlette 0.52.1 into each sandbox venv (`group4_kaggle_5task_dryrun.ipynb`) |
 | Lesson | Do not trust dry-run FAIL labels until gold controls resolve. LB Docker already has a correct env. |
 
-## Measured no-lift — retrieval_v2 (Nov 5–6)
+## Measured no-lift — retrieval_v2 (Sneha, Nov 5–6)
 
 | Item | Detail |
 |---|---|
@@ -57,7 +59,7 @@ Do **not** copy `eval_8m_32.yaml` into `kaggle_submissions/phase2_*` as the defa
 | What changed | Graph tools + cookbooks + HARD STOP; think 256 |
 | Lesson | Graph retrieval did **not** beat the short fast loop on public LB. Do not resubmit retrieval. (Then-best was fast **0.13**; later Budget-Fit reached **0.17 / 0.18**.) |
 
-## Ineffective dry-run path — multagent notebook inject (Nov 6)
+## Ineffective dry-run path — multagent notebook inject (Sneha upload path, Nov 6)
 
 | Item | Detail |
 |---|---|
@@ -77,7 +79,7 @@ Do **not** copy `eval_8m_32.yaml` into `kaggle_submissions/phase2_*` as the defa
 | Evidence | LB score **0.08** (ref in `experiment_log.csv` / Submissions page) |
 | Lesson | Multi / single-coder “LB-safe” package did not beat the then-best fast score **0.13**. Do not resubmit. Budgetfit_v9 later reached **0.17**; Group 4 public best is Ameya v3 at **0.18**. |
 
-## Measured no-lift — LoRA phase2_lora_v1 (Nov 8–9)
+## Measured no-lift — LoRA phase2_lora_v1 (Sneha, Nov 8–9)
 
 | Item | Detail |
 |---|---|
