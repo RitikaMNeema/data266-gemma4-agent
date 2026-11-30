@@ -12,7 +12,7 @@
 
 `fair_eval.py` runs a paired A/B comparison of the reference (`phase2_fast_v3`, LB 0.13) and a selected Naga architecture on Kaggle. `fair_eval_observable_v1.py` and `fair_eval_batched_v1.py` add the frozen observability and deterministic-batch support used for the final Architecture 2 v2 evaluation. Select the candidate with `--candidate`. The workflow reuses the team's canonical dry-run setup (`notebooks/group4_kaggle_5task_dryrun.ipynb`) **without** its gold-patch AUTO-APPLY block.
 
-**Status:** Architecture 1 completed two separate smoke comparisons: the historical notebook-only run scored 3/4 versus 2/4, while a later complete-evidence run scored 2/4 versus 3/4. Architecture 2 v1 and v2 completed smoke comparisons, and v2 completed a strict six-batch `val18` evaluation: fast_v3 9/17 versus v2 5/17, exact paired p=0.125, zero infrastructure errors, and zero genuine retry activations. These are local evaluations, not leaderboard submissions.
+**Status:** Architecture 1 completed two separate smoke comparisons: the historical notebook-only run scored 3/4 versus 2/4, while a later complete-evidence run scored 2/4 versus 3/4. Architecture 2 v1 and v2 completed smoke comparisons, and v2 completed a strict six-batch `val18` evaluation: fast_v3 9/17 versus v2 5/17, exact paired p=0.125, zero infrastructure errors, and zero genuine retry activations. These are local evaluations, not leaderboard submissions. **Later LB:** Self-Check (Architecture 1) scored **0.13** (ref 58966243). Group 4 public best remains Budget-Fit **0.18** (v10 files); merge seats **0.17**.
 
 ## Stages
 

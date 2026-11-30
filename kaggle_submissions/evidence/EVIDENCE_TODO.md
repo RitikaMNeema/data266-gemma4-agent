@@ -2,13 +2,11 @@
 
 Screenshots for course grading (G.2 / G.4).
 
-## Kaggle teams
+## Group 4 (one course team)
 
-Group 4 is **two Kaggle teams** (Kaggle allows at most 5 members per team; the group has 7):
-- **Data266-group4-A:** Ritika (leader), Sneha, G. Naga Sai Haritha. Public best **0.17**. All rows below without "team B" are team A submissions.
-- **Data266-group4-B:** Ameya, Prathamesh, Rajesh, Tejas. Public best **0.18**. Rows marked **team B**.
+Course work is **one Group 4**. Kaggle caps teams at **5**, so we use two Kaggle teams split equally (**4 + 4**, Data266-group4-A / B) — platform logistics only, not two course teams. See README §0.1.
 
-Proof of team membership: the Team tab of each team (screenshot to add). Team A submissions: `kaggle_submissions_nov22.png`.
+**Public best:** **0.18**. Submissions screenshot: `kaggle_submissions_nov22.png` (refresh as needed).
 
 ## All agents + score
 
@@ -34,14 +32,19 @@ Proof of team membership: the Team tab of each team (screenshot to add). Team A 
 | `phase2_budgetfit_v10` | Budget-Fit, prompt rewrite | **0.17** (ref 58449389); rerun **0.13** (ref 58534768) |
 | `phase2_budgetfit_v11` | Budget-Fit, v10 + localization rules | **0.15** (ref 58495968) |
 | `phase2_budgetfit_v12` | Budget-Fit, v10 + broken-call recovery | **0.15** (ref 58597328) |
-| `phase2_ameya_budgetfit_v1` | Budget-Fit single agent (Ameya arch 1) | **0.17** (ref 58487702) — team B |
-| `phase2_ameya_budgetfit_v2` | Budget-Fit + cookbooks / no write_file (Ameya arch 2) | **0.15** (ref 58536963) — team B |
-| `phase2_ameya_budgetfit_v3` | Budget-Fit v10 resubmit (files = `phase2_budgetfit_v10`) | **0.18** (ref 58757014) — **team B**; Group 4 high |
+| `phase2_ameya_budgetfit_v1` | Budget-Fit single agent (Ameya arch 1) | **0.17** (ref 58487702) |
+| `phase2_ameya_budgetfit_v2` | Budget-Fit + cookbooks / no write_file (Ameya arch 2) | **0.15** (ref 58536963) |
+| `phase2_ameya_budgetfit_v3` | Budget-Fit v10 resubmit (files = `phase2_budgetfit_v10`) | **0.18** (ref 58757014) — Group 4 public best |
 | `phase2_ameya_staticgate_v4` | Static-analysis gate (Ameya) | **0.15** (ref 58963575) |
 | `phase2_ameya_surgical_v5` | Surgical minimal-diff (Ameya) | not submitted yet |
-| `phase2_rajesh_verify_loop_v1` | Patch verification loop (Rajesh arch 2) | pending (ref 58849093, team B) |
+| `phase2_rajesh_verify_loop_v1` | Patch verification loop (Rajesh arch 2) | **0.15** (ref 58849093) |
 | `phase2_rajesh_critic_v1` | Post-edit critic (Rajesh arch 3) | not submitted (val18 6/17, 7 polluted patches) |
-| `phase2_naga_selfcheck_v1` | Final diff self-check (Naga arch 1) | **0.13** (ref 58966243, team A); score recorded by merged PR #27 |
+| `phase2_naga_selfcheck_v1` | Final diff self-check (Naga arch 1) | **0.13** (ref 58966243); score recorded by merged PR #27 |
+| `phase2_prathamesh_verify_loop_v1` | Verify loop (Prathamesh) | **0.13** (ref **58636107**, Nov 20) |
+| `phase2_prathamesh_static_v1` / `diffguard_v1` | Static / diff-guard (Prathamesh) | not submitted (on `main`) |
+| `phase2_tejas_verify_loop_v1` | Patch verification loop (Tejas) | not submitted (on `main`) |
+| `phase2_lora_v2` | LoRA v2 (Phase 4) | not submitted (PR #17; A/B local in progress) |
+| `phase2_centhurvelan_deadline_loop_v1` | Deadline loop v1  | submitted — score pending (Kaggle ref 59168189) |
 
 ### Submissions screenshot
 
@@ -81,16 +84,22 @@ Updated Nov 22 (Ritika's submissions through budgetfit_v12; v10 0.17 selected fo
 | `phase2_budgetfit_v10 (rerun)` | Budget-Fit, identical files | Ritika | Ritika | Nov 19 | **0.13** (ref 58534768) | https://www.kaggle.com/code/ritikamukeshneema/group4-val32-budgetfit-v10 | latest |
 | `phase2_budgetfit_v12` | Budget-Fit, v10 + broken-call recovery | Ritika | Ritika | Nov 20 | **0.15** (ref 58597328) | https://www.kaggle.com/code/ritikamukeshneema/group4-val32-budgetfit-v12 | latest |
 | `phase2_budgetfit_v9 (rerun)` | Budget-Fit, identical files | Ritika | Ritika | Nov 23 | **0.15** (ref 58751212) | https://www.kaggle.com/code/ritikamukeshneema/group4-val32-budgetfit-v9 | latest |
-| `phase2_ameya_budgetfit_v1` | Budget-Fit (arch 1) | Ameya | Ameya (team B) | Nov 18 | **0.17** (ref 58487702) | — | — |
-| `phase2_ameya_budgetfit_v2` | Budget-Fit, cookbooks (arch 2) | Ameya | Ameya (team B) | Nov 19 | **0.15** (ref 58536963) | — | — |
-| `phase2_ameya_budgetfit_v3` | Budget-Fit v10 resubmit | Ameya | Ameya (team B) | Nov 23 | **0.18** (ref 58757014); dry-run 2/5 | https://www.kaggle.com/code/ameya0/group4-kaggle-5task-dryrun/versions/3 | 3 |
-| `phase2_ameya_staticgate_v4` | Static gate | Ameya | Ameya (team B) | Nov 26 | **0.15** (ref 58963575); dry-run 3/5 | https://www.kaggle.com/code/ameya0/group4-kaggle-5task-dryrun/versions/5 | 5 |
+| `phase2_ameya_budgetfit_v1` | Budget-Fit (arch 1) | Ameya | Ameya | Nov 18 | **0.17** (ref 58487702) | — | — |
+| `phase2_ameya_budgetfit_v2` | Budget-Fit, cookbooks (arch 2) | Ameya | Ameya | Nov 19 | **0.15** (ref 58536963) | — | — |
+| `phase2_ameya_budgetfit_v3` | Budget-Fit v10 resubmit | Ameya | Ameya | Nov 23 | **0.18** (ref 58757014); dry-run 2/5 | https://www.kaggle.com/code/ameya0/group4-kaggle-5task-dryrun/versions/3 | 3 |
+| `phase2_ameya_staticgate_v4` | Static gate | Ameya | Ameya | Nov 26 | **0.15** (ref 58963575); dry-run 3/5 | https://www.kaggle.com/code/ameya0/group4-kaggle-5task-dryrun/versions/5 | 5 |
 | `phase2_ameya_surgical_v5` | Surgical minimal-diff | Ameya | — | Nov 28 | not submitted; dry-run 2/5 | https://www.kaggle.com/code/ameya0/group4-kaggle-5task-dryrun/versions/4 | 4 |
-| `phase2_rajesh_verify_loop_v1` | Patch verification loop (Rajesh arch 2) | Rajesh | Rajesh (team B) | Nov 24 | pending (ref 58849093); val18 8/17 | https://www.kaggle.com/code/rajeshparuchuri/group4-val18-rajesh-verify-loop-v1 | 3 |
+| `phase2_rajesh_verify_loop_v1` | Patch verification loop (Rajesh arch 2) | Rajesh | Rajesh | Nov 24 | **0.15** (ref 58849093); val18 8/17 | https://www.kaggle.com/code/rajeshparuchuri/group4-val18-rajesh-verify-loop-v1 | 3 |
 | `phase2_rajesh_critic_v1` | Post-edit critic (Rajesh arch 3) | Rajesh | — (dry-run only) | — | not submitted; val18 6/17, 7/17 patches ship scratch files | https://www.kaggle.com/code/rajeshparuchuri/group4-val18-rajesh-critic-v1 | latest |
-| `phase2_naga_selfcheck_v1` | Final diff self-check (Naga arch 1) | Naga | Naga (team A) | Nov 26 | **0.13** (ref 58966243); score recorded by merged PR #27 | API submission record | — |
+| `phase2_naga_selfcheck_v1` | Final diff self-check (Naga arch 1) | Naga | Naga | Nov 26 | **0.13** (ref 58966243); score recorded by merged PR #27 | API submission record | — |
+| `phase2_prathamesh_verify_loop_v1` | Patch verification (Prathamesh arch 1) | Prathmesh | Prathmesh | Nov 20 | **0.13** | **58636107** | below v10 |
+| `phase2_prathamesh_static_v1` | Static analysis (Prathamesh arch 2) | Prathmesh | — | — | not submitted; on `main` | — | — |
+| `phase2_prathamesh_diffguard_v1` | Diff-guard (Prathamesh arch 3) | Prathmesh | — | — | not submitted; on `main` | — | — |
+| `phase2_tejas_verify_loop_v1` | Patch verification (Tejas arch 1) | Tejas | — | — | not submitted; on `main` | — | — |
+| `phase2_lora_v2` | LoRA v2 (Budget-Fit v10 base) | Ritika | — | — | not submitted; Phase 4 A/B in progress (PR #17) | — | — |
+| `phase2_centhurvelan_deadline_loop_v1` | Deadline loop v1 | Centhur | Sneha | Nov 30 | Centhur had no Kaggle submit access; team submitted zip on his behalf — score pending (Kaggle ref 59168189);   | API submission record | — |
 
-Ameya note: dry-runs use `notebooks/group4_kaggle_5task_dryrun.ipynb` with only Cell 1 changed (`SUBMISSION=...`). LB submits were packaged via API. Dry-run scores are 5-task local tests, not LB.
+Note: dry-runs use `notebooks/group4_kaggle_5task_dryrun.ipynb` with only Cell 1 changed (`SUBMISSION=...`). LB submits were packaged via API. Dry-run scores are 5-task local tests, not LB.
 
 **Version:** notebook Save `N` used **before we packaged that agent's zip**. Full link = notebook URL + `/versions/N`.
 For Ritika's rows, "latest" = the notebook's most recent saved run, which is the run that tested that agent (each notebook tests one agent; the Kaggle API does not return version numbers). Local results per notebook: `logs/experiments/val18_task_set.md` (pipeline/names-first) and each agent's `NOTES.md` (Budget-Fit val32).
