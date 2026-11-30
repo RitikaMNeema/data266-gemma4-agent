@@ -86,7 +86,7 @@ Notebook / version URLs → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kag
 |---|---|
 | Final tune + submit before Dec 2 | 🟡 Prefer v10 + v9 seats; optional `phase2_lora_v2/` only if local A/B beats v10 |
 | Record best score vs Phase 1 baseline | 🟡 Evidence in `kaggle_submissions/evidence/` (best **0.18** vs baseline **0.12**; refresh screenshot past Nov 22) |
-| **Fill** [`reports/report.md`](reports/report.md) | 🟡 Methods/results mostly in; Centhur deadline_loop_v1 submitted on Kaggle; final LB polish still open |
+| **Fill** [`reports/report.md`](reports/report.md) | 🟡 Methods/results mostly in; Centhur still iterating on his branch (not on main); final LB polish still open |
 | Reproducibility (how to zip phase folders) | ✅ Documented in `kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md` / README |
 
 **Exit:** final Kaggle seats (≤2) locked + completed report markdown (export PDF if course requires).
