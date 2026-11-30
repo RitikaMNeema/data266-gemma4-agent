@@ -41,9 +41,11 @@ Course work is **one Group 4**. Kaggle caps teams at **5**, so we use two Kaggle
 | `phase2_rajesh_critic_v1` | Post-edit critic (Rajesh arch 3) | not submitted (val18 6/17, 7 polluted patches) |
 | `phase2_naga_selfcheck_v1` | Final diff self-check (Naga arch 1) | **0.13** (ref 58966243); score recorded by merged PR #27 |
 | `phase2_naga_revert_retry_v2` | Bounded safe revert-and-retry (Naga arch 2) | **0.13** (ref 59032229); local `val18` negative and separate |
-| `phase2_prathamesh_*` | Verify / static / diff-guard (Prathamesh) | not submitted (on `main`) |
-| `phase2_tejas_verify_loop_v1` | Patch verification loop (Tejas) | not submitted (on `main`) |
+| `phase2_prathamesh_verify_loop_v1` | Verify loop (Prathamesh) | **0.13** (ref **58636107**, Nov 20) |
+| `phase2_prathamesh_static_v1` / `diffguard_v1` | Static / diff-guard (Prathamesh) | not submitted (on `main`) |
+| `phase2_tejas_verify_loop_v1` | Patch verification loop (Tejas) | **0.10** (ref 58326657) |
 | `phase2_lora_v2` | LoRA v2 (Phase 4) | not submitted (PR #17; A/B local in progress) |
+| `phase2_centhurvelan_deadline_loop_v1` | Deadline loop v1  | submitted — score pending (Kaggle ref 59168189) |
 
 ### Submissions screenshot
 
@@ -92,13 +94,15 @@ Updated Nov 22 (Ritika's submissions through budgetfit_v12; v10 0.17 selected fo
 | `phase2_rajesh_critic_v1` | Post-edit critic (Rajesh arch 3) | Rajesh | — (dry-run only) | — | not submitted; val18 6/17, 7/17 patches ship scratch files | https://www.kaggle.com/code/rajeshparuchuri/group4-val18-rajesh-critic-v1 | latest |
 | `phase2_naga_selfcheck_v1` | Final diff self-check (Naga arch 1) | Naga | Naga (Data266-group4-A) | Nov 26 | **0.13** (ref 58966243); score recorded by merged PR #27 | [`naga_submissions_api_2026-11-29.csv`](naga_submissions_api_2026-11-29.csv) | — |
 | `phase2_naga_revert_retry_v2` | Bounded safe revert-and-retry (Naga arch 2) | Naga | Naga (Data266-group4-A) | Nov 28 | **0.13** (ref 59032229); local `val18` result remains separate | [`naga_submissions_api_2026-11-29.csv`](naga_submissions_api_2026-11-29.csv) | — |
-| `phase2_prathamesh_verify_loop_v1` | Patch verification (Prathamesh arch 1) | Prathmesh | — | — | not submitted; on `main` | — | — |
+| `phase2_prathamesh_verify_loop_v1` | Patch verification (Prathamesh arch 1) | Prathmesh | Prathmesh | Nov 20 | **0.13** (ref **58636107**) | below v10 | — |
 | `phase2_prathamesh_static_v1` | Static analysis (Prathamesh arch 2) | Prathmesh | — | — | not submitted; on `main` | — | — |
 | `phase2_prathamesh_diffguard_v1` | Diff-guard (Prathamesh arch 3) | Prathmesh | — | — | not submitted; on `main` | — | — |
-| `phase2_tejas_verify_loop_v1` | Patch verification (Tejas arch 1) | Tejas | — | — | not submitted; on `main` | — | — |
+| `phase2_tejas_verify_loop_v1` | Patch verification (Tejas arch 1) | Tejas | Tejas | Nov 13 | **0.10** (ref 58326657) | — | — |
+| `phase2_tejas_loop_refiner_v1` | Asymmetric LoopAgent (Tejas arch 2) | Tejas | Tejas | Nov 27 | no score: Notebook Timeout (ref 59032526) | — | — |
 | `phase2_lora_v2` | LoRA v2 (Budget-Fit v10 base) | Ritika | — | — | not submitted; Phase 4 A/B in progress (PR #17) | — | — |
+| `phase2_centhurvelan_deadline_loop_v1` | Deadline loop v1 | Centhur | Sneha | Nov 30 | Centhur had no Kaggle submit access; team submitted zip on his behalf — score pending (Kaggle ref 59168189);   | API submission record | — |
 
-Ameya note: dry-runs use `notebooks/group4_kaggle_5task_dryrun.ipynb` with only Cell 1 changed (`SUBMISSION=...`). LB submits were packaged via API. Dry-run scores are 5-task local tests, not LB.
+Note: dry-runs use `notebooks/group4_kaggle_5task_dryrun.ipynb` with only Cell 1 changed (`SUBMISSION=...`). LB submits were packaged via API. Dry-run scores are 5-task local tests, not LB.
 
 **Version:** notebook Save `N` used **before we packaged that agent's zip**. Full link = notebook URL + `/versions/N`.
 For Ritika's rows, "latest" = the notebook's most recent saved run, which is the run that tested that agent (each notebook tests one agent; the Kaggle API does not return version numbers). Local results per notebook: `logs/experiments/val18_task_set.md` (pipeline/names-first) and each agent's `NOTES.md` (Budget-Fit val32).
