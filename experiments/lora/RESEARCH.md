@@ -4,7 +4,7 @@ Status: **measured.** LB timeout **58114338** (7m) → score **0.10** (**5814726
 
 ## Verdict
 
-**LoRA will not automatically score high.** Dummy / sample adapters can fail scoring. Weak issue→patch SFT rarely beats a tuned prompt agent. Trajectory SFT can help **only** with enough **resolved, harness-format** episodes and a local A/B that beats **0.13**.
+**LoRA will not automatically score high.** Dummy / sample adapters can fail scoring. Weak issue→patch SFT rarely beats a tuned prompt agent. Trajectory SFT can help **only** with enough **resolved, harness-format** episodes and a local A/B that beats the current seats (**0.17** / public best **0.18**), not just early fast **0.13**.
 
 ## Sources checked
 
@@ -33,13 +33,13 @@ Status: **measured.** LB timeout **58114338** (7m) → score **0.10** (**5814726
 
 ## Recipe checklist (what we did)
 
-1. [x] Agent loop stable (LB best **0.13** on fast_v3/v4).
-2. [x] Trajectories — public harness-format set + short train path.
+1. [x] Agent loop stable (early fast **0.13**; later Budget-Fit seats **0.17** / public best **0.18**).
+2. [x] Trajectories — public harness-format set + short train path (v1); own passing runs for v2.
 3. [~] Filter quality — short run only; not SWE-Gym-scale resolved set.
 4. [x] Train targets `q_proj,o_proj,gate_proj,up_proj,down_proj`, r=16, α=32 (smoke → traj short).
 5. [~] Export PEFT (~405 MB); dry-run GATE_PASS needed notebook inject ≠ zip.
 6. [x] LB zip scored **0.10** after 7m timeout → **5.0/30**; never ship dummy safetensors.
-7. [x] Decision: **do not resubmit** this adapter; longer SFT only if local A/B beats **0.13**.
+7. [x] Decision: **do not resubmit** v1; Phase 4 `phase2_lora_v2/` only if local A/B beats seats **0.17** / best **0.18**.
 
 ## What this Kaggle kernel is
 
@@ -54,7 +54,7 @@ Push folder: `~/Downloads/kaggle_lora_train/`
 
 ## Expectation for scores
 
-| Adapter quality | Expected LB effect vs 0.13 |
+| Adapter quality | Expected LB effect vs seats **0.17** / early fast **0.13** |
 |---|---|
 | Dummy / sample | Fail or ≤ baseline |
 | Smoke / 2-step toy | No lift — do not submit |
@@ -94,4 +94,4 @@ Kernel `snehasjsu/group4-lora-train` v9 **COMPLETE**.
 ### Measured after LB (Nov 8–9)
 1. ~~Build trajectories / short train / dry-run A/B~~ → done (GATE_PASS only with notebook inject ≠ zip).
 2. ~~LB zip~~ → timeout at 7m, then **0.10** at 5m/30 — **no lift** vs fast **0.13**.
-3. Do **not** resubmit this adapter. Longer traj SFT only if local A/B clearly beats **0.13**.
+3. Do **not** resubmit this adapter. Longer traj SFT / LoRA v2 only if local A/B clearly beats seats **0.17** (public best **0.18**).
