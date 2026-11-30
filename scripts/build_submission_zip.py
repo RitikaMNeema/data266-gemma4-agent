@@ -11,7 +11,7 @@ import zipfile
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_PACKAGE = REPO_ROOT / "kaggle_submissions" / "final_reproducible_v3"
+DEFAULT_PACKAGE = REPO_ROOT / "kaggle_submissions" / "phase2_ameya_budgetfit_v3"
 DEFAULT_OUT = REPO_ROOT / "submission.zip"
 
 # Files/dirs that may ship in the zip when present and valid.
