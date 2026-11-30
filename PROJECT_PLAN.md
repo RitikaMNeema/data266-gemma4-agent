@@ -32,7 +32,7 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 
 ## Phase 2 — Experiments (G.3 + G.4) · Nov 2 – Nov 15 · DONE
 
-**Goal:** Beat LB best (**0.13**) with one change per daily submit. **Reached 0.17** (budgetfit_v9 / v10, Ritika).
+**Goal:** Beat early LB **0.13** with one change per daily submit. Reached **0.17** (v9/v10); Group 4 high later **0.18** (Ameya v3 = v10 files).
 
 | # | Architecture | Folder / files | Local status |
 | --- | --- | --- | --- |
@@ -46,13 +46,14 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 | 2.4 | **Multi-agent** — LB-safe single coder | `kaggle_submissions/phase2_multagent_v1/` | Scored **0.08**. Do not resubmit |
 | 2.5 | **LoRA** — traj short PEFT `main_lora` r16 | `kaggle_submissions/phase2_lora_v1/` | **0.10** (ref 58147267). Do not resubmit |
 | 2.6 | **Budget-Fit** — think 4096, 8 min / 28 calls, edit by call 12 | `kaggle_submissions/phase2_budgetfit_v1/`, `v2` | v1 **0.13**, v2 **0.12** (Sneha) |
-| 2.6b | **Budget-Fit + batching / prompt rewrite** | `kaggle_submissions/phase2_budgetfit_v9/`, `v10`, `v11` | v9 **0.17**, v10 **0.17** (rerun 0.13), v11 **0.15**, v12 0.15 (Ritika) — prior LB best |
+| 2.6b | **Budget-Fit + batching / prompt rewrite** | `kaggle_submissions/phase2_budgetfit_v9/`–`v12` | v9/v10 **0.17**; v11/v12 **0.15** (Ritika). Merge base = **v10** |
+| 2.6c | **Ameya Budget-Fit / gates** | `phase2_ameya_budgetfit_v1`–`v3`, `staticgate_v4`, `surgical_v5` | v1 **0.17**, v2 **0.15**, **v3 0.18** (= v10 files); staticgate **0.15**; surgical not submitted |
 | 2.8 | **Names-first single agent** (Ritika arch 1) | `kaggle_submissions/phase2_ritika_names_first_v1/` | **0.12** |
 | 2.9 | **Sequential pipeline** locator → fixer → reviewer (Ritika arch 2) | `kaggle_submissions/phase2_ritika_pipeline_v1/` (+ budget45, v2, v3, think2048, v2_big) | v1 **0.13**, budget45 **0.13**, v2 **0.01** (shared scratch file). Others val18 only |
 | 2.10 | **Parallel locator ensemble** (Ritika arch 3) | `kaggle_submissions/phase2_ritika_ensemble_v1/` | **0.10** |
-| 2.11 | Verify loop / critic / static check / diff-guard (Tejas, Rajesh, Prathamesh); final_reproducible (Ameya) | team branches, not yet merged | No dry-run or LB result yet |
-| 2.7 | **Course hygiene** — score log, screenshots, member architectures | `logs/experiments/`, README, `evidence/EVIDENCE_TODO.md` | Logged through budgetfit_v12; screenshot Nov 22 |
-| 2.12 | **Naga architectures** — self-check and bounded revert/retry | `kaggle_submissions/phase2_naga_*/`, `experiments/naga_evaluation/` | Complete; evidence tracked in `EVIDENCE_TODO.md` |
+| 2.11 | Verify loop / critic / static / diff-guard | `phase2_rajesh_*`, `phase2_prathamesh_*`, `phase2_tejas_*` | On `main`. Rajesh verify LB **0.15** (or pending); others local/val only — not merge winners |
+| 2.7 | **Course hygiene** — score log, screenshots, member architectures | `logs/experiments/`, README, `evidence/EVIDENCE_TODO.md` | Through Ameya/Naga/Rajesh; screenshot Nov 22 |
+| 2.12 | **Naga architectures** — self-check and bounded revert/retry | `kaggle_submissions/phase2_naga_*/`, `experiments/naga_evaluation/` | Self-check LB **0.13**; revert-retry local negative; evidence in `EVIDENCE_TODO.md` |
 
 Notebook / version URLs → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kaggle_submissions/evidence/EVIDENCE_TODO.md) only.
 
@@ -62,7 +63,7 @@ Notebook / version URLs → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kag
 - Change five things in one submit  
 - Require full 21 GB snapshots unless building a local pass/fail harness  
 
-**Exit:** prompting 0.06; fast_v1 0.12; fast_v2 0.08; fast_v3/v4 **0.13**; retrieval_v2 **0.12**; multagent_v1 **0.08**; lora_v1 **0.10**; names_first 0.12; pipeline 0.13; ensemble 0.10; budgetfit v1 0.13 / v2 0.12 / **v9 0.17 / v10 0.17**. Phase 2 leaderboard best **0.17** (+0.05 vs baseline 0.12).
+**Exit:** early best fast **0.13**; Budget-Fit **v9/v10 0.17**; Group 4 public high **0.18** (Ameya v3 = v10). Merge = **v10**. Details: `GROUP_STATUS.md` + `merge_decision.md`.
 
 ---
 
@@ -75,8 +76,7 @@ Notebook / version URLs → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kag
 | **Write ≥1 failed approach** (required for full G.3) | `logs/experiments/failed_approach.md` ✅ |
 | Keep submitting; finalize Kaggle team by **Nov 25** | ✅ One Group 4 course team (Kaggle 5-member cap may use multiple accounts). Best **0.18**. Evidence screenshot Nov 22 |
 
-**Exit:** one candidate agent + failed-approach write-up + team locked on Kaggle.  
-After Kaggle scores: promote the best of prompting / retrieval / multi-agent into a merge candidate.
+**Exit:** ✅ `agent/merged/` = v10 + failed-approach write-up + one Group 4 course team. Do **not** re-promote prompting / retrieval / multi-agent / LoRA.
 
 ---
 
