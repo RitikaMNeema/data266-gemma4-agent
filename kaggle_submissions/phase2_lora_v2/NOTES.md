@@ -1,6 +1,6 @@
 # Phase 3/4 experiment — lora_v2 (prepared by Ritika)
 
-**Status:** data, training notebook and agent folder ready. **Not trained yet** (Ritika's GPU quota is used up until Nov 28). Not submitted.
+**Status:** training data + notebook + agent folder on `main` (PR #17). Adapter trained (50 traj / 946 steps); weights gitignored under `adapters/main_lora/`. Smoke Nov 28; local A/B on 16 tasks in progress. **Not LB submitted.**
 
 Base agent: `phase2_budgetfit_v10` (LB 0.17). Same prompt, tools and sampling, plus `adapter: main_lora`. `eval_config.yaml` uses 7 min instead of 8, because an adapter slows each step and LoRA v1 timed out at 7 min / 40 calls.
 

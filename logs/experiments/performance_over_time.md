@@ -6,9 +6,12 @@ Newest first.
 | --- | --- | --- | --- | --- |
 | Nov 26 | `phase2_naga_selfcheck_v1/` | Final diff self-check (Naga) | **0.13** | Ref 58966243 (PR #27). |
 | Nov 26 | `phase2_ameya_staticgate_v4/` | Static-analysis gate (Ameya) | **0.15** | Ref 58963575. Below v3 (0.18). |
-| Nov 24 | `phase2_rajesh_verify_loop_v1/` | Patch verification loop (Rajesh) | 0.15 / pending | Ref 58849093; val18 8/17. |
+| Nov 24 | `phase2_rajesh_verify_loop_v1/` | Patch verification loop (Rajesh) | **0.15** | Ref 58849093; val18 8/17; below v10. |
+| Nov 23 | `phase2_budgetfit_v9/` (rerun) | Budget-Fit + batching (identical files) | **0.15** | Ref 58751212. Identical to the 0.17 draw. |
 | Nov 23 | `phase2_ameya_budgetfit_v3/` | Budget-Fit v10 resubmit (Ameya) | **0.18** | Ref 58757014. **Group 4 public best** (same files as Ritika v10). |
+| Nov 20 | `phase2_budgetfit_v12/` | Budget-Fit, v10 + broken-call recovery (Ritika) | **0.15** | Ref 58597328. Folder not retained on `main`. Below v10. |
 | Nov 19 | `phase2_ameya_budgetfit_v2/` | Budget-Fit + cookbooks (Ameya) | **0.15** | Ref 58536963. No lift. |
+| Nov 19 | `phase2_budgetfit_v10/` (rerun) | Budget-Fit, identical files | **0.13** | Ref 58534768. Identical to the 0.17 draw. |
 | Nov 18 | `phase2_ameya_budgetfit_v1/` | Budget-Fit (Ameya) | **0.17** | Ref 58487702. |
 | Nov 18 | `phase2_budgetfit_v11/` | Budget-Fit, v10 + 4 localization rules (Ritika) | **0.15** | Ref 58495968. val32 15/32 with 5 empty patches. Below v10. |
 | Nov 17 | `phase2_budgetfit_v10/` | Budget-Fit, prompt rewrite (Ritika) | **0.17** | Ref 58449389. Ties v9. val32 16/32. |

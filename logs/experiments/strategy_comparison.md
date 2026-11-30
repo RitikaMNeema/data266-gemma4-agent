@@ -25,13 +25,14 @@ Side-by-side vs baseline. Chronological scores → `performance_over_time.md`. R
 | Ensemble | ParallelAgent → fixer (Ritika arch 3) | `phase2_ritika_ensemble_v1/` | 3 parallel locators (names / grep / graph) vote; one fixer | **0.10** (ref 58246143) | −0.02 |
 | Pipeline think2048 / v2_big / v3, names_first_big | SequentialAgent / single | `phase2_ritika_*` | more thinking; Budget-Fit budget on our agents; public prompt rules | not submitted (val18 6–8/17) | see `val18_task_set.md` |
 | Budget 8m | Budgets | `experiments/budgets/eval_8m_32.yaml` | Too long per task | not submitted | see `failed_approach.md` |
-
 | Ameya Budget-Fit v1 | Single agent | `phase2_ameya_budgetfit_v1/` | Budget-Fit package | **0.17** (ref 58487702) | +0.05 |
 | Ameya Budget-Fit v2 | Single agent | `phase2_ameya_budgetfit_v2/` | Cookbooks / no `write_file` | **0.15** (ref 58536963) | +0.03; no lift |
 | Ameya Budget-Fit v3 | Single agent | `phase2_ameya_budgetfit_v3/` | Files = Ritika `budgetfit_v10` | **0.18** (ref 58757014) | **+0.06 — Group 4 public best** (v10 redraw) |
 | Ameya staticgate | Static-analysis gate | `phase2_ameya_staticgate_v4/` | Compile/import gate after edits | **0.15** (ref 58963575) | −0.03 vs v3 |
 | Ameya surgical | Surgical minimal-diff | `phase2_ameya_surgical_v5/` | Tiny diffs; no write_file | not submitted | — |
-| Rajesh verify loop | Patch verification | `phase2_rajesh_verify_loop_v1/` | Inline reproduce + edit/recheck | **0.15** (or pending) | ≤ v10 |
+| Rajesh verify loop | Patch verification | `phase2_rajesh_verify_loop_v1/` | Inline reproduce + edit/recheck | **0.15** (ref 58849093) | +0.03; below v10 |
 | Naga self-check | Final diff review | `phase2_naga_selfcheck_v1/` | Bounded status/diff before submit | **0.13** (ref 58966243) | +0.01; no lift vs v10 |
+| Prathamesh verify / static / diffguard | Verify / static / SequentialAgent | `phase2_prathamesh_*` | Budget-Fit v9 + loop / compile gate / coder→guard | not submitted | on `main`; no LB |
+| Tejas verify loop | Patch verification | `phase2_tejas_verify_loop_v1/` | fast_v4 + capped edit→verify→retry | not submitted | on `main`; no LB |
 
 **G.3:** ≥2 strategies compared. Group 4 public best **0.18** (Ameya v3 = v10 files). Preferred merge/seats: **budgetfit_v10 / v9 at 0.17**. Architecture (single / sequential / parallel) did not separate on LB beyond Budget-Fit noise. LoRA **0.10** is a measured no-lift (`failed_approach.md`). Merge decision: `merge_decision.md`.

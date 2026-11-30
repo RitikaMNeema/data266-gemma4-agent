@@ -49,15 +49,21 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 | `phase2_budgetfit_v9/` | Budget-Fit + batching rule | **0.17** | Ritika | Ritika | Nov 16 | ref 58405808; Group 4 seat; rerun **0.15** (ref 58751212, Nov 23); val32 16/32 |
 | `phase2_budgetfit_v10/` | Budget-Fit, prompt rewrite | **0.17** | Ritika | Ritika | Nov 17 | ref 58449389; merge base; rerun 0.13 (ref 58534768); same files scored **0.18** as Ameya v3; val32 16/32 |
 | `phase2_budgetfit_v11/` | Budget-Fit, v10 + 4 localization rules | **0.15** | Ritika | Ritika | Nov 18 | ref 58495968; val32 15/32 (5 empty); below v10, do not build on |
+| `phase2_budgetfit_v12/` | Budget-Fit, v10 + broken-call recovery | **0.15** | Ritika | Ritika | Nov 20 | ref 58597328; LB only (folder not retained on `main`); below v10 |
 | `phase2_budgetfit_v13/` | Budget-Fit, v10 + sweep + compare-with-issue (Phase 3 candidate) | not submitted | Ritika | — | — | val32 14/32, 5 empty; rejected; see `merge_decision.md` |
 | `phase2_ameya_budgetfit_v1/` | Budget-Fit single agent (Ameya arch 1) | **0.17** | Ameya | Ameya | Nov 18 | ref **58487702**; local zip validation PASS |
 | `phase2_ameya_budgetfit_v2/` | Budget-Fit + cookbooks / no write_file (Ameya arch 2) | **0.15** | Ameya | Ameya | Nov 19 | ref **58536963**; no lift vs v1; do not resubmit |
 | `phase2_ameya_budgetfit_v3/` | Budget-Fit v10 resubmit (files identical to `phase2_budgetfit_v10`) | **0.18** | Ritika (v10); packaged by Ameya | Ameya | Nov 23 | ref **58757014**; **Group 4 public best**; fourth draw of the v10 agent; local zip validation PASS |
 | `phase2_ameya_staticgate_v4/` | Static-analysis gate (Ameya) | **0.15** | Ameya | Ameya | Nov 26 | ref **58963575**; below v3 (0.18); folder renamed from `staticgate_v1` |
 | `phase2_ameya_surgical_v5/` | Surgical minimal-diff (Ameya) | not submitted | Ameya | — | — | submit when a daily slot is free; folder renamed from `surgical_v1` |
-| `phase2_rajesh_verify_loop_v1/` | Patch verification loop (Rajesh arch 2) | pending | Rajesh | Rajesh | Nov 24 | ref 58849093; val18 8/17 (ties v9), 0 polluted |
+| `phase2_rajesh_verify_loop_v1/` | Patch verification loop (Rajesh arch 2) | **0.15** | Rajesh | Rajesh | Nov 24 | ref 58849093; val18 8/17 (ties v9), 0 polluted; below v10 |
 | `phase2_rajesh_critic_v1/` | Post-edit critic (Rajesh arch 3) | not submitted | Rajesh | — | — | val18 6/17, 7 polluted (scratch repro files); first run 0/17 = YAML bug, fixed b12f615 |
 | `phase2_naga_selfcheck_v1/` | Final diff self-check (Naga arch 1) | **0.13** | Naga | Naga | Nov 26 | ref 58966243; score recorded by merged PR #27; local smoke evidence remains separate |
+| `phase2_prathamesh_verify_loop_v1/` | Patch verification loop (Prathamesh arch 1) | not submitted | Prathmesh | — | — | on `main` (PR #23); no dry-run/LB recorded |
+| `phase2_prathamesh_static_v1/` | Static analysis pass (Prathamesh arch 2) | not submitted | Prathmesh | — | — | on `main`; no dry-run/LB recorded |
+| `phase2_prathamesh_diffguard_v1/` | Diff-guard sequential (Prathamesh arch 3) | not submitted | Prathmesh | — | — | on `main`; no dry-run/LB recorded |
+| `phase2_tejas_verify_loop_v1/` | Patch verification loop (Tejas arch 1) | not submitted | Tejas | — | — | on `main` (PR #25); no dry-run/LB recorded |
+| `phase2_lora_v2/` | LoRA v2 (Budget-Fit v10 + own traj) | not submitted | Ritika | — | — | Phase 4 experiment (PR #17); adapter weights gitignored; A/B local in progress |
 
 ## Naga local evaluation summary
 
@@ -94,4 +100,5 @@ Four paired smoke runs and the six-batch Revert-and-Retry v2 evaluation are pres
 1. Do **not** resubmit multagent / retrieval / prompting / fast_v2 / LoRA / budgetfit v1–v2 / Ameya v2  
 2. **Group 4 best 0.18** (`phase2_ameya_budgetfit_v3` = Ritika `budgetfit_v10` files). Preferred seats **v9/v10 at 0.17**. v10 draws 0.17 / 0.13 / 0.18 ≈ noise ±0.03  
 3. `agent/merged/` = v10 (= Ameya v3 files). Select ≤2 final submissions before Dec 2  
-
+4. Naga Self-Check `58966243` scored **0.13** (PR #27); keep LB separate from local smoke / `val18`  
+5. Rajesh verify_loop **0.15** (ref 58849093) — below v10; do not merge extras that only tie locally
