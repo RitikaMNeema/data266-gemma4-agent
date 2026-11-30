@@ -1,0 +1,23 @@
+# Phase 2 — prathamesh_verify_loop_v1 (Prathamesh arch 1)
+
+**Architecture type:** Patch verification loop (open slot in `member_architectures.md`)  
+**Parent:** `phase2_budgetfit_v9` (team best LB **0.17**)  
+**Status:** ready to dry-run / zip — not yet submitted
+
+## Design decision (why)
+One-shot edit agents often leave edge cases red. Force an **edit → targeted test → re-edit** loop (max 3 cycles) so the patch is tightened against the failure signal before submit.
+
+## What changed vs budgetfit_v9
+| Knob | budgetfit_v9 | this agent |
+|---|---|---|
+| Verify policy | ≤2 verify calls then stop | **Up to 3 edit↔test cycles** when failure matches the issue |
+| Prompt | Fast minimal fix | Explicit TDD-style verification loop section |
+| Tools / sampling / eval | 8m / 28 calls / think 4096 | **unchanged** (keep winning Budget-Fit knobs) |
+
+## Hypothesis
+Tasks that almost-pass will convert if the agent sees the failing assertion and makes a second/third micro-edit. Budget gates prevent timeout regressions.
+
+## How to submit
+1. Dry-run: set `SUBMISSION = 'phase2_prathamesh_verify_loop_v1'` in `notebooks/group4_kaggle_5task_dryrun.ipynb`
+2. Zip folder root (must contain `agent.yaml`) → rename to `submission.zip`
+3. Upload to Kaggle (1 submit/day). This competition does **not** use `submission.csv`.
