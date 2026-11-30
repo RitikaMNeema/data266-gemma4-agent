@@ -76,3 +76,8 @@ Gate: beat `budgetfit_v9` (`8/17` on val18) with `0` polluted patches and `≤1`
 ```
 
 > Note: `scripts/validate_submission_package.py --zip` only inspects root `agent.yaml` for `model:`, which does not recursively check `sub_agents/*.yaml` on `SequentialAgent` roots. Always validate the package directory (`--package-dir`) plus archive member layout.
+
+## Submission result (Nov 27)
+- Submitted as `submission.zip` (ref 59032526). Kaggle status: COMPLETE, **no score**, error "Notebook Timeout" (submission notebook exceeded the allowed runtime).
+- Likely cause (not confirmed): the 12 h limit covers all tasks including setup. With about 120 hidden tasks at 8 min each, the worst case is about 16 h.
+- Status: **do not resubmit as-is.** Proposed fix, not applied: set `max_time_minutes` to 5.5 in `eval_config.yaml` (about 11 h at 120 tasks), then dry-run before submitting.
