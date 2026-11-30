@@ -4,7 +4,7 @@
 **Architecture type:** Lean Schema Budget-Fit (new — not claimed by teammates)  
 **Parent:** `phase2_budgetfit_v10` (team merged agent; LB draws **0.17 / 0.13 / 0.18**)  
 **Status:** ready to zip / submit  
-**Branch:** `prathmesh0550`
+**Branch:** `prathmesh_phase2_architecture`
 
 ## Why this (vs teammates)
 Merge analysis (Nov 27): every architecture that **changed v10 behaviour** (verify loops, critic, self-check, revert-retry, extra localization rules) scored the same or **lower**. Ameya’s **0.18** used v10 files unchanged.
