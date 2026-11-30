@@ -1,4 +1,6 @@
-# Error analysis template (fill during Phase 3)
+# Error analysis (Phase 3)
+
+**Owners:** Phase 2 taxonomy + failure classes — **Sneha**. Phase 3 per-task v10 analysis (32×4) — **Ritika**.
 
 Taxonomy for failed public tasks / traces:
 
@@ -10,11 +12,13 @@ Taxonomy for failed public tasks / traces:
 | Timeout / budget | Hit eval_config or 12h | Tighter budgets; submit earlier |
 | Context truncation | Tool output clipped | `tail` / short reads |
 
-**Phase 2 notes so far:** LoRA 7m budget → wall-clock **Notebook Timeout**; dry-run GATE_PASS via notebook gold/AUTO-APPLY ≠ LB zip (same class of error as multagent inject). Fill full per-task taxonomy in Phase 3.
+**Earlier Phase 2 notes (Sneha):** LoRA 7m budget → wall-clock **Notebook Timeout**; dry-run GATE_PASS via notebook gold/AUTO-APPLY ≠ LB zip (same class of error as multagent inject). CoT / 15-call / retrieval / LoRA no-lifts → `failed_approach.md`.
+
+**Current Group 4 context:** merge = `budgetfit_v10`. Same files later scored **0.18** as Ameya v3 (fourth draw: 0.17 / 0.13 / 0.18). Preferred seats v10/v9 at **0.17**. Extra gates / verify loops / static checks did not change the failure taxonomy below — see `failed_approach.md` + `merge_decision.md`.
 
 ---
 
-## Phase 3 — per-task error analysis of `phase2_budgetfit_v10` (LB 0.17 / 0.13 rerun) — Ritika, Nov 22
+## Phase 3 — per-task error analysis of `phase2_budgetfit_v10` (LB 0.17 / 0.13 / 0.18 redraws) — Ritika, Nov 22
 
 **Data:** full 32-task val set (seed-42 split), v10 run `ritikamukeshneema/group4-val32-budgetfit-v10`, plus three more runs on the same 32 tasks for consistency: v10 with 32 calls (`-c32`), v10 at temperature 0 (`-t0`), and v12 (v10 + broken-call recovery). Gold files and sizes come from the reference `patch` in `data/raw/tasks.jsonl`. Gold controls: 3/3 resolved, empty control failed, so FAIL labels are real.
 
@@ -48,13 +52,14 @@ Run scores: v10 16/32, v10-c32 15/32, v10-t0 15/32, v12 15/32.
 ### Findings
 1. **The agent solves small, single-file fixes and almost nothing else.** Passed tasks need about 6 changed lines in one file; failed tasks need about 59 lines across 2–3 files. 15 tasks are never solved by any configuration.
 2. **Finding the right file is mostly solved:** only 3 of 32 tasks went to the wrong file. Two failure types dominate: incomplete multi-file fixes (6) and a wrong fix in the right file (6).
-3. **The score moves through 5 flaky tasks.** Every configuration passes the same 12 and fails the same 15; differences between configurations (and between LB runs) come from the 5 flaky tasks. This matches the LB: identical v10 files scored 0.17 and then 0.13.
+3. **The score moves through 5 flaky tasks.** Every configuration passes the same 12 and fails the same 15; differences between configurations (and between LB runs) come from the 5 flaky tasks. This matches the LB: identical v10 files scored **0.17**, **0.13**, and **0.18** (Ameya v3 redraw).
 4. **Knobs did not help:** 32 calls instead of 28, temperature 0, and v12's broken-call recovery each scored 15/32, inside the range of v10's own variation.
 5. **Not a budget problem for most failures:** 9 of 16 failures finished early with a wrong patch; extra calls (c32) did not convert them.
 
-### What this means for the Phase 3 merge
-- **Make the 5 flaky tasks pass every time.** That is the realistic gain (up to +5/32 locally, roughly +0.03–0.05 on the LB). Their failures are wrong fixes in the right file, so the fix is better checking before submit (run the issue's example or the targeted test, and compare the output with the issue's expected behaviour), not more search.
-- **Multi-file:** for small multi-file fixes (2–4 files, under ~80 lines: 14371, 14978, 15785, 3675), add an explicit step: after the first edit, grep the changed name across library code and update every call site and sibling definition. The 9- and 10-file rewrites (4070, 14186) are out of reach.
+### What this means for the Phase 3 merge (done — v10 kept)
+- **Merge stayed unchanged v10.** Prompt add-ons (v11–v13), verify loops, critic, self-check, revert-retry, and Ameya staticgate all scored **same or lower** on local/LB and often raised empty patches.
+- **Realistic gain was still the 5 flaky tasks** (up to +5/32 locally, roughly +0.03–0.05 on the LB). Those failures are wrong fixes in the right file — better checking before submit, not more search. Phase 4 seats remain **v10 + v9**.
+- **Multi-file:** small multi-file fixes (2–4 files, under ~80 lines: 14371, 14978, 15785, 3675) still need call-site sweep; 9- and 10-file rewrites (4070, 14186) stay out of reach.
 - **Do not spend submissions on budget or temperature changes;** 4 runs show they are noise.
 
 ### Tool/notebook issue found
