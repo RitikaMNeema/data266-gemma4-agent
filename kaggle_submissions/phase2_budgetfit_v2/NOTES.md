@@ -2,7 +2,7 @@
 
 Same Budget-Fit **model / eval / sampling** as `phase2_budgetfit_v1`. **Prompt-only** delta (edit recovery / verify cap / git diff→submit).
 
-**Our LB score: 0.12** (Nov 14–15 upload, ref **58324324**). Below v1 / fast **0.13** — no lift. Do **not** resubmit.
+**Our LB score: 0.12** (Nov 14–15 upload, ref **58360550**). Below v1 / fast **0.13** — no lift. Do **not** resubmit.
 
 ## What changed vs v1
 
