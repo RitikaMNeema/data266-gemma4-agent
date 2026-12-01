@@ -58,17 +58,22 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 | `phase2_ameya_surgical_v5/` | Surgical minimal-diff (Ameya) | not submitted | Ameya | — | — | submit when a daily slot is free; folder renamed from `surgical_v1` |
 | `phase2_rajesh_verify_loop_v1/` | Patch verification loop (Rajesh arch 2) | **0.15** | Rajesh | Rajesh | Nov 24 | ref 58849093; val18 8/17 (ties v9), 0 polluted; below v10 |
 | `phase2_rajesh_critic_v1/` | Post-edit critic (Rajesh arch 3) | not submitted | Rajesh | — | — | val18 6/17, 7 polluted (scratch repro files); first run 0/17 = YAML bug, fixed b12f615 |
+| `phase2_rajesh_critic_v2/` | Post-edit critic v2 (Rajesh arch 3) | pending | Rajesh | Rajesh | Nov 30 | ref 59180216; val18 **9/17** (beats v9 8/17), 0 polluted; v1 + inline checks, scratch cleanup, reviewer ≤2 calls |
 | `phase2_naga_selfcheck_v1/` | Final diff self-check (Naga arch 1) | **0.13** | Naga | Naga | Nov 26 | ref 58966243; score recorded by merged PR #27; local smoke evidence remains separate |
-| `phase2_prathamesh_verify_loop_v1/` | Patch verification loop (Prathamesh arch 1) | not submitted | Prathmesh | — | — | on `main` (PR #23); no dry-run/LB recorded |
+| `phase2_naga_revert_retry_v2/` | Bounded safe revert-and-retry (Naga arch 2) | **0.13** | Naga | Naga | Nov 28 | ref 59032229; official LB result; local `val18` remained negative and separate |
+| `phase2_prathamesh_verify_loop_v1/` | Patch verification loop (Prathamesh arch 1) | **0.13** | Prathmesh | Prathmesh | Nov 20 | ref **58636107**; below v10; on `main` (PR #23) |
 | `phase2_prathamesh_static_v1/` | Static analysis pass (Prathamesh arch 2) | not submitted | Prathmesh | — | — | on `main`; no dry-run/LB recorded |
 | `phase2_prathamesh_diffguard_v1/` | Diff-guard sequential (Prathamesh arch 3) | not submitted | Prathmesh | — | — | on `main`; no dry-run/LB recorded |
-| `phase2_tejas_verify_loop_v1/` | Patch verification loop (Tejas arch 1) | not submitted | Tejas | — | — | on `main` (PR #25); no dry-run/LB recorded |
+| `phase2_prathamesh_lean_v1/` | Lean Schema Budget-Fit (Prathamesh arch 4) | **0.17** | Prathmesh | Prathmesh | Nov 29 | ref **59115368**; ties v9/v10; on `main` (PR #41) |
+| `phase2_tejas_verify_loop_v1/` | Patch verification loop (Tejas arch 1) | **0.10** | Tejas | Tejas | Nov 13 | ref 58326657; logged Nov 29 (was missing); do not resubmit |
+| `phase2_tejas_loop_refiner_v1/` | Asymmetric LoopAgent refine-and-complete (Tejas arch 2) | **no score: Notebook Timeout** | Tejas | Tejas | Nov 27 | ref 59032526; exceeded 12 h runtime (8 min/task x ~120 tasks); no dry-run before submit; do not resubmit as-is |
 | `phase2_lora_v2/` | LoRA v2 (Budget-Fit v10 + own traj) | not submitted | Ritika | — | — | Phase 4 experiment (PR #17); adapter weights gitignored; A/B local in progress |
-| `phase2_centhurvelan_deadline_loop_v1/` | Deadline loop v1 (Centhur; fast_v4 seat) | submitted — score pending | Centhur | Team (on his behalf) | Nov 30 | Centhur had no Kaggle submit access; team submitted zip on his behalf; `centhur_deadline_loop_v1_submission.zip`; same files as fast_v4 (~0.13) |
+| `phase2_centhurvelan_deadline_loop_v1/` | Deadline loop v1 (Centhur; fast_v4 seat) | submitted — score pending (Kaggle ref 59168189) | Centhur | Team (on his behalf) | Nov 30 | Centhur had no Kaggle submit access; team submitted zip on his behalf; `centhur_deadline_loop_v1_submission.zip`; same files as fast_v4 (~0.13) |
+| `phase2_centhurvelan_adaptive_v1/` | Adaptive routing agent (Centhur arch 2) | submitted — score pending | Centhur | Team (on his behalf) | Dec 1 | Classify issue, then per-type plan; Budget-Fit budget; zip validation PASSED |
 
 ## Naga local evaluation summary
 
-Four paired smoke runs and the six-batch Revert-and-Retry v2 evaluation are preserved in `EVIDENCE_TODO.md`. The final local result was negative: v2 scored 5/17 versus `fast_v3` 9/17 (p=0.125), with zero genuine retry activations. These are not leaderboard scores.
+Four paired smoke runs and the six-batch Revert-and-Retry v2 evaluation are preserved in `EVIDENCE_TODO.md`. The final local result was negative: v2 scored 5/17 versus `fast_v3` 9/17 (p=0.125), with zero genuine retry activations. These are local results, separate from the later official Revert-and-Retry v2 LB score of **0.13** (ref 59032229).
 
 ---
 
@@ -90,7 +95,7 @@ Four paired smoke runs and the six-batch Revert-and-Retry v2 evaluation are pres
 1. Do **not** resubmit multagent / retrieval / prompting / fast_v2 / LoRA / budgetfit v1–v2 / Ameya v2  
 2. **Group 4 best 0.18** (`phase2_ameya_budgetfit_v3` = Ritika `budgetfit_v10` files). Preferred seats **v9/v10 at 0.17**. v10 draws 0.17 / 0.13 / 0.18 ≈ noise ±0.03  
 3. `agent/merged/` = v10 (= Ameya v3 files). Select ≤2 final submissions before Dec 2  
-4. Naga Self-Check `58966243` scored **0.13** (PR #27); keep LB separate from local smoke / `val18`  
+4. Naga Self-Check `58966243` and Revert-and-Retry v2 `59032229` each scored **0.13**; keep LB separate from local smoke / `val18`
 5. Rajesh verify_loop **0.15** (ref 58849093) — below v10; do not merge extras that only tie locally
 
 ---
