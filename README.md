@@ -154,6 +154,7 @@ data266-gemma4-agent/
 │   └── splits/local_split.json  ← 97/32 seed-42
 ├── logs/experiments/            ← CSV + merge/error/failed/architectures docs
 ├── reports/report.md            ← course report
+├── presentation/               ← final slides (PDF)
 └── reference_docs/              ← notes, architecture.svg, proposal PDF
 ```
 
