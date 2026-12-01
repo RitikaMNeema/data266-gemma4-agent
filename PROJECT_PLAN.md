@@ -97,7 +97,7 @@ Notebook / version URLs → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kag
 
 | Must do | Exit criteria |
 |---|---|
-| Slides | ✅ 8 slides: [`presentation/Group4_Gemma4_Agent_8slides_white.pdf`](presentation/Group4_Gemma4_Agent_8slides_white.pdf) |
+| Slides | ✅ 8 slides: [`presentation/group4_gemma4_presentation.pdf`](presentation/group4_gemma4_presentation.pdf) (editable: [`.pptx`](presentation/group4_gemma4_presentation.pptx)) |
 | Present | ✅ Presentation on **Dec 2**; all members present their slide(s) |
 | Peer review forms | ✅ Each member submits their own form |
 
