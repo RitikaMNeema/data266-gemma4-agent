@@ -36,7 +36,7 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 | `phase2_fast_v2/` | Fast loop | 0.08 | Sneha | Sneha | Oct 30 | ref **57823607**; do not resubmit |
 | `phase2_fast_v3/` | Fast loop | **0.13** | Sneha | Sneha | Oct 31 | ref 57859685 |
 | `phase2_fast_v4/` | Fast loop | **0.13** | Sneha | Sneha | Nov 2 | ref **57910852**; tied v3 |
-| `phase2_retrieval_v2/` | Graph retrieval | **0.12** | Sneha | Sneha | Nov 5–6 | ref **58038995**; do not resubmit |
+| `phase2_retrieval_v2/` | Graph retrieval | **0.12** | Sneha | Sneha | Nov 5–6 | ref **58038995** (first try 58015858 threw an exception, no score); do not resubmit |
 | `phase2_multagent_v1/` | Multi-agent | **0.08** | Rajesh | Sneha | Nov 6 | ref **58080069**; below fast 0.13; do not resubmit |
 | `phase2_lora_v1/` | LoRA | **0.10** | Sneha | Sneha | Nov 8–9 | ref **58147267** (5m/30); below fast 0.13; prior 7m zip timeout **58114338**; do not resubmit |
 | `phase2_ritika_names_first_v1/` | Names-first (Ritika arch 1: single agent) | **0.12** | Ritika | Ritika | Nov 4 | ref 57992173; dry-run 4/5 |
@@ -69,7 +69,7 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 | `phase2_tejas_loop_refiner_v1/` | Asymmetric LoopAgent refine-and-complete (Tejas arch 2) | **no score: Notebook Timeout** | Tejas | Tejas | Nov 27 | ref 59032526; exceeded 12 h runtime (8 min/task x ~120 tasks); no dry-run before submit; do not resubmit as-is |
 | `phase2_lora_v2/` | LoRA v2 (Budget-Fit v10 + own traj) | not submitted | Ritika | — | — | Phase 4 experiment (PR #17); adapter weights gitignored; A/B done: 6/16 vs 5/16 without it, 12% slower → not submitted |
 | `phase2_centhurvelan_deadline_loop_v1/` | Deadline loop v1 (Centhur; fast_v4 seat) | submitted — score pending (Kaggle ref 59168189) | Centhur | Team (on his behalf) | Nov 30 | Centhur had no Kaggle submit access; team submitted zip on his behalf; `centhur_deadline_loop_v1_submission.zip`; same files as fast_v4 (~0.13) |
-| `phase2_centhurvelan_adaptive_v1/` | Adaptive routing agent (Centhur arch 2) | submitted — score pending | Centhur | Team (on his behalf) | Dec 1 | Classify issue, then per-type plan; Budget-Fit budget; zip validation PASSED |
+| `phase2_centhurvelan_adaptive_v1/` | Adaptive routing agent (Centhur arch 2) | queued — submits when account A's slot frees (deadline_loop 59168189 still scoring) | Centhur | Team (on his behalf) | Dec 1 | Classify issue, then per-type plan; Budget-Fit budget; zip validation PASSED |
 
 ## Naga local evaluation summary
 

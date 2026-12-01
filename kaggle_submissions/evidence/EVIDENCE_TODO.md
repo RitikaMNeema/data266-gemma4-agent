@@ -16,9 +16,9 @@ Course work is **one Group 4**. Kaggle caps teams at **5**, so we use two Kaggle
 | `phase2_prompting_v1` | Structured CoT | 0.06 (ref 57749125) |
 | `phase2_fast_v1` | Fast loop | **0.12** (ref 57789284) |
 | `phase2_fast_v2` | Fast loop | 0.08 (ref 57823607) |
-| `phase2_fast_v3` | Fast loop | **0.13** |
+| `phase2_fast_v3` | Fast loop | **0.13** (ref 57859685) |
 | `phase2_fast_v4` | Fast loop | **0.13** (ref 57910852) |
-| `phase2_retrieval_v2` | Graph retrieval | **0.12** (ref 58038995) |
+| `phase2_retrieval_v2` | Graph retrieval | **0.12** (ref 58038995; first try 58015858 no score) |
 | `phase2_multagent_v1` | Multi-agent | **0.08** (ref 58080069) |
 | `phase2_lora_v1` | LoRA | **0.10** (ref 58147267; timeout 58114338) |
 | `phase2_budgetfit_v1` | Budget-Fit | **0.13** (ref 58324324) |
@@ -48,7 +48,7 @@ Course work is **one Group 4**. Kaggle caps teams at **5**, so we use two Kaggle
 | `phase2_tejas_verify_loop_v1` | Patch verification loop (Tejas) | **0.10** (ref 58326657) |
 | `phase2_lora_v2` | LoRA v2 (Phase 4) | not submitted (PR #17; A/B local in progress) |
 | `phase2_centhurvelan_deadline_loop_v1` | Deadline loop v1  | submitted — score pending (Kaggle ref 59168189) |
-| `phase2_centhurvelan_adaptive_v1` | Adaptive routing agent | submitted — score pending |
+| `phase2_centhurvelan_adaptive_v1` | Adaptive routing agent | queued — submits when account A's slot frees (deadline_loop 59168189 still scoring) |
 
 ### Submissions screenshot
 
@@ -80,7 +80,7 @@ Final picks, Data266-group4-B: the Nov 30 screenshot above shows 0/2 selected, s
 | `phase2_prompting_v1` | Structured CoT | Sneha | Ritika | Oct 28 | 0.06 (ref 57749125) | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/6 | 6 |
 | `phase2_fast_v1` | Fast loop | Sneha | Sneha | Oct 29–30 | **0.12** (ref 57789284) | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/11 | 11 |
 | `phase2_fast_v2` | Fast loop | Sneha | Sneha | Oct 30 | 0.08 (ref 57823607) | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/18 | 18 |
-| `phase2_fast_v3` | Fast loop | Sneha | Sneha | Oct 31 | **0.13** | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/25 | 25 |
+| `phase2_fast_v3` | Fast loop | Sneha | Sneha | Oct 31 | **0.13** (ref 57859685) | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/25 | 25 |
 | `phase2_fast_v4` | Fast loop | Sneha | Sneha | Nov 2 | **0.13** (ref 57910852) | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/35 | 35 |
 | `phase2_retrieval_v2` | Graph retrieval | Sneha | Sneha | Nov 5–6 | **0.12** (ref 58038995) | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/40 | 40 |
 | `phase2_multagent_v1` | Multi-agent | Rajesh | Sneha | Nov 6 | **0.08** (ref 58080069) | https://www.kaggle.com/code/snehasjsu/gemma-notebook/versions/62 | 62 |
