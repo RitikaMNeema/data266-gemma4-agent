@@ -110,3 +110,5 @@ Four paired smoke runs and the six-batch Revert-and-Retry v2 evaluation are pres
 | **Data266-group4-B** | Ameya, Prathmesh, Rajesh, Tejas |
 
 **Group 4 public best:** **0.18** (`phase2_ameya_budgetfit_v3` = v10 files). **Merge / preferred seats:** `budgetfit_v10` + `budgetfit_v9` (both **0.17**).
+
+**Final picks (Kaggle "select up to 2"):** Data266-group4-A ✅ **`budgetfit_v10` + `budgetfit_v9`** (both 0.17), selected Dec 1 — screenshot `kaggle_submissions/evidence/team_a_final_picks_dec1.png`. Data266-group4-B: ⏳ to select (v3 0.18 + one more) and screenshot.
