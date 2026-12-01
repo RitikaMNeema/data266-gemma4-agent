@@ -90,39 +90,28 @@ fig.tight_layout(w_pad=1.2)
 save(fig, "fig_data")
 
 # ---------------------------------------------------------------- Fig. 3: LB over time
-# (date, label, score) — every scored Group 4 submission, report.md section 3.2
-LB = [
-    ("2026-10-27", "Baseline", 0.12), ("2026-10-28", "Structured CoT", 0.06),
-    ("2026-10-30", "Fast v1", 0.12), ("2026-10-30", "Fast v2", 0.08),
-    ("2026-10-31", "Fast v3", 0.13), ("2026-11-02", "Fast v4", 0.13),
-    ("2026-11-04", "Names-first", 0.12), ("2026-11-06", "Graph retrieval", 0.12),
-    ("2026-11-06", "Multi-agent", 0.08), ("2026-11-09", "LoRA v1", 0.10),
-    ("2026-11-10", "Seq. pipeline", 0.13), ("2026-11-11", "Par. ensemble", 0.10),
-    ("2026-11-12", "Pipeline 4.5 min", 0.13), ("2026-11-13", "Pipeline v2", 0.01),
-    ("2026-11-13", "Tejas verify loop", 0.10), ("2026-11-14", "Budget-Fit v1", 0.13),
-    ("2026-11-15", "Budget-Fit v2", 0.12), ("2026-11-16", "Budget-Fit v9", 0.17),
-    ("2026-11-17", "Budget-Fit v10", 0.17), ("2026-11-18", "Budget-Fit v11", 0.15),
-    ("2026-11-18", "Ameya BF v1", 0.17), ("2026-11-19", "Ameya BF v2", 0.15),
-    ("2026-11-19", "v10 rerun", 0.13), ("2026-11-20", "Budget-Fit v12", 0.15),
-    ("2026-11-20", "Prathmesh verify loop", 0.13), ("2026-11-23", "Ameya BF v3 (= v10)", 0.18),
-    ("2026-11-23", "v9 rerun", 0.15), ("2026-11-24", "Rajesh verify loop", 0.15),
-    ("2026-11-26", "Static gate", 0.15), ("2026-11-26", "Self-Check", 0.13),
-    ("2026-11-28", "Revert-and-Retry v2", 0.13), ("2026-11-29", "Lean schema", 0.17),
-]
-d = [date.fromisoformat(x) for x, _, _ in LB]
-s = [v for _, _, v in LB]
-best, run = [], 0
-for v in s:
-    run = max(run, v)
-    best.append(run)
-fig, ax = plt.subplots(figsize=(COL_W, 1.9))
+# Every Group 4 submission for both Kaggle teams: data/submissions.csv
+# (team A from EVIDENCE_TODO.md / experiment_log.csv / screenshots; team B from the Kaggle API export).
+import csv  # noqa: E402
+
+SUBS = list(csv.DictReader((HERE / "data" / "submissions.csv").open()))
+TEAM_STYLE = {"A": (BLUE, "o", "Team A (Data266-group4-A)"), "B": (ORANGE, "^", "Team B (Data266-group4-B)")}
+fig, ax = plt.subplots(figsize=(COL_W, 2.05))
 ax.axhline(0.12, color=GRAY, lw=1, ls=(0, (4, 3)))
 ax.text(date(2026, 11, 30), 0.116, "baseline 0.12", color=TEXT2, fontsize=6.5, va="top", ha="right")
-ax.step(d, best, where="post", color=ORANGE, lw=2, label="Team best so far")
-ax.scatter(d, s, s=16, color=BLUE, edgecolor="white", linewidth=0.6, zorder=3, label="Submission")
-ax.annotate("0.18 best", (date(2026, 11, 23), 0.18), xytext=(-40, 4), textcoords="offset points",
+for team, (col, mk, lab) in TEAM_STYLE.items():
+    rows = [r for r in SUBS if r["team"] == team and r["score"]]
+    d = [date.fromisoformat(r["date"]) for r in rows]
+    s = [float(r["score"]) for r in rows]
+    best, run = [], 0
+    for v in s:
+        run = max(run, v)
+        best.append(run)
+    ax.step(d + [date(2026, 11, 30)], best + [best[-1]], where="post", color=col, lw=1.4, alpha=0.9)
+    ax.scatter(d, s, s=18, marker=mk, color=col, edgecolor="white", linewidth=0.6, zorder=3, label=lab)
+ax.annotate("B best 0.18", (date(2026, 11, 22), 0.18), xytext=(-46, 3), textcoords="offset points",
             color=TEXT, fontsize=6.5)
-ax.annotate("Budget-Fit v9 0.17", (date(2026, 11, 16), 0.17), xytext=(-62, 4), textcoords="offset points",
+ax.annotate("A best 0.17", (date(2026, 11, 16), 0.17), xytext=(-48, 3), textcoords="offset points",
             color=TEXT, fontsize=6.5)
 ax.annotate("shared /tmp file 0.01", (date(2026, 11, 13), 0.01), xytext=(-5, -1), textcoords="offset points",
             color=TEXT, fontsize=6.5, ha="right", va="center")
@@ -131,8 +120,27 @@ ax.set_ylim(-0.005, 0.205)
 ax.xaxis.set_major_locator(mdates.WeekdayLocator(byweekday=mdates.MO))
 ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %d"))
 ax.grid(axis="x", visible=False)
-ax.legend(loc="lower right", frameon=False, ncol=1, borderaxespad=0.2, handletextpad=0.3, columnspacing=0.8)
+ax.legend(loc="lower right", frameon=False, ncol=1, borderaxespad=0.2, handletextpad=0.3)
 save(fig, "fig_lb_timeline")
+
+# LaTeX rows for the per-team submission-history tables (Section VI)
+TEX = HERE / "tables"
+TEX.mkdir(exist_ok=True)
+
+
+def tex_escape(t):
+    return t.replace("&", r"\&").replace("%", r"\%").replace("_", r"\_")
+
+
+for team in "AB":
+    lines = []
+    for r in [x for x in SUBS if x["team"] == team]:
+        dd = date.fromisoformat(r["date"]).strftime("%b %d").replace(" 0", " ")
+        sc = r["score"] or r["note"].split(" (")[0].split(";")[0]
+        if r["score"] and ("best" in r["note"] or "final pick" in r["note"]):
+            sc = rf"\textbf{{{r['score']}}}"
+        lines.append(f"{dd} & {tex_escape(r['agent'])} & {r['owner']} & {r['ref'] or '--'} & {sc} \\\\")
+    (TEX / f"history_{team}.tex").write_text("\n".join(lines) + "\n")
 
 # ---------------------------------------------------------------- Fig. 4: best LB per strategy family
 FAM = [
