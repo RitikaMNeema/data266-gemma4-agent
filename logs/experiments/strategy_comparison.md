@@ -4,17 +4,17 @@ Side-by-side vs baseline. Chronological scores → `performance_over_time.md`. R
 
 | Strategy | Architecture | Folder | What changed | Kaggle / status | vs baseline |
 | --- | --- | --- | --- | --- | --- |
-| Baseline | Baseline | `phase1_baseline/` | Minimal prompt + 6 tools | **0.12** | — |
-| Prompting v1 | Structured CoT | `phase2_prompting_v1/` | Plan–act–verify; 5m/28 | 0.06 | −0.06 |
-| Fast v1 | Fast loop | `phase2_fast_v1/` | Short loop; think 512 | **0.12** | 0 |
-| Fast v2 | Fast loop | `phase2_fast_v2/` | 15-call cap | 0.08 | −0.04 |
+| Baseline | Baseline | `phase1_baseline/` | Minimal prompt + 6 tools | **0.12** (ref 57713680) | — |
+| Prompting v1 | Structured CoT | `phase2_prompting_v1/` | Plan–act–verify; 5m/28 | 0.06 (ref 57749125) | −0.06 |
+| Fast v1 | Fast loop | `phase2_fast_v1/` | Short loop; think 512 | **0.12** (ref 57789284) | 0 |
+| Fast v2 | Fast loop | `phase2_fast_v2/` | 15-call cap | 0.08 (ref 57823607) | −0.04 |
 | Fast v3 | Fast loop | `phase2_fast_v3/` | Session 5→6 min | **0.13** | +0.01 |
-| Fast v4 | Fast loop | `phase2_fast_v4/` | No `write_file`; alias prompt | **0.13** | +0.01 |
+| Fast v4 | Fast loop | `phase2_fast_v4/` | No `write_file`; alias prompt | **0.13** (ref 57910852) | +0.01 |
 | Retrieval v2 | Graph retrieval | `phase2_retrieval_v2/` | Graph tools + cookbooks + HARD STOP | **0.12** (ref 58038995) | 0 (tied baseline; −0.01 vs fast) |
-| Multi-agent | Multi-agent | `phase2_multagent_v1/` | LB-safe single coder (fast_v4 checklists) | **0.08** | −0.05 vs fast |
+| Multi-agent | Multi-agent | `phase2_multagent_v1/` | LB-safe single coder (fast_v4 checklists) | **0.08** (ref 58038812) | −0.05 vs fast |
 | LoRA | LoRA | `phase2_lora_v1/` | Traj short PEFT `main_lora` r16; 5m/30 after 7m timeout | **0.10** (ref 58147267) | −0.03 vs fast |
-| Budget-Fit | Budget-Fit | `phase2_budgetfit_v1/` | Public pacing: think 4096, 8 min / 28 calls, edit by call 12 | **0.13** | 0 (tied fast) |
-| Budget-Fit v2 | Budget-Fit | `phase2_budgetfit_v2/` | Same knobs as v1; prompt: edit recovery + verify ≤2 + git diff→submit | **0.12** | −0.01 vs v1 |
+| Budget-Fit | Budget-Fit | `phase2_budgetfit_v1/` | Public pacing: think 4096, 8 min / 28 calls, edit by call 12 | **0.13** (ref 58025401) | 0 (tied fast) |
+| Budget-Fit v2 | Budget-Fit | `phase2_budgetfit_v2/` | Same knobs as v1; prompt: edit recovery + verify ≤2 + git diff→submit | **0.12** (ref 58324324) | −0.01 vs v1 |
 | Budget-Fit v9 | Budget-Fit | `phase2_budgetfit_v9/` | v2 + batching rule: chain shell steps in one `run_command`, check edit in the same call | **0.17** (ref 58405808) | **+0.05** — Group 4 seat (Ritika) |
 | Budget-Fit v10 | Budget-Fit | `phase2_budgetfit_v10/` | Prompt rewrite of v9: one budget plan, title-only issue search, no backslash heredocs | **0.17** (ref 58449389) | **+0.05** — merge base; ties v9 |
 | Budget-Fit v11 | Budget-Fit | `phase2_budgetfit_v11/` | v10 + 4 localization rules (read top 3 files, run issue sample) | **0.15** (ref 58495968) | +0.03; below v10 (more empty patches) |
@@ -34,7 +34,7 @@ Side-by-side vs baseline. Chronological scores → `performance_over_time.md`. R
 | Naga self-check | Final diff review | `phase2_naga_selfcheck_v1/` | Bounded status/diff before submit | **0.13** (ref 58966243) | +0.01; no lift vs v10 |
 | Naga revert-retry v2 | Bounded retry | `phase2_naga_revert_retry_v2/` | Snapshot / restore / one retry | **0.13** (ref 59032229); val18 **5/17** vs fast_v3 **9/17** | +0.01 vs baseline; local negative, no genuine retry activation |
 | Prathamesh verify / static / diffguard | Verify / static / SequentialAgent | `phase2_prathamesh_*` | Budget-Fit v9 + loop / compile gate / coder→guard | verify_loop **0.13** (ref 58636107) | +0.01 vs baseline; below v10 |
-| Prathamesh lean schema | Lean schema (6 tools) | `phase2_prathamesh_lean_v1/` | budgetfit_v10 + drop graph tools from schema | not submitted | on `main` (PR #41); zip-ready |
+| Prathamesh lean schema | Lean schema (6 tools) | `phase2_prathamesh_lean_v1/` | budgetfit_v10 + drop graph tools from schema | **0.17** (ref 59115368) | on `main` (PR #41) |
 | Tejas verify loop | Patch verification | `phase2_tejas_verify_loop_v1/` | fast_v4 + capped edit→verify→retry | **0.10** (ref 58326657) | −0.02 vs baseline |
 | Tejas loop refiner | Asymmetric LoopAgent | `phase2_tejas_loop_refiner_v1/` | fast_solver → LoopAgent auditor | no score (Notebook Timeout, ref 59032526) | do not resubmit as-is |
 
