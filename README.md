@@ -24,7 +24,109 @@ Autonomous software-engineering agent on **Gemma 4** (Google ADK). Given a GitHu
 
 One architecture for the whole project. Phases only implement pieces of it — we do not redesign later.
 
-![Architecture — Analyzer + Coder ADK agent scored by Kaggle harness](reference_docs/architecture.svg)
+![Project workflow — Gemma 4 Developer Agent competition pipeline](reports/architecture_diagram.webp)
+
+### Final agent (as built)
+
+The submitted agent is `agent/merged/` (= `kaggle_submissions/phase2_budgetfit_v10/`): one Gemma 4 agent with a fixed budget and a four-step plan. Zoom, pan or open full screen with the controls on the diagram.
+
+```mermaid
+flowchart LR
+  subgraph TASK["Kaggle task, about 120 hidden"]
+    direction TB
+    I["GitHub issue text"]
+    R["Frozen repo at /workspace"]
+  end
+  subgraph HARNESS["Competition harness, Google ADK"]
+    direction TB
+    A["Single LlmAgent<br/>Gemma 4 31B, 4-bit QAT<br/>agent/merged = budgetfit_v10"]
+    T["Tools<br/>run_command, read_file, edit_file<br/>write_file, get_status, submit_patch"]
+    A <--> T
+  end
+  subgraph PLAN["Prompt plan, per task: 8 min, 28 calls, 80 turns, 4096 thinking tokens"]
+    direction TB
+    P1["1. Find the code, about 8 calls<br/>grep the issue's names in source, not tests"]
+    P2["2. First edit by call 12<br/>a best guess beats an empty patch"]
+    P3["3. Check in one call<br/>targeted test or issue example, plus git diff"]
+    P4["4. Submit by call 20<br/>scratch files only in /tmp"]
+    P1 --> P2 --> P3 --> P4
+  end
+  I --> A
+  R --> A
+  A -.-> PLAN
+  A --> D["Patch: git diff"]
+  D --> V["Scoring: fresh checkout,<br/>apply patch, run hidden pytest"]
+  V --> S["Score = share of issues resolved<br/>best 0.18 vs baseline 0.12"]
+
+  classDef input fill:#E3ECF7,stroke:#2F6DB5,color:#14213D
+  classDef agent fill:#2F6DB5,stroke:#14213D,color:#FFFFFF
+  classDef tool fill:#F3F5F9,stroke:#9AA3B2,color:#14213D
+  classDef step fill:#FBEDE5,stroke:#D9622B,color:#14213D
+  classDef out fill:#F3F5F9,stroke:#6B7385,color:#14213D
+  classDef score fill:#D9622B,stroke:#A94A1C,color:#FFFFFF
+  class I,R input
+  class A agent
+  class T tool
+  class P1,P2,P3,P4 step
+  class D,V out
+  class S score
+```
+
+### Everything we tried (public leaderboard score)
+
+Orange = best family. Scores are single leaderboard runs; identical files varied by about ±0.03 (see `logs/experiments/error_analysis.md`).
+
+```mermaid
+flowchart TB
+  B["Baseline<br/>0.12"]
+  B --> PD["Prompt design, one agent"]
+  B --> BF["Budget-Fit, one agent"]
+  B --> SC["Self-checking"]
+  B --> MA["Multi-agent"]
+  B --> TW["Tools and weights"]
+
+  PD --> PD1["Plan-act-verify 0.06"]
+  PD --> PD2["Fast loop 0.13"]
+  PD --> PD3["Names-first search 0.12"]
+  PD --> PD4["Adaptive routing, pending"]
+
+  BF --> BF1["v1 / v2: 0.13 / 0.12"]
+  BF --> BF2["v9 / v10 prompt: 0.17"]
+  BF --> BF3["v10 files, later run: 0.18<br/>FINAL AGENT"]
+
+  SC --> SC1["Verify loops 0.10 to 0.15"]
+  SC --> SC2["Self-Check 0.13"]
+  SC --> SC3["Revert-and-Retry 0.13"]
+  SC --> SC4["Static gate 0.15"]
+
+  MA --> MA1["Analyzer + coder 0.08"]
+  MA --> MA2["Sequential pipeline 0.13"]
+  MA --> MA3["Parallel ensemble 0.10"]
+  MA --> MA4["Loop refiner: timeout"]
+
+  TW --> TW1["Graph retrieval 0.12"]
+  TW --> TW2["LoRA v1 0.10"]
+  TW --> TW3["LoRA v2: 6/16 vs 5/16 local,<br/>not submitted"]
+
+  classDef root fill:#14213D,stroke:#14213D,color:#FFFFFF
+  classDef fam fill:#E3ECF7,stroke:#2F6DB5,color:#14213D
+  classDef best fill:#D9622B,stroke:#A94A1C,color:#FFFFFF
+  classDef bestfam fill:#FBEDE5,stroke:#D9622B,color:#14213D
+  classDef leaf fill:#F3F5F9,stroke:#9AA3B2,color:#14213D
+  class B root
+  class PD,SC,MA,TW fam
+  class BF bestfam
+  class BF3 best
+  class PD1,PD2,PD3,PD4,BF1,BF2,SC1,SC2,SC3,SC4,MA1,MA2,MA3,MA4,TW1,TW2,TW3 leaf
+```
+
+| Piece | Where |
+|---|---|
+| Final agent | [`agent/merged/`](agent/merged/) · [`phase2_budgetfit_v10/`](kaggle_submissions/phase2_budgetfit_v10/) |
+| Why it was chosen | [`logs/experiments/merge_decision.md`](logs/experiments/merge_decision.md) |
+| Every architecture, owner and score | [`logs/experiments/member_architectures.md`](logs/experiments/member_architectures.md) · [`GROUP_STATUS.md`](GROUP_STATUS.md) |
+| Where the agent fails | [`logs/experiments/error_analysis.md`](logs/experiments/error_analysis.md) |
+| What did not work | [`logs/experiments/failed_approach.md`](logs/experiments/failed_approach.md) |
 
 Member architecture table: [`logs/experiments/member_architectures.md`](logs/experiments/member_architectures.md).
 
@@ -65,7 +167,7 @@ Folder map: [`kaggle_submissions/README.md`](kaggle_submissions/README.md)
 | Model | Same Gemma 4 QAT model on every agent / sub-agent |
 | Analyzer | Read-only — no `edit_file` / `write_file` / `submit_patch` |
 | Coder | Owns edits + `submit_patch` |
-| Budget | ~5–6 min/task · ~24–30 tool calls |
+| Budget | Final agent: 8 min · 28 tool calls · 80 turns (Budget-Fit). Earlier agents: ~5–6 min · ~24–30 calls |
 | Logging | Every meaningful run → `logs/experiments/experiment_log.csv` (`owner` column) |
 
 Local split: **97 train / 32 val**, seed 42 → [`data/splits/local_split.json`](data/splits/local_split.json)
@@ -199,6 +301,11 @@ Do not commit `.zip` files (`kaggle_submissions/*.zip` is gitignored).
 | 5 — Present | Early Dec | Slides + peer reviews |
 
 Live checklist: [`GROUP_STATUS.md`](GROUP_STATUS.md)
+
+### Naga architecture evidence checkpoint (Nov 25)
+
+Naga's Self-Check and Revert-and-Retry architectures were evaluated against `phase2_fast_v3`. Revert-and-Retry v2 was a negative local result (5/17 versus 9/17; no genuine retry activation). Full run IDs and hashes are maintained in [`EVIDENCE_TODO.md`](kaggle_submissions/evidence/EVIDENCE_TODO.md). Self-Check submission `58966243` and Revert-and-Retry v2 submission `59032229` each scored **0.13** on the official leaderboard; those results remain separate from the local evaluations.
+
 
 ---
 
