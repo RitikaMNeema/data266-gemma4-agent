@@ -68,7 +68,7 @@ Final picks, Data266-group4-A (Dec 1): **2/2 selected — `phase2_budgetfit_v10`
 
 <img src="team_a_final_picks_dec1.png" alt="Team A final picks Dec 1: budgetfit_v10 and budgetfit_v9 selected" width="720" />
 
-Final picks, Data266-group4-B: ⏳ screenshot to add.
+Final picks, Data266-group4-B: the Nov 30 screenshot above shows 0/2 selected, so Kaggle auto-selects its highlighted candidates, `final_reproducible_v3` (0.18) and `final_reproducible_v1` (0.17).
 
 ---
 
