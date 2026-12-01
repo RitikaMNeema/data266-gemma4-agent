@@ -64,6 +64,12 @@ Updated Nov 30 (Kaggle submissions page, all teams' scored submits):
 
 <img src="kaggle_submissions_nov30.jpg" alt="Kaggle submissions Nov 30" width="720" />
 
+Final picks, Data266-group4-A (Dec 1): **2/2 selected — `phase2_budgetfit_v10` (0.17) and `phase2_budgetfit_v9` (0.17)**:
+
+<img src="team_a_final_picks_dec1.png" alt="Team A final picks Dec 1: budgetfit_v10 and budgetfit_v9 selected" width="720" />
+
+Final picks, Data266-group4-B: ⏳ screenshot to add.
+
 ---
 
 ## All agents (build → run → score)
