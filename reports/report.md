@@ -185,7 +185,7 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 | Prathamesh verify / static / diffguard | Verify / static / SequentialAgent | `phase2_prathamesh_*` | Budget-Fit v9 + TDD loop / compile gate / coder→guard | verify_loop LB **0.13** (ref **58636107**, Nov 20, Prathmesh); static / diffguard on `main` (not LB submitted) |
 | Prathamesh Lean Schema Budget-Fit (arch 4) | Lean schema (6 tools) | `phase2_prathamesh_lean_v1/` | budgetfit_v10 prompt/budget; **removed graph tools** from `agent.yaml` (schema-size trim) | LB **0.17** (ref **59115368**, Nov 29, Prathmesh); on `main` (PR #41) |
 | Tejas verify loop | Patch verification | `phase2_tejas_verify_loop_v1/` | fast_v4 + capped edit→verify→retry | LB **0.10** (ref 58326657); do not resubmit |
-| Deadline loop (Centhur) | Fast loop seat | `phase2_centhurvelan_deadline_loop_v1/` | same files as fast_v4; agent `deadline_loop_v1_developer_agent` | submitted — score pending (Kaggle ref 59168189); owner Centhur; team submitted on his behalf (no Kaggle access) |
+| Deadline loop (Centhur) | Fast loop seat | `phase2_centhurvelan_deadline_loop_v1/` | same files as fast_v4; agent `deadline_loop_v1_developer_agent` | **0.08** (Kaggle ref 59168189); owner Centhur; team submitted on his behalf (no Kaggle access) |
 | Naga Self-Check | Final diff self-check | `phase2_naga_selfcheck_v1/` | Bounded status/diff review before submit | two paired smoke runs; LB **0.13** (ref 58966243; merged PR #27) |
 | Naga Revert-and-Retry | Bounded retry | `phase2_naga_revert_retry_v1/`, `phase2_naga_revert_retry_v2/` | Snapshot/test/conditional one-retry workflow; v2 phase ordering and recovery | final local `val18`: v2 5/17 vs fast_v3 9/17; p=0.125; 0 infrastructure errors and 0 genuine retries; LB **0.13** (ref 59032229) |
 | Budget 8m (Sneha) | Budgets | `experiments/budgets/eval_8m_32.yaml` | Too long per task | Not submitted; failed approach |
@@ -204,7 +204,7 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 
 **LoRA v1 (Sneha).** Traj short PEFT on competition QAT 31B (`main_lora`, r=16). First LB zip timed out at 7m/40; retry at 5m/30 scored **0.10**. Dry-run GATE_PASS needed notebook gold inject (does not ship). Do not resubmit.
 
-**Deadline loop v1 (Centhur).** Seat package for Centhur’s Kaggle daily submit: same files as `phase2_fast_v4` (6 min / 30 calls, no `write_file`), renamed agent `deadline_loop_v1_developer_agent`. Centhur had no Kaggle submit access; the **team submitted** `centhur_deadline_loop_v1_submission.zip` on his behalf (Nov 30). Local validation PASSED; score pending (Kaggle ref 59168189) (expected ~**0.13**).
+**Deadline loop v1 (Centhur).** Seat package for Centhur’s Kaggle daily submit: same files as `phase2_fast_v4` (6 min / 30 calls, no `write_file`), renamed agent `deadline_loop_v1_developer_agent`. Centhur had no Kaggle submit access; the **team submitted** `centhur_deadline_loop_v1_submission.zip` on his behalf (Nov 30). Local validation PASSED; scored **0.08** (Kaggle ref 59168189), below the fast_v4 files' 0.13 on Nov 2, which is within leaderboard noise for identical files.
 
 **Budget-Fit v1/v2 (Sneha).** Brought the public Budget-Fit recipe (Apache 2.0) into the repo: thinking 4096, 8 min / 28 calls / 80 turns, issue text as hidden-test spec, edit-by-call-12 pacing, graph tools listed but prompt-banned. v1 scored **0.13** (tied fast; no lift vs public ~0.17 draws). v2 was prompt-only (edit recovery / verify cap) and scored **0.12**. This base is what Ritika’s v9/v10 and the merged agent build on.
 
@@ -289,7 +289,7 @@ Group 4 public best: **0.18** (`phase2_ameya_budgetfit_v3`, ref 58757014; = v10)
 | Nov 27 | Tejas loop refiner | `phase2_tejas_loop_refiner_v1/` | no score: Notebook Timeout | ref 59032526; do not resubmit as-is |
 | Nov 28 | Naga Revert-and-Retry v2 | `phase2_naga_revert_retry_v2/` | **0.13** | ref 59032229; local `val18` negative and separate |
 | Nov 29 | Prathamesh Lean Schema Budget-Fit | `phase2_prathamesh_lean_v1/` | **0.17** | ref **59115368** (Prathmesh Mankar); ties v9/v10 public seat |
-| Nov 30 | Deadline loop (Centhur) | `phase2_centhurvelan_deadline_loop_v1/` | submitted — score pending (Kaggle ref 59168189) | owner Centhur; team submitted on his behalf (no Kaggle access); zip `centhur_deadline_loop_v1_submission.zip` |
+| Nov 30 | Deadline loop (Centhur) | `phase2_centhurvelan_deadline_loop_v1/` | **0.08** (Kaggle ref 59168189) | owner Centhur; team submitted on his behalf (no Kaggle access); zip `centhur_deadline_loop_v1_submission.zip` |
 
 ### Result visualization (score deltas vs baseline)
 
@@ -441,14 +441,14 @@ Across four runs on the same 32 tasks (v10, v10 with 32 calls, v10 at temperatur
 |---|---|
 | Final leaderboard score and ranking | Recorded in §3.2: #2,146, best 0.18 (Dec 1). Re-check the rank after the Dec 2 deadline |
 | Open questions after the final leaderboard score | ✅ Written above (*Open questions*); revisit if the final rank changes |
-| Centhurvelan contribution row | deadline_loop_v1 + adaptive_v1 on `main` (scores pending); update again after LB scores |
+| Centhurvelan contribution row | deadline_loop_v1 scored 0.08; adaptive_v1 submitted Dec 1 (ref 59220482), score pending: update when Kaggle returns it |
 | Presentation delivery and peer-review completion | Slides done: [`Group4_Gemma4_Agent_8slides_white.pdf`](Group4_Gemma4_Agent_8slides_white.pdf) (8 slides). Still to do: each member presents their part and submits their own peer review form |
 
 ### Contribution table
 
 | Member | Responsibilities | Work completed |
 |---|---|---|
-| Centhurvelan Ramalingam Sakthivel (Centhur) | Adaptive routing agent (`phase2_centhurvelan_adaptive_v1`); deadline loop seat package (`phase2_centhurvelan_deadline_loop_v1`) | Designed **adaptive_v1**: classifies each issue (simple / ambiguous / multi-file / documentation) and follows a per-type plan on the Budget-Fit budget; queued for Kaggle submission by the team on his behalf (account A's slot is busy until deadline_loop finishes scoring). Owner of **deadline_loop_v1** (fast_v4 seat package, Kaggle ref 59168189) |
+| Centhurvelan Ramalingam Sakthivel (Centhur) | Adaptive routing agent (`phase2_centhurvelan_adaptive_v1`); deadline loop seat package (`phase2_centhurvelan_deadline_loop_v1`) | Designed **adaptive_v1**: classifies each issue (simple / ambiguous / multi-file / documentation) and follows a per-type plan on the Budget-Fit budget; submitted to Kaggle by the team on his behalf on Dec 1 (ref 59220482; score pending). Owner of **deadline_loop_v1** (fast_v4 seat package, Kaggle ref 59168189, **0.08**) |
 | Ameya Satish Khond | Kaggle packaging and validation; Phase 3 architecture design (Budget-Fit, static-analysis gate, surgical minimal-diff); experiment logging and evidence documentation; Git branch and PR | Built reproducible `submission.zip` packages (`agent.yaml` at archive root) and `scripts/validate_submission_package.py`; wrote build and validate notebooks; submitted Budget-Fit v3 **0.18** (ref 58757014) and static-analysis gate (`phase2_ameya_staticgate_v4`) **0.15** (ref 58963575); prepared surgical (`phase2_ameya_surgical_v5`, not yet submitted); logged all scores in `GROUP_STATUS.md`, `experiment_log.csv`, evidence and architecture docs; opened [PR #18](https://github.com/RitikaMNeema/data266-gemma4-agent/pull/18) from `ameya-phase3-architectures` |
 | Naga Sai Haritha Gottumukkala | Self-Check and bounded Revert-and-Retry architectures; controlled evaluation and evidence | Implemented Self-Check and Revert-and-Retry v1/v2 with the same model and limits as fast_v3; built the paired evaluator, observability checks, strict six-batch aggregator, and regression tests; preserved distinct smoke and `val18` evidence; documented the negative local v2 result and zero genuine retry activations; verified official LB **0.13** for Self-Check (ref 58966243) and Revert-and-Retry v2 (ref 59032229). Technical work merged in [PR #21](https://github.com/RitikaMNeema/data266-gemma4-agent/pull/21), evaluator layout reconciled in [PR #22](https://github.com/RitikaMNeema/data266-gemma4-agent/pull/22), and Naga documentation finalized in [PR #26](https://github.com/RitikaMNeema/data266-gemma4-agent/pull/26) |
 | Prathmesh Mankar ([`prathmesh0550`](https://github.com/prathmesh0550)) | Four architectures: verify loop, static-analysis gate, diff-guard sequential, lean-schema Budget-Fit | Added `phase2_prathamesh_verify_loop_v1`, `phase2_prathamesh_static_v1`, `phase2_prathamesh_diffguard_v1` on `main` (PR #23); verify_loop LB **0.13** (ref **58636107**, Nov 20); added `phase2_prathamesh_lean_v1` on `main` (PR #41); lean_v1 LB **0.17** (ref **59115368**, Nov 29) |
