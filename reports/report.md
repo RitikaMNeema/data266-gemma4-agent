@@ -162,15 +162,15 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 
 | Strategy | Architecture | Submit folder | What changed vs baseline | Result |
 | --- | --- | --- | --- | --- |
-| Prompting v1 (Sneha) | Structured CoT | `phase2_prompting_v1/` | Plan–act–verify prompt; ~5 min / ~28 calls | **0.06** — do not resubmit |
-| Fast v1 (Sneha) | Fast loop | `phase2_fast_v1/` | Short loop, one targeted test, thinking 512 | **0.12** (tied baseline) |
-| Fast v2 (Sneha) | Fast loop | `phase2_fast_v2/` | Tool calls 30→**15**; submit by call 12 | **0.08** — do not resubmit |
+| Prompting v1 (Sneha) | Structured CoT | `phase2_prompting_v1/` | Plan–act–verify prompt; ~5 min / ~28 calls | **0.06** (ref 57749125) — do not resubmit |
+| Fast v1 (Sneha) | Fast loop | `phase2_fast_v1/` | Short loop, one targeted test, thinking 512 | **0.12** (ref 57789284; tied baseline) |
+| Fast v2 (Sneha) | Fast loop | `phase2_fast_v2/` | Tool calls 30→**15**; submit by call 12 | **0.08** (ref 57823607) — do not resubmit |
 | Fast v3 (Sneha) | Fast loop | `phase2_fast_v3/` | Session 5→**6** min | **0.13** (ref 57859685) |
-| Fast v4 (Sneha) | Fast loop | `phase2_fast_v4/` | No `write_file`; alias/may_v1 prompt | **0.13** (tied v3) |
+| Fast v4 (Sneha) | Fast loop | `phase2_fast_v4/` | No `write_file`; alias/may_v1 prompt | **0.13** (ref 57910852; tied v3) |
 | Retrieval v2 (Sneha) | Graph retrieval | `phase2_retrieval_v2/` | Graph tools + cookbook A/C/D | **0.12** (ref 58038995); no lift |
-| Multi-agent v1 (Rajesh) | Multi-agent | `phase2_multagent_v1/` | LB-safe single coder (fast_v4 checklists; no analyzer in zip) | **0.08** (below fast 0.13) |
+| Multi-agent v1 (Rajesh) | Multi-agent | `phase2_multagent_v1/` | LB-safe single coder (fast_v4 checklists; no analyzer in zip) | **0.08** (ref 58038812; below fast 0.13) |
 | LoRA v1 (Sneha) | LoRA | `phase2_lora_v1/` | Traj short LoRA r16; 5m/30 after 7m timeout | **0.10** (ref 58147267); no lift |
-| Budget-Fit v1/v2 (Sneha) | Budget-Fit | `phase2_budgetfit_v1/`, `phase2_budgetfit_v2/` | Think 4096, 8 min / 28 calls; v2 prompt recovery rules | **0.13 / 0.12** |
+| Budget-Fit v1/v2 (Sneha) | Budget-Fit | `phase2_budgetfit_v1/`, `phase2_budgetfit_v2/` | Think 4096, 8 min / 28 calls; v2 prompt recovery rules | **0.13 / 0.12** (refs 58025401 / 58324324) |
 | Budget-Fit v9 | Budget-Fit + batching | `phase2_budgetfit_v9/` | v2 + one batching/verify-in-call prompt rule | **0.17** (ref 58405808; Group 4 seat) |
 | Budget-Fit v10 | Budget-Fit, prompt rewrite | `phase2_budgetfit_v10/` | v9 rewritten: one budget plan, source-only search, no backslash heredocs | **0.17** (ref 58449389); rerun 0.13; same files 0.18 as Ameya v3. **Merged agent** (`agent/merged/`) |
 | Budget-Fit v11 / v12 / v13 | Budget-Fit + added steps | `phase2_budgetfit_v11/`, `v13/` | v10 + localization / broken-call recovery / call-site sweep | **0.15 / 0.15** / not submitted (val32 15, 15, 14 of 32) |
@@ -181,9 +181,9 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 | Ameya static-analysis gate (v4) | Static gate | `phase2_ameya_staticgate_v4/` | `py_compile`/import check after every edit before submit | **0.15** (ref 58963575); below v3 |
 | Ameya surgical minimal-diff (v5) | Surgical | `phase2_ameya_surgical_v5/` | Tiny `edit_file` patches; diff-size check | Not submitted yet |
 | Rajesh verify loop | Patch verification | `phase2_rajesh_verify_loop_v1/` | budgetfit_v9 + inline reproduce + edit/recheck (≤3) | **0.15** (ref 58849093); below v10 |
-| Rajesh post-edit critic | Critic via `agent_tool` | `phase2_rajesh_critic_v1/` | Read-only reviewer after edit | not submitted (val18 6/17, scratch pollution) |
+| Rajesh post-edit critic | Critic via `agent_tool` | `phase2_rajesh_critic_v1/` | Read-only reviewer after edit | critic v2 LB pending (ref 59180216); earlier val18 6/17 scratch pollution |
 | Prathamesh verify / static / diffguard | Verify / static / SequentialAgent | `phase2_prathamesh_*` | Budget-Fit v9 + TDD loop / compile gate / coder→guard | verify_loop LB **0.13** (ref **58636107**, Nov 20, Prathmesh); static / diffguard on `main` (not LB submitted) |
-| Prathamesh Lean Schema Budget-Fit (arch 4) | Lean schema (6 tools) | `phase2_prathamesh_lean_v1/` | budgetfit_v10 prompt/budget; **removed graph tools** from `agent.yaml` (schema-size trim) | LB **0.17** (ref **59115368**, Nov 29, Prathmesh); on `main` (PR #41) |
+| Prathamesh Lean Schema Budget-Fit (arch 4) | Lean schema (6 tools) | `phase2_prathamesh_lean_v1/` | budgetfit_v10 prompt/budget; **removed graph tools** from `agent.yaml` (schema-size trim) | **0.17** (ref 59115368); on `main` (PR #41) |
 | Tejas verify loop | Patch verification | `phase2_tejas_verify_loop_v1/` | fast_v4 + capped edit→verify→retry | LB **0.10** (ref 58326657); do not resubmit |
 
 | Deadline loop (Centhur) | Fast loop seat | `phase2_centhurvelan_deadline_loop_v1/` | same files as fast_v4; agent `deadline_loop_v1_developer_agent` | submitted — score pending (Kaggle ref 59168189); owner Centhur; team submitted on his behalf (no Kaggle access) |
@@ -201,7 +201,7 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 
 **Retrieval v2 (Sneha).** Code-graph lookup + cookbooks (not document RAG). LB **0.12**; no lift vs fast **0.13**.
 
-**Multi-agent v1 (Rajesh).** Architecture owner: Rajesh Paruchuri. LB zip (Nov 6): single coder, no analyzer, fast_v4 alias/may_v1 checklists. Scored **0.08**.
+**Multi-agent v1 (Rajesh).** Architecture owner: Rajesh Paruchuri. LB zip (Nov 6, ref **58038812**): single coder, no analyzer, fast_v4 alias/may_v1 checklists. Scored **0.08**.
 
 **LoRA v1 (Sneha).** Traj short PEFT on competition QAT 31B (`main_lora`, r=16). First LB zip timed out at 7m/40; retry at 5m/30 scored **0.10**. Dry-run GATE_PASS needed notebook gold inject (does not ship). Do not resubmit.
 
@@ -252,27 +252,25 @@ Group 4 public best: **0.18** (`phase2_ameya_budgetfit_v3`, ref 58757014; = v10)
 
 ## 3.2 Results (verified through Nov 28)
 
-**Kaggle standing (Dec 1):** **#2,146** on the public leaderboard, with a best public score of **0.18**, +50% over our 0.12 baseline. Final picks: `budgetfit_v10` + `budgetfit_v9` (account A) and `final_reproducible_v3` + `v1` (account B, auto-selected). Evidence: [`EVIDENCE_TODO.md`](../kaggle_submissions/evidence/EVIDENCE_TODO.md).
-
 | Date | Architecture | Folder submitted | Kaggle score | Public LB |
 | --- | --- | --- | --- | --- |
-| Oct 27 | Baseline (Sneha) | `phase1_baseline/` | **0.12** | first score |
-| Oct 28 | Structured CoT (Sneha) | `phase2_prompting_v1/` | **0.06** | did not replace 0.12 |
+| Oct 27 | Baseline (Sneha) | `phase1_baseline/` | **0.12** | ref 57713680; first score |
+| Oct 28 | Structured CoT (Sneha) | `phase2_prompting_v1/` | **0.06** | ref 57749125; did not replace 0.12 |
 | Oct 29–30 | Fast loop v1 (Sneha) | `phase2_fast_v1/` | **0.12** | tied (ref 57789284) |
 | Oct 30 | Fast loop v2 (Sneha) | `phase2_fast_v2/` | **0.08** | did not replace 0.12 (ref 57823607) |
 | Oct 31 | Fast loop v3 (Sneha) | `phase2_fast_v3/` | **0.13** | new best (ref 57859685; scored Nov 2) |
-| Nov 2 | Fast loop v4 (Sneha) | `phase2_fast_v4/` | **0.13** | tied v3 (scored Nov 3) |
+| Nov 2 | Fast loop v4 (Sneha) | `phase2_fast_v4/` | **0.13** | ref 57910852; tied v3 (scored Nov 3) |
 | Nov 4 | Names-first (Ritika arch 1) | `phase2_ritika_names_first_v1/` | **0.12** | ref 57992173 |
 | Nov 5–6 | Graph retrieval (Sneha) | `phase2_retrieval_v2/` | **0.12** | ref 58038995 |
-| Nov 6 | Multi-agent (Rajesh) | `phase2_multagent_v1/` | **0.08** | below fast 0.13 |
+| Nov 6 | Multi-agent (Rajesh) | `phase2_multagent_v1/` | **0.08** | ref 58038812; below fast 0.13 |
 | Nov 8 | LoRA (Sneha) | `phase2_lora_v1/` | — (timeout) | ref 58114338 (7m/40) |
 | Nov 8–9 | LoRA (Sneha) | `phase2_lora_v1/` | **0.10** | ref 58147267 (5m/30) |
 | Nov 10 | Sequential pipeline (Ritika arch 2) | `phase2_ritika_pipeline_v1/` | **0.13** | ref 58212197; tied fast best |
 | Nov 11 | Parallel ensemble (Ritika arch 3) | `phase2_ritika_ensemble_v1/` | **0.10** | ref 58246143 |
 | Nov 12 | Pipeline, 4.5 min / 26 calls | `phase2_ritika_pipeline_budget45/` | **0.13** | ref 58261221; no change vs 6 min |
 | Nov 13 | Pipeline, reproduce-first fixer | `phase2_ritika_pipeline_v2/` | **0.01** | ref 58288232; shared scratch file (failed approach) |
-| Nov 13–14 | Budget-Fit v1 (Sneha) | `phase2_budgetfit_v1/` | **0.13** | tied fast_v3/v4 |
-| Nov 14–15 | Budget-Fit v2 (Sneha) | `phase2_budgetfit_v2/` | **0.12** | below v1 |
+| Nov 13–14 | Budget-Fit v1 (Sneha) | `phase2_budgetfit_v1/` | **0.13** | ref 58025401; tied fast_v3/v4 |
+| Nov 14–15 | Budget-Fit v2 (Sneha) | `phase2_budgetfit_v2/` | **0.12** | ref 58324324; below v1 |
 | Nov 16 | Budget-Fit v9 (Ritika) | `phase2_budgetfit_v9/` | **0.17** | Group 4 seat; ref 58405808 |
 | Nov 17 | Budget-Fit v10 (Ritika) | `phase2_budgetfit_v10/` | **0.17** | ref 58449389; identical rerun later scored 0.13 |
 | Nov 18 | Budget-Fit v11 (Ritika) | `phase2_budgetfit_v11/` | **0.15** | ref 58495968 |
@@ -289,7 +287,6 @@ Group 4 public best: **0.18** (`phase2_ameya_budgetfit_v3`, ref 58757014; = v10)
 | Nov 26 | Naga Self-Check | `phase2_naga_selfcheck_v1/` | **0.13** | ref 58966243; score recorded by merged PR #27 |
 | Nov 27 | Tejas loop refiner | `phase2_tejas_loop_refiner_v1/` | no score: Notebook Timeout | ref 59032526; do not resubmit as-is |
 | Nov 28 | Naga Revert-and-Retry v2 | `phase2_naga_revert_retry_v2/` | **0.13** | ref 59032229; local `val18` negative and separate |
-| Nov 29 | Prathamesh Lean Schema Budget-Fit | `phase2_prathamesh_lean_v1/` | **0.17** | ref **59115368** (Prathmesh Mankar); ties v9/v10 public seat |
 | Nov 30 | Deadline loop (Centhur) | `phase2_centhurvelan_deadline_loop_v1/` | submitted — score pending (Kaggle ref 59168189) | owner Centhur; team submitted on his behalf (no Kaggle access); zip `centhur_deadline_loop_v1_submission.zip` |
 
 ### Result visualization (score deltas vs baseline)
@@ -315,7 +312,6 @@ Group 4 public best: **0.18** (`phase2_ameya_budgetfit_v3`, ref 58757014; = v10)
 | Ameya static-analysis gate (v4) | **+0.03** |
 | Rajesh verify loop | **+0.03** |
 | Prathamesh verify loop | **+0.01** |
-| Prathamesh Lean Schema Budget-Fit | **+0.05** (ties v9/v10) |
 | Naga Self-Check | **+0.01** |
 | Naga Revert-and-Retry v2 | **+0.01** |
 
@@ -365,7 +361,7 @@ Across four runs on the same 32 tasks (v10, v10 with 32 calls, v10 at temperatur
 
 | Challenge | Mitigation |
 |---|---|
-| ~12 h wall-clock across many tasks | Measure time per task, not the cap: the 8-minute Budget-Fit agent fits because most tasks finish in 2–5 min (v10 mean 254 s locally). LoRA adapters are slower: v1 timed out at 7 min |
+| ~12 h wall-clock across many tasks | Cap ~5 min/task; avoid 8-minute eval |
 | Truncated tool stdout | Prefer short pytest / `tail`; small `read_file` windows |
 | Localization under limited context | Fast loop first; graph/analyzer only after LB rises |
 | Large data footprint (~20–21 GB full) | Selective ~880 MB; skip `snapshots/` |
@@ -386,7 +382,7 @@ Across four runs on the same 32 tasks (v10, v10 with 32 calls, v10 at temperatur
 
 ## 3.4 Status, future work, and contributions
 
-### Status by phase (Dec 1)
+### Status through Phase 2 and early Phase 3
 
 | Phase | Local work | Status | Pending |
 |---|---|---|---|
@@ -394,56 +390,28 @@ Across four runs on the same 32 tasks (v10, v10 with 32 calls, v10 at temperatur
 | 1 Setup + baseline | Notes, data, split, `phase1_baseline/` | Scored **0.12** | — |
 | 2 Experiments | Budget-Fit v9/v10 **0.17**; Naga smoke + Architecture 2 `val18` | Early best **0.17**; both Naga architectures LB **0.13**; Architecture 2 local negative | — |
 | 3 Merge | `agent/merged/` = v10; Ameya v3 **0.18** (= v10); extras ≤0.15 | ✅ Done (`merge_decision.md`) | — |
-| 4 Final package | Final picks: v10 + v9 (account A), v3 + v1 (account B, auto-selected); report; standing **#2,146** | ✅ Done | Re-check rank after the Dec 2 deadline |
-| 5 Present | 8-slide deck: [`presentation/Group4_Gemma4_Agent_8slides_white.pdf`](../presentation/Group4_Gemma4_Agent_8slides_white.pdf) | Slides done | Presentation delivery; each member's peer review form |
+| 4–5 Final | ≤2 picks + report/presentation | In progress | Final selection, report polish, slides, peer review |
 
 ### Future work
 
 | Direction | Why it matters | Status |
 |---|---|---|
-| Select ≤2 final Kaggle seats | Merge = v10; public best 0.18 is v10 redraw; prefer v10 + v9 | Done: v10 + v9 selected (account A); v3 + v1 auto-selected (account B) |
+| Select ≤2 final Kaggle seats | Merge = v10; public best 0.18 is v10 redraw; prefer v10 + v9 | Phase 4 in progress |
 | Error analysis on failed tasks | Localization vs bad edit vs test fail | Phase 2 taxonomy + failure write-ups (Sneha); Phase 3 best-agent: v10, 32×4 (Ritika) — `error_analysis.md` / `failed_approach.md` |
-| LoRA v2 on our own passing runs | Remaining failures are wrong fixes; v1 (0.10) was weak SFT | Done: 50 trajectories / 946 steps, trained 118 steps (4.1 h). A/B on 16 unseen tasks: **6/16 vs 5/16** without it, 12% slower (315 vs 280 s). Below the submit gate (+2 tasks, ≤300 s); not submitted |
-| Stronger verify-before-submit policy | Reduce patches that fail hidden tests | Prompt-level versions lowered scores (v13, verify loops); a structural version is listed under *What we would try next* |
-
-### What we would try next (more compute and time)
-
-| Next step | Evidence that motivates it |
-|---|---|
-| **Fine-tune on far more of our own passing runs.** Run the final agent several times on all 97 training tasks, keep only passing trajectories (rejection sampling), and train on hundreds of them instead of 50 | LoRA v2 on 50 passing trajectories from only 17 distinct tasks gained 1 task on 16 unseen ones (6/16 vs 5/16) and ran 12% slower; v1 on another agent's runs scored 0.10. The remaining failures are wrong fixes, which no prompt change moved |
-| **Enforce the check after the edit by structure**, as a separate stage that can only run tests and adjust the patch, instead of a prompt instruction | Prompts pulled checks in front of the first edit: v13's traces show repro scripts before any edit (first edit at call 23 or 32, or never), and every added step raised empty patches (1 → 4–5 of 32) |
-| **A deterministic call-site sweep for multi-file fixes**: after the first edit, a tool lists every other definition and call site of the changed name | 6 of v10's 16 val failures edited a right file but missed others; 29% of public reference fixes change 2+ files. The prompt-level sweep in v13 did not change behaviour (still one file on 4 of 6 multi-file tasks) |
-| **Local tests that behave like the scorer**: run tasks concurrently, and time a full ~120-task run before submitting | `pipeline_v2` passed 8/17 locally (tasks run one at a time) and scored **0.01** on Kaggle, most likely because concurrent tasks shared `/tmp/repro.py` |
-| **Measure the final agent's true level with repeated leaderboard runs** before comparing designs | Identical v10 files scored 0.17, 0.13 and 0.18; across 4 local runs 12 tasks always pass, 15 never, and only 5 change |
-
-### What we would not repeat
-
-| Approach | What happened |
-|---|---|
-| **Spending daily submissions on single knob changes** (4.5-min budget, 32 calls, temperature 0, more thinking at a fixed time limit) | All landed inside run-to-run noise (budget45 0.13; 32 calls and temperature 0 both 15/32 locally vs 16/32); thinking 2048 at 6 min left 7 of 17 tasks with no patch |
-| **Adding instructions or steps before the first edit** (v11 localization rules, v12 recovery, v13 checks, verify loops) | Each lowered the local score and raised empty patches; on the leaderboard they scored 0.10–0.15, never above the plain agent |
-| **Multi-stage agents under a 6–8 minute budget** | Analyzer + coder 0.08, sequential pipeline 0.13, parallel ensemble 0.10, LoopAgent refiner timed out: every stage repeats reading and thinking |
-| **A fixed scratch-file path** | `/tmp/repro.py` shared across concurrent tasks: 8/17 locally, **0.01** on Kaggle |
-| **Trusting a 5-task dry run or notebook-only fixes** | pipeline_v1 scored 5/5 on the dry run and 0.13 on the LB; early dry-run passes that relied on a notebook gold-patch injection did not ship in the zip |
-| **Short LoRA training on another agent's trajectories, with a longer time limit** | LoRA v1: 7-minute submission timed out; 5-minute retry scored 0.10 |
-
-### Open questions
-
-| Question | Why it is still open |
-|---|---|
-| What is the final agent's true leaderboard level? | Identical v10 files scored 0.17, 0.13 and 0.18; three draws cannot separate 0.15 from 0.17 |
-| Would much more fine-tuning data fix the "wrong fix" failures? | LoRA v2 trained on 50 trajectories from only 17 distinct tasks; the 6/16 vs 5/16 gain is within noise |
-| Does a check enforced as its own stage (after the first edit) help, when prompt-level checks hurt? | Every prompt version moved the check in front of the edit; the structural version was never built |
-| How well does the public score predict the private score? | The public leaderboard is about 58 of about 120 hidden tasks; one task is about 0.017 |
+| LoRA v2 on our own passing runs | Remaining failures are wrong fixes; v1 (0.10) was weak SFT | 50 traj / 946 steps (PR #17); smoke Nov 28; A/B on 16 tasks in progress |
+| Stronger verify-before-submit policy | Reduce patches that fail hidden tests | Phase 3–4 |
 
 ### Remaining report placeholders and dependencies
 
 | Placeholder | Dependency before it can be finalized |
 |---|---|
-| Final leaderboard score and ranking | Recorded in §3.2: #2,146, best 0.18 (Dec 1). Re-check the rank after the Dec 2 deadline |
-| Open questions after the final leaderboard score | ✅ Written above (*Open questions*); revisit if the final rank changes |
+| Final leaderboard score and ranking | Explicitly approved final submission and captured Kaggle result |
+| What we would try next with more compute/time | Broader leaderboard error analysis and an explicitly triggerable retry study |
+| What we would not repeat | Final synthesis of failed approaches and run costs |
+| Open questions after the final leaderboard score | Final score and task-level evidence |
 | Centhurvelan contribution row | deadline_loop_v1 + adaptive_v1 on `main` (scores pending); update again after LB scores |
-| Presentation delivery and peer-review completion | Slides done: [`Group4_Gemma4_Agent_8slides_white.pdf`](Group4_Gemma4_Agent_8slides_white.pdf) (8 slides). Still to do: each member presents their part and submits their own peer review form |
+| Presentation/slides and peer-review completion | Phase 5 team work |
+| Reference [14] source attachment | The cited course handout PDF is not present under `reference_docs/`; restore it or replace the citation with a stable course URL before final export |
 
 ### Contribution table
 
@@ -452,10 +420,10 @@ Across four runs on the same 32 tasks (v10, v10 with 32 calls, v10 at temperatur
 | Centhurvelan Ramalingam Sakthivel (Centhur) | Adaptive routing agent (`phase2_centhurvelan_adaptive_v1`); deadline loop seat package (`phase2_centhurvelan_deadline_loop_v1`) | Designed **adaptive_v1**: classifies each issue (simple / ambiguous / multi-file / documentation) and follows a per-type plan on the Budget-Fit budget; submitted to Kaggle by the team on his behalf (score pending). Owner of **deadline_loop_v1** (fast_v4 seat package, Kaggle ref 59168189) |
 | Ameya Satish Khond | Kaggle packaging and validation; Phase 3 architecture design (Budget-Fit, static-analysis gate, surgical minimal-diff); experiment logging and evidence documentation; Git branch and PR | Built reproducible `submission.zip` packages (`agent.yaml` at archive root) and `scripts/validate_submission_package.py`; wrote build and validate notebooks; submitted Budget-Fit v3 **0.18** (ref 58757014) and static-analysis gate (`phase2_ameya_staticgate_v4`) **0.15** (ref 58963575); prepared surgical (`phase2_ameya_surgical_v5`, not yet submitted); logged all scores in `GROUP_STATUS.md`, `experiment_log.csv`, evidence and architecture docs; opened [PR #18](https://github.com/RitikaMNeema/data266-gemma4-agent/pull/18) from `ameya-phase3-architectures` |
 | Naga Sai Haritha Gottumukkala | Self-Check and bounded Revert-and-Retry architectures; controlled evaluation and evidence | Implemented Self-Check and Revert-and-Retry v1/v2 with the same model and limits as fast_v3; built the paired evaluator, observability checks, strict six-batch aggregator, and regression tests; preserved distinct smoke and `val18` evidence; documented the negative local v2 result and zero genuine retry activations; verified official LB **0.13** for Self-Check (ref 58966243) and Revert-and-Retry v2 (ref 59032229). Technical work merged in [PR #21](https://github.com/RitikaMNeema/data266-gemma4-agent/pull/21), evaluator layout reconciled in [PR #22](https://github.com/RitikaMNeema/data266-gemma4-agent/pull/22), and Naga documentation finalized in [PR #26](https://github.com/RitikaMNeema/data266-gemma4-agent/pull/26) |
-| Prathmesh Mankar ([`prathmesh0550`](https://github.com/prathmesh0550)) | Four architectures: verify loop, static-analysis gate, diff-guard sequential, lean-schema Budget-Fit | Added `phase2_prathamesh_verify_loop_v1`, `phase2_prathamesh_static_v1`, `phase2_prathamesh_diffguard_v1` on `main` (PR #23); verify_loop LB **0.13** (ref **58636107**, Nov 20); added `phase2_prathamesh_lean_v1` on `main` (PR #41); lean_v1 LB **0.17** (ref **59115368**, Nov 29) |
-| Rajesh Paruchuri | Multi-agent, patch verification loop, post-edit critic | Multi-agent LB **0.08**; verify_loop LB **0.15** (ref 58849093); critic val18 6/17 (not submitted); architectures + val18 notebooks on `main` |
+| Prathmesh Mankar ([`prathmesh0550`](https://github.com/prathmesh0550)) | Four architectures: verify loop, static-analysis gate, diff-guard sequential, lean-schema Budget-Fit | Added `phase2_prathamesh_verify_loop_v1`, `phase2_prathamesh_static_v1`, `phase2_prathamesh_diffguard_v1` on `main` (PR #23); verify_loop LB **0.13** (ref **58636107**, Nov 20); lean-schema LB **0.17** (ref **59115368**, Nov 29); on `main` (PR #41) |
+| Rajesh Paruchuri | Multi-agent, patch verification loop, post-edit critic | Multi-agent LB **0.08** (ref 58038812); verify_loop LB **0.15** (ref 58849093); critic v2 LB pending (ref 59180216); earlier val18 6/17; architectures + val18 notebooks on `main` |
 | Ritika Mukesh Neema | Three architectures (names-first single agent, sequential pipeline, parallel ensemble); Budget-Fit v9–v13; local evaluation sets; error analysis; merge decision; LoRA v2 preparation; Kaggle submissions and tracking | 11 LB submissions incl. **0.17** (v9, v10); v10 is the merged agent and the same files later scored the group-best 0.18; val18 and val32 test sets with per-task controls; error analysis (32 tasks × 4 runs); found the shared-scratch-file failure (0.01); shared dry-run notebook fixes (input-path fallback, `summary.json`, `src/` layout, adapter loading); evidence, status and score tracking |
-| Sneha Singh | Phase 1 baseline; Phase 2 architectures (Structured CoT, Fast loop v1–v4, Graph retrieval, LoRA, Budget-Fit v1/v2); Phase 2 error / failed-approach analysis; competition harness / dry-run / submit tooling; experiment logging and evidence | Built **10 agents** (`phase1_baseline/`, `phase2_prompting_v1`, `phase2_fast_v1`–`v4`, `phase2_retrieval_v2`, `phase2_lora_v1`, `phase2_budgetfit_v1`/`v2`); **11 Kaggle submissions** (incl. retries). Scores: baseline **0.12**; Structured CoT **0.06**; Fast loop personal best **0.13** (refs 57789284 / 57859685); Graph retrieval **0.12** (ref 58038995); LoRA **0.10** (refs 58114338 / 58147267); Budget-Fit v1/v2 **0.13** / **0.12** (brought the public Budget-Fit recipe into the repo). Wrote Phase 2 failure lessons and the shared error taxonomy in `failed_approach.md` / `error_analysis.md` (CoT regression, call-budget collapse, retrieval/LoRA no-lift, timeout vs dry-run inject). Also built `HOW_TO_SUBMIT_*`, canonical 5-task dry-run notebook, evidence checklist, LoRA research notes, and the team `experiment_log.csv` / score-tracking workflow |
+| Sneha Singh | Phase 1 baseline; Phase 2 architectures (Structured CoT, Fast loop v1–v4, Graph retrieval, LoRA, Budget-Fit v1/v2); Phase 2 error / failed-approach analysis; competition harness / dry-run / submit tooling; experiment logging and evidence | Built **10 agents** (`phase1_baseline/`, `phase2_prompting_v1`, `phase2_fast_v1`–`v4`, `phase2_retrieval_v2`, `phase2_lora_v1`, `phase2_budgetfit_v1`/`v2`); **11 Kaggle submissions** (incl. retries). Scores: baseline **0.12** (ref 57713680); Structured CoT **0.06** (ref 57749125); Fast loop personal best **0.13** (refs 57789284 / 57859685 / 57910852); Graph retrieval **0.12** (ref 58038995); LoRA **0.10** (refs 58114338 / 58147267); Budget-Fit v1/v2 **0.13** / **0.12** (refs 58025401 / 58324324; brought the public Budget-Fit recipe into the repo). Wrote Phase 2 failure lessons and the shared error taxonomy in `failed_approach.md` / `error_analysis.md` (CoT regression, call-budget collapse, retrieval/LoRA no-lift, timeout vs dry-run inject). Also built `HOW_TO_SUBMIT_*`, canonical 5-task dry-run notebook, evidence checklist, LoRA research notes, and the team `experiment_log.csv` / score-tracking workflow |
 | Tejas Nandkishor Sawant | Patch verification loop; asymmetric LoopAgent refine-and-complete | verify_loop LB **0.10** (ref 58326657); loop_refiner Notebook Timeout / no score (ref 59032526); packages on `main` |
 
 ---
@@ -491,7 +459,7 @@ https://www.kaggle.com/competitions/gemma-4-developer-agent/rules
 
 [13] Group 4, “DATA 266 Project Proposal,” Fall 2026. [`reference_docs/proposal/DATA266_Project_Proposal.pdf`](../reference_docs/proposal/DATA266_Project_Proposal.pdf)  
 
-[14] DATA 266, “Group Project: Active Kaggle Competition,” Fall 2026 course handout. [`reference_docs/DATA_266_Group_Project_Fall_2026.pdf`](../reference_docs/DATA_266_Group_Project_Fall_2026.pdf)
+[14] DATA 266, “Group Project: Active Kaggle Competition,” Fall 2026 course handout. The source PDF is not currently archived in this repository.
 
 [15] Group 4 internal notes: [`reference_docs/phase2_research_brief.md`](../reference_docs/phase2_research_brief.md), [`logs/experiments/failed_approach.md`](../logs/experiments/failed_approach.md).
 
