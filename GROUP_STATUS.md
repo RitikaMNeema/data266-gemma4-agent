@@ -19,7 +19,7 @@ Live status only. Plan → [`PROJECT_PLAN.md`](PROJECT_PLAN.md) · Architectures
 | G.3 | Experiments | 5 | ✅ Group 4 best **0.18** | Best agent = budgetfit_v10 family (draws 0.17 / 0.13 / 0.18) |
 | G.4 | Kaggle tracking | 5 | ✅ | Screenshots Nov 4 / Nov 22 / Nov 30 + final picks Dec 1 ✅; timeline in `performance_over_time.md` |
 | G.5 | Report + presentation | 5 | ✅ | Report ✅ · slides ✅ (`presentation/`) · presentation Dec 2 ✅ · peer reviews ✅ |
-| G.6 | Ranking vs baseline | 10 | ✅ | vs baseline 0.12 → best **0.18**; standing **#2,146** (Dec 1); final picks selected |
+| G.6 | Ranking vs baseline | 10 | ✅ | vs baseline 0.12 → best **0.18**; standing **#2,144** (Dec 1); final picks selected |
 | | **Total** | **35** | | |
 
 ---
@@ -85,7 +85,7 @@ Four paired smoke runs and the six-batch Revert-and-Retry v2 evaluation are pres
 | 1 Baseline | Oct 26 – Nov 1 | ✅ 0.12 | — |
 | 2 Experiments | Nov 2 – Nov 15 | ✅ best **0.17** (budgetfit_v9, v10) | — |
 | 3 Merge | Nov 16 – Nov 25 | ✅ Done. `agent/merged/` = v10 (= Ameya v3 files, 0.17 / 0.18); all 8 members' architectures on `main`; merge decision updated Nov 27 | — |
-| 4 Final | Nov 26 – Dec 2 | ✅ Done. Final picks v10 + v9 (A), v3 + v1 (B); best **0.18**; standing **#2,146**; report complete | — |
+| 4 Final | Nov 26 – Dec 2 | ✅ Done. Final picks v10 + v9 (A), v3 + v1 (B); best **0.18**; standing **#2,144**; report complete | — |
 | 5 Present | Dec 2 | ✅ Done. Slides in `presentation/`; presentation on Dec 2; peer review forms | — |
 
 ---
