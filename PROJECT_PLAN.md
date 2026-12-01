@@ -85,7 +85,7 @@ Notebook / version URLs → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kag
 | Must do | Exit criteria |
 |---|---|
 | Final tune + submit before Dec 2 | ✅ Final picks: **v10 + v9** (account A, Dec 1); **v3 + v1** (account B, auto-selected). LoRA v2 A/B 6/16 vs 5/16, 12% slower → not submitted |
-| Record best score vs Phase 1 baseline | ✅ Best **0.18** vs baseline **0.12** (+50%); standing **#2,146** (Dec 1); screenshots through Nov 30 + final picks in `kaggle_submissions/evidence/` |
+| Record best score vs Phase 1 baseline | ✅ Best **0.18** vs baseline **0.12** (+50%); standing **#2,144** (Dec 1); screenshots through Nov 30 + final picks in `kaggle_submissions/evidence/` |
 | **Fill** [`reports/report.md`](reports/report.md) | ✅ All sections filled, incl. error analysis, lessons, what to try next / not repeat, open questions, contribution table. Centhur's two packages on `main`; his scores added once Kaggle returns them |
 | Reproducibility (how to zip phase folders) | ✅ Documented in `kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md` / README |
 

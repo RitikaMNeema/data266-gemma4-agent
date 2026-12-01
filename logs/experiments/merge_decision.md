@@ -31,9 +31,9 @@ Keep `agent/merged/` as **unchanged v10**. Nothing that changed v10’s behaviou
 | baseline / prompting_v1 (Structured CoT) | Sneha | 0.12 / 0.06 | — | Rejected; CoT below baseline; keep as Phase 1 / failed-approach evidence |
 | fast_v1 / v2 / v3 / v4 | Sneha | 0.12 / 0.08 / **0.13** / **0.13** | — | Rejected as merge; fast family beat baseline but below Budget-Fit 0.17 |
 | retrieval_v2 | Sneha | 0.12 (ref 58038995) | — | Rejected; no lift vs fast 0.13 |
-| multagent_v1 | Rajesh | 0.08 (ref 58038812) | — | Rejected; below fast 0.13 |
+| multagent_v1 | Rajesh | 0.08 (ref 58080069) | — | Rejected; below fast 0.13 |
 | lora_v1 | Sneha | 0.10 (ref 58147267); prior timeout 58114338 | — | Rejected; below fast 0.13 |
-| budgetfit_v1 / v2 | Sneha | 0.13 / 0.12 (refs 58025401 / 58324324) | — | Rejected as merge winner; **kept as provenance** for v9/v10 (budget + pacing + edit recovery) |
+| budgetfit_v1 / v2 | Sneha | 0.13 / 0.12 (refs 58324324 / 58360550) | — | Rejected as merge winner; **kept as provenance** for v9/v10 (budget + pacing + edit recovery) |
 | rajesh_verify_loop_v1 | Rajesh | 0.15 | val18 8/17 (ties v10-family), 0 scratch | Ties locally, lower LB. Rejected |
 | rajesh_critic_v1 | Rajesh | — | val18 6/17, 7 scratch-file patches | Rejected |
 | naga_selfcheck_v1 | Naga (Haritha) | 0.13 | smoke 3/4 vs 2/4, then 2/4 vs 3/4 | Rejected |
