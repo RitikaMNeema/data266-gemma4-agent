@@ -24,7 +24,7 @@ Autonomous software-engineering agent on **Gemma 4** (Google ADK). Given a GitHu
 
 One architecture for the whole project. Phases only implement pieces of it — we do not redesign later.
 
-![Project workflow — Gemma 4 Developer Agent competition pipeline](reports/architecture_diagram.webp)
+![Project workflow — Gemma 4 Developer Agent competition pipeline](assets/architecture_diagram.webp)
 
 ### Final agent (as built)
 

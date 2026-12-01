@@ -130,7 +130,7 @@ Path: [`data/splits/local_split.json`](../data/splits/local_split.json)
 
 **Design rules (fixed architecture).**
 
-![Gemma 4 Developer Agent — competition workflow](architecture_diagram.webp)
+![Gemma 4 Developer Agent — competition workflow](../assets/architecture_diagram.webp)
 
 | Rule | Detail |
 |---|---|
