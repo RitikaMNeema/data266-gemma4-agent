@@ -433,7 +433,7 @@ Across four runs on the same 32 tasks (v10, v10 with 32 calls, v10 at temperatur
 | Final leaderboard score and ranking | Recorded in §3.2: #2,146, best 0.18 (Dec 1). Re-check the rank after the Dec 2 deadline |
 | Open questions after the final leaderboard score | Final score and task-level evidence |
 | Centhurvelan contribution row | deadline_loop_v1 + adaptive_v1 on `main` (scores pending); update again after LB scores |
-| Presentation delivery and peer-review completion | Slides done: [`Group4_Gemma4_Agent_slides.pdf`](Group4_Gemma4_Agent_slides.pdf) (7 slides). Still to do: each member presents their part and submits their own peer review form |
+| Presentation delivery and peer-review completion | Slides done: [`Group4_Gemma4_Agent_slides.pdf`](Group4_Gemma4_Agent_slides.pdf) (8 slides). Still to do: each member presents their part and submits their own peer review form |
 
 ### Contribution table
 
