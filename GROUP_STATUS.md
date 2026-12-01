@@ -2,7 +2,7 @@
 
 **Repo:** https://github.com/RitikaMNeema/data266-gemma4-agent  
 **Competition:** [Gemma 4 Developer Agent](https://www.kaggle.com/competitions/gemma-4-developer-agent)  
-**Deadlines:** course baseline Nov 1 · Kaggle final Dec 2, 2026 · **Last updated:** 2026-12-01 (PST) · **one Group 4 course team**
+**Deadlines:** course baseline Nov 1 · Kaggle final Dec 2, 2026 · **Last updated:** 2026-11-29 (PST) · **one Group 4 course team**
 
 Live status only. Plan → [`PROJECT_PLAN.md`](PROJECT_PLAN.md) · Architectures (2–3 each) → [`logs/experiments/member_architectures.md`](logs/experiments/member_architectures.md) · Experiments → [`logs/experiments/experiment_log.csv`](logs/experiments/experiment_log.csv) · Evidence → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kaggle_submissions/evidence/EVIDENCE_TODO.md)
 
@@ -14,12 +14,12 @@ Live status only. Plan → [`PROJECT_PLAN.md`](PROJECT_PLAN.md) · Architectures
 
 | ID | Component | Marks | Status | What's pending |
 |---|---|---|---|---|
-| G.1 | Competition understanding + setup | 5 | ✅ | Task, metric, rules, limits and submission format in report §1.1 / `competition_notes.md` |
-| G.2 | Data/env + baseline | 5 | ✅ 0.12 | Evidence screenshot ✅ |
-| G.3 | Experiments | 5 | ✅ Group 4 best **0.18** | Best agent = budgetfit_v10 family (draws 0.17 / 0.13 / 0.18) |
-| G.4 | Kaggle tracking | 5 | ✅ | Screenshots Nov 4 / Nov 22 / Nov 30 + final picks Dec 1 ✅; timeline in `performance_over_time.md` |
-| G.5 | Report + presentation | 5 | ✅ | Report ✅ · slides ✅ (`presentation/`) · presentation Dec 2 ✅ · peer reviews ✅ |
-| G.6 | Ranking vs baseline | 10 | ✅ | vs baseline 0.12 → best **0.18**; standing **#2,146** (Dec 1); final picks selected |
+| G.1 | Competition understanding + setup | 5 | 🟡 | Re-check live Kaggle Overview/Rules |
+| G.2 | Data/env + baseline | 5 | 🟢 0.12 | Evidence screenshot ✅ |
+| G.3 | Experiments | 5 | 🟢 Group 4 best **0.18** | Best agent = budgetfit_v10 family (draws 0.17 / 0.13 / 0.18) |
+| G.4 | Kaggle tracking | 5 | 🟡 | Submissions screenshot Nov 22 ✅; refresh for later Ameya/Naga/Rajesh rows |
+| G.5 | Report + presentation | 5 | ⚪ | `reports/report.md` + slides |
+| G.6 | Ranking vs baseline | 10 | ⚪ | vs baseline 0.12 → best **0.18**; final = ≤2 selected submits by Dec 2 |
 | | **Total** | **35** | | |
 
 ---
@@ -30,22 +30,22 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 
 | Folder | Architecture | Score | Built by | Submitted by | Date | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| `phase1_baseline/` | Baseline | **0.12** | Sneha | Ritika | Oct 27 | do not resubmit |
-| `phase2_prompting_v1/` | Structured CoT | 0.06 | Sneha | Ritika | Oct 28 | do not resubmit |
-| `phase2_fast_v1/` | Fast loop | **0.12** | Sneha | Sneha | Oct 29–30 | do not resubmit |
-| `phase2_fast_v2/` | Fast loop | 0.08 | Sneha | Sneha | Oct 30 | do not resubmit |
+| `phase1_baseline/` | Baseline | **0.12** | Sneha | Ritika | Oct 27 | ref **57713680**; do not resubmit |
+| `phase2_prompting_v1/` | Structured CoT | 0.06 | Sneha | Ritika | Oct 28 | ref **57749125**; do not resubmit |
+| `phase2_fast_v1/` | Fast loop | **0.12** | Sneha | Sneha | Oct 29–30 | ref **57789284**; do not resubmit |
+| `phase2_fast_v2/` | Fast loop | 0.08 | Sneha | Sneha | Oct 30 | ref **57823607**; do not resubmit |
 | `phase2_fast_v3/` | Fast loop | **0.13** | Sneha | Sneha | Oct 31 | ref 57859685 |
-| `phase2_fast_v4/` | Fast loop | **0.13** | Sneha | Sneha | Nov 2 | tied v3 |
+| `phase2_fast_v4/` | Fast loop | **0.13** | Sneha | Sneha | Nov 2 | ref **57910852**; tied v3 |
 | `phase2_retrieval_v2/` | Graph retrieval | **0.12** | Sneha | Sneha | Nov 5–6 | ref **58038995**; do not resubmit |
-| `phase2_multagent_v1/` | Multi-agent | **0.08** | Rajesh | Sneha | Nov 6 | below fast 0.13; do not resubmit |
+| `phase2_multagent_v1/` | Multi-agent | **0.08** | Rajesh | Sneha | Nov 6 | ref **58038812**; below fast 0.13; do not resubmit |
 | `phase2_lora_v1/` | LoRA | **0.10** | Sneha | Sneha | Nov 8–9 | ref **58147267** (5m/30); below fast 0.13; prior 7m zip timeout **58114338**; do not resubmit |
 | `phase2_ritika_names_first_v1/` | Names-first (Ritika arch 1: single agent) | **0.12** | Ritika | Ritika | Nov 4 | ref 57992173; dry-run 4/5 |
 | `phase2_ritika_pipeline_v1/` | Pipeline (Ritika arch 2: locator → fixer → reviewer) | **0.13** | Ritika | Ritika | Nov 10 | ref 58212197; val18 7/17 |
 | `phase2_ritika_ensemble_v1/` | Ensemble (Ritika arch 3: 3 parallel locators → fixer) | **0.10** | Ritika | Ritika | Nov 11 | ref 58246143; ParallelAgent crash on 1/5 dry-run tasks; do not resubmit |
 | `phase2_ritika_pipeline_budget45/` | Pipeline, 4.5 min / 26 calls | **0.13** | Ritika | Ritika | Nov 12 | ref 58261221; val18 8/17; no lift vs 6 min |
 | `phase2_ritika_pipeline_v2/` | Pipeline, reproduce-first fixer | **0.01** | Ritika | Ritika | Nov 13 | ref 58288232; val18 8/17 but broken on LB (likely shared `/tmp/repro.py` across concurrent tasks); **do not resubmit v2/v3** |
-| `phase2_budgetfit_v1/` | Budget-Fit | **0.13** | Sneha | Sneha | Nov 13–14 | tied fast 0.13; no lift; do not resubmit identical v1 |
-| `phase2_budgetfit_v2/` | Budget-Fit | **0.12** | Sneha | Sneha | Nov 14–15 | prompt-only v2; below v1 0.13; do not resubmit |
+| `phase2_budgetfit_v1/` | Budget-Fit | **0.13** | Sneha | Sneha | Nov 13–14 | ref **58025401**; tied fast 0.13; no lift; do not resubmit identical v1 |
+| `phase2_budgetfit_v2/` | Budget-Fit | **0.12** | Sneha | Sneha | Nov 14–15 | ref **58324324**; prompt-only v2; below v1 0.13; do not resubmit |
 | `phase2_budgetfit_v9/` | Budget-Fit + batching rule | **0.17** | Ritika | Ritika | Nov 16 | ref 58405808; Group 4 seat; rerun **0.15** (ref 58751212, Nov 23); val32 16/32 |
 | `phase2_budgetfit_v10/` | Budget-Fit, prompt rewrite | **0.17** | Ritika | Ritika | Nov 17 | ref 58449389; merge base; rerun 0.13 (ref 58534768); same files scored **0.18** as Ameya v3; val32 16/32 |
 | `phase2_budgetfit_v11/` | Budget-Fit, v10 + 4 localization rules | **0.15** | Ritika | Ritika | Nov 18 | ref 58495968; val32 15/32 (5 empty); below v10, do not build on |
@@ -57,17 +57,16 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 | `phase2_ameya_staticgate_v4/` | Static-analysis gate (Ameya) | **0.15** | Ameya | Ameya | Nov 26 | ref **58963575**; below v3 (0.18); folder renamed from `staticgate_v1` |
 | `phase2_ameya_surgical_v5/` | Surgical minimal-diff (Ameya) | not submitted | Ameya | — | — | submit when a daily slot is free; folder renamed from `surgical_v1` |
 | `phase2_rajesh_verify_loop_v1/` | Patch verification loop (Rajesh arch 2) | **0.15** | Rajesh | Rajesh | Nov 24 | ref 58849093; val18 8/17 (ties v9), 0 polluted; below v10 |
-| `phase2_rajesh_critic_v1/` | Post-edit critic (Rajesh arch 3) | not submitted | Rajesh | — | — | val18 6/17, 7 polluted (scratch repro files); first run 0/17 = YAML bug, fixed b12f615 |
-| `phase2_rajesh_critic_v2/` | Post-edit critic v2 (Rajesh arch 3) | pending | Rajesh | Rajesh | Nov 30 | ref 59180216; val18 **9/17** (beats v9 8/17), 0 polluted; v1 + inline checks, scratch cleanup, reviewer ≤2 calls |
+| `phase2_rajesh_critic_v1/` | Post-edit critic (Rajesh arch 3) | submitted — score pending (Kaggle ref 59180216) | Rajesh | Rajesh | Nov 30 | critic v2 on LB (ref **59180216**); earlier val18 6/17, 7 polluted; first run 0/17 = YAML bug, fixed b12f615 |
 | `phase2_naga_selfcheck_v1/` | Final diff self-check (Naga arch 1) | **0.13** | Naga | Naga | Nov 26 | ref 58966243; score recorded by merged PR #27; local smoke evidence remains separate |
 | `phase2_naga_revert_retry_v2/` | Bounded safe revert-and-retry (Naga arch 2) | **0.13** | Naga | Naga | Nov 28 | ref 59032229; official LB result; local `val18` remained negative and separate |
 | `phase2_prathamesh_verify_loop_v1/` | Patch verification loop (Prathamesh arch 1) | **0.13** | Prathmesh | Prathmesh | Nov 20 | ref **58636107**; below v10; on `main` (PR #23) |
 | `phase2_prathamesh_static_v1/` | Static analysis pass (Prathamesh arch 2) | not submitted | Prathmesh | — | — | on `main`; no dry-run/LB recorded |
 | `phase2_prathamesh_diffguard_v1/` | Diff-guard sequential (Prathamesh arch 3) | not submitted | Prathmesh | — | — | on `main`; no dry-run/LB recorded |
-| `phase2_prathamesh_lean_v1/` | Lean Schema Budget-Fit (Prathamesh arch 4) | **0.17** | Prathmesh | Prathmesh | Nov 29 | ref **59115368**; ties v9/v10; on `main` (PR #41) |
+| `phase2_prathamesh_lean_v1/` | Lean Schema Budget-Fit (Prathamesh arch 4) | **0.17** | Prathmesh | Prathmesh | Nov 29 | ref **59115368**; on `main` (PR #41); budgetfit_v10 prompt/budget; graph tools removed from schema |
 | `phase2_tejas_verify_loop_v1/` | Patch verification loop (Tejas arch 1) | **0.10** | Tejas | Tejas | Nov 13 | ref 58326657; logged Nov 29 (was missing); do not resubmit |
 | `phase2_tejas_loop_refiner_v1/` | Asymmetric LoopAgent refine-and-complete (Tejas arch 2) | **no score: Notebook Timeout** | Tejas | Tejas | Nov 27 | ref 59032526; exceeded 12 h runtime (8 min/task x ~120 tasks); no dry-run before submit; do not resubmit as-is |
-| `phase2_lora_v2/` | LoRA v2 (Budget-Fit v10 + own traj) | not submitted | Ritika | — | — | Phase 4 experiment (PR #17); adapter weights gitignored; A/B done: 6/16 vs 5/16 without it, 12% slower → not submitted |
+| `phase2_lora_v2/` | LoRA v2 (Budget-Fit v10 + own traj) | not submitted | Ritika | — | — | Phase 4 experiment (PR #17); adapter weights gitignored; A/B local in progress |
 | `phase2_centhurvelan_deadline_loop_v1/` | Deadline loop v1 (Centhur; fast_v4 seat) | submitted — score pending (Kaggle ref 59168189) | Centhur | Team (on his behalf) | Nov 30 | Centhur had no Kaggle submit access; team submitted zip on his behalf; `centhur_deadline_loop_v1_submission.zip`; same files as fast_v4 (~0.13) |
 | `phase2_centhurvelan_adaptive_v1/` | Adaptive routing agent (Centhur arch 2) | submitted — score pending | Centhur | Team (on his behalf) | Dec 1 | Classify issue, then per-type plan; Budget-Fit budget; zip validation PASSED |
 
@@ -81,12 +80,12 @@ Four paired smoke runs and the six-batch Revert-and-Retry v2 evaluation are pres
 
 | Phase | Window | Status | Pending |
 |---|---|---|---|
-| 0 Proposal | done | ✅ | — |
-| 1 Baseline | Oct 26 – Nov 1 | ✅ 0.12 | — |
-| 2 Experiments | Nov 2 – Nov 15 | ✅ best **0.17** (budgetfit_v9, v10) | — |
+| 0 Proposal | done | 🟢 | — |
+| 1 Baseline | Oct 26 – Nov 1 | 🟢 0.12 | — |
+| 2 Experiments | Nov 2 – Nov 15 | 🟢 best **0.17** (budgetfit_v9, v10) | — |
 | 3 Merge | Nov 16 – Nov 25 | ✅ Done. `agent/merged/` = v10 (= Ameya v3 files, 0.17 / 0.18); all 8 members' architectures on `main`; merge decision updated Nov 27 | — |
-| 4 Final | Nov 26 – Dec 2 | ✅ Done. Final picks v10 + v9 (A), v3 + v1 (B); best **0.18**; standing **#2,146**; report complete | — |
-| 5 Present | Dec 2 | ✅ Done. Slides in `presentation/`; presentation on Dec 2; peer review forms | — |
+| 4 Final | Nov 26 – Dec 2 | 🟡 in progress | report (`reports/report.md`); select ≤2 final submissions by Dec 2 |
+| 5 Present | Early Dec | ⚪ | slides + peer review |
 
 ---
 
@@ -110,5 +109,3 @@ Four paired smoke runs and the six-batch Revert-and-Retry v2 evaluation are pres
 | **Data266-group4-B** | Ameya, Prathmesh, Rajesh, Tejas |
 
 **Group 4 public best:** **0.18** (`phase2_ameya_budgetfit_v3` = v10 files). **Merge / preferred seats:** `budgetfit_v10` + `budgetfit_v9` (both **0.17**).
-
-**Final picks (Kaggle "select up to 2"):** Data266-group4-A ✅ **`budgetfit_v10` + `budgetfit_v9`** (both 0.17), selected Dec 1 — screenshot `kaggle_submissions/evidence/team_a_final_picks_dec1.png`. Data266-group4-B: Nov 30 screenshot (`kaggle_submissions_nov30.jpg`) shows **0/2 selected**; if left unselected, Kaggle auto-picks the highlighted candidates `final_reproducible_v3` (**0.18**) + `final_reproducible_v1` (0.17).
