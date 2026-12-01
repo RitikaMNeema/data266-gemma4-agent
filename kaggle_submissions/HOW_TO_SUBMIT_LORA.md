@@ -59,7 +59,7 @@ Change `snehasjsu` if your Kaggle username differs.
 
 ## Pack + submit notebook
 
-1. Upload [`../notebooks/group4_lora_lb_pack.ipynb`](../notebooks/group4_lora_lb_pack.ipynb) to Kaggle (or Copy/Edit).  
+1. Upload the LoRA pack notebook `group4_lora_lb_pack.ipynb` (removed from the repo on Nov 8; it's still in git history, commit 13c35a5) to Kaggle (or Copy/Edit).  
 2. **Add data** → attach dataset `group4-phase2-lora-v1`.  
 3. Accelerator: **None** (CPU). Internet: **Off**.  
 4. **Run All** → Output should show `submission.zip` (~370–400 MB).  
