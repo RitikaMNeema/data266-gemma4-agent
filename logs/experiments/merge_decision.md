@@ -31,7 +31,7 @@ Keep `agent/merged/` as **unchanged v10**. Nothing that changed v10’s behaviou
 | baseline / prompting_v1 (Structured CoT) | Sneha | 0.12 / 0.06 | — | Rejected; CoT below baseline; keep as Phase 1 / failed-approach evidence |
 | fast_v1 / v2 / v3 / v4 | Sneha | 0.12 / 0.08 / **0.13** / **0.13** | — | Rejected as merge; fast family beat baseline but below Budget-Fit 0.17 |
 | retrieval_v2 | Sneha | 0.12 (ref 58038995) | — | Rejected; no lift vs fast 0.13 |
-| multagent_v1 | Rajesh (submit Sneha) | 0.08 (ref 58038812) | — | Rejected; below fast 0.13 |
+| multagent_v1 | Rajesh | 0.08 (ref 58038812) | — | Rejected; below fast 0.13 |
 | lora_v1 | Sneha | 0.10 (ref 58147267); prior timeout 58114338 | — | Rejected; below fast 0.13 |
 | budgetfit_v1 / v2 | Sneha | 0.13 / 0.12 (refs 58025401 / 58324324) | — | Rejected as merge winner; **kept as provenance** for v9/v10 (budget + pacing + edit recovery) |
 | rajesh_verify_loop_v1 | Rajesh | 0.15 | val18 8/17 (ties v10-family), 0 scratch | Ties locally, lower LB. Rejected |
@@ -80,4 +80,4 @@ Select **v10** and **v9** (both **0.17**) unless a later candidate beats **16/32
 | 2026-11-22 | Initial merge choice: v10 |
 | 2026-11-27 | All member folders on `main`. New LB: Rajesh verify **0.15**, Naga self-check **0.13**, Ameya v1–v3 **0.17 / 0.15 / 0.18**. No behaviour change beats v10 → merge unchanged |
 | 2026-11-28 | Naga revert-retry v2 scored **0.13** (ref 59032229). Local result remained negative with 0 genuine retries; merge unchanged |
-| 2026-11-30 | Expand Sneha candidate rows (baseline/CoT, fast family, retrieval, multagent, LoRA, budgetfit_v1/v2). All remain **Rejected** as merge; v1/v2 stay provenance only. Merge unchanged |
+| 2026-11-30 | Expand Sneha candidate rows (baseline/CoT, fast family, retrieval, LoRA, budgetfit_v1/v2) and list multagent_v1 under Rajesh. All remain **Rejected** as merge; v1/v2 stay provenance only. Merge unchanged |
