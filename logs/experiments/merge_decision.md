@@ -1,6 +1,6 @@
 # Phase 3 — Merge decision
 
-**Last updated:** 2026-11-29  
+**Last updated:** 2026-11-30  
 **Merged agent:** `agent/merged/` — byte-identical to `kaggle_submissions/phase2_budgetfit_v10/` (single `LlmAgent`, Budget-Fit budget, v10 prompt).
 
 **Course team:** one **Group 4**. Kaggle A/B (4+4) is platform-only for the 5-member cap — see README §0.1 / `GROUP_STATUS.md`.  
@@ -28,7 +28,12 @@ Keep `agent/merged/` as **unchanged v10**. Nothing that changed v10’s behaviou
 | v10 + 32 calls / temp 0 | — | — | 15/32 / 15/32 | Rejected (noise) |
 | pipeline_v1 | Ritika | 0.13 | val18 7/17 (v10-family 8/17) | Rejected |
 | names_first_v1 / ensemble_v1 | Ritika | 0.12 / 0.10 | — | Rejected |
-| fast_v3 / v4, retrieval_v2, multagent_v1, lora_v1 | Sneha / Rajesh | 0.13 / 0.13 / 0.12 / 0.08 / 0.10 | — | Rejected |
+| baseline / prompting_v1 (Structured CoT) | Sneha | 0.12 / 0.06 | — | Rejected; CoT below baseline; keep as Phase 1 / failed-approach evidence |
+| fast_v1 / v2 / v3 / v4 | Sneha | 0.12 / 0.08 / **0.13** / **0.13** | — | Rejected as merge; fast family beat baseline but below Budget-Fit 0.17 |
+| retrieval_v2 | Sneha | 0.12 (ref 58038995) | — | Rejected; no lift vs fast 0.13 |
+| multagent_v1 | Rajesh (submit Sneha) | 0.08 (ref 58038812) | — | Rejected; below fast 0.13 |
+| lora_v1 | Sneha | 0.10 (ref 58147267); prior timeout 58114338 | — | Rejected; below fast 0.13 |
+| budgetfit_v1 / v2 | Sneha | 0.13 / 0.12 (refs 58025401 / 58324324) | — | Rejected as merge winner; **kept as provenance** for v9/v10 (budget + pacing + edit recovery) |
 | rajesh_verify_loop_v1 | Rajesh | 0.15 | val18 8/17 (ties v10-family), 0 scratch | Ties locally, lower LB. Rejected |
 | rajesh_critic_v1 | Rajesh | — | val18 6/17, 7 scratch-file patches | Rejected |
 | naga_selfcheck_v1 | Naga (Haritha) | 0.13 | smoke 3/4 vs 2/4, then 2/4 vs 3/4 | Rejected |
@@ -75,3 +80,4 @@ Select **v10** and **v9** (both **0.17**) unless a later candidate beats **16/32
 | 2026-11-22 | Initial merge choice: v10 |
 | 2026-11-27 | All member folders on `main`. New LB: Rajesh verify **0.15**, Naga self-check **0.13**, Ameya v1–v3 **0.17 / 0.15 / 0.18**. No behaviour change beats v10 → merge unchanged |
 | 2026-11-28 | Naga revert-retry v2 scored **0.13** (ref 59032229). Local result remained negative with 0 genuine retries; merge unchanged |
+| 2026-11-30 | Expand Sneha candidate rows (baseline/CoT, fast family, retrieval, multagent, LoRA, budgetfit_v1/v2). All remain **Rejected** as merge; v1/v2 stay provenance only. Merge unchanged |
