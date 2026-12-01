@@ -64,7 +64,7 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 | `phase2_prathamesh_verify_loop_v1/` | Patch verification loop (Prathamesh arch 1) | **0.13** | Prathmesh | Prathmesh | Nov 20 | ref **58636107**; below v10; on `main` (PR #23) |
 | `phase2_prathamesh_static_v1/` | Static analysis pass (Prathamesh arch 2) | not submitted | Prathmesh | — | — | on `main`; no dry-run/LB recorded |
 | `phase2_prathamesh_diffguard_v1/` | Diff-guard sequential (Prathamesh arch 3) | not submitted | Prathmesh | — | — | on `main`; no dry-run/LB recorded |
-| `phase2_prathamesh_lean_v1/` | Lean Schema Budget-Fit (Prathamesh arch 4) | not submitted | Prathmesh | — | — | on `main` (PR #41); budgetfit_v10 prompt/budget; graph tools removed from schema; zip-ready |
+| `phase2_prathamesh_lean_v1/` | Lean Schema Budget-Fit (Prathamesh arch 4) | **0.17** | Prathmesh | Prathmesh | Nov 29 | ref **59115368**; ties v9/v10; on `main` (PR #41) |
 | `phase2_tejas_verify_loop_v1/` | Patch verification loop (Tejas arch 1) | **0.10** | Tejas | Tejas | Nov 13 | ref 58326657; logged Nov 29 (was missing); do not resubmit |
 | `phase2_tejas_loop_refiner_v1/` | Asymmetric LoopAgent refine-and-complete (Tejas arch 2) | **no score: Notebook Timeout** | Tejas | Tejas | Nov 27 | ref 59032526; exceeded 12 h runtime (8 min/task x ~120 tasks); no dry-run before submit; do not resubmit as-is |
 | `phase2_lora_v2/` | LoRA v2 (Budget-Fit v10 + own traj) | not submitted | Ritika | — | — | Phase 4 experiment (PR #17); adapter weights gitignored; A/B local in progress |

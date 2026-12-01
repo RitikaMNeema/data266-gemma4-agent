@@ -3,7 +3,7 @@
 **Owner:** Prathmesh Mankar ([`prathmesh0550`](https://github.com/prathmesh0550))  
 **Architecture type:** Lean Schema Budget-Fit (new — not claimed by teammates)  
 **Parent:** `phase2_budgetfit_v10` (team merged agent; LB draws **0.17 / 0.13 / 0.18**)  
-**Status:** ready to zip / submit  
+**Status:** **LB 0.17** (ref **59115368**, submitted 2026-11-29 by Prathmesh Mankar). Ties v9/v10 public seat.  
 **Branch:** `prathmesh_phase2_architecture`
 
 ## Why this (vs teammates)
