@@ -8,7 +8,7 @@ A Controlled Study of Prompting, Navigation, and Multi-Agent Strategies
 **Repo:** [data266-gemma4-agent](https://github.com/RitikaMNeema/data266-gemma4-agent)  
 **Live status:** [`GROUP_STATUS.md`](../GROUP_STATUS.md) · **Plan:** [`PROJECT_PLAN.md`](../PROJECT_PLAN.md)
 
-**Report layout:** matches the course Group Project Report requirements — (1) Introduction / literature / related work, (2) Data exploration & processing / problem formulation & model selection, (3) Evaluation / result analysis / visualization.
+**Report layout:** matches the course Group Project Report requirements [1] — (1) Introduction / literature / related work, (2) Data exploration & processing / problem formulation & model selection, (3) Evaluation / result analysis / visualization.
 
 ---
 
@@ -24,7 +24,7 @@ We enter the Gemma 4 Developer Agent competition on Kaggle, where an autonomous 
 
 ## 1.1 Introduction and problem
 
-Software-engineering benchmarks such as SWE-bench ask models to localize bugs and edit real repositories under test constraints. The Gemma 4 Developer Agent competition packages this setting on Kaggle: given an issue and a frozen repo, a Gemma 4 agent must use harness tools, edit code, and submit a patch that is graded PASS/FAIL after hidden tests. The official metric is the **percentage of issues resolved**.
+Software-engineering benchmarks such as SWE-bench [2] ask models to localize bugs and edit real repositories under test constraints. The Gemma 4 Developer Agent competition [3] packages this setting on Kaggle: given an issue and a frozen repo, a Gemma 4 agent must use harness tools, edit code, and submit a patch that is graded PASS/FAIL after hidden tests. The official metric is the **percentage of issues resolved**.
 
 Our objective is to (1) ship a valid baseline early, (2) improve resolve rate with controlled changes to prompts, retrieval, and agent structure, and (3) document what helps versus what does not. Every agent shares one ADK loop (find the code → edit → check → `submit_patch`); approaches differ in prompt, tools, budget, or extra stages. The final agent is a single `LlmAgent` (`agent/merged/` = `budgetfit_v10`).
 
@@ -37,7 +37,7 @@ Our objective is to (1) ship a valid baseline early, (2) improve resolve rate wi
 | Document failure | Failed approaches written up: plan–act–verify (0.06), 15-call cap (0.08), shared scratch file (0.01), extra steps before the first edit (G.3) |
 | Deliver final report | This document (Phase 4 package) |
 
-**Team milestones (from proposal):** baseline submitted by Nov 1, 2026; Phase 2 experiments Nov 2–15; merge Nov 16–25; final package by Dec 2, 2026.
+**Team milestones (from the proposal [4]):** baseline submitted by Nov 1, 2026; Phase 2 experiments Nov 2–15; merge Nov 16–25; final package by Dec 2, 2026.
 
 ### Competition understanding (G.1)
 
@@ -48,9 +48,9 @@ Our objective is to (1) ship a valid baseline early, (2) improve resolve rate wi
 | **Actions** | Harness tools (`read_file`, `edit_file`, `write_file`, `run_command`, …) and `submit_patch` |
 | **Metric** | % issues resolved (PASS/FAIL after apply + hidden pytest) |
 | **Submit artifact** | Zip with `agent.yaml` at archive root (not a CSV) |
-| **Model** | Required Gemma 4 QAT: `gemma-4-31b-it-qat-w4a16-ct` |
-| **Budget** | ~12 hours total compute across tasks; **1 Kaggle submit / day** |
-| **Public data** | 129 tasks (FastAPI, Requests, Rich, HTTPX); ~120 hidden for LB |
+| **Model** | Required Gemma 4 QAT: `gemma-4-31b-it-qat-w4a16-ct` [5] |
+| **Budget** | ~12 hours total compute across tasks; **1 Kaggle submit / day** [6] |
+| **Public data** | 129 tasks (FastAPI, Requests, Rich, HTTPX); ~120 hidden for LB [7] |
 
 Notes: [`reference_docs/competition_notes.md`](../reference_docs/competition_notes.md)
 
@@ -60,12 +60,12 @@ We situate the Gemma 4 Developer Agent against standard software-engineering age
 
 | Paper / idea | How it relates to our agents |
 |---|---|
-| SWE-bench [6] | Same task shape: GitHub-style issue + frozen repo + hidden tests. Our competition metric is **% issues resolved**. |
-| SWE-agent [7] | Tool loop (read / edit / run / submit). Our baseline and fast agents use the same ACI pattern on the required Gemma 4 model and Google ADK. |
-| ReAct [8] | Plan–act–verify prompting. We tried this in `phase2_prompting_v1` (**0.06**), which underperformed the short fast loop (**0.13**). |
-| RAG / retrieval [12] | Classic RAG retrieves documents. We used competition **code graphs + embeddings** in `phase2_retrieval_v2` (**0.12**), with no lift over fast_v3/v4 (**0.13**). |
+| SWE-bench [2] | Same task shape: GitHub-style issue + frozen repo + hidden tests. Our competition metric is **% issues resolved**. |
+| SWE-agent [8] | Tool loop (read / edit / run / submit). Our baseline and fast agents use the same ACI pattern on the required Gemma 4 model and Google ADK. |
+| ReAct [9] | Plan–act–verify prompting. We tried this in `phase2_prompting_v1` (**0.06**), which underperformed the short fast loop (**0.13**). |
+| RAG / retrieval [10] | Classic RAG retrieves documents. We used competition **code graphs + embeddings** in `phase2_retrieval_v2` (**0.12**), with no lift over fast_v3/v4 (**0.13**). |
 | Multi-agent | `phase2_multagent_v1` — LB-safe single coder (fast_v4 alias/may_v1; analyzer removed). Scored **0.08** (below fast **0.13**). |
-| LoRA [9] | `phase2_lora_v1` traj short PEFT (`main_lora`, r=16). Timeout at 7m/40 (ref 58114338); scored **0.10** at 5m/30 (ref 58147267). No lift vs fast **0.13**. |
+| LoRA [11] | `phase2_lora_v1` traj short PEFT (`main_lora`, r=16). Timeout at 7m/40 (ref 58114338); scored **0.10** at 5m/30 (ref 58147267). No lift vs fast **0.13**. |
 
 Full citations appear in §4 References.
 
@@ -112,8 +112,9 @@ Path: [`data/splits/local_split.json`](../data/splits/local_split.json)
 
 ### Stack
 
-- **Model:** Gemma 4 31B IT QAT (competition-required)  
-- **Framework:** Google ADK / YAML agent configs  
+- **Model:** Gemma 4 31B IT QAT (competition-required) [5]  
+- **Framework:** Google ADK / YAML agent configs [12]  
+- **Fine-tuning (LoRA v1/v2):** PyTorch [13] with Hugging Face Transformers and PEFT [14]  
 - **Repo layout:** submit folders under `kaggle_submissions/`; extras under `experiments/`  
 - **Logging:** `logs/experiments/experiment_log.csv`
 
@@ -146,7 +147,7 @@ Path: [`data/splits/local_split.json`](../data/splits/local_split.json)
 
 **Classical model selection does not apply.** The base LLM is competition-required; we did not compare Gemma vs other LLMs or train a new backbone.
 
-What we *select* and justify are **agent strategies** (prompt, tool set, budget, retrieval, multi-agent). Research before coding: [`reference_docs/phase2_research_brief.md`](../reference_docs/phase2_research_brief.md).
+What we *select* and justify are **agent strategies** (prompt, tool set, budget, retrieval, multi-agent). Research before coding [15]: [`reference_docs/phase2_research_brief.md`](../reference_docs/phase2_research_brief.md).
 
 ### Phase 1 — Baseline (G.2)
 
@@ -223,7 +224,7 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 
 **Haritha Architecture 2 — Revert-and-Retry.** v1 snapshots the exact target file, runs a marked first test, and permits one single-file restore plus one revised edit/test only when the first failure still matches the issue; broad reset/checkout/clean operations and a third attempt are prohibited. v2 preserves that architecture while making phase ordering, nonzero test-status propagation, malformed-call recovery, scratch-file restrictions, and one-submission behavior explicit. v1 smoke scored 1/4 versus fast_v3 3/4; v2 smoke scored 3/4 versus 2/4. The larger strict six-batch `val18` comparison was negative: v2 **5/17** versus fast_v3 **9/17**, 34 sessions, zero infrastructure errors, paired p=0.125, and zero genuine retry activations. The later official frozen-v2 submission scored **0.13** (ref 59032229), tying Self-Check/fast_v3 but remaining below the 0.17 merge seats. The LB result is not pooled with the local comparison and does not prove retry recovery. Implementation and evaluation code were merged in [PR #21](https://github.com/RitikaMNeema/data266-gemma4-agent/pull/21), relocated under `experiments/` by [PR #22](https://github.com/RitikaMNeema/data266-gemma4-agent/pull/22), and documentation was finalized in [PR #26](https://github.com/RitikaMNeema/data266-gemma4-agent/pull/26). Run IDs, hashes, and authenticated API evidence are maintained in [`EVIDENCE_TODO.md`](../kaggle_submissions/evidence/EVIDENCE_TODO.md).
 
-**Failed approaches (required).** Full write-up: [`logs/experiments/failed_approach.md`](../logs/experiments/failed_approach.md).
+**Failed approaches (required).** Full write-up [15]: [`logs/experiments/failed_approach.md`](../logs/experiments/failed_approach.md).
 - **Structured CoT / prompting v1 (Sneha):** Plan–act–verify scored **0.06** vs baseline **0.12** — the agent spent the 5-minute cap planning and often submitted no useful edit. Do not resubmit.
 - **15-call cap / fast_v2 (Sneha):** Cutting `max_tool_calls` 30→15 scored **0.08** — too few calls; the agent submitted before a real fix.
 - **LoRA at 7 minutes (Sneha):** Notebook Timeout (adapters slow inference); at 5 minutes it scored **0.10** (no lift vs fast **0.13**).
@@ -484,38 +485,35 @@ Across four runs on the same 32 tasks (v10, v10 with 32 calls, v10 at temperatur
 
 # 4. References
 
-[1] Google / Kaggle, “The Gemma 4 Developer Agent,” competition page.  
-https://www.kaggle.com/competitions/gemma-4-developer-agent  
+[1] DATA 266, "Group project: Active Kaggle competition," course handout, San José State University, Fall 2026. [`reference_docs/DATA_266_Group_Project_Fall_2026.pdf`](../reference_docs/DATA_266_Group_Project_Fall_2026.pdf)
 
-[2] Kaggle, Gemma 4 Developer Agent — Data.  
-https://www.kaggle.com/competitions/gemma-4-developer-agent/data  
+[2] C. E. Jimenez, J. Yang, A. Wettig, S. Yao, K. Pei, O. Press, and K. Narasimhan, "SWE-bench: Can language models resolve real-world GitHub issues?" in *Proc. Int. Conf. Learn. Represent. (ICLR)*, 2024. [Online]. Available: <https://arxiv.org/abs/2310.06770>
 
-[3] Kaggle, Gemma 4 Developer Agent — Rules / model constraints.  
-https://www.kaggle.com/competitions/gemma-4-developer-agent/rules  
+[3] Google and Kaggle, "The Gemma 4 Developer Agent," Kaggle competition, 2026. [Online]. Available: <https://www.kaggle.com/competitions/gemma-4-developer-agent>
 
-[4] Google, Gemma 4 model card / QAT variants (competition-required checkpoint `gemma-4-31b-it-qat-w4a16-ct`).  
+[4] Group 4, "DATA 266 project proposal," San José State University, Fall 2026. [`reference_docs/proposal/DATA266_Project_Proposal.pdf`](../reference_docs/proposal/DATA266_Project_Proposal.pdf)
 
-[5] Google, Agent Development Kit (ADK) documentation.  
+[5] Google DeepMind, "Gemma 4 model card (QAT variants)," 2026. Competition-required checkpoint `gemma-4-31b-it-qat-w4a16-ct`. [Online]. Available: <https://ai.google.dev/gemma/docs>
 
-[6] C. E. Jimenez et al., “SWE-bench: Can Language Models Resolve Real-World GitHub Issues?” ICLR, 2024.  
+[6] Google and Kaggle, "The Gemma 4 Developer Agent: Rules," Kaggle competition rules, 2026. [Online]. Available: <https://www.kaggle.com/competitions/gemma-4-developer-agent/rules>
 
-[7] J. Yang et al., “SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering,” NeurIPS, 2024.  
+[7] Google and Kaggle, "The Gemma 4 Developer Agent: Data," Kaggle competition data, 2026. [Online]. Available: <https://www.kaggle.com/competitions/gemma-4-developer-agent/data>
 
-[8] S. Yao et al., “ReAct: Synergizing Reasoning and Acting in Language Models,” ICLR, 2023.  
+[8] J. Yang, C. E. Jimenez, A. Wettig, K. Lieret, S. Yao, K. Narasimhan, and O. Press, "SWE-agent: Agent-computer interfaces enable automated software engineering," in *Adv. Neural Inf. Process. Syst. (NeurIPS)*, 2024. [Online]. Available: <https://arxiv.org/abs/2405.15793>
 
-[9] E. J. Hu et al., “LoRA: Low-Rank Adaptation of Large Language Models,” ICLR, 2022.  
+[9] S. Yao, J. Zhao, D. Yu, N. Du, I. Shafran, K. Narasimhan, and Y. Cao, "ReAct: Synergizing reasoning and acting in language models," in *Proc. Int. Conf. Learn. Represent. (ICLR)*, 2023. [Online]. Available: <https://arxiv.org/abs/2210.03629>
 
-[10] A. Paszke et al., “PyTorch: An Imperative Style, High-Performance Deep Learning Library,” NeurIPS, 2019.  
+[10] P. Lewis *et al.*, "Retrieval-augmented generation for knowledge-intensive NLP tasks," in *Adv. Neural Inf. Process. Syst. (NeurIPS)*, 2020. [Online]. Available: <https://arxiv.org/abs/2005.11401>
 
-[11] Hugging Face, Transformers and PEFT libraries.  
+[11] E. J. Hu, Y. Shen, P. Wallis, Z. Allen-Zhu, Y. Li, S. Wang, L. Wang, and W. Chen, "LoRA: Low-rank adaptation of large language models," in *Proc. Int. Conf. Learn. Represent. (ICLR)*, 2022. [Online]. Available: <https://arxiv.org/abs/2106.09685>
 
-[12] P. Lewis et al., “Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,” NeurIPS, 2020. *(Contrast: we use competition code graphs/embeddings, not open-domain RAG.)*  
+[12] Google, "Agent Development Kit (ADK) documentation," 2026. [Online]. Available: <https://google.github.io/adk-docs/>
 
-[13] Group 4, “DATA 266 Project Proposal,” Fall 2026. [`reference_docs/proposal/DATA266_Project_Proposal.pdf`](../reference_docs/proposal/DATA266_Project_Proposal.pdf)  
+[13] A. Paszke *et al.*, "PyTorch: An imperative style, high-performance deep learning library," in *Adv. Neural Inf. Process. Syst. (NeurIPS)*, 2019. [Online]. Available: <https://arxiv.org/abs/1912.01703>
 
-[14] DATA 266, “Group Project: Active Kaggle Competition,” Fall 2026 course handout. [`reference_docs/DATA_266_Group_Project_Fall_2026.pdf`](../reference_docs/DATA_266_Group_Project_Fall_2026.pdf)
+[14] T. Wolf *et al.*, "Transformers: State-of-the-art natural language processing," in *Proc. EMNLP: System Demonstrations*, 2020; S. Mangrulkar *et al.*, "PEFT: State-of-the-art parameter-efficient fine-tuning methods," 2022. [Online]. Available: <https://github.com/huggingface/transformers>, <https://github.com/huggingface/peft>
 
-[15] Group 4 internal notes: [`reference_docs/phase2_research_brief.md`](../reference_docs/phase2_research_brief.md), [`logs/experiments/failed_approach.md`](../logs/experiments/failed_approach.md).
+[15] Group 4, "Phase 2 research brief" and "Failed and ineffective approaches," internal project notes, 2026. [`reference_docs/phase2_research_brief.md`](../reference_docs/phase2_research_brief.md), [`logs/experiments/failed_approach.md`](../logs/experiments/failed_approach.md)
 
 ---
 
