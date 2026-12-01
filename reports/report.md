@@ -431,7 +431,7 @@ Across four runs on the same 32 tasks (v10, v10 with 32 calls, v10 at temperatur
 | Final leaderboard score and ranking | Explicitly approved final submission and captured Kaggle result |
 | Open questions after the final leaderboard score | Final score and task-level evidence |
 | Centhurvelan contribution row | deadline_loop_v1 + adaptive_v1 on `main` (scores pending); update again after LB scores |
-| Presentation/slides and peer-review completion | Phase 5 team work |
+| Presentation delivery and peer-review completion | Slides done: [`Group4_Gemma4_Agent_slides.pdf`](Group4_Gemma4_Agent_slides.pdf) (7 slides). Still to do: each member presents their part and submits their own peer review form |
 
 ### Contribution table
 
