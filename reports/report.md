@@ -186,13 +186,13 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 | Prathamesh Lean Schema Budget-Fit (arch 4) | Lean schema (6 tools) | `phase2_prathamesh_lean_v1/` | budgetfit_v10 prompt/budget; **removed graph tools** from `agent.yaml` (schema-size trim) | LB **0.17** (ref **59115368**, Nov 29, Prathmesh); on `main` (PR #41) |
 | Tejas verify loop | Patch verification | `phase2_tejas_verify_loop_v1/` | fast_v4 + capped edit→verify→retry | LB **0.10** (ref 58326657); do not resubmit |
 | Deadline loop (Centhur) | Fast loop seat | `phase2_centhurvelan_deadline_loop_v1/` | same files as fast_v4; agent `deadline_loop_v1_developer_agent` | **0.08** (Kaggle ref 59168189); owner Centhur; team submitted on his behalf (no Kaggle access) |
-| Naga Self-Check | Final diff self-check | `phase2_naga_selfcheck_v1/` | Bounded status/diff review before submit | two paired smoke runs; LB **0.13** (ref 58966243; merged PR #27) |
-| Naga Revert-and-Retry | Bounded retry | `phase2_naga_revert_retry_v1/`, `phase2_naga_revert_retry_v2/` | Snapshot/test/conditional one-retry workflow; v2 phase ordering and recovery | final local `val18`: v2 5/17 vs fast_v3 9/17; p=0.125; 0 infrastructure errors and 0 genuine retries; LB **0.13** (ref 59032229) |
+| Haritha Self-Check | Final diff self-check | `phase2_naga_selfcheck_v1/` | Bounded status/diff review before submit | two paired smoke runs; LB **0.13** (ref 58966243; merged PR #27) |
+| Haritha Revert-and-Retry | Bounded retry | `phase2_naga_revert_retry_v1/`, `phase2_naga_revert_retry_v2/` | Snapshot/test/conditional one-retry workflow; v2 phase ordering and recovery | final local `val18`: v2 5/17 vs fast_v3 9/17; p=0.125; 0 infrastructure errors and 0 genuine retries; LB **0.13** (ref 59032229) |
 | Tejas loop refiner | `LoopAgent` refine-and-complete | `phase2_tejas_loop_refiner_v1/` | Fast solver, then auditor/completer loop (max 2) | No score: Notebook Timeout (ref 59032526) |
 | Adaptive routing (Centhur) | Budget-Fit + routing prompt | `phase2_centhurvelan_adaptive_v1/` | Classify the issue type, then a per-type plan | Submitted Dec 1 (ref 59220482); score pending |
 | Budget 8m (Sneha) | Budgets | `experiments/budgets/eval_8m_32.yaml` | Early concern: too long per task | Not submitted; superseded: Budget-Fit at 8 min gave the best scores (see correction below) |
 
-**Justification summary.** We change **one knob per submit**. Heavy ReAct-style prompting and a 15-call cap hurt. Graph retrieval, multagent (**0.08**), and LoRA (**0.10**) did not beat the fast loop on the public LB. Budget-Fit v9/v10 reached **0.17**; Ameya v3 (same files as v10) drew **0.18** — Group 4 public best / redraw noise. Merge stays **v10**. Naga Architecture 2 local aggregate was negative vs fast_v3.
+**Justification summary.** We change **one knob per submit**. Heavy ReAct-style prompting and a 15-call cap hurt. Graph retrieval, multagent (**0.08**), and LoRA (**0.10**) did not beat the fast loop on the public LB. Budget-Fit v9/v10 reached **0.17**; Ameya v3 (same files as v10) drew **0.18** — Group 4 public best / redraw noise. Merge stays **v10**. Haritha Architecture 2 local aggregate was negative vs fast_v3.
 
 ### Strategy details
 
@@ -219,9 +219,9 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 
 **Budget-Fit v9 → v10 (Ritika).** Starting from Sneha's Budget-Fit v2 (0.12), v9 added one prompt rule (chain related shell steps in one `run_command`, check an edit in the same call) and scored **0.17**. Traces later showed the rule barely changed behaviour (1.19 → 1.25 shell steps per call), so the jump is best read as a good draw of a solid base. v10 rewrote the prompt around one budget plan (find the code in about 8 calls, first edit by call 12, check and submit by call 20) and also scored **0.17**. It is the merged agent (§3.3).
 
-**Naga Architecture 1 — Self-Check.** Starting from `phase2_fast_v3`, Self-Check adds one bounded final `git status` / `git diff --check` / diff review before submission, with at most one cleanup correction. Model, tools, sampling, and the 6-minute / 30-call / 40-turn limits remain fixed. Two four-task paired smoke runs varied: Self-Check scored 3/4 versus fast_v3 2/4, then 2/4 versus 3/4 in the separate evidence-completion run. This establishes execution and observability, not a general gain. The official frozen-package submission scored **0.13** (ref 58966243).
+**Haritha Architecture 1 — Self-Check.** Starting from `phase2_fast_v3`, Self-Check adds one bounded final `git status` / `git diff --check` / diff review before submission, with at most one cleanup correction. Model, tools, sampling, and the 6-minute / 30-call / 40-turn limits remain fixed. Two four-task paired smoke runs varied: Self-Check scored 3/4 versus fast_v3 2/4, then 2/4 versus 3/4 in the separate evidence-completion run. This establishes execution and observability, not a general gain. The official frozen-package submission scored **0.13** (ref 58966243).
 
-**Naga Architecture 2 — Revert-and-Retry.** v1 snapshots the exact target file, runs a marked first test, and permits one single-file restore plus one revised edit/test only when the first failure still matches the issue; broad reset/checkout/clean operations and a third attempt are prohibited. v2 preserves that architecture while making phase ordering, nonzero test-status propagation, malformed-call recovery, scratch-file restrictions, and one-submission behavior explicit. v1 smoke scored 1/4 versus fast_v3 3/4; v2 smoke scored 3/4 versus 2/4. The larger strict six-batch `val18` comparison was negative: v2 **5/17** versus fast_v3 **9/17**, 34 sessions, zero infrastructure errors, paired p=0.125, and zero genuine retry activations. The later official frozen-v2 submission scored **0.13** (ref 59032229), tying Self-Check/fast_v3 but remaining below the 0.17 merge seats. The LB result is not pooled with the local comparison and does not prove retry recovery. Implementation and evaluation code were merged in [PR #21](https://github.com/RitikaMNeema/data266-gemma4-agent/pull/21), relocated under `experiments/` by [PR #22](https://github.com/RitikaMNeema/data266-gemma4-agent/pull/22), and documentation was finalized in [PR #26](https://github.com/RitikaMNeema/data266-gemma4-agent/pull/26). Run IDs, hashes, and authenticated API evidence are maintained in [`EVIDENCE_TODO.md`](../kaggle_submissions/evidence/EVIDENCE_TODO.md).
+**Haritha Architecture 2 — Revert-and-Retry.** v1 snapshots the exact target file, runs a marked first test, and permits one single-file restore plus one revised edit/test only when the first failure still matches the issue; broad reset/checkout/clean operations and a third attempt are prohibited. v2 preserves that architecture while making phase ordering, nonzero test-status propagation, malformed-call recovery, scratch-file restrictions, and one-submission behavior explicit. v1 smoke scored 1/4 versus fast_v3 3/4; v2 smoke scored 3/4 versus 2/4. The larger strict six-batch `val18` comparison was negative: v2 **5/17** versus fast_v3 **9/17**, 34 sessions, zero infrastructure errors, paired p=0.125, and zero genuine retry activations. The later official frozen-v2 submission scored **0.13** (ref 59032229), tying Self-Check/fast_v3 but remaining below the 0.17 merge seats. The LB result is not pooled with the local comparison and does not prove retry recovery. Implementation and evaluation code were merged in [PR #21](https://github.com/RitikaMNeema/data266-gemma4-agent/pull/21), relocated under `experiments/` by [PR #22](https://github.com/RitikaMNeema/data266-gemma4-agent/pull/22), and documentation was finalized in [PR #26](https://github.com/RitikaMNeema/data266-gemma4-agent/pull/26). Run IDs, hashes, and authenticated API evidence are maintained in [`EVIDENCE_TODO.md`](../kaggle_submissions/evidence/EVIDENCE_TODO.md).
 
 **Failed approaches (required).** Full write-up: [`logs/experiments/failed_approach.md`](../logs/experiments/failed_approach.md).
 - **Structured CoT / prompting v1 (Sneha):** Plan–act–verify scored **0.06** vs baseline **0.12** — the agent spent the 5-minute cap planning and often submitted no useful edit. Do not resubmit.
@@ -249,7 +249,7 @@ Minimal single-agent baseline: simple system prompt, core file/search/edit tools
 | **Run-to-run noise** | The public LB has about 58 tasks (≈0.017 per task). Identical v10 files scored 0.17, 0.13 and 0.18; identical v9 files 0.17 and 0.15 |
 | **Tracking** | `logs/experiments/experiment_log.csv`, `performance_over_time.md`, `strategy_comparison.md` |
 
-Group 4 public best: **0.18** (`phase2_ameya_budgetfit_v3`, ref 58757014; = v10). Merge / preferred seats: **v10/v9 at 0.17**. Baseline **0.12**. Kaggle LB, Naga smoke, and Naga `val18` are different evaluations and are not compared as percentages.
+Group 4 public best: **0.18** (`phase2_ameya_budgetfit_v3`, ref 58757014; = v10). Merge / preferred seats: **v10/v9 at 0.17**. Baseline **0.12**. Kaggle LB, Haritha smoke, and Haritha `val18` are different evaluations and are not compared as percentages.
 
 ## 3.2 Results (verified through Dec 1)
 
@@ -287,15 +287,25 @@ Group 4 public best: **0.18** (`phase2_ameya_budgetfit_v3`, ref 58757014; = v10)
 | Nov 23 | Budget-Fit v9 rerun (Ritika) | `phase2_budgetfit_v9/` | **0.15** | ref 58751212; identical files to the 0.17 run |
 | Nov 24 | Rajesh verify loop | `phase2_rajesh_verify_loop_v1/` | **0.15** | ref 58849093; below v10 |
 | Nov 26 | Ameya static-analysis gate (v4) | `phase2_ameya_staticgate_v4/` | **0.15** | ref 58963575; below v3 |
-| Nov 26 | Naga Self-Check | `phase2_naga_selfcheck_v1/` | **0.13** | ref 58966243; score recorded by merged PR #27 |
+| Nov 26 | Haritha Self-Check | `phase2_naga_selfcheck_v1/` | **0.13** | ref 58966243; score recorded by merged PR #27 |
 | Nov 27 | Tejas loop refiner | `phase2_tejas_loop_refiner_v1/` | no score: Notebook Timeout | ref 59032526; do not resubmit as-is |
-| Nov 28 | Naga Revert-and-Retry v2 | `phase2_naga_revert_retry_v2/` | **0.13** | ref 59032229; local `val18` negative and separate |
+| Nov 28 | Haritha Revert-and-Retry v2 | `phase2_naga_revert_retry_v2/` | **0.13** | ref 59032229; local `val18` negative and separate |
 | Nov 29 | Prathamesh Lean Schema Budget-Fit | `phase2_prathamesh_lean_v1/` | **0.17** | ref **59115368** (Prathmesh Mankar); ties v9/v10 public seat |
 | Nov 30 | Deadline loop (Centhur) | `phase2_centhurvelan_deadline_loop_v1/` | **0.08** | ref 59168189; owner Centhur; team submitted on his behalf (no Kaggle access); zip `centhur_deadline_loop_v1_submission.zip` |
 | Nov 30 | Rajesh post-edit critic v2 | `phase2_rajesh_critic_v2/` | pending | ref 59180216; val18 9/17 (beats v9 8/17) |
 | Dec 1 | Adaptive routing (Centhur) | `phase2_centhurvelan_adaptive_v1/` | pending | ref 59220482; team submitted on his behalf |
 
-### Result visualization (score deltas vs baseline)
+### Result visualization
+
+![Every scored Kaggle submission over time, with the best score so far](../assets/results_lb_timeline.png)
+
+*Figure 1. Every scored submission from both Kaggle accounts (circles: account A, triangles: account B) and the best score so far. The best score moved three times: 0.13 with a 6-minute session (Oct 31), 0.17 with Budget-Fit v9 (Nov 16), and 0.18 with the same v10 files (Nov 23). The 0.01 dip is the shared-scratch-file failure (Nov 13).*
+
+![Best public score in each strategy family](../assets/results_families.png)
+
+*Figure 2. Best public score per strategy family against the 0.12 baseline. Budget-Fit is the only family clearly above the 0.13 fast-loop level; prompting, retrieval, multi-agent and LoRA designs stayed at or below the baseline.*
+
+<details><summary>Score change vs the 0.12 baseline, per architecture (table)</summary>
 
 | Architecture | vs baseline 0.12 |
 |---|---|
@@ -322,14 +332,14 @@ Group 4 public best: **0.18** (`phase2_ameya_budgetfit_v3`, ref 58757014; = v10)
 | Rajesh verify loop | **+0.03** |
 | Prathamesh verify loop | **+0.01** |
 | Prathamesh Lean Schema Budget-Fit | **+0.05** (ties v9/v10) |
-| Naga Self-Check | **+0.01** |
-| Naga Revert-and-Retry v2 | **+0.01** |
+| Haritha Self-Check | **+0.01** |
+| Haritha Revert-and-Retry v2 | **+0.01** |
 | Tejas verify loop | **−0.02** |
 | Deadline loop (Centhur) | **−0.04** |
 
-The existing screenshots cover submissions through Nov 22: [`kaggle_submissions/evidence/kaggle_submissions_all_nov4.webp`](../kaggle_submissions/evidence/kaggle_submissions_all_nov4.webp) and [`kaggle_submissions/evidence/kaggle_submissions_nov22.png`](../kaggle_submissions/evidence/kaggle_submissions_nov22.png). Later verified submissions and remaining screenshot evidence are tracked in [`EVIDENCE_TODO.md`](../kaggle_submissions/evidence/EVIDENCE_TODO.md); Naga's two exact authenticated API rows are preserved in [`naga_submissions_api_2026-11-29.csv`](../kaggle_submissions/evidence/naga_submissions_api_2026-11-29.csv).
+</details>
 
-Naga's local smoke and aggregate evidence is recorded in [`EVIDENCE_TODO.md`](../kaggle_submissions/evidence/EVIDENCE_TODO.md), separate from leaderboard results.
+Kaggle evidence (screenshots for Nov 4, Nov 22, Nov 30 and the Dec 1 final picks; the Dec 1 class leaderboard export; API submission lists) is indexed in [`EVIDENCE_TODO.md`](../kaggle_submissions/evidence/EVIDENCE_TODO.md). Local smoke and `val18` results are kept separate from leaderboard scores.
 
 ## 3.3 Result analysis
 
@@ -340,7 +350,7 @@ Naga's local smoke and aggregate evidence is recorded in [`EVIDENCE_TODO.md`](..
 5. **LoRA did not lift LB.** Traj short adapter scored **0.10**; 7m budget timed out.
 6. **Dry-run ≠ leaderboard.** Notebook chase/inject fixes do not ship in the zip.
 7. **Error taxonomy (Phase 3).** See *Error analysis* below and [`logs/experiments/error_analysis.md`](../logs/experiments/error_analysis.md).
-8. **Naga's Architecture 2 local result is negative despite an LB tie.** Revert-and-Retry v2 resolved 5/17 versus `fast_v3` 9/17, and the defining retry branch never activated. Its later official LB score was 0.13 (ref 59032229), equal to Self-Check/fast_v3 but below the merge seats.
+8. **Haritha's Architecture 2 local result is negative despite an LB tie.** Revert-and-Retry v2 resolved 5/17 versus `fast_v3` 9/17, and the defining retry branch never activated. Its later official LB score was 0.13 (ref 59032229), equal to Self-Check/fast_v3 but below the merge seats.
 9. **Static compile/import gate lowered the score (Phase 3).** Ameya's static gate (v4) scored **0.15** versus **0.18** for v3 (same budget). A likely reason is that the extra verification calls use budget without improving the patch; this is a hypothesis we have not tested on traces.
 
 ### Error analysis of the best agent (v10, 32 val tasks × 4 runs) — Ritika
@@ -364,6 +374,10 @@ Across four runs on the same 32 tasks (v10, v10 with 32 calls, v10 at temperatur
 1. The agent reliably solves small single-file fixes and almost nothing larger. Finding the file is mostly solved (3/32 wrong file); the failures are incomplete multi-file edits and wrong fixes.
 2. Budget and sampling knobs (32 calls, temperature 0) stayed inside run-to-run variation.
 3. Nine pipeline and names-first configurations on val18 all landed at 6–8/17, passing the same tasks: a plateau that prompts and structure did not move.
+
+![Outcome of the final agent on 32 validation tasks, and scores of identical files across reruns](../assets/results_errors_noise.png)
+
+*Figure 3. Left: outcome of v10 on the 32 validation tasks; the failures are mostly incomplete multi-file fixes and wrong fixes in the right file, not wrong localization. Right: identical agent files scored 0.13–0.18 (v10) and 0.15–0.17 (v9) across reruns, so single leaderboard differences under about ±0.04 are noise.*
 
 ### Final agent selection (merge decision) — Ritika
 
@@ -400,10 +414,10 @@ Across four runs on the same 32 tasks (v10, v10 with 32 calls, v10 at temperatur
 |---|---|---|---|
 | 0 Proposal | Abstract + PDF archived | Done | — |
 | 1 Setup + baseline | Notes, data, split, `phase1_baseline/` | Scored **0.12** | — |
-| 2 Experiments | Budget-Fit v9/v10 **0.17**; Naga smoke + Architecture 2 `val18` | Early best **0.17**; both Naga architectures LB **0.13**; Architecture 2 local negative | — |
-| 3 Merge | `agent/merged/` = v10; Ameya v3 **0.18** (= v10); extras ≤0.15 | ✅ Done (`merge_decision.md`) | — |
-| 4 Final package | Final picks: v10 + v9 (account A), v3 + v1 (account B, auto-selected); report; standing **#2,144** (Dec 1 export) | ✅ Done | Re-check rank after the Dec 2 deadline |
-| 5 Present | 8-slide deck: [`presentation/group4_gemma4_presentation.pdf`](../presentation/group4_gemma4_presentation.pdf) | ✅ Slides done; presentation Dec 2 | Each member's peer review form |
+| 2 Experiments | Budget-Fit v9/v10 **0.17**; Haritha smoke + Architecture 2 `val18` | Early best **0.17**; both Haritha architectures LB **0.13**; Architecture 2 local negative | — |
+| 3 Merge | `agent/merged/` = v10; Ameya v3 **0.18** (= v10); extras ≤0.15 | Done (`merge_decision.md`) | — |
+| 4 Final package | Final picks: v10 + v9 (account A), v3 + v1 (account B, auto-selected); report; standing **#2,144** (Dec 1 export) | Done | Re-check rank after the Dec 2 deadline |
+| 5 Present | 8-slide deck: [`presentation/group4_gemma4_presentation.pdf`](../presentation/group4_gemma4_presentation.pdf) | Slides done; presentation Dec 2 | Each member's peer review form |
 
 ### Future work
 
@@ -449,7 +463,7 @@ Across four runs on the same 32 tasks (v10, v10 with 32 calls, v10 at temperatur
 | Placeholder | Dependency before it can be finalized |
 |---|---|
 | Final leaderboard score and ranking | Recorded in §3.2: #2,144 (Dec 1 export), best 0.18; top class team. Re-check after the Dec 2 deadline |
-| Open questions after the final leaderboard score | ✅ Written above (*Open questions*); revisit if the final rank changes |
+| Open questions after the final leaderboard score | Written above (*Open questions*); revisit if the final rank changes |
 | Centhurvelan contribution row | deadline_loop_v1 scored 0.08; adaptive_v1 submitted Dec 1 (ref 59220482), score pending: update when Kaggle returns it |
 | Presentation delivery and peer-review completion | Slides done: [`group4_gemma4_presentation.pdf`](group4_gemma4_presentation.pdf) (8 slides). Still to do: each member presents their part and submits their own peer review form |
 
@@ -461,7 +475,7 @@ Across four runs on the same 32 tasks (v10, v10 with 32 calls, v10 at temperatur
 | Sneha Singh | Phase 1 baseline; Phase 2 architectures (Structured CoT, Fast loop v1–v4, Graph retrieval, LoRA, Budget-Fit v1/v2); Phase 2 error / failed-approach analysis; competition harness / dry-run / submit tooling; experiment logging and evidence | Built **10 agents** (`phase1_baseline/`, `phase2_prompting_v1`, `phase2_fast_v1`–`v4`, `phase2_retrieval_v2`, `phase2_lora_v1`, `phase2_budgetfit_v1`/`v2`); **11 Kaggle submissions** (incl. retries). Scores: baseline **0.12** (ref 57713680); Structured CoT **0.06** (ref 57749125); Fast loop personal best **0.13** (refs 57789284 / 57859685 / 57910852); Graph retrieval **0.12** (ref 58038995); LoRA **0.10** (refs 58114338 / 58147267); Budget-Fit v1/v2 **0.13** / **0.12** (refs 58324324 / 58360550; brought the public Budget-Fit recipe into the repo). Wrote Phase 2 failure lessons and the shared error taxonomy in `failed_approach.md` / `error_analysis.md` (CoT regression, call-budget collapse, retrieval/LoRA no-lift, timeout vs dry-run inject). Also built `HOW_TO_SUBMIT_*`, canonical 5-task dry-run notebook, evidence checklist, LoRA research notes, and the team `experiment_log.csv` / score-tracking workflow |
 | Ameya Satish Khond | Kaggle packaging and validation; Phase 3 architecture design (Budget-Fit, static-analysis gate, surgical minimal-diff); experiment logging and evidence documentation; Git branch and PR | Built reproducible `submission.zip` packages (`agent.yaml` at archive root) and `scripts/validate_submission_package.py`; wrote build and validate notebooks; submitted Budget-Fit v3 **0.18** (ref 58757014) and static-analysis gate (`phase2_ameya_staticgate_v4`) **0.15** (ref 58963575); prepared surgical (`phase2_ameya_surgical_v5`, not yet submitted); logged all scores in `GROUP_STATUS.md`, `experiment_log.csv`, evidence and architecture docs; opened [PR #18](https://github.com/RitikaMNeema/data266-gemma4-agent/pull/18) from `ameya-phase3-architectures` |
 | Centhurvelan Ramalingam Sakthivel (Centhur) | Adaptive routing agent (`phase2_centhurvelan_adaptive_v1`); deadline loop seat package (`phase2_centhurvelan_deadline_loop_v1`) | Designed **adaptive_v1**: classifies each issue (simple / ambiguous / multi-file / documentation) and follows a per-type plan on the Budget-Fit budget; submitted to Kaggle by the team on his behalf on Dec 1 (ref 59220482; score pending). Owner of **deadline_loop_v1** (fast_v4 seat package, Kaggle ref 59168189, **0.08**) |
-| Naga Sai Haritha Gottumukkala | Self-Check and bounded Revert-and-Retry architectures; controlled evaluation and evidence | Implemented Self-Check and Revert-and-Retry v1/v2 with the same model and limits as fast_v3; built the paired evaluator, observability checks, strict six-batch aggregator, and regression tests; preserved distinct smoke and `val18` evidence; documented the negative local v2 result and zero genuine retry activations; verified official LB **0.13** for Self-Check (ref 58966243) and Revert-and-Retry v2 (ref 59032229). Technical work merged in [PR #21](https://github.com/RitikaMNeema/data266-gemma4-agent/pull/21), evaluator layout reconciled in [PR #22](https://github.com/RitikaMNeema/data266-gemma4-agent/pull/22), and Naga documentation finalized in [PR #26](https://github.com/RitikaMNeema/data266-gemma4-agent/pull/26) |
+| Naga Sai Haritha Gottumukkala | Self-Check and bounded Revert-and-Retry architectures; controlled evaluation and evidence | Implemented Self-Check and Revert-and-Retry v1/v2 with the same model and limits as fast_v3; built the paired evaluator, observability checks, strict six-batch aggregator, and regression tests; preserved distinct smoke and `val18` evidence; documented the negative local v2 result and zero genuine retry activations; verified official LB **0.13** for Self-Check (ref 58966243) and Revert-and-Retry v2 (ref 59032229). Technical work merged in [PR #21](https://github.com/RitikaMNeema/data266-gemma4-agent/pull/21), evaluator layout reconciled in [PR #22](https://github.com/RitikaMNeema/data266-gemma4-agent/pull/22), and Haritha documentation finalized in [PR #26](https://github.com/RitikaMNeema/data266-gemma4-agent/pull/26) |
 | Prathmesh Mankar ([`prathmesh0550`](https://github.com/prathmesh0550)) | Four architectures: verify loop, static-analysis gate, diff-guard sequential, lean-schema Budget-Fit | Added `phase2_prathamesh_verify_loop_v1`, `phase2_prathamesh_static_v1`, `phase2_prathamesh_diffguard_v1` on `main` (PR #23); verify_loop LB **0.13** (ref **58636107**, Nov 20); added `phase2_prathamesh_lean_v1` on `main` (PR #41); lean_v1 LB **0.17** (ref **59115368**, Nov 29) |
 | Rajesh Paruchuri | Multi-agent, patch verification loop, post-edit critic | Multi-agent LB **0.08** (ref 58080069); verify_loop LB **0.15** (ref 58849093); critic v2 LB pending (ref 59180216); earlier val18 6/17; architectures + val18 notebooks on `main` |
 | Tejas Nandkishor Sawant | Patch verification loop; asymmetric LoopAgent refine-and-complete | verify_loop LB **0.10** (ref 58326657); loop_refiner Notebook Timeout / no score (ref 59032526); packages on `main` |
@@ -505,4 +519,4 @@ https://www.kaggle.com/competitions/gemma-4-developer-agent/rules
 
 ---
 
-*Report structured for the Canvas Group Project Report requirements. Naga's planned architecture implementation and evaluation work is complete; remaining team-level dependencies are listed in §3.4.*
+*Report structured for the Canvas Group Project Report requirements. Haritha's planned architecture implementation and evaluation work is complete; remaining team-level dependencies are listed in §3.4.*
