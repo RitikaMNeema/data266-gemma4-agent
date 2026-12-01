@@ -2,7 +2,7 @@
 
 **Architecture type:** Patch verification loop (open slot in `member_architectures.md`)  
 **Parent:** `phase2_budgetfit_v9` (Group 4 seat LB **0.17**)  
-**Status:** ready to dry-run / zip — not yet submitted
+**Status:** **LB 0.13** (ref **58636107**, submitted 2026-11-20 by Prathmesh Mankar). Below v10.
 
 ## Design decision (why)
 One-shot edit agents often leave edge cases red. Force an **edit → targeted test → re-edit** loop (max 3 cycles) so the patch is tightened against the failure signal before submit.
@@ -21,3 +21,9 @@ Tasks that almost-pass will convert if the agent sees the failing assertion and 
 1. Dry-run: set `SUBMISSION = 'phase2_prathamesh_verify_loop_v1'` in `notebooks/group4_kaggle_5task_dryrun.ipynb`
 2. Zip folder root (must contain `agent.yaml`) → rename to `submission.zip`
 3. Upload to Kaggle (1 submit/day). This competition does **not** use `submission.csv`.
+
+## Owner / credit
+**Prathmesh Mankar** ([prathmesh0550](https://github.com/prathmesh0550)) — LB **0.13** (ref **58636107**, Nov 20).  
+For GitHub Contributors: set `git config user.email "prathamesh.0550@gmail.com"` (GitHub-linked). Do not use a `*.local` machine email.
+
+GitHub: `prathmesh0550`.

@@ -1,7 +1,9 @@
 # Phase 2 — Naga Revert-and-Retry v1
 
 **Owner:** Naga Sai Haritha Gottumukkala
-**Pod:** B
+**Course team:** DATA266 Group 4
+
+**Kaggle submission team:** Data266-group4-A
 **Architecture:** 2 — bounded safe restore-and-retry
 **Parent:** `phase2_fast_v3` (LB 0.13, ref 57859685)
 **Status:** Implemented and evaluated in a paired Kaggle smoke comparison; superseded by v2 for the final deterministic evaluation.
@@ -29,4 +31,4 @@ Model, tools, sampling, and evaluation limits are identical. The substantive cha
 - Static package/config checks and unit tests: pass.
 - Kaggle smoke5 comparison `20261123T111228Z`: candidate 1/4 versus unchanged fast_v3 3/4 on four gold-valid tasks; complete evidence ZIP SHA-256 `f5bb0edf590003ebaa7064ca2169b18f3c13a041aa9983cd8a2d44267b4db40e`.
 - The conditional retry sequence activated on 0/4 tasks, so this run did not demonstrate recovery by the defining mechanism.
-- Leaderboard: not submitted and must not be submitted without team approval.
+- Leaderboard: v1 was not submitted. The later frozen v2 package was submitted separately and scored **0.13** (ref 59032229); do not attribute that result to v1.

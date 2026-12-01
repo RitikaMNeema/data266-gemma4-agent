@@ -53,7 +53,7 @@ Handoff: [`kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`](kaggle_submissions/HOW
 | 2.10 | **Parallel locator ensemble** (Ritika arch 3) | `kaggle_submissions/phase2_ritika_ensemble_v1/` | **0.10** |
 | 2.11 | Verify loop / critic / static / diff-guard | `phase2_rajesh_*`, `phase2_prathamesh_*`, `phase2_tejas_*` | On `main`. Rajesh verify LB **0.15** (ref 58849093); Prathamesh/Tejas folders not LB-scored — not merge winners |
 | 2.7 | **Course hygiene** — score log, screenshots, member architectures | `logs/experiments/`, README, `evidence/EVIDENCE_TODO.md` | Through Ameya/Naga/Rajesh; screenshot Nov 22 |
-| 2.12 | **Naga architectures** — self-check and bounded revert/retry | `kaggle_submissions/phase2_naga_*/`, `experiments/naga_evaluation/` | Self-check LB **0.13**; revert-retry local negative; evidence in `EVIDENCE_TODO.md` |
+| 2.12 | **Naga architectures** — self-check and bounded revert/retry | `kaggle_submissions/phase2_naga_*/`, `experiments/naga_evaluation/` | Both LB **0.13** (refs 58966243 / 59032229); revert-retry local `val18` negative; evidence in `EVIDENCE_TODO.md` |
 
 Notebook / version URLs → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kaggle_submissions/evidence/EVIDENCE_TODO.md) only.
 
@@ -86,7 +86,7 @@ Notebook / version URLs → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kag
 |---|---|
 | Final tune + submit before Dec 2 | 🟡 Prefer v10 + v9 seats; optional `phase2_lora_v2/` only if local A/B beats v10 |
 | Record best score vs Phase 1 baseline | 🟡 Evidence in `kaggle_submissions/evidence/` (best **0.18** vs baseline **0.12**; refresh screenshot past Nov 22) |
-| **Fill** [`reports/report.md`](reports/report.md) | 🟡 Methods/results mostly in; Centhur deadline_loop_v1 submitted on Kaggle; final LB polish still open |
+| **Fill** [`reports/report.md`](reports/report.md) | 🟡 Methods/results mostly in; Centhur deadline_loop_v1 submitted on Kaggle (Sneha packaged/submitted on behalf); Centhur adaptive still on his branch; final LB polish still open |
 | Reproducibility (how to zip phase folders) | ✅ Documented in `kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md` / README |
 
 **Exit:** final Kaggle seats (≤2) locked + completed report markdown (export PDF if course requires).
