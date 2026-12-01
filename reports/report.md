@@ -6,6 +6,7 @@ A Controlled Study of Prompting, Navigation, and Multi-Agent Strategies
 
 **Competition:** [Google — The Gemma 4 Developer Agent](https://www.kaggle.com/competitions/gemma-4-developer-agent)  
 **Repo:** [data266-gemma4-agent](https://github.com/RitikaMNeema/data266-gemma4-agent)  
+**Formatted PDF (Times New Roman, full-width tables):** [`report.pdf`](report.pdf)  
 **Live status:** [`GROUP_STATUS.md`](../GROUP_STATUS.md) · **Plan:** [`PROJECT_PLAN.md`](../PROJECT_PLAN.md)
 
 **Report layout:** matches the course Group Project Report requirements [1] — (1) Introduction / literature / related work, (2) Data exploration & processing / problem formulation & model selection, (3) Evaluation / result analysis / visualization.
