@@ -4,13 +4,19 @@ Newest first.
 
 | Date | Folder submitted | Architecture | Kaggle score | Notes |
 | --- | --- | --- | --- | --- |
+| Dec 1 | `phase2_centhurvelan_adaptive_v1/` | Adaptive routing agent (Centhur) | queued (not yet submitted) | Classify issue, then per-type plan; Budget-Fit budget; team submits on his behalf |
+| Nov 30 | `phase2_centhurvelan_deadline_loop_v1/` | Deadline loop (Centhur) | submitted — score pending (Kaggle ref 59168189) | Seat package = fast_v4 files; owner Centhur; no Kaggle access — team submitted on his behalf; zip `centhur_deadline_loop_v1_submission.zip`. Expected ~0.13. |
+| Nov 30 | `phase2_rajesh_critic_v2/` | Post-edit critic v2 (Rajesh) | pending | Ref 59180216; val18 9/17 (beats v9 8/17), 0 polluted. |
+| Nov 29 | `phase2_prathamesh_lean_v1/` | Lean schema Budget-Fit (Prathmesh) | **0.17** | Ref 59115368. Ties v9/v10; graph tools removed from the schema. |
 | Nov 28 | `phase2_naga_revert_retry_v2/` | Bounded safe revert-and-retry (Naga) | **0.13** | Ref 59032229; local val18 negative and separate. |
+| Nov 27 | `phase2_tejas_loop_refiner_v1/` | Asymmetric LoopAgent refiner (Tejas) | — (timeout) | Ref 59032526. Notebook Timeout: exceeded the 12 h limit; no score. |
 | Nov 26 | `phase2_naga_selfcheck_v1/` | Final diff self-check (Naga) | **0.13** | Ref 58966243 (PR #27). |
 | Nov 26 | `phase2_ameya_staticgate_v4/` | Static-analysis gate (Ameya) | **0.15** | Ref 58963575. Below v3 (0.18). |
 | Nov 24 | `phase2_rajesh_verify_loop_v1/` | Patch verification loop (Rajesh) | **0.15** | Ref 58849093; val18 8/17; below v10. |
 | Nov 23 | `phase2_budgetfit_v9/` (rerun) | Budget-Fit + batching (identical files) | **0.15** | Ref 58751212. Identical to the 0.17 draw. |
 | Nov 23 | `phase2_ameya_budgetfit_v3/` | Budget-Fit v10 resubmit (Ameya) | **0.18** | Ref 58757014. **Group 4 public best** (same files as Ritika v10). |
 | Nov 20 | `phase2_budgetfit_v12/` | Budget-Fit, v10 + broken-call recovery (Ritika) | **0.15** | Ref 58597328. Folder not retained on `main`. Below v10. |
+| Nov 20 | `phase2_prathamesh_verify_loop_v1/` | Patch verification loop (Prathmesh) | **0.13** | Ref 58636107. Below v10. |
 | Nov 19 | `phase2_ameya_budgetfit_v2/` | Budget-Fit + cookbooks (Ameya) | **0.15** | Ref 58536963. No lift. |
 | Nov 19 | `phase2_budgetfit_v10/` (rerun) | Budget-Fit, identical files | **0.13** | Ref 58534768. Identical to the 0.17 draw. |
 | Nov 18 | `phase2_ameya_budgetfit_v1/` | Budget-Fit (Ameya) | **0.17** | Ref 58487702. |
@@ -20,6 +26,7 @@ Newest first.
 | Nov 14–15 | `phase2_budgetfit_v2/` | Budget-Fit | **0.12** | Ref **58360550**. Prompt-only delta; below v1/fast **0.13**. Do not resubmit. |
 | Nov 13–14 | `phase2_budgetfit_v1/` | Budget-Fit | **0.13** | Ref **58324324**. Tied fast_v3/v4. Public ~0.17 not reproduced this draw. Do not resubmit identical v1. |
 | Nov 13 | `phase2_ritika_pipeline_v2/` | Pipeline, reproduce-first fixer | **0.01** | Ref 58288232. val18 8/17 but broken on LB (likely shared `/tmp/repro.py` across concurrent tasks). Do not resubmit v2/v3. |
+| Nov 13 | `phase2_tejas_verify_loop_v1/` | Patch verification loop (Tejas) | **0.10** | Ref 58326657. Below fast 0.13. |
 | Nov 12 | `phase2_ritika_pipeline_budget45/` | Pipeline, 4.5 min / 26 calls | **0.13** | Ref 58261221. val18 8/17. No lift vs 6 min. |
 | Nov 11 | `phase2_ritika_ensemble_v1/` | Ensemble (Ritika arch 3: 3 parallel locators → fixer) | **0.10** | Ref 58246143. ParallelAgent crash on 1/5 dry-run tasks. Do not resubmit. |
 | Nov 10 | `phase2_ritika_pipeline_v1/` | Pipeline (Ritika arch 2: locator → fixer → reviewer) | **0.13** | Ref 58212197. val18 7/17. Tied fast best. |
@@ -41,5 +48,3 @@ Newest first.
 Zip each folder locally before upload — see `kaggle_submissions/HOW_TO_SUBMIT_BASELINE.md`. Large LoRA zip → `HOW_TO_SUBMIT_LORA.md`.
 
 **Current Group 4:** public best **0.18** (Ameya v3 = v10 files); merge / preferred seats **v10 + v9 at 0.17**. One course team; Kaggle A/B = 4+4 platform split only.
-| Nov 30 | `phase2_centhurvelan_deadline_loop_v1/` | Deadline loop (Centhur) | submitted — score pending (Kaggle ref 59168189) | Seat package = fast_v4 files; owner Centhur; no Kaggle access — team submitted on his behalf; zip `centhur_deadline_loop_v1_submission.zip`. Expected ~0.13. |
-| Dec 1 | `phase2_centhurvelan_adaptive_v1/` | Adaptive routing agent (Centhur) | submitted — score pending | Classify issue, then per-type plan; Budget-Fit budget; team submitted on his behalf |
