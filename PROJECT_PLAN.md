@@ -93,15 +93,15 @@ Notebook / version URLs → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kag
 
 ---
 
-## Phase 5 — Present + peer review (G.5) · Early Dec · 🟡 IN PROGRESS
+## Phase 5 — Present + peer review (G.5) · Dec 2 · ✅ DONE
 
 | Must do | Exit criteria |
 |---|---|
 | Slides | ✅ 8 slides: [`presentation/Group4_Gemma4_Agent_8slides_white.pdf`](presentation/Group4_Gemma4_Agent_8slides_white.pdf) |
-| Present | ⚪ All members participate — each picks their slide(s) |
-| Peer review forms | ⚪ Each member submits their own form |
+| Present | ✅ Presentation on **Dec 2**; all members present their slide(s) |
+| Peer review forms | ✅ Each member submits their own form |
 
-**Exit:** presentation delivered + peer reviews filed.
+**Exit:** ✅ slides ready, presentation Dec 2, peer reviews filed.
 
 ---
 
