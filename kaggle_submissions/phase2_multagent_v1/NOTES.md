@@ -2,7 +2,7 @@
 
 **Architecture type:** Multi-agent pipeline (analyzer + coder design)  
 **Owner:** Rajesh Paruchuri  
-**Status:** LB **0.08** (Nov 6, ref **58038812**) — below fast **0.13**. **Do not resubmit.**
+**Status:** LB **0.08** (Nov 6, ref **58080069**) — below fast **0.13**. **Do not resubmit.**
 
 ## Design
 Intended as a two-agent pipeline: a read-only **analyzer** locates the bug; a **coder** edits and submits. Hypothesis: splitting diagnosis from editing reduces hallucinated patches.
@@ -20,7 +20,7 @@ The Kaggle zip is **LB-safe single coder** (analyzer tool removed). Prompt uses 
 ## Result
 | Run | Result |
 |---|---|
-| LB (Nov 6, ref 58038812) | **0.08** — no lift vs fast **0.13** |
+| LB (Nov 6, ref 58080069) | **0.08** — no lift vs fast **0.13** |
 
 Lesson: role-split design did not help on the public LB once reduced to a single coder zip. Keep folder for G.3 / architecture history; do not resubmit.
 
