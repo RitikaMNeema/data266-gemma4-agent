@@ -386,7 +386,7 @@ Across four runs on the same 32 tasks (v10, v10 with 32 calls, v10 at temperatur
 
 ## 3.4 Status, future work, and contributions
 
-### Status through Phase 2 and early Phase 3
+### Status by phase (Dec 1)
 
 | Phase | Local work | Status | Pending |
 |---|---|---|---|
@@ -394,16 +394,17 @@ Across four runs on the same 32 tasks (v10, v10 with 32 calls, v10 at temperatur
 | 1 Setup + baseline | Notes, data, split, `phase1_baseline/` | Scored **0.12** | — |
 | 2 Experiments | Budget-Fit v9/v10 **0.17**; Naga smoke + Architecture 2 `val18` | Early best **0.17**; both Naga architectures LB **0.13**; Architecture 2 local negative | — |
 | 3 Merge | `agent/merged/` = v10; Ameya v3 **0.18** (= v10); extras ≤0.15 | ✅ Done (`merge_decision.md`) | — |
-| 4–5 Final | ≤2 picks + report/presentation | In progress | Final selection, report polish, slides, peer review |
+| 4 Final package | Final picks: v10 + v9 (account A), v3 + v1 (account B, auto-selected); report; standing **#2,146** | ✅ Done | Re-check rank after the Dec 2 deadline |
+| 5 Present | 8-slide deck: [`presentation/Group4_Gemma4_Agent_8slides_white.pdf`](../presentation/Group4_Gemma4_Agent_8slides_white.pdf) | Slides done | Presentation delivery; each member's peer review form |
 
 ### Future work
 
 | Direction | Why it matters | Status |
 |---|---|---|
-| Select ≤2 final Kaggle seats | Merge = v10; public best 0.18 is v10 redraw; prefer v10 + v9 | Phase 4 in progress |
+| Select ≤2 final Kaggle seats | Merge = v10; public best 0.18 is v10 redraw; prefer v10 + v9 | Done: v10 + v9 selected (account A); v3 + v1 auto-selected (account B) |
 | Error analysis on failed tasks | Localization vs bad edit vs test fail | Phase 2 taxonomy + failure write-ups (Sneha); Phase 3 best-agent: v10, 32×4 (Ritika) — `error_analysis.md` / `failed_approach.md` |
 | LoRA v2 on our own passing runs | Remaining failures are wrong fixes; v1 (0.10) was weak SFT | Done: 50 trajectories / 946 steps, trained 118 steps (4.1 h). A/B on 16 unseen tasks: **6/16 vs 5/16** without it, 12% slower (315 vs 280 s). Below the submit gate (+2 tasks, ≤300 s); not submitted |
-| Stronger verify-before-submit policy | Reduce patches that fail hidden tests | Phase 3–4 |
+| Stronger verify-before-submit policy | Reduce patches that fail hidden tests | Prompt-level versions lowered scores (v13, verify loops); a structural version is listed under *What we would try next* |
 
 ### What we would try next (more compute and time)
 
@@ -426,14 +427,23 @@ Across four runs on the same 32 tasks (v10, v10 with 32 calls, v10 at temperatur
 | **Trusting a 5-task dry run or notebook-only fixes** | pipeline_v1 scored 5/5 on the dry run and 0.13 on the LB; early dry-run passes that relied on a notebook gold-patch injection did not ship in the zip |
 | **Short LoRA training on another agent's trajectories, with a longer time limit** | LoRA v1: 7-minute submission timed out; 5-minute retry scored 0.10 |
 
+### Open questions
+
+| Question | Why it is still open |
+|---|---|
+| What is the final agent's true leaderboard level? | Identical v10 files scored 0.17, 0.13 and 0.18; three draws cannot separate 0.15 from 0.17 |
+| Would much more fine-tuning data fix the "wrong fix" failures? | LoRA v2 trained on 50 trajectories from only 17 distinct tasks; the 6/16 vs 5/16 gain is within noise |
+| Does a check enforced as its own stage (after the first edit) help, when prompt-level checks hurt? | Every prompt version moved the check in front of the edit; the structural version was never built |
+| How well does the public score predict the private score? | The public leaderboard is about 58 of about 120 hidden tasks; one task is about 0.017 |
+
 ### Remaining report placeholders and dependencies
 
 | Placeholder | Dependency before it can be finalized |
 |---|---|
 | Final leaderboard score and ranking | Recorded in §3.2: #2,146, best 0.18 (Dec 1). Re-check the rank after the Dec 2 deadline |
-| Open questions after the final leaderboard score | Final score and task-level evidence |
+| Open questions after the final leaderboard score | ✅ Written above (*Open questions*); revisit if the final rank changes |
 | Centhurvelan contribution row | deadline_loop_v1 + adaptive_v1 on `main` (scores pending); update again after LB scores |
-| Presentation delivery and peer-review completion | Slides done: [`Group4_Gemma4_Agent_slides.pdf`](Group4_Gemma4_Agent_slides.pdf) (8 slides). Still to do: each member presents their part and submits their own peer review form |
+| Presentation delivery and peer-review completion | Slides done: [`presentation/Group4_Gemma4_Agent_8slides_white.pdf`](../presentation/Group4_Gemma4_Agent_8slides_white.pdf) (8 slides). Still to do: each member presents their part and submits their own peer review form |
 
 ### Contribution table
 
