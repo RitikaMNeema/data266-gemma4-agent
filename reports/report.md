@@ -515,7 +515,3 @@ Across four runs on the same 32 tasks (v10, v10 with 32 calls, v10 at temperatur
 [14] T. Wolf *et al.*, "Transformers: State-of-the-art natural language processing," in *Proc. EMNLP: System Demonstrations*, 2020; S. Mangrulkar *et al.*, "PEFT: State-of-the-art parameter-efficient fine-tuning methods," 2022. [Online]. Available: <https://github.com/huggingface/transformers>, <https://github.com/huggingface/peft>
 
 [15] Group 4, "Phase 2 research brief" and "Failed and ineffective approaches," internal project notes, 2026. [reference_docs/phase2_research_brief.md](../reference_docs/phase2_research_brief.md), [logs/experiments/failed_approach.md](../logs/experiments/failed_approach.md)
-
----
-
-*Report structured for the Canvas Group Project Report requirements. Haritha's planned architecture implementation and evaluation work is complete; remaining team-level dependencies are listed in §3.4.*
