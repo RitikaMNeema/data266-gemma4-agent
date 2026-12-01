@@ -252,6 +252,8 @@ Group 4 public best: **0.18** (`phase2_ameya_budgetfit_v3`, ref 58757014; = v10)
 
 ## 3.2 Results (verified through Nov 28)
 
+**Kaggle standing (Dec 1):** **#2,146** on the public leaderboard, with a best public score of **0.18**, +50% over our 0.12 baseline. Final picks: `budgetfit_v10` + `budgetfit_v9` (account A) and `final_reproducible_v3` + `v1` (account B, auto-selected). Evidence: [`EVIDENCE_TODO.md`](../kaggle_submissions/evidence/EVIDENCE_TODO.md).
+
 | Date | Architecture | Folder submitted | Kaggle score | Public LB |
 | --- | --- | --- | --- | --- |
 | Oct 27 | Baseline (Sneha) | `phase1_baseline/` | **0.12** | first score |
@@ -428,7 +430,7 @@ Across four runs on the same 32 tasks (v10, v10 with 32 calls, v10 at temperatur
 
 | Placeholder | Dependency before it can be finalized |
 |---|---|
-| Final leaderboard score and ranking | Explicitly approved final submission and captured Kaggle result |
+| Final leaderboard score and ranking | Recorded in §3.2: #2,146, best 0.18 (Dec 1). Re-check the rank after the Dec 2 deadline |
 | Open questions after the final leaderboard score | Final score and task-level evidence |
 | Centhurvelan contribution row | deadline_loop_v1 + adaptive_v1 on `main` (scores pending); update again after LB scores |
 | Presentation delivery and peer-review completion | Slides done: [`Group4_Gemma4_Agent_slides.pdf`](Group4_Gemma4_Agent_slides.pdf) (7 slides). Still to do: each member presents their part and submits their own peer review form |
