@@ -39,6 +39,7 @@ Course work is **one Group 4**. Kaggle caps teams at **5**, so we use two Kaggle
 | `phase2_ameya_surgical_v5` | Surgical minimal-diff (Ameya) | not submitted yet |
 | `phase2_rajesh_verify_loop_v1` | Patch verification loop (Rajesh arch 2) | **0.15** (ref 58849093) |
 | `phase2_rajesh_critic_v1` | Post-edit critic (Rajesh arch 3) | not submitted (val18 6/17, 7 polluted patches) |
+| `phase2_rajesh_critic_v2` | Post-edit critic v2 (Rajesh arch 3) | pending (ref 59180216) |
 | `phase2_naga_selfcheck_v1` | Final diff self-check (Naga arch 1) | **0.13** (ref 58966243); score recorded by merged PR #27 |
 | `phase2_naga_revert_retry_v2` | Bounded safe revert-and-retry (Naga arch 2) | **0.13** (ref 59032229); local `val18` negative and separate |
 | `phase2_prathamesh_verify_loop_v1` | Verify loop (Prathamesh) | **0.13** (ref **58636107**, Nov 20) |
@@ -98,6 +99,7 @@ Updated Nov 30 (Kaggle submissions page, all teams' scored submits):
 | `phase2_ameya_surgical_v5` | Surgical minimal-diff | Ameya | — | Nov 28 | not submitted; dry-run 2/5 | https://www.kaggle.com/code/ameya0/group4-kaggle-5task-dryrun/versions/4 | 4 |
 | `phase2_rajesh_verify_loop_v1` | Patch verification loop (Rajesh arch 2) | Rajesh | Rajesh | Nov 24 | **0.15** (ref 58849093); val18 8/17 | https://www.kaggle.com/code/rajeshparuchuri/group4-val18-rajesh-verify-loop-v1 | 3 |
 | `phase2_rajesh_critic_v1` | Post-edit critic (Rajesh arch 3) | Rajesh | — (dry-run only) | — | not submitted; val18 6/17, 7/17 patches ship scratch files | https://www.kaggle.com/code/rajeshparuchuri/group4-val18-rajesh-critic-v1 | latest |
+| `phase2_rajesh_critic_v2` | Post-edit critic v2 (Rajesh arch 3) | Rajesh | Rajesh | Nov 30 | pending (ref 59180216); val18 9/17, 0 polluted | https://www.kaggle.com/code/rajeshparuchuri/group4-val18-rajesh-critic-v1 | latest (v2 import) |
 | `phase2_naga_selfcheck_v1` | Final diff self-check (Naga arch 1) | Naga | Naga (Data266-group4-A) | Nov 26 | **0.13** (ref 58966243); score recorded by merged PR #27 | [`naga_submissions_api_2026-11-29.csv`](naga_submissions_api_2026-11-29.csv) | — |
 | `phase2_naga_revert_retry_v2` | Bounded safe revert-and-retry (Naga arch 2) | Naga | Naga (Data266-group4-A) | Nov 28 | **0.13** (ref 59032229); local `val18` result remains separate | [`naga_submissions_api_2026-11-29.csv`](naga_submissions_api_2026-11-29.csv) | — |
 | `phase2_prathamesh_verify_loop_v1` | Patch verification (Prathamesh arch 1) | Prathmesh | Prathmesh | Nov 20 | **0.13** (ref **58636107**) | below v10 | — |
