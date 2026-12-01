@@ -25,15 +25,15 @@ A Controlled Study of Prompting, Retrieval, Multi-Agent, and Verification Strate
 \author{
 \IEEEauthorblockN{Ameya Satish Khond, Centhurvelan Ramalingam Sakthivel, Naga Sai Haritha Gottumukkala, Prathmesh Mankar,\\
 Rajesh Paruchuri, Ritika Mukesh Neema, Sneha Singh, Tejas Nandkishor Sawant}
-\IEEEauthorblockA{DATA 266 Generative AI, Group 4 \\
+\IEEEauthorblockA{DATA 266 Generative AI, Group 4 (Kaggle teams Data266-group4-A and Data266-group4-B)\\
 Department of Applied Data Science, San Jos\'e State University, San Jos\'e, CA, USA\\
-Code and logs: \url{https://github.com/RitikaMNeema/data266-gemma4-agent}}
+Code, logs and evidence: \url{https://github.com/RitikaMNeema/data266-gemma4-agent}}
 }
 
 \maketitle
 
 \begin{abstract}
-We build and evaluate autonomous software-engineering agents for the Kaggle \emph{Gemma 4 Developer Agent} competition, in which an agent must localize a defect in a frozen Python repository, edit the code, and submit a patch that is graded by hidden tests. The base model (Gemma 4 31B, 4-bit QAT) and the Google Agent Development Kit (ADK) harness are fixed, so our design space is the agent itself: its prompt, tool set, time and tool-call budget, retrieval, multi-agent structure, verification policy, and an optional LoRA adapter. Over five weeks the eight-member team packaged 47 agent variants and made 32 scored leaderboard submissions, each changing one design factor. We pair every leaderboard run with controlled local evaluation on fixed held-out sets (val18, val32) that use the official harness. Our best agent, a single-agent \emph{Budget-Fit} design (8-minute budget, 28 tool calls, 4096-token thinking), improved the public score from a baseline of 0.12 to 0.18 (+50\% relative), ranking 2{,}144 of 7{,}144 teams and first among the DATA~266 teams we identified on this competition. Structured chain-of-thought prompting (0.06), multi-stage agents (0.08--0.13), graph retrieval (0.12), and a LoRA adapter (0.10) did not beat it. Error analysis shows that the remaining failures are incomplete multi-file fixes and wrong fixes in the right file, not localization errors. Identical agent files scored between 0.13 and 0.18 across reruns, so we treat single leaderboard differences below $\pm$0.04 as noise.
+We build and evaluate autonomous software-engineering agents for the Kaggle \emph{Gemma 4 Developer Agent} competition, in which an agent must localize a defect in a frozen Python repository, edit the code, and submit a patch that is graded by hidden tests. The base model (Gemma 4 31B, 4-bit QAT) and the Google Agent Development Kit (ADK) harness are fixed, so our design space is the agent itself: its prompt, tool set, time and tool-call budget, retrieval, multi-agent structure, verification policy, and an optional LoRA adapter. Over five weeks the eight-member team packaged 47 agent variants and made 37 leaderboard submissions across two Kaggle teams, each changing one design factor. We pair every leaderboard run with controlled local evaluation on fixed held-out sets (val18, val32) that use the official harness. Our best agent, a single-agent \emph{Budget-Fit} design (8-minute budget, 28 tool calls, 4096-token thinking), improved the public score from a baseline of 0.12 to 0.18 (+50\% relative). Team B ranks 2{,}144 of 7{,}144 and Team A 3{,}237 of 7{,}144, the two best results among the DATA~266 teams we identified on this competition. Structured chain-of-thought prompting (0.06), multi-stage agents (0.08--0.13), graph retrieval (0.12), and a LoRA adapter (0.10) did not beat it. Error analysis shows that the remaining failures are incomplete multi-file fixes and wrong fixes in the right file, not localization errors. Identical agent files scored between 0.13 and 0.18 across reruns, so we treat single leaderboard differences below $\pm$0.04 as noise.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -46,14 +46,17 @@ Large language models (LLMs) that call tools can now resolve a meaningful fracti
 
 Our objective was to (1) ship a valid baseline early, (2) improve the resolve rate through controlled, logged changes, and (3) explain what helps and what does not, including failures. This report makes four contributions:
 \begin{itemize}
-\item A reproducible pipeline for packaging, dry-running and submitting ADK agents, with fixed local evaluation sets that use the official harness and per-task correctness controls (Sections~\ref{sec:data}--\ref{sec:eval}).
-\item A controlled comparison of 13 strategy families across 32 scored submissions, including prompting, budget, retrieval, multi-agent, verification and fine-tuning strategies (Section~\ref{sec:results}).
-\item An error and noise analysis that explains the observed plateau near 0.17: identical files vary by up to 0.05 on the leaderboard, and the remaining failures are multi-file and wrong-fix errors (Section~\ref{sec:analysis}).
-\item Documented failed approaches, including a design that scored 8/17 locally and 0.01 on the leaderboard because concurrent tasks shared a scratch file (Section~\ref{sec:failed}).
+\item A reproducible pipeline for packaging, dry-running and submitting ADK agents, with fixed local evaluation sets that use the official harness and per-task correctness controls.
+\item A controlled comparison of 14 strategy families across 37 submissions on two Kaggle teams, covering prompting, budget, retrieval, multi-agent, verification and fine-tuning strategies.
+\item An error and noise analysis that explains the observed plateau near 0.17.
+\item Documented failed approaches, including a design that scored 8/17 locally and 0.01 on the leaderboard because concurrent tasks shared a scratch file.
 \end{itemize}
 
+\textbf{Report organization.} The sections follow the required report structure: literature review and related work (Section~\ref{sec:related}); data exploration and processing (Section~\ref{sec:data}); problem formulation and model selection (Section~\ref{sec:method}); evaluation, result analysis and visualization (Section~\ref{sec:results}); Kaggle evidence for \emph{both} Kaggle teams, with submission history, baseline score and best score (Section~\ref{sec:kaggle} and Appendix~\ref{app:screens}); failed or ineffective approaches and what we learned (Section~\ref{sec:failed}); and the team contribution table (Section~\ref{sec:contrib}).
+
 % =====================================================================
-\section{Related Work}
+\section{Literature Review and Related Work}
+\label{sec:related}
 \textbf{Benchmarks.} SWE-bench~\cite{jimenez2024swebench} defined the task shape used here: a GitHub issue, a repository snapshot, and hidden tests written from the fix. The competition data follow the same format (issue text, base commit, reference patch, test patch).
 
 \textbf{Agent--computer interfaces.} SWE-agent~\cite{yang2024sweagent} showed that a small, well-designed set of file and shell commands matters as much as the model. Our harness exposes a similar interface (\code{read\_file}, \code{edit\_file}, \code{run\_command}, \code{submit\_patch}) plus three code-graph tools. Agentless~\cite{xia2024agentless} argued that a fixed localize--repair--validate pipeline can match open-ended agents; our sequential-pipeline architecture tests that idea under a tight time budget.
@@ -65,15 +68,12 @@ Our objective was to (1) ship a valid baseline early, (2) improve the resolve ra
 \textbf{Retrieval and fine-tuning.} Retrieval-augmented generation~\cite{lewis2020rag} retrieves documents; here retrieval means competition-provided code graphs and embeddings. LoRA~\cite{hu2022lora} enables parameter-efficient adaptation, which we applied to agent trajectories.
 
 % =====================================================================
-\section{Competition and Environment}
-\label{sec:competition}
-\textbf{Task.} For each instance the agent receives an issue statement and a frozen repository at \code{/workspace}. It acts through harness tools and finishes with \code{submit\_patch}, which records \code{git diff} of the working tree. The grader applies the patch and runs hidden tests; an instance counts as resolved only if all target tests pass.
+\section{Data Exploration and Processing}
+\label{sec:data}
+\subsection{Competition task and environment}
+For each instance the agent receives an issue statement and a frozen repository at \code{/workspace}. It acts through harness tools and finishes with \code{submit\_patch}, which records \code{git diff} of the working tree. The grader applies the patch and runs hidden tests; an instance counts as resolved only if all target tests pass. The official metric is the fraction of issues resolved. The public leaderboard uses roughly 58 hidden tasks, so one task is worth about 0.017.
 
-\textbf{Metric.} The official metric is the fraction of issues resolved. The public leaderboard uses roughly 58 hidden tasks, so one task is worth about 0.017.
-
-\textbf{Submission format.} A submission is not a prediction file: it is a zip of declarative ADK configuration (\code{agent.yaml} at the archive root, prompts, sampling and budget files, optional sub-agents and LoRA adapters). Kaggle runs the agent on the hidden tasks, which takes 12--26 hours per submission.
-
-\textbf{Constraints.} Table~\ref{tab:constraints} lists the constraints that shaped every design decision. The model is fixed to \code{gemma-4-31b-it-qat-w4a16-ct}~\cite{gemma}, served by vLLM~\cite{kwon2023vllm}, and agents are declared in Google ADK~\cite{adk}; sandboxes are offline; and each Kaggle team may submit once per day. Because the course team has eight members and Kaggle teams are limited to five, Group~4 competes as two Kaggle teams (A and B) that share code and analysis.
+A submission is not a prediction file: it is a zip of declarative ADK configuration (\code{agent.yaml} at the archive root, prompts, sampling and budget files, optional sub-agents and LoRA adapters). Kaggle runs the agent on the hidden tasks, which takes 12--26 hours per submission. Table~\ref{tab:constraints} lists the constraints that shaped every design decision. The model is fixed to \code{gemma-4-31b-it-qat-w4a16-ct}~\cite{gemma}, served by vLLM~\cite{kwon2023vllm}, and agents are declared in Google ADK~\cite{adk}; sandboxes are offline; and each Kaggle team may submit once per day.
 
 \begin{table}[t]
 \caption{Competition inputs, outputs and constraints}
@@ -96,15 +96,11 @@ Submissions & 1 per day per Kaggle team; offline sandbox \\
 \end{tabularx}
 \end{table}
 
-% =====================================================================
-\section{Data Exploration and Processing}
-\label{sec:data}
 \subsection{Dataset}
 The public development set contains 129 tasks (\code{tasks.jsonl}) with issue text, base commit, the reference (gold) patch and the test patch, plus repository snapshots, code graphs, 256-dimensional embeddings and offline Python wheels (about 21~GB in total). We stored the 880~MB needed for analysis locally and skipped the snapshots.
 
 \subsection{Exploration and its effect on design}
 Fig.~\ref{fig:data} and Table~\ref{tab:eda} summarize the tasks. Four findings directly shaped our agents:
-
 \begin{enumerate}
 \item \emph{Two repositories dominate.} FastAPI (67) and Rich (48) make up 89\% of tasks, so local evaluation sets are drawn from these two.
 \item \emph{Most fixes are small, but a large minority are not.} The median reference fix changes 1 file and 12 lines, and 47\% change at most 10 lines; yet 29.5\% touch two or more files and 22\% change more than 50 lines. This motivated a pacing rule (first edit by tool call 12) and, later, verification steps aimed at incomplete multi-file fixes.
@@ -149,10 +145,20 @@ Classical cleaning and feature engineering do not apply: tasks are used as publi
 \subsection{Formulation}
 Each task is a sequential decision problem. At step $t$ the agent observes the issue $q$ and the history of tool calls and outputs $h_t$, and chooses an action $a_t$ (a tool call or \code{submit\_patch}). The episode ends at submission or when a budget runs out: $T_{\max}$ minutes, $C_{\max}$ tool calls or $K_{\max}$ turns. The reward is binary: $R = 1$ if the final diff passes the hidden tests. Because an unedited tree always scores 0 and the budget is shared between exploring, editing and verifying, the central trade-off is \emph{when to stop reading and edit}.
 
+\subsection{System architecture}
+Fig.~\ref{fig:workflow} shows the end-to-end workflow that every agent in this project follows. Challenge tasks (and optional code context from the graphs) feed an agent design built with Gemma~4 and ADK. A candidate is tested locally (dry runs with PASS/FAIL and the time budget), packaged as \code{submission.zip} with \code{agent.yaml}, and evaluated by Kaggle. The leaderboard result feeds back into the next design. Only the prompt, tools and stages change between agents; the loop stays the same.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{architecture_diagram}
+\caption{System architecture: the build $\rightarrow$ test $\rightarrow$ submit $\rightarrow$ learn workflow shared by all Group 4 agents. The default agent is a single \code{LlmAgent} running localize $\rightarrow$ edit $\rightarrow$ verify $\rightarrow$ \code{submit\_patch}; variants add sequential, loop or gate stages.}
+\label{fig:workflow}
+\end{figure*}
+
 \subsection{Model selection}
 The backbone is fixed, so classical model selection does not apply. We instead select over the agent policy $\pi(a_t \mid q, h_t)$, parameterized by (i) the system prompt, (ii) the tool set, (iii) the budget $(T_{\max}, C_{\max}, K_{\max})$, (iv) thinking tokens and sampling, (v) agent topology (single agent, sequential, parallel, loop, or reviewer sub-agent), and (vi) an optional LoRA adapter. Each submission changed one of these factors relative to a parent agent, and every change is logged with its motivation (\code{logs/experiments/experiment\_log.csv}).
 
-\subsection{Baseline and final architecture}
+\subsection{Baseline and final agent}
 The baseline is a single ADK \code{LlmAgent} with a short prompt and the core file, search and edit tools; it scored 0.12. The final agent (Fig.~\ref{fig:arch}) keeps the single-agent topology and changes three things. First, a larger budget: 8 minutes, 28 tool calls, 80 turns, and 4096 thinking tokens. Second, a paced plan in the prompt: locate in about 8 calls, first edit by call 12, check and submit by call 20. Third, batching: related shell steps chain into one \code{run\_command}, and every edit is compiled and diffed in the same call. Graph tools stay available but are discouraged, because they accept only exact identifiers and usually return nothing. Fig.~\ref{fig:arch} also shows the reviewer extension used by one of our verification architectures.
 
 \begin{figure}[t]
@@ -179,7 +185,7 @@ The baseline is a single ADK \code{LlmAgent} with a short prompt and the core fi
 \draw[arr, dashed, orange!70!black] ([yshift=1.5mm]agent.east) -- node[above=0.5mm, font=\tiny, text=black]{diff} ([yshift=1.5mm]rev.west);
 \draw[arr, dashed, orange!70!black] ([yshift=-1.5mm]rev.west) -- node[below=0.5mm, font=\tiny, text=black]{verdict} ([yshift=-1.5mm]agent.east);
 \end{tikzpicture}
-\caption{Final single-agent Budget-Fit design (solid). The dashed reviewer is the optional post-edit critic of Section~\ref{sec:verify}; it shares the coder's tool-call budget.}
+\caption{Final agent architecture: single-agent Budget-Fit design (solid). The dashed reviewer is the optional post-edit critic of Section~\ref{sec:verify}; it shares the coder's tool-call budget.}
 \label{fig:arch}
 \end{figure}
 
@@ -214,8 +220,9 @@ Self-Check / bounded Revert-and-Retry & 0.13 \\
 \end{table}
 
 % =====================================================================
-\section{Evaluation Protocol}
-\label{sec:eval}
+\section{Evaluation, Result Analysis, and Visualization}
+\label{sec:results}
+\subsection{Evaluation protocol}
 We use three kinds of evidence and never pool them:
 \begin{enumerate}
 \item \textbf{Public leaderboard (LB):} the official metric on about 58 hidden tasks, with one submission per team per day.
@@ -224,16 +231,13 @@ We use three kinds of evidence and never pool them:
 \end{enumerate}
 Local runs execute tasks one at a time, whereas the scorer runs tasks concurrently. Section~\ref{sec:failed} shows why this difference matters.
 
-% =====================================================================
-\section{Results}
-\label{sec:results}
 \subsection{Leaderboard over time}
-Fig.~\ref{fig:timeline} plots all 32 scored submissions from October 27 to November 29. The team best moved in three steps: 0.12 (baseline, Oct.~27), 0.13 (fast loop, Oct.~31), 0.17 (Budget-Fit v9, Nov.~16), and 0.18 (Budget-Fit v10 files, Nov.~23). Submissions were spread across the whole project, with one controlled change per upload.
+Fig.~\ref{fig:timeline} plots every scored submission of both Kaggle teams from October 27 to November 29. Team A moved from the 0.12 baseline to 0.13 (fast loop, Oct.~31) and 0.17 (Budget-Fit v9, Nov.~16). Team B started on Nov.~13, reached 0.17 on Nov.~17 and the group best of 0.18 on Nov.~22. Submissions were spread across the whole project, with one controlled change per upload.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig_lb_timeline}
-\caption{Every scored Group 4 submission (dots) and the running team best (step line). The dashed line is the baseline (0.12).}
+\caption{Every scored submission of Team A (circles) and Team B (triangles), with each team's running best (step lines). The dashed line is the Group 4 baseline (0.12).}
 \label{fig:timeline}
 \end{figure}
 
@@ -274,9 +278,9 @@ LoRA v2 vs.\ none (16 unseen tasks) & not sub. & 6/16 vs.\ 5/16 \\
 
 \subsection{Verification architectures: a controlled case study}
 \label{sec:verify}
-Because the largest failure group is ``right file, wrong or incomplete fix'' (Section~\ref{sec:analysis}), we tested two ways of checking an edit before submission on top of the Budget-Fit~v9 parent. Both were evaluated on the same val18 tasks (Table~\ref{tab:verify}). The \emph{verify loop} reproduces the issue with an inline check piped to \code{python3 -} (never written to disk) and repeats edit$\rightarrow$check up to three times. The \emph{post-edit critic} calls a separate read-only reviewer agent once through \code{agent\_tool}. The reviewer reads the issue from session state, checks the diff, compilation and other call sites, and returns APPROVE or up to three FIX items.
+Because the largest failure group is ``right file, wrong or incomplete fix'' (Section~\ref{sec:errors}), we tested two ways of checking an edit before submission on top of the Budget-Fit~v9 parent. Both were evaluated on the same val18 tasks (Table~\ref{tab:verify}). The \emph{verify loop} reproduces the issue with an inline check piped to \code{python3 -} (never written to disk) and repeats edit$\rightarrow$check up to three times. The \emph{post-edit critic} calls a separate read-only reviewer agent once through \code{agent\_tool}. The reviewer reads the issue from session state, checks the diff, compilation and other call sites, and returns APPROVE or up to three FIX items.
 
-The first critic version scored 6/17. Seven of its patches shipped scratch scripts such as \code{reproduce\_issue.py}, and six tasks exhausted the 28-call budget, because the reviewer's calls are charged to the coder. Version~2 changed only what the traces showed. It required inline checks, added a cleanup call that deletes untracked files before \code{submit\_patch}, and capped the reviewer at 2 calls, skipped after call 16. That raised the score to 9/17 with zero polluted patches. Version~2 was submitted on November 30; its leaderboard score was pending when this report was written. The verify loop matched the parent locally (8/17) and scored 0.15 on the leaderboard, within the rerun noise of the parent's 0.15--0.17.
+The first critic version scored 6/17. Seven of its patches shipped scratch scripts such as \code{reproduce\_issue.py}, and six tasks exhausted the 28-call budget, because the reviewer's calls are charged to the coder. Version~2 changed only what the traces showed. It required inline checks, added a cleanup call that deletes untracked files before \code{submit\_patch}, and capped the reviewer at 2 calls, skipped after call 16. That raised the score to 9/17 with zero polluted patches. Version~2 was submitted on November 30; its leaderboard score was pending at the time of writing. The verify loop matched the parent locally (8/17) and scored 0.15 on the leaderboard, within the rerun noise of the parent's 0.15--0.17.
 
 \begin{table}[t]
 \caption{Verification architectures on val18 (17 tasks, same parent)}
@@ -295,12 +299,8 @@ Critic v2 & \textbf{9} & 1 & \textbf{0} & 23.3 & pending \\
 \end{tabular}
 \end{table}
 
-\subsection{Standing and improvement}
-On the public leaderboard snapshot of December 1, 2026 (7{,}144 teams), Group~4-B ranks 2{,}144 with 0.18, in the top 30\%. Group~4-A ranks 3{,}237 with 0.17. Group~4-B holds the best score among the DATA~266 teams we identified on this competition, ahead of 0.15 and 0.12. The improvement over our own baseline is +0.06 (0.12 $\rightarrow$ 0.18, +50\% relative, about 3.5 hidden tasks). We can attribute it to specific changes: the step to 0.13 came from the 6-minute fast loop, and the step to 0.17--0.18 came from the Budget-Fit budget and pacing (Table~\ref{tab:ablation}).
-
-% =====================================================================
-\section{Error and Noise Analysis}
-\label{sec:analysis}
+\subsection{Error and noise analysis}
+\label{sec:errors}
 \textbf{Failure taxonomy.} We classified each val32 failure of the final agent by comparing the files it edited with the reference fix (Fig.~\ref{fig:errors}a). Of 16 failures, 6 edited some but not all of the required files, and 6 edited the right file with the wrong change. Only 3 edited the wrong file, and 1 produced an empty patch. Localization is therefore largely solved; the remaining errors are in the repair itself. Passed tasks have reference fixes averaging 1.1 files and 5.9 changed lines; failed tasks average 2.6 files and 58.6 lines.
 
 \textbf{Run-to-run noise.} Identical v10 files scored 0.17, 0.13 and 0.18 on three leaderboard runs, and identical v9 files scored 0.17 and 0.15 (Fig.~\ref{fig:errors}b). Across four local runs on val32, 12 tasks always passed, 15 never passed, and only 5 changed outcome. All differences between configurations come from those five. A single leaderboard run therefore cannot rank agents whose true difference is smaller than about three tasks. This is why every strategy that changed the v10 behavior (v11--v13, verify loops, static gate, self-check, revert-and-retry) landed between 0.13 and 0.17, and why we chose the final agent from paired local evidence rather than one high leaderboard draw.
@@ -313,20 +313,83 @@ On the public leaderboard snapshot of December 1, 2026 (7{,}144 teams), Group~4-
 \end{figure}
 
 % =====================================================================
-\section{Failed and Ineffective Approaches}
+\section{Kaggle Evidence: Submission History, Baseline, and Best Score}
+\label{sec:kaggle}
+\subsection{Team split}
+Kaggle limits a team to five members, so the eight-member course group competes as two Kaggle teams that share one code base, one evaluation protocol and one report. Table~\ref{tab:teams} summarizes both teams; Table~\ref{tab:hist} lists every submission of each team; Appendix~\ref{app:screens} shows the Kaggle submission pages. Team~B's history is also exported from the Kaggle API (\url{kaggle_submissions/evidence/team_b_submissions_api_2026-12-01.csv}), and the leaderboard rows for the class teams are saved in \url{leaderboard_class_teams_2026-12-01.csv}.
+
+\begin{table}[t]
+\caption{Kaggle summary for both teams (public LB, Dec.~1, 2026)}
+\label{tab:teams}
+\centering
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & \textbf{Team A} (Data266-group4-A) & \textbf{Team B} (Data266-group4-B) \\
+\midrule
+Members & Ritika, Sneha, Naga, Centhur$^{*}$ & Ameya, Prathmesh, Rajesh, Tejas \\
+Submissions & 27 (24 scored, 2 errors/timeouts, 1 pending) & 10 (8 scored, 1 timeout, 1 pending) \\
+Baseline & 0.12 (Oct.~27, ref 57713680) & 0.12 (shared Group 4 baseline); first Team B score 0.10 (Nov.~13) \\
+Best score & \textbf{0.17} (Budget-Fit v9 / v10) & \textbf{0.18} (Budget-Fit v10 files) \\
+Gain vs.\ baseline & +0.05 (+42\%) & +0.06 (+50\%) \\
+Public rank & 3{,}237 / 7{,}144 & 2{,}144 / 7{,}144 (top 30\%) \\
+Final picks & v10 + v9 (both 0.17), selected Dec.~1 & 0.18 + 0.17 (Kaggle auto-selection candidates) \\
+\bottomrule
+\end{tabularx}\\[2pt]
+\raggedright\scriptsize $^{*}$Centhur has no Kaggle account; Sneha submitted his agent on Team~A.
+\end{table}
+
+\begin{table*}[t]
+\caption{Complete submission history of both Kaggle teams (dates in Pacific time; ref = Kaggle submission id; bold = team best / final pick)}
+\label{tab:hist}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{minipage}[t]{0.56\textwidth}
+\centering
+\textbf{(a) Team A (Data266-group4-A)}\\[2pt]
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.9cm}lll@{}}
+\toprule
+Date & Agent & Owner & Ref & Score \\
+\midrule
+\csname @@input\endcsname tables/history_A.tex 
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+\centering
+\textbf{(b) Team B (Data266-group4-B)}\\[2pt]
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.45cm}lll@{}}
+\toprule
+Date & Agent & Owner & Ref & Score \\
+\midrule
+\csname @@input\endcsname tables/history_B.tex 
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{table*}
+
+\subsection{Baseline and best score}
+Both teams are measured against the Group 4 baseline of 0.12, a single agent with a short prompt and core tools submitted on Oct.~27. Team~A's best is 0.17, reached by Budget-Fit v9 (ref 58405808) and v10 (ref 58449389); these are Team~A's two final selections. Team~B's best is 0.18 (ref 58757014), which uses the v10 files unchanged; Team~B's first own submission scored 0.10. The gains come from identified changes. The 6-minute fast loop added +0.01. The Budget-Fit budget, pacing and batching added +0.04--0.05. The rest is run-to-run variation of the same files (Section~\ref{sec:errors}).
+
+\subsection{Standing within the class}
+On the public leaderboard snapshot of December~1, 2026 (7{,}144 teams), Team~B ranks 2{,}144 with 0.18 and Team~A ranks 3{,}237 with 0.17. These are the two highest scores among the DATA~266 teams we identified on this competition. The next were 0.15 (rank 4{,}464) and 0.12 (rank 5{,}488).
+
+% =====================================================================
+\section{Failed and Ineffective Approaches and What We Learned}
 \label{sec:failed}
 \begin{itemize}
-\item \textbf{Structured chain of thought (0.06).} Plan--act--verify prompting spent the 5-minute budget on planning and often ended with no useful edit. With a separate thinking channel available, explicit planning text displaced action.
-\item \textbf{Over-tight tool cap (0.08).} Halving tool calls to 15 forced submission before a real fix.
-\item \textbf{Shared scratch file (0.01).} A reproduce-first pipeline wrote every check to \code{/tmp/repro.py}. It scored 8/17 locally, where tasks run one at a time, and 0.01 on Kaggle, most likely because concurrent tasks overwrote each other's script. Lesson: never use fixed scratch paths, and keep checks in memory or in unique paths. Our later verification agents adopted this rule and shipped zero polluted patches.
-\item \textbf{Adding steps before the first edit.} Localization rules, broken-call recovery and a call-site sweep each lowered the local score and raised empty patches from 1 to 4--5 of 32. Traces show the model moves any ``check'' step in front of its first edit, whatever the prompt order.
-\item \textbf{Multi-stage agents under a tight budget.} The analyzer + coder (0.08), sequential pipeline (0.13), parallel ensemble (0.10) and a loop refiner (timeout) all repeat reading and thinking in every stage, which costs more time than it saves.
-\item \textbf{LoRA on another agent's trajectories (0.10).} The adapter slowed inference enough that a 7-minute budget timed out; at 5 minutes it scored 0.10.
+\item \textbf{Structured chain of thought (0.06).} Plan--act--verify prompting spent the 5-minute budget on planning and often ended with no useful edit. \emph{Lesson:} with a separate thinking channel available, explicit planning text displaces action.
+\item \textbf{Over-tight tool cap (0.08).} Halving tool calls to 15 forced submission before a real fix. \emph{Lesson:} the budget must leave room for at least one edit--check cycle.
+\item \textbf{Shared scratch file (0.01).} A reproduce-first pipeline wrote every check to \code{/tmp/repro.py}. It scored 8/17 locally, where tasks run one at a time, and 0.01 on Kaggle, most likely because concurrent tasks overwrote each other's script. \emph{Lesson:} never use fixed scratch paths, and test the way the scorer runs. Our later verification agents kept checks in memory and shipped zero polluted patches.
+\item \textbf{Adding steps before the first edit.} Localization rules, broken-call recovery and a call-site sweep each lowered the local score and raised empty patches from 1 to 4--5 of 32. \emph{Lesson:} traces show the model moves any ``check'' step in front of its first edit, whatever the prompt order.
+\item \textbf{Multi-stage agents under a tight budget.} The analyzer + coder (0.08), sequential pipeline (0.13), parallel ensemble (0.10) and a loop refiner (timeout) all repeat reading and thinking in every stage. \emph{Lesson:} under a fixed time budget each extra stage costs more than it saves.
+\item \textbf{LoRA on another agent's trajectories (0.10).} The adapter slowed inference enough that a 7-minute budget timed out; at 5 minutes it scored 0.10. \emph{Lesson:} fine-tuning data must come from the agent's own successful runs, and its speed cost must fit the budget.
 \end{itemize}
 
 % =====================================================================
 \section{Discussion}
-\textbf{Challenges and trade-offs.} The binding constraint was time, not model capacity: about 12 hours for all hidden tasks, one submission per day, and 12--26 hours to receive each score. This favored designs that reach an edit early and penalized every extra stage. Budget-Fit's 8-minute cap looked risky, but most tasks finish in 2--5 minutes (254~s mean locally), so the longer cap mostly protects hard tasks. A second practical challenge was the environment. Kaggle's Python 3.13 image did not match the competition's Python 3.12 wheels, so we built and shared a matching wheel set; without it, dry runs could not load the model.
+\textbf{Challenges and trade-offs.} The binding constraint was time, not model capacity: about 12 hours for all hidden tasks, one submission per day per team, and 12--26 hours to receive each score. This favored designs that reach an edit early and penalized every extra stage. Budget-Fit's 8-minute cap looked risky, but most tasks finish in 2--5 minutes (254~s mean locally), so the longer cap mostly protects hard tasks. A second practical challenge was the environment: Kaggle's Python 3.13 image did not match the competition's Python 3.12 wheels, so we built and shared a matching wheel set; without it, dry runs could not load the model.
 
 \textbf{Compute.} Every dry run used the scorer's 4$\times$L4 configuration and about 1.5--2 hours for 17 tasks. Error analysis required 128 local task-runs (32 tasks $\times$ 4 runs). LoRA~v2 training took 4.1 hours for 118 steps on 50 trajectories.
 
@@ -351,26 +414,27 @@ We built a reproducible agent pipeline for the Gemma 4 Developer Agent competiti
 \end{enumerate}
 
 % =====================================================================
-\section*{Team Contributions}
+\section{Team Contribution Table}
+\label{sec:contrib}
 Table~\ref{tab:contrib} lists each member's responsibilities and completed work. Full evidence (Kaggle references, notebooks, pull requests) is tracked in \code{GROUP\_STATUS.md} and \code{kaggle\_submissions/evidence/EVIDENCE\_TODO.md}.
 
 \begin{table*}[t]
-\caption{Contribution table}
+\caption{Contribution table: each member's responsibilities and completed work}
 \label{tab:contrib}
 \centering
 \footnotesize
 \begin{tabularx}{\textwidth}{@{}p{2.9cm}p{4.3cm}X@{}}
 \toprule
-Member & Responsibilities & Work completed (public LB scores) \\
+Member (Kaggle team) & Responsibilities & Work completed (public LB scores) \\
 \midrule
-Sneha Singh & Baseline; Phase 2 architectures; harness, dry-run and submit tooling; logging & Built 10 agents: baseline 0.12, structured CoT 0.06, fast loop v1--v4 (best 0.13), graph retrieval 0.12, LoRA v1 0.10, Budget-Fit v1/v2 0.13/0.12 (brought the public Budget-Fit recipe into the repo). Canonical dry-run notebook, submission guides, error taxonomy and failed-approach write-ups, experiment-log workflow. \\
-Ritika Mukesh Neema & Three architectures; Budget-Fit v9--v13; local evaluation sets; error analysis; merge decision; LoRA v2 & Names-first 0.12, sequential pipeline 0.13, parallel ensemble 0.10; Budget-Fit v9 and v10 0.17 (v10 is the merged agent). Built val18/val32 with per-task controls; error analysis over 32 tasks $\times$ 4 runs; identified the shared-scratch-file failure; LoRA~v2 A/B. \\
-Ameya Satish Khond & Packaging and validation; Budget-Fit variants; static gate; surgical minimal-diff & Budget-Fit v1/v2/v3 0.17/0.15/\textbf{0.18} (group best); static-analysis gate 0.15; surgical v5 prepared; package validator script and build notebooks; score and evidence logging. \\
-Prathmesh Mankar & Verify loop; static gate; diff-guard pipeline; lean-schema Budget-Fit & Verify loop 0.13; lean-schema Budget-Fit 0.17 (graph tools removed); static and diff-guard architectures on \code{main}. \\
-Rajesh Paruchuri & Multi-agent; patch verification loop; post-edit critic; Python 3.13 dry-run environment & Multi-agent analyzer+coder 0.08; verify loop 0.15 (val18 8/17, 0 polluted); post-edit critic v1 6/17 $\rightarrow$ v2 9/17 with 0 polluted (submitted, pending); multi-agent dry-run support; public Python 3.13 wheel dataset for dry runs. \\
-Naga Sai Haritha Gottumukkala & Self-Check; bounded Revert-and-Retry; paired evaluation & Self-Check 0.13; Revert-and-Retry v2 0.13 (local val18 5/17 vs.\ 9/17 for fast v3, paired $p{=}0.125$); paired evaluator, strict aggregator and regression tests. \\
-Tejas Nandkishor Sawant & Verify loop; LoopAgent refiner & Verify loop 0.10; loop refiner (Notebook Timeout); packages on \code{main}. \\
-Centhurvelan Ramalingam Sakthivel & Adaptive routing agent; deadline-loop seat & Adaptive v1: classifies each issue (simple, ambiguous, multi-file, documentation) and follows a per-type plan; deadline loop v1 submitted (pending). \\
+Sneha Singh (A) & Baseline; Phase 2 architectures; harness, dry-run and submit tooling; logging & Built 10 agents: baseline 0.12, structured CoT 0.06, fast loop v1--v4 (best 0.13), graph retrieval 0.12, LoRA v1 0.10, Budget-Fit v1/v2 0.13/0.12 (brought the public Budget-Fit recipe into the repo). Canonical dry-run notebook, submission guides, error taxonomy and failed-approach write-ups, experiment-log workflow. \\
+Ritika Mukesh Neema (A) & Three architectures; Budget-Fit v9--v13; local evaluation sets; error analysis; merge decision; LoRA v2 & Names-first 0.12, sequential pipeline 0.13, parallel ensemble 0.10; Budget-Fit v9 and v10 0.17 (v10 is the merged agent and Team~A's final pick). Built val18/val32 with per-task controls; error analysis over 32 tasks $\times$ 4 runs; identified the shared-scratch-file failure; LoRA~v2 A/B. \\
+Naga Sai Haritha Gottumukkala (A) & Self-Check; bounded Revert-and-Retry; paired evaluation & Self-Check 0.13; Revert-and-Retry v2 0.13 (local val18 5/17 vs.\ 9/17 for fast v3, paired $p{=}0.125$); paired evaluator, strict aggregator and regression tests. \\
+Centhurvelan Ramalingam Sakthivel (A) & Adaptive routing agent; deadline-loop seat & Adaptive v1: classifies each issue (simple, ambiguous, multi-file, documentation) and follows a per-type plan; deadline loop v1 submitted on Team~A (pending). \\
+Ameya Satish Khond (B) & Packaging and validation; Budget-Fit variants; static gate; surgical minimal-diff & Budget-Fit v1/v2/v3 0.17/0.15/\textbf{0.18} (group best); static-analysis gate 0.15; surgical v5 prepared; package validator script and build notebooks; score and evidence logging. \\
+Prathmesh Mankar (B) & Team~B leader; verify loop; static gate; diff-guard pipeline; lean-schema Budget-Fit & Verify loop 0.13; lean-schema Budget-Fit 0.17 (graph tools removed); static and diff-guard architectures on \code{main}; coordinated Team~B's daily submissions. \\
+Rajesh Paruchuri (B) & Multi-agent; patch verification loop; post-edit critic; Python 3.13 dry-run environment & Multi-agent analyzer+coder 0.08; verify loop 0.15 (val18 8/17, 0 polluted); post-edit critic v1 6/17 $\rightarrow$ v2 9/17 with 0 polluted (submitted, pending); multi-agent dry-run support; public Python 3.13 wheel dataset for dry runs. \\
+Tejas Nandkishor Sawant (B) & Verify loop; LoopAgent refiner & Verify loop 0.10 (Team~B's first submission); loop refiner (Notebook Timeout); packages on \code{main}. \\
 \bottomrule
 \end{tabularx}
 \end{table*}
@@ -390,5 +454,27 @@ Centhurvelan Ramalingam Sakthivel & Adaptive routing agent; deadline-loop seat &
 \bibitem{hu2022lora} E.~J. Hu \emph{et al.}, ``LoRA: Low-rank adaptation of large language models,'' in \emph{Proc. ICLR}, 2022.
 \bibitem{kwon2023vllm} W.~Kwon \emph{et al.}, ``Efficient memory management for large language model serving with PagedAttention,'' in \emph{Proc. SOSP}, 2023.
 \end{thebibliography}
+
+% =====================================================================
+\appendices
+\section{Kaggle Submission Evidence (Screenshots)}
+\label{app:screens}
+Figs.~\ref{fig:evA} and~\ref{fig:evB} reproduce the Kaggle \emph{Submissions} pages of both teams. They show the baseline (0.12, ``Group4 Phase1 baseline''), each team's best score (0.17 for Team~A, 0.18 for Team~B), and Team~A's two final selections.
+
+\begin{figure*}[p]
+\centering
+\includegraphics[width=0.82\textwidth]{evidence_team_a_nov4}\\[6pt]
+\includegraphics[width=0.49\textwidth]{evidence_team_a_nov22}\hfill
+\includegraphics[width=0.47\textwidth]{evidence_team_a_dec1}
+\caption{Team A (Data266-group4-A) Kaggle submission history. Top: first submissions, including the Group 4 baseline (0.12, Oct.~27) through fast loop v4 (Nov.~4 capture). Bottom left: Budget-Fit runs (Nov.~22 capture). Bottom right: latest history with the final selections, v10 and v9 at 0.17 (Dec.~1 capture, 2/2 selected).}
+\label{fig:evA}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{evidence_team_b_nov30}
+\caption{Team B (Data266-group4-B) Kaggle submission history (Nov.~30 capture): first submission 0.10 (Tejas verify loop) through the lean-schema agent (0.17); best score 0.18 (\code{final\_reproducible\_v3}). The yellow bars mark Kaggle's auto-selection candidates (0.18 and 0.17). The later critic~v2 submission (Nov.~30, ref 59180216) is in the API export.}
+\label{fig:evB}
+\end{figure*}
 
 \end{document}
