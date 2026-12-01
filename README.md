@@ -154,8 +154,7 @@ data266-gemma4-agent/
 │   └── splits/local_split.json  ← 97/32 seed-42
 ├── logs/experiments/            ← CSV + merge/error/failed/architectures docs
 ├── reports/report.md            ← course report
-├── reference_docs/              ← notes, architecture.svg, proposal PDF
-└── scripts/                     ← zip / validate helpers
+└── reference_docs/              ← notes, architecture.svg, proposal PDF
 ```
 
 Folder map: [`kaggle_submissions/README.md`](kaggle_submissions/README.md)
