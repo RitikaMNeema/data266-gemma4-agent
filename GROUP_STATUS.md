@@ -18,7 +18,7 @@ Live status only. Plan → [`PROJECT_PLAN.md`](PROJECT_PLAN.md) · Architectures
 | G.2 | Data/env + baseline | 5 | ✅ 0.12 | Evidence screenshot ✅ |
 | G.3 | Experiments | 5 | ✅ Group 4 best **0.18** | Best agent = budgetfit_v10 family (draws 0.17 / 0.13 / 0.18) |
 | G.4 | Kaggle tracking | 5 | ✅ | Screenshots Nov 4 / Nov 22 / Nov 30 + final picks Dec 1 ✅; timeline in `performance_over_time.md` |
-| G.5 | Report + presentation | 5 | ✅ | Report ✅ · slides ✅ (`presentation/`) · presentation ✅ · peer reviews ✅ |
+| G.5 | Report + presentation | 5 | ✅ | Report ✅ · slides ✅ (`presentation/`) · presentation Dec 2 ✅ · peer reviews ✅ |
 | G.6 | Ranking vs baseline | 10 | ✅ | vs baseline 0.12 → best **0.18**; standing **#2,146** (Dec 1); final picks selected |
 | | **Total** | **35** | | |
 
@@ -67,7 +67,7 @@ After each score: update this table + `experiment_log.csv` + `EVIDENCE_TODO.md`.
 | `phase2_prathamesh_lean_v1/` | Lean Schema Budget-Fit (Prathamesh arch 4) | **0.17** | Prathmesh | Prathmesh | Nov 29 | ref **59115368**; ties v9/v10; on `main` (PR #41) |
 | `phase2_tejas_verify_loop_v1/` | Patch verification loop (Tejas arch 1) | **0.10** | Tejas | Tejas | Nov 13 | ref 58326657; logged Nov 29 (was missing); do not resubmit |
 | `phase2_tejas_loop_refiner_v1/` | Asymmetric LoopAgent refine-and-complete (Tejas arch 2) | **no score: Notebook Timeout** | Tejas | Tejas | Nov 27 | ref 59032526; exceeded 12 h runtime (8 min/task x ~120 tasks); no dry-run before submit; do not resubmit as-is |
-| `phase2_lora_v2/` | LoRA v2 (Budget-Fit v10 + own traj) | not submitted | Ritika | — | — | Phase 4 experiment (PR #17); adapter weights gitignored; A/B local in progress |
+| `phase2_lora_v2/` | LoRA v2 (Budget-Fit v10 + own traj) | not submitted | Ritika | — | — | Phase 4 experiment (PR #17); adapter weights gitignored; A/B done: 6/16 vs 5/16 without it, 12% slower → not submitted |
 | `phase2_centhurvelan_deadline_loop_v1/` | Deadline loop v1 (Centhur; fast_v4 seat) | submitted — score pending (Kaggle ref 59168189) | Centhur | Team (on his behalf) | Nov 30 | Centhur had no Kaggle submit access; team submitted zip on his behalf; `centhur_deadline_loop_v1_submission.zip`; same files as fast_v4 (~0.13) |
 | `phase2_centhurvelan_adaptive_v1/` | Adaptive routing agent (Centhur arch 2) | submitted — score pending | Centhur | Team (on his behalf) | Dec 1 | Classify issue, then per-type plan; Budget-Fit budget; zip validation PASSED |
 
@@ -81,12 +81,12 @@ Four paired smoke runs and the six-batch Revert-and-Retry v2 evaluation are pres
 
 | Phase | Window | Status | Pending |
 |---|---|---|---|
-| 0 Proposal | done | 🟢 | — |
-| 1 Baseline | Oct 26 – Nov 1 | 🟢 0.12 | — |
-| 2 Experiments | Nov 2 – Nov 15 | 🟢 best **0.17** (budgetfit_v9, v10) | — |
+| 0 Proposal | done | ✅ | — |
+| 1 Baseline | Oct 26 – Nov 1 | ✅ 0.12 | — |
+| 2 Experiments | Nov 2 – Nov 15 | ✅ best **0.17** (budgetfit_v9, v10) | — |
 | 3 Merge | Nov 16 – Nov 25 | ✅ Done. `agent/merged/` = v10 (= Ameya v3 files, 0.17 / 0.18); all 8 members' architectures on `main`; merge decision updated Nov 27 | — |
-| 4 Final | Nov 26 – Dec 2 | 🟡 in progress | report (`reports/report.md`); select ≤2 final submissions by Dec 2 |
-| 5 Present | Early Dec | ⚪ | slides + peer review |
+| 4 Final | Nov 26 – Dec 2 | ✅ Done. Final picks v10 + v9 (A), v3 + v1 (B); best **0.18**; standing **#2,146**; report complete | — |
+| 5 Present | Dec 2 | ✅ Done. Slides in `presentation/`; presentation on Dec 2; peer review forms | — |
 
 ---
 
