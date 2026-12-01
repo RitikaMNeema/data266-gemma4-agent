@@ -24,3 +24,6 @@ Hypothesis: role-separated hygiene raises the fraction of clean library-only pat
 1. Dry-run: `SUBMISSION = 'phase2_prathamesh_diffguard_v1'`
 2. Zip this folder → `submission.zip`
 3. If Parallel/Sequential harness quirks appear in dry-run, prefer submitting arch 1 or 2 first (single `LlmAgent` is safer on LB).
+
+## Owner / credit
+**Prathmesh Mankar** ([prathmesh0550](https://github.com/prathmesh0550)). On `main` (PR #23 / #35).
