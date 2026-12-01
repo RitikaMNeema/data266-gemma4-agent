@@ -1,0 +1,38 @@
+team,date,agent,owner,ref,score,note
+A,2026-10-27,Phase 1 baseline,Sneha,57713680,0.12,Group 4 baseline
+A,2026-10-28,Structured CoT (prompting v1),Sneha,,0.06,
+A,2026-10-29,Fast loop v1,Sneha,57789284,0.12,
+A,2026-10-30,Fast loop v2 (15 calls),Sneha,57823607,0.08,
+A,2026-10-31,Fast loop v3 (6 min),Sneha,57859685,0.13,
+A,2026-11-02,Fast loop v4,Sneha,,0.13,
+A,2026-11-04,Graph retrieval v2,Sneha,58015858,,error (notebook exception)
+A,2026-11-04,Names-first,Ritika,57992173,0.12,
+A,2026-11-06,Graph retrieval v2 (retry),Sneha,58038995,0.12,
+A,2026-11-06,Multi-agent analyzer+coder,Rajesh,,0.08,submitted by Sneha
+A,2026-11-08,LoRA v1 (7 min),Sneha,58114338,,timeout
+A,2026-11-09,LoRA v1 (5 min),Sneha,58147267,0.10,
+A,2026-11-10,Sequential pipeline,Ritika,58212197,0.13,
+A,2026-11-11,Parallel ensemble,Ritika,58246143,0.10,
+A,2026-11-12,Pipeline 4.5 min,Ritika,58261221,0.13,
+A,2026-11-13,Pipeline v2 (reproduce-first),Ritika,58288232,0.01,shared /tmp file
+A,2026-11-13,Budget-Fit v1,Sneha,,0.13,
+A,2026-11-14,Budget-Fit v2,Sneha,,0.12,
+A,2026-11-16,Budget-Fit v9,Ritika,58405808,0.17,final pick
+A,2026-11-17,Budget-Fit v10,Ritika,58449389,0.17,final pick; merged agent
+A,2026-11-18,Budget-Fit v11,Ritika,58495968,0.15,
+A,2026-11-19,Budget-Fit v10 rerun,Ritika,58534768,0.13,identical files
+A,2026-11-20,Budget-Fit v12,Ritika,58597328,0.15,
+A,2026-11-23,Budget-Fit v9 rerun,Ritika,58751212,0.15,identical files
+A,2026-11-26,Self-Check,Naga,58966243,0.13,
+A,2026-11-28,Revert-and-Retry v2,Naga,59032229,0.13,
+A,2026-11-30,Deadline loop,Centhur,59168189,,pending
+B,2026-11-13,Verify loop,Tejas,58326657,0.10,first team B submission
+B,2026-11-17,Budget-Fit (final reproducible v1),Ameya,58487702,0.17,auto-pick candidate
+B,2026-11-18,Budget-Fit + cookbooks (v2),Ameya,58536963,0.15,
+B,2026-11-20,Verify loop,Prathmesh,58636107,0.13,
+B,2026-11-22,Budget-Fit v10 files (v3),Ameya,58757014,0.18,best; auto-pick candidate
+B,2026-11-24,Verify loop,Rajesh,58849093,0.15,
+B,2026-11-26,Static-analysis gate,Ameya,58963575,0.15,
+B,2026-11-27,LoopAgent refiner,Tejas,59032526,,timeout
+B,2026-11-29,Lean-schema Budget-Fit,Prathmesh,59115368,0.17,
+B,2026-11-30,Post-edit critic v2,Rajesh,59180216,,pending
