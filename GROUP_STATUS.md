@@ -19,7 +19,7 @@ Live status only. Plan → [`PROJECT_PLAN.md`](PROJECT_PLAN.md) · Architectures
 | G.3 | Experiments | 5 | 🟢 Group 4 best **0.18** | Best agent = budgetfit_v10 family (draws 0.17 / 0.13 / 0.18) |
 | G.4 | Kaggle tracking | 5 | 🟡 | Submissions screenshot Nov 22 ✅; refresh for later Ameya/Naga/Rajesh rows |
 | G.5 | Report + presentation | 5 | ⚪ | `reports/report.md` + slides |
-| G.6 | Ranking vs baseline | 10 | ⚪ | vs baseline 0.12 → best **0.18**; final = ≤2 selected submits by Dec 2 |
+| G.6 | Ranking vs baseline | 10 | 🟢 | vs baseline 0.12 → best **0.18**; standing **#2,146** (Dec 1); final picks selected |
 | | **Total** | **35** | | |
 
 ---
