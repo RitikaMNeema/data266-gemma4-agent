@@ -2,7 +2,7 @@
 
 **Repo:** https://github.com/RitikaMNeema/data266-gemma4-agent  
 **Competition:** [Gemma 4 Developer Agent](https://www.kaggle.com/competitions/gemma-4-developer-agent)  
-**Deadlines:** course baseline Nov 1 · Kaggle final Dec 2, 2026 · **Last updated:** 2026-11-29 (PST) · **one Group 4 course team**
+**Deadlines:** course baseline Nov 1 · Kaggle final Dec 2, 2026 · **Last updated:** 2026-12-01 (PST) · **one Group 4 course team**
 
 Live status only. Plan → [`PROJECT_PLAN.md`](PROJECT_PLAN.md) · Architectures (2–3 each) → [`logs/experiments/member_architectures.md`](logs/experiments/member_architectures.md) · Experiments → [`logs/experiments/experiment_log.csv`](logs/experiments/experiment_log.csv) · Evidence → [`kaggle_submissions/evidence/EVIDENCE_TODO.md`](kaggle_submissions/evidence/EVIDENCE_TODO.md)
 
@@ -17,8 +17,8 @@ Live status only. Plan → [`PROJECT_PLAN.md`](PROJECT_PLAN.md) · Architectures
 | G.1 | Competition understanding + setup | 5 | 🟡 | Re-check live Kaggle Overview/Rules |
 | G.2 | Data/env + baseline | 5 | 🟢 0.12 | Evidence screenshot ✅ |
 | G.3 | Experiments | 5 | 🟢 Group 4 best **0.18** | Best agent = budgetfit_v10 family (draws 0.17 / 0.13 / 0.18) |
-| G.4 | Kaggle tracking | 5 | 🟡 | Submissions screenshot Nov 22 ✅; refresh for later Ameya/Naga/Rajesh rows |
-| G.5 | Report + presentation | 5 | ⚪ | `reports/report.md` + slides |
+| G.4 | Kaggle tracking | 5 | 🟢 | Screenshots Nov 4 / Nov 22 / Nov 30 + final picks Dec 1 ✅; timeline in `performance_over_time.md` |
+| G.5 | Report + presentation | 5 | 🟡 | Report ✅ · slides ✅ (`presentation/`) · pending: presentation delivery + peer reviews |
 | G.6 | Ranking vs baseline | 10 | 🟢 | vs baseline 0.12 → best **0.18**; standing **#2,146** (Dec 1); final picks selected |
 | | **Total** | **35** | | |
 
