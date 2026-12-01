@@ -6,7 +6,7 @@ Below Group 4 best (**0.18** / seats **0.17**). LB **0.10** vs early fast **0.13
 Dry-run: https://www.kaggle.com/code/snehasjsu/group4-lora-ab
 
 **LB submit path (large zip):** do **not** browser-upload from Downloads.  
-Use [`HOW_TO_SUBMIT_LORA.md`](../HOW_TO_SUBMIT_LORA.md) + notebook [`../../notebooks/group4_lora_lb_pack.ipynb`](../../notebooks/group4_lora_lb_pack.ipynb)  
+Use [`HOW_TO_SUBMIT_LORA.md`](../HOW_TO_SUBMIT_LORA.md) + notebook `group4_lora_lb_pack.ipynb` (removed from the repo on Nov 8; it's still in git history, commit 13c35a5)  
 → build `/kaggle/working/submission.zip` on Kaggle → submit notebook version.
 
 | Ver | pass | clean_pass | Notes |
