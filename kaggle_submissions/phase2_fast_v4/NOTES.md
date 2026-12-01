@@ -1,5 +1,7 @@
 # Phase 2 — fast_v4 (Nov 1 — today’s LB zip)
 
+**LB score: 0.13** (Nov 2 submit / Nov 3 score, ref **57910852**). Tied fast_v3. Do not re-upload.
+
 ## Dry-run (canonical 5 fastapi tasks)
 - Gold controls OK; **3/5 PASS**, **5/5 clean**
 - PASS: `11194`, `13537`, `14303`

@@ -17,8 +17,8 @@ Newest first.
 | Nov 18 | `phase2_budgetfit_v11/` | Budget-Fit, v10 + 4 localization rules (Ritika) | **0.15** | Ref 58495968. val32 15/32 with 5 empty patches. Below v10. |
 | Nov 17 | `phase2_budgetfit_v10/` | Budget-Fit, prompt rewrite (Ritika) | **0.17** | Ref 58449389. Ties v9. val32 16/32. |
 | Nov 16 | `phase2_budgetfit_v9/` | Budget-Fit + batching rule (Ritika) | **0.17** | Ref 58405808. First Group 4 **0.17**; val32 16/32. |
-| Nov 14–15 | `phase2_budgetfit_v2/` | Budget-Fit | **0.12** | Prompt-only delta; below v1/fast **0.13**. Do not resubmit. |
-| Nov 13–14 | `phase2_budgetfit_v1/` | Budget-Fit | **0.13** | Tied fast_v3/v4. Public ~0.17 not reproduced this draw. Do not resubmit identical v1. |
+| Nov 14–15 | `phase2_budgetfit_v2/` | Budget-Fit | **0.12** | Ref **58324324**. Prompt-only delta; below v1/fast **0.13**. Do not resubmit. |
+| Nov 13–14 | `phase2_budgetfit_v1/` | Budget-Fit | **0.13** | Ref **58025401**. Tied fast_v3/v4. Public ~0.17 not reproduced this draw. Do not resubmit identical v1. |
 | Nov 13 | `phase2_ritika_pipeline_v2/` | Pipeline, reproduce-first fixer | **0.01** | Ref 58288232. val18 8/17 but broken on LB (likely shared `/tmp/repro.py` across concurrent tasks). Do not resubmit v2/v3. |
 | Nov 12 | `phase2_ritika_pipeline_budget45/` | Pipeline, 4.5 min / 26 calls | **0.13** | Ref 58261221. val18 8/17. No lift vs 6 min. |
 | Nov 11 | `phase2_ritika_ensemble_v1/` | Ensemble (Ritika arch 3: 3 parallel locators → fixer) | **0.10** | Ref 58246143. ParallelAgent crash on 1/5 dry-run tasks. Do not resubmit. |
@@ -27,11 +27,11 @@ Newest first.
 | Nov 8 | `phase2_lora_v1/` | LoRA | — (timeout) | Ref **58114338** Notebook Timeout (7m/40). |
 | Nov 7 | `phase2_lora_v1/` dry-runs | LoRA | (local 3/5→4/5) | Train smoke + AB dry-runs; GATE_PASS only with notebook gold inject ≠ LB zip. |
 | Nov 6 | `phase2_retrieval_v2/` | Graph retrieval | **0.12** | Minimal zip retry (ref 58038995). No lift vs fast 0.13. Do not resubmit. |
-| Nov 6 | `phase2_multagent_v1/` | Multi-agent | **0.08** | Scored ~Nov 7. Below fast **0.13**. Do not resubmit. Dry-run ≠ LB. |
+| Nov 6 | `phase2_multagent_v1/` | Multi-agent | **0.08** | Ref **58038812**. Scored ~Nov 7. Below fast **0.13**. Do not resubmit. Dry-run ≠ LB. |
 | Nov 5 | `phase2_retrieval_v2/` | Graph retrieval | — (error) | Ref 58015858 Notebook Threw Exception; no score. |
 | Nov 4 | `phase2_ritika_names_first_v1/` | Names-first (Ritika arch 1: single agent) | **0.12** | Ref 57992173. Dry-run 4/5. |
 | Nov 3 | `phase2_retrieval_v2/` dry-run | Graph retrieval | (local 4/5) | Graph + cookbooks; think 256; 14371 params-only. |
-| Nov 2 | `phase2_fast_v4/` | Fast loop | **0.13** | Scored Nov 3; tied v3. Same 6m/30; no-write_file + prompt did not lift LB. Do not re-upload. |
+| Nov 2 | `phase2_fast_v4/` | Fast loop | **0.13** | Ref **57910852**. Scored Nov 3; tied v3. Same 6m/30; no-write_file + prompt did not lift LB. Do not re-upload. |
 | Oct 31 | `phase2_fast_v3/` | Fast loop | **0.13** | Scored Nov 2 (ref 57859685). Session 5 → 6 min. New LB best. Do not re-upload. |
 | Oct 30 | `phase2_fast_v2/` | Fast loop | 0.08 | 15-call cap (ref 57823607). Worse. Do not resubmit. |
 | Oct 29–30 | `phase2_fast_v1/` | Fast loop | 0.12 | Tied baseline (ref 57789284). No gain. |
