@@ -394,7 +394,7 @@ Across four runs on the same 32 tasks (v10, v10 with 32 calls, v10 at temperatur
 | 2 Experiments | Budget-Fit v9/v10 **0.17**; Naga smoke + Architecture 2 `val18` | Early best **0.17**; both Naga architectures LB **0.13**; Architecture 2 local negative | — |
 | 3 Merge | `agent/merged/` = v10; Ameya v3 **0.18** (= v10); extras ≤0.15 | ✅ Done (`merge_decision.md`) | — |
 | 4 Final package | Final picks: v10 + v9 (account A), v3 + v1 (account B, auto-selected); report; standing **#2,146** | ✅ Done | Re-check rank after the Dec 2 deadline |
-| 5 Present | 8-slide deck: [`presentation/Group4_Gemma4_Agent_8slides_white.pdf`](../presentation/Group4_Gemma4_Agent_8slides_white.pdf) | Slides done | Presentation delivery; each member's peer review form |
+| 5 Present | 8-slide deck: [`presentation/group4_gemma4_presentation.pdf`](../presentation/group4_gemma4_presentation.pdf) | Slides done | Presentation delivery; each member's peer review form |
 
 ### Future work
 
@@ -442,7 +442,7 @@ Across four runs on the same 32 tasks (v10, v10 with 32 calls, v10 at temperatur
 | Final leaderboard score and ranking | Recorded in §3.2: #2,146, best 0.18 (Dec 1). Re-check the rank after the Dec 2 deadline |
 | Open questions after the final leaderboard score | ✅ Written above (*Open questions*); revisit if the final rank changes |
 | Centhurvelan contribution row | deadline_loop_v1 scored 0.08; adaptive_v1 submitted Dec 1 (ref 59220482), score pending: update when Kaggle returns it |
-| Presentation delivery and peer-review completion | Slides done: [`Group4_Gemma4_Agent_8slides_white.pdf`](Group4_Gemma4_Agent_8slides_white.pdf) (8 slides). Still to do: each member presents their part and submits their own peer review form |
+| Presentation delivery and peer-review completion | Slides done: [`group4_gemma4_presentation.pdf`](group4_gemma4_presentation.pdf) (8 slides). Still to do: each member presents their part and submits their own peer review form |
 
 ### Contribution table
 
