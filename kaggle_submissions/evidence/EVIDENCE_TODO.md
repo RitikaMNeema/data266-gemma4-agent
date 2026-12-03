@@ -6,7 +6,7 @@ Screenshots for course grading (G.2 / G.4).
 
 Course work is **one Group 4**. Kaggle caps teams at **5**, so we use two Kaggle teams split equally (**4 + 4**, Data266-group4-A / B) — platform logistics only, not two course teams. See README §0.1.
 
-**Public best:** **0.18**. Submissions screenshot: `kaggle_submissions_nov22.png` (refresh as needed).
+**Public best:** **0.18**. **Final standing (Dec 2):** #2,164 of 7,238 (Data266-group4-B), 2nd of 8 DATA 266 class groups; account A #3,296 (0.17); final pick v10 private score 0.17. Class teams on the final leaderboard: [`leaderboard_class_teams_final_2026-12-02.csv`](leaderboard_class_teams_final_2026-12-02.csv) (the Dec 1 file `leaderboard_class_teams_2026-12-01.csv` matched only team names containing "DATA266"/"SJSU" and missed the GROUP_PROGRAMMING_* class teams).
 
 ## All agents + score
 
@@ -48,7 +48,7 @@ Course work is **one Group 4**. Kaggle caps teams at **5**, so we use two Kaggle
 | `phase2_tejas_verify_loop_v1` | Patch verification loop (Tejas) | **0.10** (ref 58326657) |
 | `phase2_lora_v2` | LoRA v2 (Phase 4) | not submitted (PR #17; A/B local in progress) |
 | `phase2_centhurvelan_deadline_loop_v1` | Deadline loop v1  | **0.08** (Kaggle ref 59168189) |
-| `phase2_centhurvelan_adaptive_v1` | Adaptive routing agent | submitted — score pending (Kaggle ref 59220482) |
+| `phase2_centhurvelan_adaptive_v1` | Adaptive routing agent | **0.15** (Kaggle ref 59220482; private 0.13) |
 
 ### Submissions screenshot
 

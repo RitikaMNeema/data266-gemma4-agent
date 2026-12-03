@@ -4,7 +4,7 @@ Newest first.
 
 | Date | Folder submitted | Architecture | Kaggle score | Notes |
 | --- | --- | --- | --- | --- |
-| Dec 1 | `phase2_centhurvelan_adaptive_v1/` | Adaptive routing agent (Centhur) | submitted — score pending (Kaggle ref 59220482) | Classify issue, then per-type plan; Budget-Fit budget; team submitted on his behalf |
+| Dec 1 | `phase2_centhurvelan_adaptive_v1/` | Adaptive routing agent (Centhur) | **0.15** | Classify issue, then per-type plan; Budget-Fit budget; team submitted on his behalf |
 | Nov 30 | `phase2_centhurvelan_deadline_loop_v1/` | Deadline loop (Centhur) | **0.08** (Kaggle ref 59168189) | Seat package = fast_v4 files; owner Centhur; no Kaggle access — team submitted on his behalf; zip `centhur_deadline_loop_v1_submission.zip`. Expected ~0.13. |
 | Nov 30 | `phase2_rajesh_critic_v2/` | Post-edit critic v2 (Rajesh) | pending | Ref 59180216; val18 9/17 (beats v9 8/17), 0 polluted. |
 | Nov 29 | `phase2_prathamesh_lean_v1/` | Lean schema Budget-Fit (Prathmesh) | **0.17** | Ref 59115368. Ties v9/v10; graph tools removed from the schema. |
