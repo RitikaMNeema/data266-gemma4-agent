@@ -19,7 +19,7 @@ Live status only. Plan → [`PROJECT_PLAN.md`](PROJECT_PLAN.md) · Architectures
 | G.3 | Experiments | 5 | ✅ Group 4 best **0.18** | Best agent = budgetfit_v10 family (draws 0.17 / 0.13 / 0.18) |
 | G.4 | Kaggle tracking | 5 | ✅ | Screenshots Nov 4 / Nov 22 / Nov 30 + final picks Dec 1 ✅; timeline in `performance_over_time.md` |
 | G.5 | Report + presentation | 5 | ✅ | Report ✅ · slides ✅ (`presentation/`) · presentation Dec 2 ✅ · peer reviews ✅ |
-| G.6 | Ranking vs baseline | 10 | ✅ | vs baseline 0.12 → best **0.18**; final standing **#901 on the private leaderboard** (0.17, v10); public best 0.18 (#2,164); final picks selected |
+| G.6 | Ranking vs baseline | 10 | ✅ | vs baseline 0.12 → best **0.18**; final standing **#901 on the private leaderboard** (0.17, v10), **top DATA 266 class team**; public best 0.18 (#2,164); final picks selected |
 | | **Total** | **35** | | |
 
 ---

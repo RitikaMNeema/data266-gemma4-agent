@@ -6,7 +6,7 @@ Screenshots for course grading (G.2 / G.4).
 
 Course work is **one Group 4**. Kaggle caps teams at **5**, so we use two Kaggle teams split equally (**4 + 4**, Data266-group4-A / B) — platform logistics only, not two course teams. See README §0.1.
 
-**Public best:** **0.18**. **Final standing (private leaderboard, Dec 2):** Data266-group4-A **#901** (0.17, up 2,395; final pick v10), Data266-group4-B #4,378 (0.13). Screenshot: [`private_leaderboard_final_dec2.png`](private_leaderboard_final_dec2.png). Final public leaderboard: B #2,164 of 7,238 (0.18), A #3,296 (0.17). Class teams on the final leaderboard: [`leaderboard_class_teams_final_2026-12-02.csv`](leaderboard_class_teams_final_2026-12-02.csv) (the Dec 1 file `leaderboard_class_teams_2026-12-01.csv` matched only team names containing "DATA266"/"SJSU" and missed the GROUP_PROGRAMMING_* class teams).
+**Public best:** **0.18**. **Final standing (private leaderboard, Dec 2):** Data266-group4-A **#901** (0.17, up 2,395; final pick v10), Data266-group4-B #4,378 (0.13). Screenshot: [`private_leaderboard_final_dec2.png`](private_leaderboard_final_dec2.png). **Top DATA 266 class team on the private leaderboard** (next: GROUP_PROGRAMMING_07_b #1,096, 0.17): [`private_leaderboard_class_teams_dec2.png`](private_leaderboard_class_teams_dec2.png). Final public leaderboard: B #2,164 of 7,238 (0.18), A #3,296 (0.17). Class teams on the final leaderboard: [`leaderboard_class_teams_final_2026-12-02.csv`](leaderboard_class_teams_final_2026-12-02.csv) (the Dec 1 file `leaderboard_class_teams_2026-12-01.csv` matched only team names containing "DATA266"/"SJSU" and missed the GROUP_PROGRAMMING_* class teams).
 
 ## All agents + score
 
@@ -67,6 +67,8 @@ Updated Nov 30 (Kaggle submissions page, all teams' scored submits):
 Final picks, Data266-group4-A (Dec 1): **2/2 selected — `phase2_budgetfit_v10` (0.17) and `phase2_budgetfit_v9` (0.17)**:
 
 Final private leaderboard (Dec 2): **Data266-group4-A #901 (0.17)**, Data266-group4-B #4,378 (0.13):
+
+<img src="private_leaderboard_class_teams_dec2.png" alt="Final private leaderboard, class teams: Data266-group4-A #901 is the highest" width="720" />
 
 <img src="private_leaderboard_final_dec2.png" alt="Final private leaderboard Dec 2: Data266-group4-A #901 with 0.17, Data266-group4-B #4378 with 0.13" width="720" />
 
