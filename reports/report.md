@@ -15,7 +15,7 @@ A Controlled Study of Prompting, Navigation, and Multi-Agent Strategies
 
 ## Abstract
 
-We enter the Gemma 4 Developer Agent competition on Kaggle, where an autonomous agent must navigate a frozen Python repository, reason about a GitHub-style issue, and produce a patch that passes hidden validation tests. Using the required Gemma 4 quantized instruction model and Google’s Agent Development Kit (ADK), we build a reproducible agent pipeline and improve it through controlled experiments. Phase 1 establishes a minimal single-agent baseline (simple prompt + core harness tools) and a fixed local validation split (97 train / 32 val). As **one Group 4 course team** (Kaggle A/B = equal 4+4 only for the 5-member platform cap), official leaderboard scores range from **0.01** to Group 4 public best **0.18** (`phase2_ameya_budgetfit_v3` = Ritika `budgetfit_v10` files), vs baseline **0.12**. Preferred merge/seats are Budget-Fit **v10/v9 at 0.17** (`agent/merged/` = v10). Extra gates and multi-stage agents did not beat that family. Dry-run, local, and LB evidence are kept distinct. Across 38 submissions, our best entry finished **#2,164 of 7,238** on the final public leaderboard (Dec 2), second among the eight DATA 266 class groups in this competition.
+We enter the Gemma 4 Developer Agent competition on Kaggle, where an autonomous agent must navigate a frozen Python repository, reason about a GitHub-style issue, and produce a patch that passes hidden validation tests. Using the required Gemma 4 quantized instruction model and Google’s Agent Development Kit (ADK), we build a reproducible agent pipeline and improve it through controlled experiments. Phase 1 establishes a minimal single-agent baseline (simple prompt + core harness tools) and a fixed local validation split (97 train / 32 val). As **one Group 4 course team** (Kaggle A/B = equal 4+4 only for the 5-member platform cap), official leaderboard scores range from **0.01** to Group 4 public best **0.18** (`phase2_ameya_budgetfit_v3` = Ritika `budgetfit_v10` files), vs baseline **0.12**. Preferred merge/seats are Budget-Fit **v10/v9 at 0.17** (`agent/merged/` = v10). Extra gates and multi-stage agents did not beat that family. Dry-run, local, and LB evidence are kept distinct. Across 38 submissions, our final pick (Budget-Fit v10) finished **#901** on the final private leaderboard with **0.17** (up 2,395 places from its public rank).
 
 **Index terms:** software engineering agents, large language models, code retrieval, multi-agent systems, Kaggle, Gemma 4
 
@@ -255,7 +255,7 @@ Group 4 public best: **0.18** (`phase2_ameya_budgetfit_v3`, ref 58757014; = v10)
 
 ## 3.2 Results (final, Dec 2)
 
-**Final Kaggle standing (Dec 2):** **#2,164 of 7,238** on the public leaderboard with **0.18** (Data266-group4-B; account A #3,296 at 0.17), +50% over our 0.12 baseline. Among the eight DATA 266 class groups in this competition, Group 4 is **second**: GROUP_PROGRAMMING_07_a scored 0.20 (#751); two other groups also reached 0.18 but rank below us (#2,286 and #2,404) because Kaggle breaks ties by the earlier submission. Our final pick v10 also scored **0.17 on the private leaderboard**. Final picks: `budgetfit_v10` + `budgetfit_v9` (account A) and `final_reproducible_v3` + `v1` (account B, auto-selected). Evidence: [`leaderboard_class_teams_final_2026-12-02.csv`](../kaggle_submissions/evidence/leaderboard_class_teams_final_2026-12-02.csv) and [`EVIDENCE_TODO.md`](../kaggle_submissions/evidence/EVIDENCE_TODO.md).
+**Final Kaggle standing (private leaderboard, Dec 2):** **Data266-group4-A is #901 with 0.17**, up 2,395 places from its public rank; this is our final pick `budgetfit_v10` (0.17 public, 0.17 private). Data266-group4-B finished #4,378 with 0.13: its `final_reproducible_v3` has the same files as v10 and scored 0.18 public but 0.13 private, the same run-to-run noise described in §3.3. The private leaderboard uses about 50% of the hidden tasks and is preliminary until Kaggle verifies results. Evidence: [`private_leaderboard_final_dec2.png`](../kaggle_submissions/evidence/private_leaderboard_final_dec2.png). On the final *public* leaderboard, account B was #2,164 of 7,238 (0.18) and account A #3,296 (0.17); by public score Group 4 was second of eight DATA 266 class groups ([`leaderboard_class_teams_final_2026-12-02.csv`](../kaggle_submissions/evidence/leaderboard_class_teams_final_2026-12-02.csv)). Final picks: `budgetfit_v10` + `budgetfit_v9` (account A) and `final_reproducible_v3` + `v1` (account B, auto-selected).
 
 | Date | Architecture | Folder submitted | Kaggle score | Public LB |
 | --- | --- | --- | --- | --- |
@@ -418,7 +418,7 @@ Across four runs on the same 32 tasks (v10, v10 with 32 calls, v10 at temperatur
 | 1 Setup + baseline | Notes, data, split, `phase1_baseline/` | Scored **0.12** | — |
 | 2 Experiments | Budget-Fit v9/v10 **0.17**; Haritha smoke + Architecture 2 `val18` | Early best **0.17**; both Haritha architectures LB **0.13**; Architecture 2 local negative | — |
 | 3 Merge | `agent/merged/` = v10; Ameya v3 **0.18** (= v10); extras ≤0.15 | Done (`merge_decision.md`) | — |
-| 4 Final package | Final picks: v10 + v9 (account A), v3 + v1 (account B, auto-selected); report; final standing **#2,164 of 7,238**, 2nd of 8 class groups | Done | — |
+| 4 Final package | Final picks: v10 + v9 (account A), v3 + v1 (account B, auto-selected); report; final standing **#901** on the private leaderboard (0.17) | Done | — |
 | 5 Present | 8-slide deck: [`presentation/group4_gemma4_presentation.pdf`](../presentation/group4_gemma4_presentation.pdf) | Slides done; presentation Dec 2 | Each member's peer review form |
 
 ### Future work
@@ -464,7 +464,7 @@ Across four runs on the same 32 tasks (v10, v10 with 32 calls, v10 at temperatur
 
 | Placeholder | Dependency before it can be finalized |
 |---|---|
-| Final leaderboard score and ranking | Done: #2,164 of 7,238 (final public leaderboard, Dec 2), best 0.18; 2nd of 8 class groups |
+| Final leaderboard score and ranking | Done: #901 on the final private leaderboard (0.17, account A, final pick v10); public best 0.18 (#2,164) |
 | Open questions after the final leaderboard score | Written above (*Open questions*); revisit if the final rank changes |
 | Centhurvelan contribution row | Done: deadline_loop_v1 0.08; adaptive_v1 0.15 |
 | Presentation delivery and peer-review completion | Slides done: [`group4_gemma4_presentation.pdf`](group4_gemma4_presentation.pdf) (8 slides). Still to do: each member presents their part and submits their own peer review form |
